@@ -65,3 +65,5 @@ python3 scripts/check.py
 - [12 карточек гипотез](docs/matrix.md) · [Интерактивная матрица](lab/matrix.html)
 
 - [Пространственная модель трёх пролётов](lab/flyby.html) · [Системы координат](docs/flyby.md)
+
+- [Пять моделей формы и кривые блеска](lab/spin.html) · [Методика](docs/spin.md)

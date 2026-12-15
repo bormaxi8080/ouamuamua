@@ -2,6 +2,10 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.4.0 — 2026-12-15
+
+- Added a local rigid-body approximation, mesh-integrated Lambertian flux, passband selection, error bars and normalization limits.
+
 ## 1.3.0 — 2026-12-15
 
 - Added 27 JPL series with recorded queries, daily interpolation and a rotatable local viewer with three camera modes and synchronized relative dates.

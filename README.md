@@ -70,3 +70,5 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 - [12 hypotheses](docs/matrix.md) · [Interactive matrix](lab/matrix.html)
 
 - [Three flybys in 3D](lab/flyby.html) · [Coordinates](docs/flyby.md)
+
+- [Rotating shapes and light curves](lab/spin.html) · [Assumptions](docs/spin.md)
