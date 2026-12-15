@@ -8608,5 +8608,439 @@
     "family": "Hui"
    }
   ]
+ },
+ {
+  "id": "C94",
+  "type": "article-journal",
+  "title": "Spectrophotometric observations of interstellar comet 3I/ATLAS and implications for its activity and composition",
+  "URL": "https://doi.org/10.3389/fspas.2026.1908441",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3389/fspas.2026.1908441",
+  "container-title": "Frontiers in Astronomy and Space Sciences",
+  "author": [
+   {
+    "given": "Josep M.",
+    "family": "Trigo-Rodríguez"
+   },
+   {
+    "given": "Maria",
+    "family": "Gritsevich"
+   },
+   {
+    "given": "Jürgen",
+    "family": "Blum"
+   }
+  ]
+ },
+ {
+  "id": "C95",
+  "type": "article-journal",
+  "title": "Hydrogen cyanide volatile in comet 3I/ATLAS",
+  "URL": "https://doi.org/10.1093/mnras/stag2258",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/stag2258",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "Zhen",
+    "family": "Wang"
+   }
+  ]
+ },
+ {
+  "id": "C96",
+  "type": "article-journal",
+  "title": "The Size of Particles Populating the Asymmetric Coma of Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2515-5172/aebd92",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2515-5172/aebd92",
+  "container-title": "Research Notes of the AAS",
+  "author": [
+   {
+    "given": "Evgenij",
+    "family": "Zubko"
+   },
+   {
+    "given": "Gorden",
+    "family": "Videen"
+   }
+  ]
+ },
+ {
+  "id": "C97",
+  "type": "article-journal",
+  "title": "JWST/MIRI constraints on the nucleus of interstellar comet 3I/ATLAS and the interstellar object size distribution",
+  "URL": "https://doi.org/10.1093/mnras/stag2142",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/stag2142",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "Bryce T",
+    "family": "Bolin"
+   },
+   {
+    "given": "Marco",
+    "family": "Delbo"
+   }
+  ]
+ },
+ {
+  "id": "C98",
+  "type": "article-journal",
+  "title": "Spatial Profiles of 3I/ATLAS CN and Ni Outgassing from Keck/KCWI Integral Field Spectroscopy",
+  "URL": "https://doi.org/10.3847/1538-3881/aeaff7",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/aeaff7",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Willem B.",
+    "family": "Hoogendam"
+   },
+   {
+    "given": "Benjamin J.",
+    "family": "Shappee"
+   },
+   {
+    "given": "James J.",
+    "family": "Wray"
+   },
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Christopher",
+    "family": "Ashall"
+   },
+   {
+    "given": "Dhvanil D.",
+    "family": "Desai"
+   },
+   {
+    "given": "Kyle",
+    "family": "Hart"
+   },
+   {
+    "given": "Jason T.",
+    "family": "Hinkle"
+   },
+   {
+    "given": "Andrew",
+    "family": "Hoffman"
+   },
+   {
+    "given": "Esther M.",
+    "family": "Hu"
+   },
+   {
+    "given": "David O.",
+    "family": "Jones"
+   },
+   {
+    "given": "Kyle",
+    "family": "Medler"
+   },
+   {
+    "given": "Cameron M.",
+    "family": "Pfeffer"
+   }
+  ]
+ },
+ {
+  "id": "C99",
+  "type": "article-journal",
+  "title": "Origin and evolution of NiI and FeI in the coma of the interstellar comet 3I/ATLAS throughout its trajectory",
+  "URL": "https://doi.org/10.1051/0004-6361/202660847",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202660847",
+  "container-title": "Astronomy &amp; Astrophysics",
+  "author": [
+   {
+    "given": "Damien",
+    "family": "Hutsemékers"
+   },
+   {
+    "given": "Jean",
+    "family": "Manfroid"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Emmanuël",
+    "family": "Jehin"
+   },
+   {
+    "given": "Aravind",
+    "family": "Krishnakumar"
+   },
+   {
+    "given": "Fernando",
+    "family": "Massa Fernandes"
+   },
+   {
+    "given": "Michele",
+    "family": "Bannister"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Rosemary",
+    "family": "Dorsey"
+   },
+   {
+    "given": "Fiorangela",
+    "family": "La Forgia"
+   },
+   {
+    "given": "Brian",
+    "family": "Murphy"
+   }
+  ]
+ },
+ {
+  "id": "C100",
+  "type": "article-journal",
+  "title": "Nongravitational motion of 3I/ATLAS far from the Sun: robust detection, weak constraints on the activity law",
+  "URL": "https://doi.org/10.1051/0004-6361/202662573",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202662573",
+  "container-title": "Astronomy &amp; Astrophysics",
+  "author": [
+   {
+    "given": "Małgorzata",
+    "family": "Królikowska"
+   },
+   {
+    "given": "Federico",
+    "family": "Spada"
+   },
+   {
+    "given": "Luke",
+    "family": "Dones"
+   }
+  ]
+ },
+ {
+  "id": "C101",
+  "type": "article-journal",
+  "title": "High-resolution optical spectroscopy reveals the distinctive volatile composition of the interstellar comet 3I/ATLAS",
+  "URL": "https://doi.org/10.1051/0004-6361/202662346",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202662346",
+  "container-title": "Astronomy &amp; Astrophysics",
+  "author": [
+   {
+    "given": "K.",
+    "family": "Aravind"
+   },
+   {
+    "given": "E.",
+    "family": "Jehin"
+   },
+   {
+    "given": "C.",
+    "family": "Opitom"
+   },
+   {
+    "given": "J.",
+    "family": "Manfroid"
+   },
+   {
+    "given": "D.",
+    "family": "Hutsemékers"
+   },
+   {
+    "given": "D.",
+    "family": "Bodewits"
+   },
+   {
+    "given": "M.",
+    "family": "Bannister"
+   },
+   {
+    "given": "R. C.",
+    "family": "Dorsey"
+   },
+   {
+    "given": "L.",
+    "family": "Ferellec"
+   },
+   {
+    "given": "H.",
+    "family": "Kawakita"
+   },
+   {
+    "given": "M.",
+    "family": "Lippi"
+   },
+   {
+    "given": "C.",
+    "family": "Snodgrass"
+   }
+  ]
+ },
+ {
+  "id": "C102",
+  "type": "article-journal",
+  "title": "JWST Reveals Refractory-rich Water Ice in Interstellar Comet 3I/ATLAS: Evidence for a Continuum of Grain Properties across Protoplanetary Disks",
+  "URL": "https://doi.org/10.3847/2041-8213/aea60d",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aea60d",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Silvia",
+    "family": "Protopapa"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Martin A.",
+    "family": "Cordiner"
+   },
+   {
+    "given": "Stefanie N.",
+    "family": "Milam"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Steven B.",
+    "family": "Charnley"
+   },
+   {
+    "given": "Maria N.",
+    "family": "Drozdovskaya"
+   },
+   {
+    "given": "Sara",
+    "family": "Faggi"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Aurélie",
+    "family": "Guilbert-Lepoutre"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Nathan X.",
+    "family": "Roth"
+   },
+   {
+    "given": "Megan E.",
+    "family": "Schwamb"
+   },
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   },
+   {
+    "given": "Geronimo L.",
+    "family": "Villanueva"
+   }
+  ]
+ },
+ {
+  "id": "C103",
+  "type": "article-journal",
+  "title": "Sublimation of H₂O Molecules from Interstellar and Dynamically New Comets: Case Study of 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/1538-4357/aeaa5c",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-4357/aeaa5c",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "Evgenij",
+    "family": "Zubko"
+   },
+   {
+    "given": "Gorden",
+    "family": "Videen"
+   },
+   {
+    "given": "Sungsoo S.",
+    "family": "Kim"
+   }
+  ]
  }
 ]

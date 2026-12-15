@@ -10,7 +10,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
-from discover import parse, screen, identifiers, queries
+from discover import page_params, parse, screen, identifiers, queries
 from bibliography import ROOT, SECTIONS, render
 from links import verdict
 from measurements import read
@@ -63,6 +63,25 @@ class Publication(unittest.TestCase):
         for i,n in enumerate((21,36,63,165,244,348)):
             self.assertEqual(sum(int(r['validation']) for r in trials[i::6]),348)
             self.assertEqual(sum(int(r['detections']) for r in trials[i::6]),n)
+
+    def test_screened(self):
+        rows = list(csv.DictReader(text('research/sources.csv').splitlines()))
+        review = list(csv.DictReader(text('research/selection.csv').splitlines()))
+        by_id = {r['id']:r for r in rows}
+        archive = json.loads(text('research/runs/2026-12-15/candidates.json'))
+        self.assertEqual({r['doi'] for r in review},{r['doi'] for r in archive})
+        self.assertEqual(len([r for r in review if r['id']]),10)
+        for r in review:
+            if r['id']:
+                self.assertEqual(by_id[r['id']]['doi'],r['doi'])
+        for key in ['use_ru','note_en']:
+            self.assertEqual(len({r[key] for r in rows[65:178]}),113)
+        for provider,param,expected in [('ads','start',60),('crossref','offset',60),
+                                         ('arxiv','start',40),('openalex','page',2)]:
+            _,opt = next(queries(provider,'2026-10-01'))
+            newer,_ = page_params(provider,opt,1)
+            self.assertEqual(newer[param],expected)
+            self.assertNotIn(param,opt)
 
     def test_release(self):
         version = text('VERSION').strip()

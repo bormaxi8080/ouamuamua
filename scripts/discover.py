@@ -125,12 +125,23 @@ def screen(records,known,since,until):
     return sorted(result,key=lambda r:(r['date'],r['title']),reverse=True)
 
 
+def page_params(source, params, index):
+    """Zero-based page, bounded by the caller to protect public endpoints."""
+    field, limit, origin = {
+        'crossref': ('offset','rows',0), 'ads': ('start','rows',0),
+        'openalex': ('page','per_page',1), 'arxiv': ('start','max_results',0)
+    }[source]
+    size = params[limit]
+    return {**params,field:(index+origin if origin else size*index)},size
+
+
 def main():
     now=datetime.now(timezone.utc).date()
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--since',type=date.fromisoformat,default=now-timedelta(days=62))
     p.add_argument('--sources',nargs='+',choices=SOURCES,default=SOURCES)
+    p.add_argument('--pages',type=int,choices=range(1,6),default=2)
     args=p.parse_args()
     if args.since>now or args.out.resolve().is_relative_to(ROOT):
         p.error('Choose an existing date range and an output directory outside this repository')
@@ -148,19 +159,25 @@ def main():
             continue
         for term,(base,params) in zip(QUERIES,queries(source,args.since.isoformat()),strict=True):
             try:
-                rows=list(parse(source,query(base,params)))
-                status[source+' '+term]=len(rows)
-                raw.extend((source,row) for row in rows)
-                successes+=1
-                print(source, term, len(rows), flush=True)
+                for page in range(args.pages):
+                    opt,size = page_params(source,params,page)
+                    key = f'{source} {term} p{page+1}'
+                    rows=list(parse(source,query(base,opt)))
+                    status[key]=len(rows)
+                    raw.extend((source,row) for row in rows)
+                    successes+=1
+                    print(key, len(rows), flush=True)
+                    if len(rows)<size or page+1==args.pages:
+                        break
+                    time.sleep(3.2 if source=='arxiv' else 1.1)
             except HTTPError as e:
-                status[source+' '+term]='HTTP '+str(e.code)
+                status[key]='HTTP '+str(e.code)
                 e.close()
                 if e.code == 429:
                     print('Rate limited, skipping remaining queries for', source, flush=True)
                     break
             except (OSError,ValueError,KeyError,TypeError,IndexError,ET.ParseError) as e:
-                status[source+' '+term]=type(e).__name__
+                status[key]=type(e).__name__
             time.sleep(3.2 if source=='arxiv' else 1.1)
     candidates=screen(raw,known,args.since.isoformat(),now.isoformat())
     args.out.mkdir(parents=True,exist_ok=True)

@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.12.0 — 2026-12-15
+
+- Added 113 bilingual reading notes, 108 open-version pointers and ten journal papers from a recorded 32-candidate review.
+- Added paginated discovery, optional Crossref refresh and coverage tests. The library now holds 188 records.
+
 ## 1.11.0 — 2026-12-15
 
 - Compared ten FITS timestamps and flagged two conflicting durations.

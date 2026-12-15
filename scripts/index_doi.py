@@ -13,6 +13,7 @@ from discover import doi_key, query
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--write', action='store_true',help='Update metadata.json after verification')
+    cli.add_argument('--refresh',action='store_true',help='Re-read existing DOI references and flag updates')
     args=cli.parse_args()
     f=ROOT/'research/metadata.json'
     data=json.loads(f.read_text(encoding='utf-8'))
@@ -22,12 +23,15 @@ def main():
         if key in data:
             if doi_key(data[key]['doi'])!=doi:
                 raise ValueError('Do not repurpose '+key)
-            continue
+            if not args.refresh:
+                continue
         if not re.fullmatch(r'10\.\d{4,9}/\S+',doi):
             raise ValueError('Invalid DOI')
         record=json.loads(query('https://api.crossref.org/works/'+quote(doi,safe='/'),{}))['message']
         if doi_key(record['DOI'])!=doi:
             raise ValueError('Unexpected DOI')
+        if record.get('update-to') or record.get('updated-by'):
+            print('Review publisher updates:', key, record.get('update-to'), record.get('updated-by'))
         authors=[]
         for a in record.get('author',[]):
             if a.get('family'):

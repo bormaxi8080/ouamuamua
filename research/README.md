@@ -2,10 +2,16 @@
 
 [Каталог](bibliography.md) · [CSV](sources.csv) · [BibTeX](library.bib) · [RIS](library.ris) · [CSL JSON](library.csl.json) · [Граф цитирования DOT](citations.dot) · [Авторы и ORCID](metadata.json)
 
-Первая подборка из 65 записей содержит редакционные аннотации. Расширение v1.1 добавляет 113 тематически отобранных работ. Для них отмечена библиографическая проверка и даны вопросы для чтения по теме. Проверка названия, DOI и издания не подразумевает прочтения полного текста. Индексирование в Crossref само по себе не подтверждает рецензирование. [Проверка 99 адресов](link-review.md) относится к исходной подборке v1.0.
+Первая подборка из 65 записей содержит редакционные аннотации. Расширение v1.1 добавляет 113 тематически отобранных работ. С v1.12 для каждой такой работы составлена отдельная двуязычная аннотация. Использованы доступные авторские резюме через OpenAlex, [резюме издателя для C37](https://www.sciencedirect.com/science/article/abs/pii/S003206332100180X) и фрагменты открытых версий. Ссылки на открытые копии из OpenAlex могут вести к препринтам с другими формулировками. Проверка названия, DOI и издания не подразумевает прочтения полного текста. Индексирование в Crossref само по себе не подтверждает рецензирование. [Проверка 99 адресов](link-review.md) относится к исходной подборке v1.0.
 
 15 декабря 2026 года в [Crossref](https://api.crossref.org/works?query.title=Oumuamua&filter=type:journal-article&rows=200) выполнены запросы по заголовкам Oumuamua, interstellar 2I Borisov, 3I ATLAS interstellar, до 200 результатов на запрос. Отобраны работы по наблюдениям, динамике, происхождению, конкурирующим объяснениям и миссиям. Убраны одноимённые авторы вне астрономии, повторы DOI и известные повторы препринтов. Выдача сервиса меняется. Фиксированный срез хранится в CSV и JSON.
 
 Узлы графа — статьи с DOI. Стрелка A → B означает, что Crossref отдаёт DOI B в списке литературы A. Нет стрелки, если издатель не передал DOI или вторая работа вне подборки. Число стрелок не измеряет достоверность гипотезы. Для локального просмотра в Graphviz выполните `sfdp -Tsvg research/citations.dot -o /tmp/citations.svg`. ORCID присутствует только при наличии в метаданных. Имя первого автора в CSV служит для поиска, полный список авторов журнальных работ доступен в экспорте.
 
 **Import.** Open one of the three exports in your reference manager. Stable IDs link back to the catalogue. Bibliographic screening records carry reading prompts by topic. The directed graph contains only DOI matches within the sample. Raw and derived columns are documented in [Contributing](../CONTRIBUTING.md).
+
+## Второй отбор · Second pass
+
+На 15 декабря 2026 года [32 кандидата](runs/2026-12-15/candidates.json) сопоставлены с OpenAlex по DOI. В [таблице решений](selection.csv) десять выбранных журнальных записей C94–C103 проверены дополнительно через Crossref и снабжены аннотациями по резюме. Для остальных указаны задачи проверки. Запись типа article в индексе сама по себе не устанавливает наличие независимой рецензии. Флаг отзыва в OpenAlex не был установлен ни для одной из 145 проверенных записей. Отсутствие флага не исключает исправлений. Полные тексты не распространяются.
+
+The v1.12 selection adds ten journal records checked against Crossref. The 113 earlier entries now have individual reading notes based on author abstracts or selected paper passages. Full methodological review remains open. The [decision table](selection.csv) preserves all 32 candidates including software, datasets and preprints.

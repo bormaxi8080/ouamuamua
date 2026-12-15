@@ -9597,5 +9597,524 @@
    "C91",
    "C92"
   ]
+ },
+ "C94": {
+  "doi": "10.3389/fspas.2026.1908441",
+  "authors": [
+   {
+    "given": "Josep M.",
+    "family": "Trigo-Rodríguez"
+   },
+   {
+    "given": "Maria",
+    "family": "Gritsevich"
+   },
+   {
+    "given": "Jürgen",
+    "family": "Blum"
+   }
+  ],
+  "cites": [
+   "C02",
+   "C40",
+   "C61",
+   "C64",
+   "C65",
+   "C72",
+   "C78",
+   "C85",
+   "C87",
+   "C90",
+   "C91",
+   "C92",
+   "H08"
+  ]
+ },
+ "C95": {
+  "doi": "10.1093/mnras/stag2258",
+  "authors": [
+   {
+    "given": "Zhen",
+    "family": "Wang",
+    "ORCID": "https://orcid.org/0000-0002-3849-6692"
+   }
+  ],
+  "cites": [
+   "C01",
+   "C46",
+   "C47",
+   "C50",
+   "C55",
+   "C58",
+   "C72",
+   "C78",
+   "C79",
+   "C87",
+   "C89",
+   "C90",
+   "C91",
+   "C92",
+   "C98"
+  ]
+ },
+ "C96": {
+  "doi": "10.3847/2515-5172/aebd92",
+  "authors": [
+   {
+    "given": "Evgenij",
+    "family": "Zubko",
+    "ORCID": "https://orcid.org/0000-0001-9994-923X"
+   },
+   {
+    "given": "Gorden",
+    "family": "Videen",
+    "ORCID": "https://orcid.org/0000-0002-4177-7364"
+   }
+  ],
+  "cites": [
+   "C68",
+   "C93"
+  ]
+ },
+ "C97": {
+  "doi": "10.1093/mnras/stag2142",
+  "authors": [
+   {
+    "given": "Bryce T",
+    "family": "Bolin"
+   },
+   {
+    "given": "Marco",
+    "family": "Delbo"
+   }
+  ],
+  "cites": [
+   "C30",
+   "C44",
+   "C45",
+   "C64",
+   "C68",
+   "C84",
+   "O01",
+   "O06",
+   "O14"
+  ]
+ },
+ "C98": {
+  "doi": "10.3847/1538-3881/aeaff7",
+  "authors": [
+   {
+    "given": "Willem B.",
+    "family": "Hoogendam",
+    "ORCID": "https://orcid.org/0000-0003-3953-9532"
+   },
+   {
+    "given": "Benjamin J.",
+    "family": "Shappee",
+    "ORCID": "https://orcid.org/0000-0003-4631-1149"
+   },
+   {
+    "given": "James J.",
+    "family": "Wray",
+    "ORCID": "https://orcid.org/0000-0001-5559-2179"
+   },
+   {
+    "given": "Bin",
+    "family": "Yang",
+    "ORCID": "https://orcid.org/0000-0002-5033-9593"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech",
+    "ORCID": "https://orcid.org/0000-0002-2058-5670"
+   },
+   {
+    "given": "Christopher",
+    "family": "Ashall",
+    "ORCID": "https://orcid.org/0000-0002-5221-7557"
+   },
+   {
+    "given": "Dhvanil D.",
+    "family": "Desai",
+    "ORCID": "https://orcid.org/0000-0002-2164-859X"
+   },
+   {
+    "given": "Kyle",
+    "family": "Hart",
+    "ORCID": "https://orcid.org/0009-0003-2390-2840"
+   },
+   {
+    "given": "Jason T.",
+    "family": "Hinkle",
+    "ORCID": "https://orcid.org/0000-0001-9668-2920"
+   },
+   {
+    "given": "Andrew",
+    "family": "Hoffman",
+    "ORCID": "https://orcid.org/0000-0002-8732-6980"
+   },
+   {
+    "given": "Esther M.",
+    "family": "Hu",
+    "ORCID": "https://orcid.org/0009-0008-7427-4617"
+   },
+   {
+    "given": "David O.",
+    "family": "Jones",
+    "ORCID": "https://orcid.org/0000-0002-6230-0151"
+   },
+   {
+    "given": "Kyle",
+    "family": "Medler",
+    "ORCID": "https://orcid.org/0000-0001-7186-105X"
+   },
+   {
+    "given": "Cameron M.",
+    "family": "Pfeffer",
+    "ORCID": "https://orcid.org/0000-0002-7305-8321"
+   }
+  ],
+  "cites": [
+   "C01",
+   "C02",
+   "C27",
+   "C29",
+   "C35",
+   "C38",
+   "C40",
+   "C41",
+   "C43",
+   "C46",
+   "C47",
+   "C48",
+   "C49",
+   "C50",
+   "C51",
+   "C58",
+   "C60",
+   "C68",
+   "C71",
+   "C72",
+   "C77",
+   "C78",
+   "C82",
+   "C85",
+   "O01",
+   "O05",
+   "O06",
+   "O11",
+   "O12",
+   "O16"
+  ]
+ },
+ "C99": {
+  "doi": "10.1051/0004-6361/202660847",
+  "authors": [
+   {
+    "given": "Damien",
+    "family": "Hutsemékers"
+   },
+   {
+    "given": "Jean",
+    "family": "Manfroid",
+    "ORCID": "https://orcid.org/0000-0002-6930-2205"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Emmanuël",
+    "family": "Jehin",
+    "ORCID": "https://orcid.org/0000-0001-8923-488X"
+   },
+   {
+    "given": "Aravind",
+    "family": "Krishnakumar",
+    "ORCID": "https://orcid.org/0000-0002-8328-5667"
+   },
+   {
+    "given": "Fernando",
+    "family": "Massa Fernandes",
+    "ORCID": "https://orcid.org/0009-0009-9449-8367"
+   },
+   {
+    "given": "Michele",
+    "family": "Bannister"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Rosemary",
+    "family": "Dorsey",
+    "ORCID": "https://orcid.org/0000-0002-8910-1021"
+   },
+   {
+    "given": "Fiorangela",
+    "family": "La Forgia",
+    "ORCID": "https://orcid.org/0000-0003-3924-1867"
+   },
+   {
+    "given": "Brian",
+    "family": "Murphy",
+    "ORCID": "https://orcid.org/0000-0002-8137-5132"
+   }
+  ],
+  "cites": [
+   "C02",
+   "C03",
+   "C101",
+   "C51",
+   "C69",
+   "C82",
+   "C85",
+   "C87",
+   "C88",
+   "C91"
+  ]
+ },
+ "C100": {
+  "doi": "10.1051/0004-6361/202662573",
+  "authors": [
+   {
+    "given": "Małgorzata",
+    "family": "Królikowska",
+    "ORCID": "https://orcid.org/0000-0002-8038-3405"
+   },
+   {
+    "given": "Federico",
+    "family": "Spada",
+    "ORCID": "https://orcid.org/0000-0001-6948-4259"
+   },
+   {
+    "given": "Luke",
+    "family": "Dones",
+    "ORCID": "https://orcid.org/0000-0001-8573-7412"
+   }
+  ],
+  "cites": [
+   "C02",
+   "C81",
+   "C91"
+  ]
+ },
+ "C101": {
+  "doi": "10.1051/0004-6361/202662346",
+  "authors": [
+   {
+    "given": "K.",
+    "family": "Aravind",
+    "ORCID": "https://orcid.org/0000-0002-8328-5667"
+   },
+   {
+    "given": "E.",
+    "family": "Jehin",
+    "ORCID": "https://orcid.org/0000-0001-8923-488X"
+   },
+   {
+    "given": "C.",
+    "family": "Opitom",
+    "ORCID": "https://orcid.org/0000-0002-9298-7484"
+   },
+   {
+    "given": "J.",
+    "family": "Manfroid",
+    "ORCID": "https://orcid.org/0000-0002-6930-2205"
+   },
+   {
+    "given": "D.",
+    "family": "Hutsemékers"
+   },
+   {
+    "given": "D.",
+    "family": "Bodewits",
+    "ORCID": "https://orcid.org/0000-0002-2668-7248"
+   },
+   {
+    "given": "M.",
+    "family": "Bannister",
+    "ORCID": "https://orcid.org/0000-0003-3257-4490"
+   },
+   {
+    "given": "R. C.",
+    "family": "Dorsey",
+    "ORCID": "https://orcid.org/0000-0002-8910-1021"
+   },
+   {
+    "given": "L.",
+    "family": "Ferellec",
+    "ORCID": "https://orcid.org/0000-0002-2088-3889"
+   },
+   {
+    "given": "H.",
+    "family": "Kawakita",
+    "ORCID": "https://orcid.org/0000-0003-2011-9159"
+   },
+   {
+    "given": "M.",
+    "family": "Lippi",
+    "ORCID": "https://orcid.org/0000-0001-9185-878X"
+   },
+   {
+    "given": "C.",
+    "family": "Snodgrass",
+    "ORCID": "https://orcid.org/0000-0001-9328-2905"
+   }
+  ],
+  "cites": [
+   "C01",
+   "C02",
+   "C03",
+   "C29",
+   "C32",
+   "C35",
+   "C38",
+   "C46",
+   "C47",
+   "C48",
+   "C49",
+   "C50",
+   "C51",
+   "C53",
+   "C55",
+   "C58",
+   "C61",
+   "C64",
+   "C65",
+   "C72",
+   "C78",
+   "C79",
+   "C80",
+   "C81",
+   "C82",
+   "C88",
+   "C89",
+   "C91",
+   "C92",
+   "O01",
+   "O04",
+   "O12",
+   "O16"
+  ]
+ },
+ "C102": {
+  "doi": "10.3847/2041-8213/aea60d",
+  "authors": [
+   {
+    "given": "Silvia",
+    "family": "Protopapa",
+    "ORCID": "https://orcid.org/0000-0001-8541-8550"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley",
+    "ORCID": "https://orcid.org/0000-0002-6702-7676"
+   },
+   {
+    "given": "Martin A.",
+    "family": "Cordiner",
+    "ORCID": "https://orcid.org/0000-0001-8233-2436"
+   },
+   {
+    "given": "Stefanie N.",
+    "family": "Milam",
+    "ORCID": "https://orcid.org/0000-0001-7694-4129"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits",
+    "ORCID": "https://orcid.org/0000-0002-2668-7248"
+   },
+   {
+    "given": "Steven B.",
+    "family": "Charnley",
+    "ORCID": "https://orcid.org/0000-0001-6752-5109"
+   },
+   {
+    "given": "Maria N.",
+    "family": "Drozdovskaya",
+    "ORCID": "https://orcid.org/0000-0001-7479-4948"
+   },
+   {
+    "given": "Sara",
+    "family": "Faggi",
+    "ORCID": "https://orcid.org/0000-0003-0194-5615"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia",
+    "ORCID": "https://orcid.org/0000-0003-0774-884X"
+   },
+   {
+    "given": "Aurélie",
+    "family": "Guilbert-Lepoutre",
+    "ORCID": "https://orcid.org/0000-0003-2354-0766"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli",
+    "ORCID": "https://orcid.org/0000-0001-7895-8209"
+   },
+   {
+    "given": "Nathan X.",
+    "family": "Roth",
+    "ORCID": "https://orcid.org/0000-0002-6006-9574"
+   },
+   {
+    "given": "Megan E.",
+    "family": "Schwamb",
+    "ORCID": "https://orcid.org/0000-0003-4365-1455"
+   },
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman",
+    "ORCID": "https://orcid.org/0000-0002-0726-6480"
+   },
+   {
+    "given": "Geronimo L.",
+    "family": "Villanueva",
+    "ORCID": "https://orcid.org/0000-0002-2662-5776"
+   }
+  ],
+  "cites": [
+   "C01",
+   "C02",
+   "C03",
+   "C46",
+   "C72",
+   "C85",
+   "O01",
+   "O12"
+  ]
+ },
+ "C103": {
+  "doi": "10.3847/1538-4357/aeaa5c",
+  "authors": [
+   {
+    "given": "Evgenij",
+    "family": "Zubko",
+    "ORCID": "https://orcid.org/0000-0001-9994-923X"
+   },
+   {
+    "given": "Gorden",
+    "family": "Videen",
+    "ORCID": "https://orcid.org/0000-0002-4177-7364"
+   },
+   {
+    "given": "Sungsoo S.",
+    "family": "Kim",
+    "ORCID": "https://orcid.org/0000-0002-5570-2160"
+   }
+  ],
+  "cites": [
+   "C02",
+   "C65",
+   "C68",
+   "C78",
+   "C85",
+   "C89"
+  ]
  }
 }
