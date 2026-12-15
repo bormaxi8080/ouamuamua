@@ -67,9 +67,9 @@ def inputs():
     return records,times,ephem,observer,tangent
 
 
-def evaluate(state, times, ephem, observer, tangent):
+def evaluate(state, times, ephem, observer, tangent, power=2):
     # Integrate the state and its derivatives with respect to all seven parameters.
-    mu = SUN-AUNIT*state[6]
+    mu = SUN-AUNIT*state[6] if power==2 else SUN
     eye = np.eye(3)
 
     def rhs(t,y):
@@ -83,7 +83,12 @@ def evaluate(state, times, ephem, observer, tangent):
         jac += 3*(delta.T*(w/np.sum(delta**2,axis=1)))@delta - w.sum()*eye
         ds = y[6:].reshape(6,7)
         deriv = jac@ds[:3]
-        deriv[:,6] += AUNIT*p/r**3
+        if power!=2:
+            # d(p / r^(k+1)) / dp
+            coeff = AUNIT*state[6]/r**(power+1)
+            force += coeff*p
+            deriv += coeff*(eye-(power+1)*np.outer(p,p)/r**2)@ds[:3]
+        deriv[:,6] += AUNIT*p/r**(power+1)
         return np.concatenate((y[3:6],force,ds[3:].ravel(),deriv.ravel()))
 
     sol = solve_ivp(rhs,(0,times.max()+.01),np.r_[state[:6],np.eye(6,7).ravel()],
@@ -108,11 +113,15 @@ def evaluate(state, times, ephem, observer, tangent):
     return res, projection@dr
 
 
-def solve(state, mask, params, data):
+def solve(state, mask, params, data, power=2, whitening=None, noise=None):
     state = state.copy()
     for _ in range(10):
-        r,j = evaluate(state,*data)
+        r,j = evaluate(state,*data,power)
+        if noise is not None:
+            r = r + noise
         a,b = j[mask,:,:params].reshape(-1,params),r[mask].ravel()
+        if whitening is not None:
+            a, b = whitening@a, whitening@b
         scale = np.linalg.norm(a,axis=0)
         step = np.linalg.lstsq(a/scale,-b,rcond=None)[0]/scale
         if np.linalg.norm(a@step)<1e-4:

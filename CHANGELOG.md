@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.10.0 — 2026-12-15
+
+- Integrated two radial laws, a station-day covariance test and 28 leave-one-station fits.
+- Added 256 nonlinear refits, interpretation and consistency checks.
+
 ## 1.9.0 — 2026-12-15
 
 - Added a read-only monthly discovery and link review workflow, optional ADS and OpenAlex credentials, a Crossref importer and a 32-candidate audit snapshot.

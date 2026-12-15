@@ -42,3 +42,5 @@ python3 scripts/check.py
 **Ограничения.** Геометрическая аппроксимация наблюдателя, гелиоцентрическое световое время, отсутствие отдельных релятивистских поправок, систематических ошибок каталогов, корреляций внутри ночи и ошибок станций ограничивают точность. Низкий приведённый χ² радиальной модели (104,95 / 411 ≈ 0,26) требует осторожной интерпретации формальных ошибок. Результат не устанавливает механизм силы.
 
 **English.** Six or seven parameters are fitted from measured directions. The inverse-square radial amplitude is 4.896 ± 0.149 μm/s². Removing Hubble changes the estimate to 4.064 ± 0.455. The 95% linearized noise interval is conditional on the published weights. This independent implementation uses the same observations as the paper.
+
+[Сравнение двух законов силы, 28 подгонок без одной станции и нелинейный эксперимент](robustness.md)

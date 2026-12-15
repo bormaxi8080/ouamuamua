@@ -39,6 +39,20 @@ class Page(HTMLParser):
 
 
 class Publication(unittest.TestCase):
+    def test_robustness(self):
+        cases = read('fit/sensitivity.csv')
+        self.assertEqual(len(cases),31)
+        accepted = [r['mpc'] for r in read('fit/angles.csv') if r['accept']=='1']
+        self.assertEqual({r['variant'][5:] for r in cases[3:]},set(accepted))
+        for r in cases[3:]:
+            self.assertEqual(int(r['n']),209-accepted.count(r['variant'][5:]))
+        for row,expected in zip(cases,[4.895736,3.178044,4.832983]):
+            self.assertAlmostEqual(float(row['A1']), expected, places=4)
+        samples = sorted(float(r['A1_um_s2']) for r in read('fit/nonlinear.csv'))
+        self.assertEqual(len(samples),256)
+        self.assertLess(samples[6],4.65)
+        self.assertTrue(5.1 < samples[-7] < 5.25)
+
     def test_release(self):
         version = text('VERSION').strip()
         self.assertRegex(version, r'^\d+\.\d+\.\d+$')
