@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.0.0-alpha.2 — 2026-12-15
+
+- Added bilingual full-text search, author and subject filters, local bookmarks, DOI links and export of filtered JSON and CSV.
+- Tested exact DOI search, export contents, author navigation and saved entries.
+
 ## 2.0.0-alpha.1 — 2026-12-15
 
 - Introduced a bilingual Astro and TypeScript portal with 34 chapters, accessible themes, object pages and standalone experiments.

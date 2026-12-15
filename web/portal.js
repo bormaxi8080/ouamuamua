@@ -1022,7 +1022,7 @@
     let document2 = window2.document;
     const originalDocument = document2;
     const currentScript = originalDocument.currentScript;
-    const HTMLTemplateElement = window2.HTMLTemplateElement, Node = window2.Node, Element = window2.Element, NodeFilter = window2.NodeFilter, DOMParser = window2.DOMParser, MutationObserver = window2.MutationObserver, trustedTypes = window2.trustedTypes;
+    const HTMLTemplateElement = window2.HTMLTemplateElement, Node = window2.Node, Element = window2.Element, NodeFilter = window2.NodeFilter, DOMParser2 = window2.DOMParser, MutationObserver = window2.MutationObserver, trustedTypes = window2.trustedTypes;
     const ElementPrototype = Element.prototype;
     const remove = lookupGetter(ElementPrototype, "remove");
     const removeChild = lookupGetter(ElementPrototype, "removeChild");
@@ -1624,7 +1624,7 @@
       if (PARSER_MEDIA_TYPE === "application/xhtml+xml" && NAMESPACE === HTML_NAMESPACE) dirty = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + dirty + "</body></html>";
       const dirtyPayload = trustedTypesPolicy ? _createTrustedHTML(dirty) : dirty;
       if (NAMESPACE === HTML_NAMESPACE) try {
-        doc = new DOMParser().parseFromString(dirtyPayload, PARSER_MEDIA_TYPE);
+        doc = new DOMParser2().parseFromString(dirtyPayload, PARSER_MEDIA_TYPE);
       } catch (_) {
       }
       if (!doc || !doc.documentElement) {
@@ -2244,8 +2244,8 @@
     ${tool("theme", tr("Сменить тему", "Toggle theme"), store("theme") === "light" ? "moon" : "sun")}
     <button id="lang">${tr("EN", "RU")}</button>${tool("menu", tr("Меню", "Menu"))}</div></div>`;
     $("menu").onclick = () => {
-      const state = $("links").classList.toggle("open");
-      $("menu").setAttribute("aria-expanded", String(state));
+      const state2 = $("links").classList.toggle("open");
+      $("menu").setAttribute("aria-expanded", String(state2));
     };
     $("theme").onclick = () => {
       store("theme", store("theme") === "light" ? "night" : "light");
@@ -2296,7 +2296,7 @@
     const siblings = all.filter((d) => d.group === c.group);
     const n = siblings.indexOf(c);
     return `<article><div class="crumb">${link("#chapters", tr("Исследования", "Research"))} / ${tr(...groups[c.group])}</div>
- <h1>${escape(doc.title)}</h1>${purify_default.sanitize(doc.html)}
+ <h1>${escape(doc.title)}</h1>${saveButton("read/" + c.id)}${purify_default.sanitize(doc.html)}
  <div class="actions">${chapter(siblings[(n + 1) % siblings.length].id, void 0, "secondary")}</div></article>`;
   }
   function laboratory(id) {
@@ -2306,22 +2306,147 @@
  <iframe id="experiment" title="${tr(a, b)}" src="${exp(id)}"></iframe>
  <div class="actions">${chapter(id, tr("Методика и данные", "Method and data"), "primary")}${link("#lab", tr("Все модели", "All models"), "secondary")}</div>`;
   }
+  var meta = collection.meta;
+  var names = (p) => (meta[p.id]?.authors || []).map((a) => a.literal || [a.given, a.family].filter(Boolean).join(" "));
+  var fold = (s) => s.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036fʻʽʼ’‘']/g, "").replace(/ё/g, "е");
+  var match = (hay, s) => fold(s).trim().split(/\s+/).every((v) => hay.includes(v));
+  var clean = (s) => new DOMParser().parseFromString(s, "text/html").body.textContent || "";
+  var contents = Object.fromEntries(all.map((c) => [c.id, fold(c.ru.title + " " + c.en.title + " " + clean(c.ru.html + c.en.html))]));
+  var corpus = Object.fromEntries(papers.map((p) => [p.id, fold([...Object.values(p), ...names(p), ...(meta[p.id]?.authors || []).map((a) => a.ORCID || "")].join(" "))]));
+  var topics = {
+    "3I · траектория и активность": "3I · Orbit and activity",
+    "2I · ядро и морфология": "2I · Nucleus and morphology",
+    "3I · химия": "3I · Chemistry",
+    "2I · спектры и летучие вещества": "2I · Spectra and volatiles",
+    "Эволюция формы": "Shape evolution",
+    "Миссии": "Missions",
+    "Родительские системы": "Parent systems",
+    "Ускорение": "Acceleration",
+    "Данные": "Data",
+    "Кинематический возраст": "Kinematic age",
+    "Контекст": "Context",
+    "Фотометрия 1I": "1I photometry",
+    "Хронология": "Timeline",
+    "Водород": "Hydrogen",
+    "Льды": "Ices",
+    "Форма": "Shape",
+    "Происхождение": "Origins",
+    "Сравнение": "Comparison",
+    "Динамика и проверка гипотез": "Dynamics and tests",
+    "Отбор и численность": "Selection and populations",
+    "Иллюстрации": "Illustrations",
+    "Обзор": "Review",
+    "Давление света": "Radiation pressure",
+    "Техносигнатуры": "Technosignatures",
+    "Аналоги": "Analogues",
+    "Медиа": "Media",
+    "Поверхность": "Surface",
+    "Состав": "Composition",
+    "Обзоры неба": "Surveys",
+    "Поиск сигналов": "Signal searches"
+  };
+  var topic = (s) => tr(s, topics[s] || s);
+  var saved = new Set((store("saved") || "").split(",").filter(Boolean));
+  function saveButton(id) {
+    return `<button class="pin" data-save="${id}" aria-pressed="${saved.has(id)}">${icon("bookmark")} ${saved.has(id) ? tr("В закладках", "Saved") : tr("Сохранить", "Save")}</button>`;
+  }
+  function bookmarks() {
+    const entries2 = [...saved].map((url) => {
+      const [type, id] = url.split("/");
+      const name = type === "paper" ? papers.find((p) => p.id === id)?.["label_" + lang] : docs[url.slice(5)]?.[lang]?.title;
+      return name ? row("#" + url, escape(name)) : "";
+    }).join("");
+    return title(tr("На этом устройстве", "On this device"), tr("Закладки", "Bookmarks")) + (entries2 || tr("Откройте главу или публикацию и нажмите «Сохранить».", "Open a chapter or paper and choose Save."));
+  }
   function paper(id) {
     const r = papers.find((p) => p.id === id);
     if (!r) return missing();
+    const citedBy = papers.filter((p) => meta[p.id]?.cites.includes(id));
+    const cites = meta[id]?.cites || [];
+    const labels = names(r);
+    const refs = (list) => list.map((k) => link("#paper/" + k, k, "chip")).join(" ");
     return `<article>${link("#library", tr("← Библиотека", "← Library"))}
- ${title(r.id + " / " + escape(r.year), escape(r["label_" + lang]))}
- <p>${escape(r.venue_crossref)}</p><p>${escape(tr(r.use_ru, r.note_en))}</p>
- <div class="actions">${link(r.url, tr("Источник", "Source") + icon("up"), "primary")}${r.additional_url ? link(r.additional_url, tr("Открытая версия", "Open version"), "secondary") : ""}</div></article>`;
+ ${title(r.id + " · " + escape(r.year) + " · " + escape(topic(r.topic_ru)), escape(r["label_" + lang]))}
+ ${labels.length ? "<details open><summary>" + tr("Авторы", "Authors") + " (" + labels.length + ')</summary><div class="names">' + labels.map((a, i) => {
+      const orcid = meta[id].authors[i].ORCID;
+      return link("#library/author/" + encodeURIComponent(a), escape(a)) + (orcid?.startsWith("https://orcid.org/") ? " " + link(orcid, "ORCID", "idlink") : "");
+    }).join(" · ") + "</div></details>" : ""}
+ <p>${escape(r.venue_crossref)} ${r.doi ? " · DOI " + escape(r.doi) : ""}</p><p>${escape(tr(r.use_ru, r.note_en))}</p>
+ <div class="actions">${link(r.url, tr("Источник", "Source") + icon("up"), "primary")}${r.additional_url ? link(r.additional_url, tr("Открытая версия", "Open version"), "secondary") : ""}${saveButton("paper/" + id)}</div>
+ ${meta[id] ? `<h2>${tr("Связи в каталоге", "Within this catalogue")}</h2><p>${tr("Ссылается на", "References")} · ${cites.length}</p>${refs(cites)}
+ <p>${tr("Цитируют", "Cited by")} · ${citedBy.length}</p>${refs(citedBy.map((p) => p.id))}
+ <p class="muted">${tr("Только связи DOI из Crossref внутри этой подборки.", "Only Crossref DOI matches within this collection.")}</p>` : ""}</article>`;
+  }
+  var selectors = ["year", "topic_ru", "object", "author"];
+  var state = { year: "", object: "", author: "", topic_ru: "", filter: "" };
+  function filterField(key, label, values) {
+    return `<label>${label}<select id="${key}"><option value="">${tr("Все", "All")}</option>${values.map((v) => `<option value="${escape(v)}">${escape(key === "topic_ru" ? topic(v) : v)}</option>`).join("")}</select></label>`;
   }
   function library() {
-    return title("01 — " + papers.length, tr("Библиотека", "Library")) + papers.map((p) => row("#paper/" + p.id, escape(p["label_" + lang]), p.id)).join("");
+    const distinct = (values) => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, lang));
+    return title(papers.length + " · " + tr("Источников", "Records"), tr("Библиотека", "Library")) + `
+ <div class="actions">${link("#bookmarks", icon("bookmark") + tr("Закладки", "Saved"), "secondary")}
+ ${link("research/library.bib", "BibTeX")} ${link("research/library.ris", "RIS")} ${link("research/library.csl.json", "CSL JSON")}</div>
+ <div class="filters"><input id="filter" type="search" aria-label="${tr("Поиск работ", "Find works")}" placeholder="${tr("Название, аннотация, DOI, автор…", "Title, annotation, DOI, author…")}">
+ ${filterField("object", tr("Объект", "Visitor"), ["1I", "2I", "3I"])}
+ ${filterField("year", tr("Год", "Year"), distinct(papers.map((r) => r.year)).reverse())}
+ ${filterField("topic_ru", tr("Тема или гипотеза", "Topic or hypothesis"), distinct(papers.map((r) => r.topic_ru)))}
+ ${filterField("author", tr("Автор", "Author"), distinct(papers.flatMap(names)))}</div>
+ <div class="line results"><span id="total" role="status"></span><div><button id="reset">${tr("Сбросить", "Reset")}</button> <button id="csv">↓ CSV</button> <button id="json">↓ JSON</button></div></div>
+ <div id="papers"></div>`;
   }
-  function about() {
-    return title("v" + archive.version, tr("О проекте", "About the project"), tr("Открытый атлас наблюдений, гипотез и воспроизводимых расчётов.", "An open atlas of observations, competing explanations and reproducible calculations.")) + row("explorer.html", tr("Путеводитель и эфемериды", "Guide and ephemeris")) + row(repo + "/blob/main/analysis/README.md", tr("Воспроизведение расчётов", "Reproduction guide")) + row(repo + "/blob/main/img/CREDITS.md", tr("Авторы изображений", "Image credits")) + row(repo + "/blob/main/RIGHTS.md", tr("Лицензии", "Licences")) + row(repo + "/blob/main/TODO.md", "TODO") + row(repo, "GitHub");
-  }
-  function missing() {
-    return title("404", tr("Раздел не найден", "Section not found")) + link("#home", tr("На главную", "Home"), "primary");
+  function catalogue() {
+    if (route().startsWith("library/author/")) {
+      try {
+        state.author = decodeURIComponent(route().slice(15));
+      } catch {
+        state.author = "";
+      }
+      for (const key of ["filter", "topic_ru", "year", "object"]) state[key] = "";
+    }
+    let filtered = [];
+    const draw = () => {
+      filtered = papers.filter((p) => {
+        if (!match(corpus[p.id] + " " + fold(topic(p.topic_ru)), state.filter)) return false;
+        if (state.year && state.year !== p.year || state.topic_ru && state.topic_ru !== p.topic_ru) return false;
+        if (state.author && !names(p).includes(state.author)) return false;
+        const text2 = fold([p.label_en, p.label_ru, p.topic_ru].join(" "));
+        return !state.object || {
+          "1I": /oumuamua|\b1i\b|2017 u1/.test(text2),
+          "2I": /borisov|\b2i\b/.test(text2),
+          "3I": /\b3i\b|2025 n1/.test(text2)
+        }[state.object];
+      });
+      $("total").textContent = tr("Найдено", "Results") + " · " + filtered.length + " / " + papers.length;
+      $("papers").innerHTML = filtered.map((p) => row("#paper/" + p.id, `<small>${p.id} · ${escape(p.year)} · ${escape(topic(p.topic_ru))}</small>${escape(p["label_" + lang])}`)).join("") || tr("Измените запрос или сбросьте фильтры.", "Change the query or reset filters.");
+      for (const id of ["csv", "json"]) $(id).disabled = !filtered.length;
+    };
+    const init = () => {
+      for (const key of [...selectors, "filter"]) {
+        const el = $(key);
+        el.value = state[key];
+        el.oninput = () => {
+          state[key] = el.value;
+          draw();
+        };
+      }
+      draw();
+    };
+    $("reset").onclick = () => {
+      for (const key in state) state[key] = "";
+      init();
+    };
+    for (const type of ["csv", "json"]) $(type).onclick = () => {
+      const data = filtered.map((p) => ({ ...p, authors: names(p).join(" | ") }));
+      const csv = (s) => '"' + s.replace(/^(\s*[=+\-@])/, "'$1").replaceAll('"', '""') + '"';
+      const body = type === "json" ? JSON.stringify(data, null, 2) : "\uFEFF" + [Object.keys(data[0]), ...data.map((r) => Object.values(r))].map((row2) => row2.map(csv).join(",")).join("\r\n");
+      const a = document.createElement("a");
+      a.download = "oumuamua-" + archive.version + "." + type;
+      a.href = URL.createObjectURL(new Blob([body], { type: type === "csv" ? "text/csv;charset=utf-8" : "application/json" }));
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5e3);
+    };
+    init();
   }
   function search() {
     dialog.innerHTML = `<div class="line"><h2 id="dialogTitle">${tr("Поиск", "Search")}</h2>${tool("close", tr("Закрыть", "Close"))}</div>
@@ -2329,12 +2454,31 @@
     $("close").onclick = () => dialog.close();
     const q = $("query");
     q.oninput = () => {
-      const v = q.value.toLowerCase().trim();
-      $("hits").innerHTML = all.filter((c) => c[lang].title.toLowerCase().includes(v)).map((c) => row("#read/" + c.id, escape(c[lang].title))).join("");
+      const v = q.value.trim();
+      const hits = all.filter((c) => match(contents[c.id], v)).sort((a, b) => Number(match(fold(b[lang].title), v)) - Number(match(fold(a[lang].title), v)));
+      const found = papers.filter((p) => match(corpus[p.id], v));
+      $("hits").innerHTML = `<small>${tr("Главы", "Chapters")} · ${hits.length}</small>${hits.map((c) => row("#read/" + c.id, escape(c[lang].title))).join("")}
+     <small>${tr("Библиотека", "Library")} · ${found.length}</small>${found.map((p) => row("#paper/" + p.id, escape(p.label_en), p.id)).join("")}`;
     };
     q.dispatchEvent(new Event("input"));
     dialog.showModal();
   }
+  function about() {
+    return title("v" + archive.version, tr("О проекте", "About the project"), tr("Открытый атлас наблюдений, гипотез и воспроизводимых расчётов.", "An open atlas of observations, competing explanations and reproducible calculations.")) + row("explorer.html", tr("Путеводитель и эфемериды", "Guide and ephemeris")) + row(repo + "/blob/main/analysis/README.md", tr("Воспроизведение расчётов", "Reproduction guide")) + row(repo + "/blob/main/img/CREDITS.md", tr("Авторы изображений", "Image credits")) + row(repo + "/blob/main/RIGHTS.md", tr("Лицензии", "Licences")) + row(repo + "/blob/main/TODO.md", "TODO") + row(repo, "GitHub");
+  }
+  function missing() {
+    return title("404", tr("Раздел не найден", "Section not found")) + link("#home", tr("На главную", "Home"), "primary");
+  }
+  main.addEventListener("click", (e) => {
+    const button = e.target.closest("button[data-save]");
+    if (!button) return;
+    const id = button.dataset.save;
+    if (saved.has(id)) saved.delete(id);
+    else saved.add(id);
+    store("saved", [...saved].join(","));
+    button.outerHTML = saveButton(id);
+    main.querySelector("button[data-save]")?.focus();
+  });
   function render() {
     dialog.close();
     navigation();
@@ -2349,6 +2493,7 @@
       return;
     }
     const views = {
+      bookmarks,
       home,
       top: home,
       objects: () => title("1I / 2I / 3I", tr("Межзвёздные гости", "Interstellar visitors")) + objects() + row("#read/comparison", tr("Сравнение", "Comparison")) + row("#read/meteors", tr("Метеоры-кандидаты", "Meteor candidates")),
@@ -2362,6 +2507,7 @@
     const content = Object.hasOwn(views, key) ? views[key]() : missing();
     main.innerHTML = ["home", "top"].includes(key) ? content : '<div class="wrap lower">' + content + "</div>";
     document.title = (main.querySelector("h1,h2")?.textContent || "1I") + " · ʻOumuamua";
+    if (key === "library") catalogue();
     main.focus({ preventScroll: true });
     scrollTo(0, 0);
   }

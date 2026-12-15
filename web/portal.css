@@ -124,3 +124,15 @@ dialog h2{font-size:30px}
 }
 @media(max-width:375px){.hero .actions a{width:100%}.brand{font-size:18px}.tool{width:32px}.tools #lang{width:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.filters{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0}
+.filters input{grid-column:1/-1}
+.filters label,.muted,.names,.results{font-size:14px;color:var(--dim)}
+.filters select{width:100%;display:block;margin-top:7px;color:var(--ink)}
+.results button,.pin,.chip{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:8px 13px;min-height:40px}
+.pin[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.chip{margin-bottom:5px;background:var(--panel);border-radius:6px}
+.names{max-height:190px;overflow:auto}.idlink{color:var(--dim);font-size:11px}summary{cursor:pointer}
+#papers small{margin-bottom:6px}
+#hits small{padding:14px 0;color:var(--mint)}
+@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}.filters input{min-width:0}.results button{padding:6px 9px}}
