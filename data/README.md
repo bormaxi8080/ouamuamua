@@ -19,3 +19,5 @@
 Все CSV записаны в UTF-8 с запятой между полями и точкой в десятичных дробях. Хеши пяти входных файлов проверяет [скрипт](../scripts/check.py). При повторной загрузке сверяйте дату, версию и метаданные. Для пересборки используйте [инструкцию](../CONTRIBUTING.md).
 
 **English.** The three groups contain computed geometric distances, published filter photometry and normalized residuals from two existing orbit fits. The time columns have different definitions. Do not join them on unconverted dates. The notebook checks a distance minimum, a flux ratio and residual counts. The repository does not contain raw FITS exposures. See the [archive guide](../docs/archives.md) for programme IDs.
+
+[Повторная подгонка по выписанным отдельно углам](../docs/refit.md) использует собственную модель наблюдений.

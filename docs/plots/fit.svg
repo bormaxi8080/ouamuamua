@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="544" viewBox="0 0 980 544" role="img">
+<title>Radial acceleration at 1 au</title><desc>Micrometres / s²   ·   Formal ±1σ from diagonal measurement errors</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="36.00" y="44.00" fill="#102345" font-size="26" text-anchor="start" font-weight="700">Radial acceleration at 1 au</text>
+<text x="37.00" y="76.00" fill="#425977" font-size="17" text-anchor="start" font-weight="400">Micrometres / s²   ·   Formal ±1σ from diagonal measurement errors</text>
+<line x1="280.50" y1="110.00" x2="280.50" y2="361.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="280.50" y="390.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">3.5</text>
+<line x1="433.00" y1="110.00" x2="433.00" y2="361.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="433.00" y="390.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">4.0</text>
+<line x1="585.50" y1="110.00" x2="585.50" y2="361.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="585.50" y="390.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">4.5</text>
+<line x1="738.00" y1="110.00" x2="738.00" y2="361.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="738.00" y="390.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">5.0</text>
+<line x1="890.50" y1="110.00" x2="890.50" y2="361.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="890.50" y="390.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">5.5</text>
+<text x="36.00" y="138.00" fill="#102345" font-size="16" text-anchor="start" font-weight="400">Flagged rows</text>
+<line x1="660.74" y1="132.00" x2="751.66" y2="132.00" stroke="#007964" stroke-width="3"/>
+<circle cx="706.20" cy="132.00" r="6" fill="#007964"/>
+<text x="947.00" y="138.00" fill="#007964" font-size="16" text-anchor="end" font-weight="400">4.896 ± 0.149</text>
+<text x="36.00" y="189.00" fill="#102345" font-size="16" text-anchor="start" font-weight="400">All rows</text>
+<line x1="662.13" y1="183.00" x2="752.96" y2="183.00" stroke="#007964" stroke-width="3"/>
+<circle cx="707.55" cy="183.00" r="6" fill="#007964"/>
+<text x="947.00" y="189.00" fill="#007964" font-size="16" text-anchor="end" font-weight="400">4.900 ± 0.149</text>
+<text x="36.00" y="240.00" fill="#102345" font-size="16" text-anchor="start" font-weight="400">Without HST</text>
+<line x1="313.88" y1="234.00" x2="591.37" y2="234.00" stroke="#007964" stroke-width="3"/>
+<circle cx="452.62" cy="234.00" r="6" fill="#007964"/>
+<text x="947.00" y="240.00" fill="#007964" font-size="16" text-anchor="end" font-weight="400">4.064 ± 0.455</text>
+<text x="36.00" y="291.00" fill="#102345" font-size="16" text-anchor="start" font-weight="400">Without 703</text>
+<line x1="670.96" y1="285.00" x2="770.94" y2="285.00" stroke="#007964" stroke-width="3"/>
+<circle cx="720.95" cy="285.00" r="6" fill="#007964"/>
+<text x="947.00" y="291.00" fill="#007964" font-size="16" text-anchor="end" font-weight="400">4.944 ± 0.164</text>
+<text x="36.00" y="342.00" fill="#102345" font-size="16" text-anchor="start" font-weight="400">Without 568</text>
+<line x1="645.85" y1="336.00" x2="756.71" y2="336.00" stroke="#007964" stroke-width="3"/>
+<circle cx="701.28" cy="336.00" r="6" fill="#007964"/>
+<text x="947.00" y="342.00" fill="#007964" font-size="16" text-anchor="end" font-weight="400">4.880 ± 0.182</text>
+<line x1="713.60" y1="100.00" x2="713.60" y2="360.00" stroke="#cd8304" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="36.00" y="439.00" fill="#425977" font-size="16" text-anchor="start" font-weight="400">Dashed line   /   Micheli et al. (2018)   4.92 ± 0.16</text>
+<text x="36.00" y="478.00" fill="#425977" font-size="16" text-anchor="start" font-weight="400">Each row refits position, velocity and a radial term proportional to 1/r².</text>
+<text x="37.00" y="526.00" fill="#425977" font-size="14" text-anchor="start" font-weight="400">Source measurements   ·   MOESM2   /   Observatory codes follow MPC   /   Common systematics excluded</text>
+</g>
+</svg>

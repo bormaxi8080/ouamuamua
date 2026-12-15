@@ -72,3 +72,5 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 - [Three flybys in 3D](lab/flyby.html) · [Coordinates](docs/flyby.md)
 
 - [Rotating shapes and light curves](lab/spin.html) · [Assumptions](docs/spin.md)
+
+- [Independent orbit fit and uncertainty experiment](docs/refit.md)

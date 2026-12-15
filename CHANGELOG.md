@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.5.0 — 2026-12-15
+
+- Extracted measured coordinates, computed observer positions and fitted six gravity and radial variants with DOP853.
+- Published time-tagged inputs, residuals, fitted states, 10,000 local Monte Carlo draws and uncertainty comparison.
+
 ## 1.4.0 — 2026-12-15
 
 - Added a local rigid-body approximation, mesh-integrated Lambertian flux, passband selection, error bars and normalization limits.

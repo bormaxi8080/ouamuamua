@@ -13,7 +13,7 @@ SHA = '7ce4d594c743e72da805cec0f3f94eca6ad99524fd16a8ff7dd73659864dd91b'
 OUTPUT = Path(__file__).resolve().parents[1] / 'data/astrometry/residuals.csv'
 
 
-def extract(payload):
+def extract(payload, angles=None):
     if hashlib.sha256(payload).hexdigest() != SHA:
         raise ValueError("Unexpected workbook checksum. Review the release and column meanings first.")
     with ZipFile(BytesIO(payload)) as archive:
@@ -41,6 +41,8 @@ def extract(payload):
         for n, (a, b) in enumerate(zip(ab, cd, strict=True), start=2):
             if a[:2]+a[4:6]+a[9:] != b[:2]+b[4:6]+b[9:]:
                 raise ValueError(f"Unmatched observations on row {n}")
+            if angles is not None:
+                angles.append([n,a[0],a[1],a[12].zfill(3),a[10],a[11],a[4],a[5]])
             normalized = [float(row[k])/float(row[k+2]) for row in (a, b) for k in (2, 3)]
             data.append([n, a[0], a[1], a[12].zfill(3), *(f'{v:.7f}' for v in normalized)])
     if len(data) != 216 or sum(int(r[1]) for r in data) != 209:
@@ -56,7 +58,12 @@ if __name__ == '__main__':
             raw = response.read(2_000_000)
     else:
         raw = Path(sys.argv[1]).read_bytes()
-    values = extract(raw)
+    angles = []
+    values = extract(raw, angles)
+    with (OUTPUT.parents[1]/"fit/angles.csv").open("w", newline="") as f:
+        out = csv.writer(f, lineterminator="\n")
+        out.writerow(["row","accept","jd_ut","mpc","ra_hhmmss","dec_ddmmss","sigma_ra","sigma_dec"])
+        out.writerows(angles)
     with OUTPUT.open('w', encoding='utf-8', newline='') as stream:
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(['source_row','accept','jd_ut','mpc','ab_ra','ab_dec','cd_ra','cd_dec'])

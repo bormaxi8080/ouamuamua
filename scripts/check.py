@@ -123,6 +123,21 @@ class Publication(unittest.TestCase):
             self.assertTrue(svg.findtext('{*}title'))
             self.assertNotRegex(text(path), r'\b(?:nan|inf)\b')
 
+    def test_refit(self):
+        rows = read("fit/solutions.csv")
+        self.assertEqual([int(r["n"]) for r in rows],[209,209,216,179,207,182])
+        self.assertAlmostEqual(float(rows[1]["A1_um_s2"]),4.896,places=3)
+        obs = read("fit/angles.csv")
+        residuals = read("fit/residuals.csv")
+        self.assertEqual(len(obs),216)
+        for key,sol in zip(["gravity","radial"],rows):
+            chi = sum(float(r[key+"_"+k])**2 for o,r in zip(obs,residuals,strict=True)
+                      if o["accept"]=="1" for k in ("ra","dec"))
+            self.assertAlmostEqual(chi,float(sol["chi2"]),places=3)
+        draws = sorted(float(r['A1_um_s2']) for r in read("fit/draws.csv"))
+        self.assertEqual(len(draws),10000)
+        self.assertTrue(4.60 < draws[250] < 4.62 and 5.17 < draws[9750] < 5.20)
+
     def test_labs(self):
         for file in (ROOT/'lab').glob('*.html'):
             page = Page()
