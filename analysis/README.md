@@ -29,6 +29,7 @@ python3 analysis/robustness.py
 python3 analysis/encounters.py
 python3 analysis/validate_mission.py
 python3 analysis/gmos.py ../gemini-cache --download
+python3 analysis/injection.py ../gemini-cache
 python3 scripts/build.py
 python3 scripts/check.py
 ```

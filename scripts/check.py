@@ -53,6 +53,17 @@ class Publication(unittest.TestCase):
         self.assertLess(samples[6],4.65)
         self.assertTrue(5.1 < samples[-7] < 5.25)
 
+    def test_injection(self):
+        times = read('gmos/headers.csv')
+        self.assertEqual(len(times),10)
+        bad = [r['filename'][13:17] for r in times if abs(float(r['duration_s'])-float(r['exptime_s']))>1]
+        self.assertEqual(bad,['0045','0046'])
+        trials = read('gmos/injection.csv')
+        self.assertEqual(len(trials),36)
+        for i,n in enumerate((21,36,63,165,244,348)):
+            self.assertEqual(sum(int(r['validation']) for r in trials[i::6]),348)
+            self.assertEqual(sum(int(r['detections']) for r in trials[i::6]),n)
+
     def test_release(self):
         version = text('VERSION').strip()
         self.assertRegex(version, r'^\d+\.\d+\.\d+$')
