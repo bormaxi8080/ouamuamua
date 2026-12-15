@@ -1,0 +1,2977 @@
+TY  - GEN
+ID  - D01
+TI  - C/2017 U1 (PANSTARRS) · MPEC 2017-U181
+PY  - 2017
+UR  - https://www.minorplanetcenter.net/mpec/K17/K17UI1.html
+ER  -
+
+TY  - GEN
+ID  - D02
+TI  - A/2017 U1 · MPEC 2017-U183
+PY  - 2017
+UR  - https://www.minorplanetcenter.net/mpec/K17/K17UI3.html
+ER  -
+
+TY  - GEN
+ID  - D03
+TI  - MPEC 2017-V17 · New designation scheme for interstellar objects
+PY  - 2017
+UR  - https://www.minorplanetcenter.net/mpec/K17/K17V17.html
+ER  -
+
+TY  - GEN
+ID  - D04
+TI  - Small Asteroid or Comet ‘Visits’ from Beyond the Solar System
+PY  - 2017
+UR  - https://www.jpl.nasa.gov/news/small-asteroid-or-comet-visits-from-beyond-the-solar-system/
+ER  -
+
+TY  - GEN
+ID  - D05
+TI  - What We Know and Don’t Know About ʻOumuamua
+UR  - https://science.nasa.gov/solar-system/what-we-knowand-dont-knowabout-oumuamua/
+ER  -
+
+TY  - GEN
+ID  - D06
+TI  - ESO/K. Meech et al. · eso1737b
+PY  - 2017
+UR  - https://www.eso.org/public/images/eso1737b/
+ER  -
+
+TY  - GEN
+ID  - D07
+TI  - ESO/M. Kornmesser · eso1737a
+PY  - 2017
+UR  - https://www.eso.org/public/images/eso1737a/
+ER  -
+
+TY  - GEN
+ID  - D08
+TI  - JPL Small-Body Database · 1I
+UR  - https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1I&full-prec=true
+ER  -
+
+TY  - GEN
+ID  - D09
+TI  - JPL SBDB API
+UR  - https://ssd-api.jpl.nasa.gov/doc/sbdb.html
+ER  -
+
+TY  - GEN
+ID  - D10
+TI  - JPL Horizons API
+UR  - https://ssd-api.jpl.nasa.gov/doc/horizons.html
+ER  -
+
+TY  - GEN
+ID  - D11
+TI  - STScI · 15405 · Which way home?
+PY  - 2017
+UR  - https://www.stsci.edu/hst/phase2-public/15405.pdf
+ER  -
+
+TY  - GEN
+ID  - D12
+TI  - MAST · Hubble Space Telescope
+UR  - https://archive.stsci.edu/missions-and-data/hst
+ER  -
+
+TY  - GEN
+ID  - D13
+TI  - CANFAR · Col-OSSOS / Interstellar
+UR  - https://www.canfar.net/storage/list/ColOSSOS/Interstellar
+ER  -
+
+TY  - GEN
+ID  - D14
+TI  - STScI · 15447 · Which way home? Part II
+PY  - 2017
+UR  - https://www.stsci.edu/hst/phase2-public/15447.pdf
+ER  -
+
+TY  - JOUR
+ID  - O01
+TI  - A brief visit from a red and extremely elongated interstellar asteroid
+AU  - Meech, Karen J.
+AU  - Weryk, Robert
+AU  - Micheli, Marco
+AU  - Kleyna, Jan T.
+AU  - Hainaut, Olivier R.
+AU  - Jedicke, Robert
+AU  - Wainscoat, Richard J.
+AU  - Chambers, Kenneth C.
+AU  - Keane, Jacqueline V.
+AU  - Petric, Andreea
+AU  - Denneau, Larry
+AU  - Magnier, Eugene
+AU  - Berger, Travis
+AU  - Huber, Mark E.
+AU  - Flewelling, Heather
+AU  - Waters, Chris
+AU  - Schunova-Lilly, Eva
+AU  - Chastel, Serge
+PY  - 2017
+JO  - Nature
+DO  - 10.1038/nature25020
+UR  - https://doi.org/10.1038/nature25020
+ER  -
+
+TY  - JOUR
+ID  - O02
+TI  - Col-OSSOS: Colors of the Interstellar Planetesimal 1I/‘Oumuamua
+AU  - Bannister, Michele T.
+AU  - Schwamb, Megan E.
+AU  - Fraser, Wesley C.
+AU  - Marsset, Michael
+AU  - Fitzsimmons, Alan
+AU  - Benecchi, Susan D.
+AU  - Lacerda, Pedro
+AU  - Pike, Rosemary E.
+AU  - Kavelaars, J. J.
+AU  - Smith, Adam B.
+AU  - Stewart, Sunny O.
+AU  - Wang 王祥, Shiang-Yu 宇
+AU  - Lehner, Matthew J.
+PY  - 2017
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aaa07c
+UR  - https://doi.org/10.3847/2041-8213/aaa07c
+ER  -
+
+TY  - JOUR
+ID  - O03
+TI  - The tumbling rotational state of 1I/‘Oumuamua
+AU  - Fraser, Wesley C.
+AU  - Pravec, Petr
+AU  - Fitzsimmons, Alan
+AU  - Lacerda, Pedro
+AU  - Bannister, Michele T.
+AU  - Snodgrass, Colin
+AU  - Smolić, Igor
+PY  - 2018
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-018-0398-z
+UR  - https://doi.org/10.1038/s41550-018-0398-z
+ER  -
+
+TY  - JOUR
+ID  - O04
+TI  - Spectroscopy and thermal modelling of the first interstellar object 1I/2017 U1 ‘Oumuamua
+AU  - Fitzsimmons, Alan
+AU  - Snodgrass, Colin
+AU  - Rozitis, Ben
+AU  - Yang, Bin
+AU  - Hyland, Méabh
+AU  - Seccull, Tom
+AU  - Bannister, Michele T.
+AU  - Fraser, Wesley C.
+AU  - Jedicke, Robert
+AU  - Lacerda, Pedro
+PY  - 2017
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-017-0361-4
+UR  - https://doi.org/10.1038/s41550-017-0361-4
+ER  -
+
+TY  - JOUR
+ID  - O05
+TI  - Non-gravitational acceleration in the trajectory of 1I/2017 U1 (‘Oumuamua)
+AU  - Micheli, Marco
+AU  - Farnocchia, Davide
+AU  - Meech, Karen J.
+AU  - Buie, Marc W.
+AU  - Hainaut, Olivier R.
+AU  - Prialnik, Dina
+AU  - Schörghofer, Norbert
+AU  - Weaver, Harold A.
+AU  - Chodas, Paul W.
+AU  - Kleyna, Jan T.
+AU  - Weryk, Robert
+AU  - Wainscoat, Richard J.
+AU  - Ebeling, Harald
+AU  - Keane, Jacqueline V.
+AU  - Chambers, Kenneth C.
+AU  - Koschny, Detlef
+AU  - Petropoulos, Anastassios E.
+PY  - 2018
+JO  - Nature
+DO  - 10.1038/s41586-018-0254-4
+UR  - https://doi.org/10.1038/s41586-018-0254-4
+ER  -
+
+TY  - JOUR
+ID  - O06
+TI  - Spitzer Observations of Interstellar Object 1I/‘Oumuamua
+AU  - Trilling, David E.
+AU  - Mommert, Michael
+AU  - Hora, Joseph L.
+AU  - Farnocchia, Davide
+AU  - Chodas, Paul
+AU  - Giorgini, Jon
+AU  - Smith, Howard A.
+AU  - Carey, Sean
+AU  - Lisse, Carey M.
+AU  - Werner, Michael
+AU  - McNeill, Andrew
+AU  - Chesley, Steven R.
+AU  - Emery, Joshua P.
+AU  - Fazio, Giovanni
+AU  - Fernandez, Yanga R.
+AU  - Harris, Alan
+AU  - Marengo, Massimo
+AU  - Mueller, Michael
+AU  - Roegge, Alissa
+AU  - Smith, Nathan
+AU  - Weaver, H. A.
+AU  - Meech, Karen
+AU  - Micheli, Marco
+PY  - 2018
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/aae88f
+UR  - https://doi.org/10.3847/1538-3881/aae88f
+ER  -
+
+TY  - JOUR
+ID  - O07
+TI  - New Insights into Interstellar Object 1I/2017 U1 (‘Oumuamua) from SOHO/STEREO Nondetections
+AU  - Hui 許, Man-To 文韜
+AU  - Knight, Matthew M.
+PY  - 2019
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/ab50b8
+UR  - https://doi.org/10.3847/1538-3881/ab50b8
+ER  -
+
+TY  - JOUR
+ID  - O08
+TI  - Modelling the light curve of ‘Oumuamua: evidence for torque and disc-like shape
+AU  - Mashchenko, Sergey
+PY  - 2019
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/stz2380
+UR  - https://doi.org/10.1093/mnras/stz2380
+ER  -
+
+TY  - JOUR
+ID  - O09
+TI  - Spin Evolution and Cometary Interpretation of the Interstellar Minor Object 1I/2017 ’Oumuamua
+AU  - Rafikov, Roman R.
+PY  - 2018
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aae977
+UR  - https://doi.org/10.3847/2041-8213/aae977
+ER  -
+
+TY  - JOUR
+ID  - O10
+TI  - Fitting the Light Curve of 1I/‘Oumuamua with a Nonprincipal Axis Rotational Model and Outgassing Torques
+AU  - Taylor, Aster G.
+AU  - Seligman, Darryl Z.
+AU  - Hainaut, Olivier R.
+AU  - Meech, Karen J.
+PY  - 2023
+JO  - The Planetary Science Journal
+DO  - 10.3847/PSJ/acf617
+UR  - https://doi.org/10.3847/PSJ/acf617
+ER  -
+
+TY  - JOUR
+ID  - O11
+TI  - The natural history of ‘Oumuamua
+AU  - The ‘Oumuamua ISSI Team
+AU  - Bannister, Michele T.
+AU  - Bhandare, Asmita
+AU  - Dybczyński, Piotr A.
+AU  - Fitzsimmons, Alan
+AU  - Guilbert-Lepoutre, Aurélie
+AU  - Jedicke, Robert
+AU  - Knight, Matthew M.
+AU  - Meech, Karen J.
+AU  - McNeill, Andrew
+AU  - Pfalzner, Susanne
+AU  - Raymond, Sean N.
+AU  - Snodgrass, Colin
+AU  - Trilling, David E.
+AU  - Ye, Quanzhi
+PY  - 2019
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-019-0816-x
+UR  - https://doi.org/10.1038/s41550-019-0816-x
+ER  -
+
+TY  - JOUR
+ID  - O12
+TI  - The Interstellar Interlopers
+AU  - Jewitt, David
+AU  - Seligman, Darryl Z.
+PY  - 2023
+JO  - Annual Review of Astronomy and Astrophysics
+DO  - 10.1146/annurev-astro-071221-054221
+UR  - https://doi.org/10.1146/annurev-astro-071221-054221
+ER  -
+
+TY  - JOUR
+ID  - H01
+TI  - Acceleration of 1I/‘Oumuamua from radiolytically produced H2 in H2O ice
+AU  - Bergner, Jennifer B.
+AU  - Seligman, Darryl Z.
+PY  - 2023
+JO  - Nature
+DO  - 10.1038/s41586-022-05687-w
+UR  - https://doi.org/10.1038/s41586-022-05687-w
+ER  -
+
+TY  - JOUR
+ID  - H02
+TI  - Accelerating ‘Oumuamua with H2 is challenging
+AU  - Ligterink, Niels F. W.
+PY  - 2023
+JO  - Nature
+DO  - 10.1038/s41586-023-06697-y
+UR  - https://doi.org/10.1038/s41586-023-06697-y
+ER  -
+
+TY  - JOUR
+ID  - H03
+TI  - Reply to: Accelerating ‘Oumuamua with H2 is challenging
+AU  - Bergner, Jennifer B.
+AU  - Seligman, Darryl Z.
+PY  - 2023
+JO  - Nature
+DO  - 10.1038/s41586-023-06698-x
+UR  - https://doi.org/10.1038/s41586-023-06698-x
+ER  -
+
+TY  - JOUR
+ID  - H04
+TI  - Implications of Evaporative Cooling by H2 for 1I/‘Oumuamua
+AU  - Hoang, Thiem
+AU  - Loeb, Abraham
+PY  - 2023
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/acdf57
+UR  - https://doi.org/10.3847/2041-8213/acdf57
+ER  -
+
+TY  - JOUR
+ID  - H05
+TI  - Radiolytic Production, Trapping, and Desorption of H2 at Elevated Temperatures in Amorphous and Crystalline Astrophysical and Planetary H2O Ice Analogs
+AU  - Kushwaha, Rahul K.
+AU  - Gudipati, Murthy S.
+AU  - Henderson, Bryana L.
+PY  - 2026
+JO  - ACS Earth and Space Chemistry
+DO  - 10.1021/acsearthspacechem.6c00205
+UR  - https://doi.org/10.1021/acsearthspacechem.6c00205
+ER  -
+
+TY  - JOUR
+ID  - H06
+TI  - Evidence that 1I/2017 U1 (‘Oumuamua) was Composed of Molecular Hydrogen Ice
+AU  - Seligman, Darryl
+AU  - Laughlin, Gregory
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab963f
+UR  - https://doi.org/10.3847/2041-8213/ab963f
+ER  -
+
+TY  - JOUR
+ID  - H07
+TI  - Destruction of Molecular Hydrogen Ice and Implications for 1I/2017 U1 (‘Oumuamua)
+AU  - Hoang, Thiem
+AU  - Loeb, Abraham
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/abab0c
+UR  - https://doi.org/10.3847/2041-8213/abab0c
+ER  -
+
+TY  - JOUR
+ID  - H08
+TI  - 1I/‘Oumuamua as an N2 Ice Fragment of an exo‐Pluto Surface: I. Size and Compositional Constraints
+AU  - Jackson, Alan P.
+AU  - Desch, Steven J.
+PY  - 2021
+JO  - Journal of Geophysical Research: Planets
+DO  - 10.1029/2020JE006706
+UR  - https://doi.org/10.1029/2020JE006706
+ER  -
+
+TY  - JOUR
+ID  - H09
+TI  - 1I/‘Oumuamua as an N2 Ice Fragment of an Exo‐Pluto Surface II: Generation of N2 Ice Fragments and the Origin of ‘Oumuamua
+AU  - Desch, S. J.
+AU  - Jackson, A. P.
+PY  - 2021
+JO  - Journal of Geophysical Research: Planets
+DO  - 10.1029/2020JE006807
+UR  - https://doi.org/10.1029/2020JE006807
+ER  -
+
+TY  - JOUR
+ID  - H10
+TI  - The mass budget necessary to explain ‘Oumuamua as a nitrogen iceberg
+AU  - Siraj, A.
+AU  - Loeb, A.
+PY  - 2022
+JO  - New Astronomy
+DO  - 10.1016/j.newast.2021.101730
+UR  - https://doi.org/10.1016/j.newast.2021.101730
+ER  -
+
+TY  - JOUR
+ID  - H11
+TI  - Could Solar Radiation Pressure Explain ‘Oumuamua’s Peculiar Acceleration?
+AU  - Bialy, Shmuel
+AU  - Loeb, Abraham
+PY  - 2018
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aaeda8
+UR  - https://doi.org/10.3847/2041-8213/aaeda8
+ER  -
+
+TY  - GEN
+ID  - H12
+TI  - Zhou et al. · Observational tests of a light sail
+PY  - 2022
+UR  - https://arxiv.org/abs/2208.13818
+ER  -
+
+TY  - JOUR
+ID  - H13
+TI  - Breakthrough Listen Observations of 1I/′Oumuamua with the GBT
+AU  - Enriquez, J. Emilio
+AU  - Siemion, Andrew
+AU  - Lazio, T. Joseph W.
+AU  - Lebofsky, Matt
+AU  - MacMahon, David H. E.
+AU  - Park, Ryan S.
+AU  - Croft, Steve
+AU  - DeBoer, David
+AU  - Gizani, Nectaria
+AU  - Gajjar, Vishal
+AU  - Hellbourg, Greg
+AU  - Isaacson, Howard
+AU  - Price, Danny C.
+PY  - 2018
+JO  - Research Notes of the AAS
+DO  - 10.3847/2515-5172/aaa6c9
+UR  - https://doi.org/10.3847/2515-5172/aaa6c9
+ER  -
+
+TY  - JOUR
+ID  - H14
+TI  - Tidal fragmentation as the origin of 1I/2017 U1 (‘Oumuamua)
+AU  - Zhang, Yun
+AU  - Lin, Douglas N. C.
+PY  - 2020
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-020-1065-8
+UR  - https://doi.org/10.1038/s41550-020-1065-8
+ER  -
+
+TY  - JOUR
+ID  - H15
+TI  - Configuration of single giant planet systems generating ‘Oumuamua-like interstellar asteroids
+AU  - Zheng, Xi-Ling
+AU  - Zhou, Ji-Lin
+PY  - 2025
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/staf234
+UR  - https://doi.org/10.1093/mnras/staf234
+ER  -
+
+TY  - JOUR
+ID  - H16
+TI  - Plausible Home Stars of the Interstellar Object ‘Oumuamua Found in Gaia DR2
+AU  - Bailer-Jones, Coryn A. L.
+AU  - Farnocchia, Davide
+AU  - Meech, Karen J.
+AU  - Brasser, Ramon
+AU  - Micheli, Marco
+AU  - Chakrabarti, Sukanya
+AU  - Buie, Marc W.
+AU  - Hainaut, Olivier R.
+PY  - 2018
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/aae3eb
+UR  - https://doi.org/10.3847/1538-3881/aae3eb
+ER  -
+
+TY  - JOUR
+ID  - H17
+TI  - On the Anomalous Acceleration of 1I/2017 U1 ‘Oumuamua
+AU  - Seligman, Darryl
+AU  - Laughlin, Gregory
+AU  - Batygin, Konstantin
+PY  - 2019
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab0bb5
+UR  - https://doi.org/10.3847/2041-8213/ab0bb5
+ER  -
+
+TY  - JOUR
+ID  - H18
+TI  - On the Spin Dynamics of Elongated Minor Bodies with Applications to a Possible Solar System Analogue Composition for ‘Oumuamua
+AU  - Seligman, Darryl Z.
+AU  - Levine, W. Garrett
+AU  - Cabot, Samuel H. C.
+AU  - Laughlin, Gregory
+AU  - Meech, Karen
+PY  - 2021
+JO  - The Astrophysical Journal
+DO  - 10.3847/1538-4357/ac1594
+UR  - https://doi.org/10.3847/1538-4357/ac1594
+ER  -
+
+TY  - JOUR
+ID  - H19
+TI  - Could 1I/’Oumuamua be an Icy Fractal Aggregate?
+AU  - Moro-Martín, Amaya
+PY  - 2019
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab05df
+UR  - https://doi.org/10.3847/2041-8213/ab05df
+ER  -
+
+TY  - JOUR
+ID  - H20
+TI  - The Interstellar Object ’Oumuamua as a Fractal Dust Aggregate
+AU  - Flekkøy, Eirik G.
+AU  - Luu, Jane
+AU  - Toussaint, Renaud
+PY  - 2019
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab4f78
+UR  - https://doi.org/10.3847/2041-8213/ab4f78
+ER  -
+
+TY  - JOUR
+ID  - H21
+TI  - ’Oumuamua as a Cometary Fractal Aggregate: The “Dust Bunny” Model
+AU  - Luu, Jane X.
+AU  - Flekkøy, Eirik G.
+AU  - Toussaint, Renaud
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/abafa7
+UR  - https://doi.org/10.3847/2041-8213/abafa7
+ER  -
+
+TY  - JOUR
+ID  - H22
+TI  - A Serendipitous MWA Search for Narrowband Signals from ‘Oumuamua
+AU  - Tingay, S. J.
+AU  - Kaplan, D. L.
+AU  - Lenc, E.
+AU  - Croft, S.
+AU  - McKinley, B.
+AU  - Beardsley, A.
+AU  - Crosse, B.
+AU  - Emrich, D.
+AU  - Franzen, T. M. O.
+AU  - Gaensler, B. M.
+AU  - Horsley, L.
+AU  - Johnston-Hollitt, M.
+AU  - Kenney, D.
+AU  - Morales, M. F.
+AU  - Pallot, D.
+AU  - Steele, K.
+AU  - Trott, C. M.
+AU  - Walker, M.
+AU  - Wayth, R. B.
+AU  - Williams, A.
+AU  - Wu, C.
+PY  - 2018
+JO  - The Astrophysical Journal
+DO  - 10.3847/1538-4357/aab359
+UR  - https://doi.org/10.3847/1538-4357/aab359
+ER  -
+
+TY  - JOUR
+ID  - C01
+TI  - Unusually high CO abundance of the first active interstellar comet
+AU  - Cordiner, M. A.
+AU  - Milam, S. N.
+AU  - Biver, N.
+AU  - Bockelée-Morvan, D.
+AU  - Roth, N. X.
+AU  - Bergin, E. A.
+AU  - Jehin, E.
+AU  - Remijan, A. J.
+AU  - Charnley, S. B.
+AU  - Mumma, M. J.
+AU  - Boissier, J.
+AU  - Crovisier, J.
+AU  - Paganini, L.
+AU  - Kuan, Y.-J.
+AU  - Lis, D. C.
+PY  - 2020
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-020-1087-2
+UR  - https://doi.org/10.1038/s41550-020-1087-2
+ER  -
+
+TY  - JOUR
+ID  - C02
+TI  - JWST Detection of a Carbon-dioxide-dominated Gas Coma Surrounding Interstellar Object 3I/ATLAS
+AU  - Cordiner, Martin A.
+AU  - Roth, Nathan X.
+AU  - Kelley, Michael S. P.
+AU  - Bodewits, Dennis
+AU  - Charnley, Steven B.
+AU  - Drozdovskaya, Maria N.
+AU  - Farnocchia, Davide
+AU  - Micheli, Marco
+AU  - Milam, Stefanie N.
+AU  - Opitom, Cyrielle
+AU  - Schwamb, Megan E.
+AU  - Thomas, Cristina A.
+AU  - Bagnulo, Stefano
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae0647
+UR  - https://doi.org/10.3847/2041-8213/ae0647
+ER  -
+
+TY  - JOUR
+ID  - C03
+TI  - Coma Physics of an Interstellar Object: JWST Spatial–Spectral Mapping of 3I/ATLAS
+AU  - Roth, Nathan X.
+AU  - Cordiner, Martin A.
+AU  - Milam, Stefanie N.
+AU  - Villanueva, Geronimo L.
+AU  - Charnley, Steven B.
+AU  - Biver, Nicolas
+AU  - Bockelée-Morvan, Dominique
+AU  - Bodewits, Dennis
+AU  - Bromley, Steven J.
+AU  - Crovisier, Jacques
+AU  - Drozdovskaya, Maria N.
+AU  - Faggi, Sara
+AU  - Farnocchia, Davide
+AU  - Furuya, Kenji
+AU  - Kelley, Michael S. P.
+AU  - Micheli, Marco
+AU  - Noonan, John W.
+AU  - Opitom, Cyrielle
+AU  - Schwamb, Megan E.
+AU  - Thomas, Cristina A.
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae7443
+UR  - https://doi.org/10.3847/2041-8213/ae7443
+ER  -
+
+TY  - JOUR
+ID  - C04
+TI  - Galactic trajectories of interstellar objects 1I/’Oumuamua, 2I/Borisov, and 3I/ATLAS
+AU  - Kakharov, Shokhruz
+AU  - Loeb, Abraham
+PY  - 2026
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/202556405
+UR  - https://doi.org/10.1051/0004-6361/202556405
+ER  -
+
+TY  - GEN
+ID  - C05
+TI  - Seligman et al. · Two dark comet populations
+PY  - 2024
+UR  - https://arxiv.org/abs/2412.07603
+ER  -
+
+TY  - JOUR
+ID  - C06
+TI  - Non-gravitational acceleration indicative of cometary activity of near-Earth object
+AU  - Farnocchia, D.
+AU  - Hainaut, O. R.
+AU  - Seligman, D. Z.
+AU  - Weryk, R.
+AU  - Benner, L. A. M.
+AU  - Brozović, M.
+AU  - Denneau, L.
+AU  - Galád, A.
+AU  - Giorgini, J. D.
+AU  - Hornoch, K.
+AU  - Micheli, M.
+AU  - Naidu, S. P.
+AU  - Park, R. S.
+AU  - Pravec, P.
+AU  - Wainscoat, R. J.
+PY  - 2026
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-026-02913-7
+UR  - https://doi.org/10.1038/s41550-026-02913-7
+ER  -
+
+TY  - GEN
+ID  - C07
+TI  - Albornoz-Montenegro & Fuentes · Size distribution and survey selection
+PY  - 2026
+UR  - https://arxiv.org/abs/2609.25488
+ER  -
+
+TY  - GEN
+ID  - C08
+TI  - ESA · Comet Interceptor
+UR  - https://www.esa.int/articles/about-us/directorates/science/comet-interceptor/comet-interceptor-factsheet
+ER  -
+
+TY  - GEN
+ID  - C09
+TI  - N + 1 · The hydrogen iceberg critique (Russian)
+PY  - 2020
+UR  - https://nplus1.ru/news/2020/08/18/oumuamua-not-hydrogen-ice
+ER  -
+
+TY  - GEN
+ID  - C10
+TI  - N + 1 · Molecular hydrogen trapped in water ice (Russian)
+PY  - 2023
+UR  - https://nplus1.ru/news/2023/03/23/oumuamua-acceleration
+ER  -
+
+TY  - GEN
+ID  - C11
+TI  - Hubble · 2I/Borisov
+PY  - 2019
+UR  - https://esahubble.org/images/heic1918a/
+ER  -
+
+TY  - GEN
+ID  - C12
+TI  - Hubble · 3I/ATLAS
+PY  - 2025
+UR  - https://esahubble.org/images/heic2509a/
+ER  -
+
+TY  - GEN
+ID  - C13
+TI  - Hibberd et al. · Project Lyra
+PY  - 2022
+UR  - https://arxiv.org/abs/2201.04240
+ER  -
+
+TY  - GEN
+ID  - C14
+TI  - JWST · 3I/ATLAS · 5094
+PY  - 2025
+UR  - https://doi.org/10.17909/1jvn-1z72
+ER  -
+
+TY  - GEN
+ID  - C15
+TI  - 2I/Borisov
+UR  - https://science.nasa.gov/solar-system/comets/2i-borisov/
+ER  -
+
+TY  - GEN
+ID  - C16
+TI  - 3I/ATLAS
+UR  - https://science.nasa.gov/solar-system/comets/3i-atlas/
+ER  -
+
+TY  - GEN
+ID  - C17
+TI  - JWST · 3I/ATLAS · December
+PY  - 2025
+UR  - https://doi.org/10.17909/0ek5-h758
+ER  -
+
+TY  - JOUR
+ID  - H23
+TI  - Hidden Planets: Implications from ’Oumuamua and DSHARP
+AU  - Rice, Malena
+AU  - Laughlin, Gregory
+PY  - 2019
+JO  - The Astrophysical Journal
+DO  - 10.3847/2041-8213/ab4422
+UR  - https://doi.org/10.3847/2041-8213/ab4422
+ER  -
+
+TY  - JOUR
+ID  - H24
+TI  - Origin of 1I/’Oumuamua. I. An Ejected Protoplanetary Disk Object?
+AU  - Moro-Martín, Amaya
+PY  - 2018
+JO  - The Astrophysical Journal
+DO  - 10.3847/1538-4357/aadf34
+UR  - https://doi.org/10.3847/1538-4357/aadf34
+ER  -
+
+TY  - JOUR
+ID  - H25
+TI  - The origin of interstellar asteroidal objects like 1I/2017 U1 ‘Oumuamua
+AU  - Portegies Zwart, Simon
+AU  - Torres, Santiago
+AU  - Pelupessy, Inti
+AU  - Bédorf, Jeroen
+AU  - Cai, Maxwell X
+PY  - 2018
+JO  - Monthly Notices of the Royal Astronomical Society: Letters
+DO  - 10.1093/mnrasl/sly088
+UR  - https://doi.org/10.1093/mnrasl/sly088
+ER  -
+
+TY  - JOUR
+ID  - H26
+TI  - Origin of 1I/’Oumuamua. II. An Ejected Exo-Oort Cloud Object?
+AU  - Moro-Martín, Amaya
+PY  - 2019
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/aafda6
+UR  - https://doi.org/10.3847/1538-3881/aafda6
+ER  -
+
+TY  - JOUR
+ID  - H27
+TI  - Implications for Planetary System Formation from Interstellar Object 1I/2017 U1 (‘Oumuamua)
+AU  - Trilling, David E.
+AU  - Robinson, Tyler
+AU  - Roegge, Alissa
+AU  - Chandler, Colin Orion
+AU  - Smith, Nathan
+AU  - Loeffler, Mark
+AU  - Trujillo, Chad
+AU  - Navarro-Meza, Samuel
+AU  - Glaspie, Lori M.
+PY  - 2017
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aa9989
+UR  - https://doi.org/10.3847/2041-8213/aa9989
+ER  -
+
+TY  - JOUR
+ID  - H28
+TI  - Interstellar Object ’Oumuamua as an Extinct Fragment of an Ejected Cometary Planetesimal
+AU  - Raymond, Sean N.
+AU  - Armitage, Philip J.
+AU  - Veras, Dimitri
+PY  - 2018
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aab4f6
+UR  - https://doi.org/10.3847/2041-8213/aab4f6
+ER  -
+
+TY  - JOUR
+ID  - H29
+TI  - 1I/‘Oumuamua as a Tidal Disruption Fragment from a Binary Star System
+AU  - Ćuk, Matija
+PY  - 2018
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aaa3db
+UR  - https://doi.org/10.3847/2041-8213/aaa3db
+ER  -
+
+TY  - JOUR
+ID  - H30
+TI  - Ejection of rocky and icy material from binary star systems: implications for the origin and composition of 1I/‘Oumuamua
+AU  - Jackson, Alan P
+AU  - Tamayo, Daniel
+AU  - Hammond, Noah
+AU  - Ali-Dib, Mohamad
+AU  - Rein, Hanno
+PY  - 2018
+JO  - Monthly Notices of the Royal Astronomical Society: Letters
+DO  - 10.1093/mnrasl/sly033
+UR  - https://doi.org/10.1093/mnrasl/sly033
+ER  -
+
+TY  - JOUR
+ID  - H31
+TI  - The fate of planetesimal discs in young open clusters: implications for 1I/’Oumuamua, the Kuiper belt, the Oort cloud, and more
+AU  - Hands, T O
+AU  - Dehnen, W
+AU  - Gration, A
+AU  - Stadel, J
+AU  - Moore, B
+PY  - 2019
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/stz1069
+UR  - https://doi.org/10.1093/mnras/stz1069
+ER  -
+
+TY  - JOUR
+ID  - H32
+TI  - ‘Oumuamua as a Messenger from the Local Association
+AU  - Feng, F.
+AU  - Jones, H. R. A.
+PY  - 2018
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aaa404
+UR  - https://doi.org/10.3847/2041-8213/aaa404
+ER  -
+
+TY  - JOUR
+ID  - H33
+TI  - Prospects for Backtracing 1I/‘Oumuamua and Future Interstellar Objects
+AU  - Zhang, Qicheng
+PY  - 2018
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aaa2f7
+UR  - https://doi.org/10.3847/2041-8213/aaa2f7
+ER  -
+
+TY  - JOUR
+ID  - H34
+TI  - A kinematical age for the interstellar object 1I/’Oumuamua
+AU  - Almeida-Fernandes, F
+AU  - Rocha-Pinto, H J
+PY  - 2018
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/sty2202
+UR  - https://doi.org/10.1093/mnras/sty2202
+ER  -
+
+TY  - JOUR
+ID  - H35
+TI  - Investigating the dynamical history of the interstellar object ’Oumuamua
+AU  - Dybczyński, Piotr A.
+AU  - Królikowska, Małgorzata
+PY  - 2018
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/201732309
+UR  - https://doi.org/10.1051/0004-6361/201732309
+ER  -
+
+TY  - JOUR
+ID  - H36
+TI  - Evidence Suggesting That ‘Oumuamua Is the ∼30 Myr Old Product of a Molecular Cloud
+AU  - Hsieh, Cheng-Han
+AU  - Laughlin, Gregory
+AU  - Arce, Héctor G.
+PY  - 2021
+JO  - The Astrophysical Journal
+DO  - 10.3847/1538-4357/ac0729
+UR  - https://doi.org/10.3847/1538-4357/ac0729
+ER  -
+
+TY  - JOUR
+ID  - H37
+TI  - A General Method for Assessing the Origin of Interstellar Small Bodies: The Case of 1I/2017 U1 (‘Oumuamua)
+AU  - Zuluaga, Jorge I.
+AU  - Sánchez-Hernández, Oscar
+AU  - Sucerquia, Mario
+AU  - Ferrín, Ignacio
+PY  - 2018
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/aabd7c
+UR  - https://doi.org/10.3847/1538-3881/aabd7c
+ER  -
+
+TY  - JOUR
+ID  - H38
+TI  - The Dynamics of Interstellar Asteroids and Comets within the Galaxy: An Assessment of Local Candidate Source Regions for 1I/’Oumuamua and 2I/Borisov
+AU  - Hallatt, Tim
+AU  - Wiegert, Paul
+PY  - 2020
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/ab7336
+UR  - https://doi.org/10.3847/1538-3881/ab7336
+ER  -
+
+TY  - JOUR
+ID  - H39
+TI  - Effects of tidal torques on 1I/2017 U1 (‘Oumuamua)
+AU  - Kwiecinski, James A.
+AU  - Krause, Andrew L.
+AU  - Van Gorder, Robert A.
+PY  - 2018
+JO  - Icarus
+DO  - 10.1016/j.icarus.2018.04.005
+UR  - https://doi.org/10.1016/j.icarus.2018.04.005
+ER  -
+
+TY  - JOUR
+ID  - H40
+TI  - Collisional elongation: Possible origin of extremely elongated shape of 1I/‘Oumuamua
+AU  - Sugiura, Keisuke
+AU  - Kobayashi, Hiroshi
+AU  - Inutsuka, Shu-ichiro
+PY  - 2019
+JO  - Icarus
+DO  - 10.1016/j.icarus.2019.03.014
+UR  - https://doi.org/10.1016/j.icarus.2019.03.014
+ER  -
+
+TY  - JOUR
+ID  - H41
+TI  - Constraints on the Density and Internal Strength of 1I/’Oumuamua
+AU  - McNeill, Andrew
+AU  - Trilling, David E.
+AU  - Mommert, Michael
+PY  - 2018
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aab9ab
+UR  - https://doi.org/10.3847/2041-8213/aab9ab
+ER  -
+
+TY  - JOUR
+ID  - H42
+TI  - On the aspect ratio of ’Oumuamua : less elongated shape for irregular surface properties
+AU  - Vazan, Allona
+AU  - Sari, Re’em
+PY  - 2020
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/staa252
+UR  - https://doi.org/10.1093/mnras/staa252
+ER  -
+
+TY  - JOUR
+ID  - H43
+TI  - Relaxation of viscoelastic tumblers with application to 1I/2017 (‘Oumuamua) and 4179 Toutatis
+AU  - Kwiecinski, James A
+PY  - 2020
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/staa1933
+UR  - https://doi.org/10.1093/mnras/staa1933
+ER  -
+
+TY  - JOUR
+ID  - H44
+TI  - Why is interstellar object 1I/2017 U1 (‘Oumuamua) rocky, tumbling and possibly very prolate?
+AU  - Katz, J I
+PY  - 2018
+JO  - Monthly Notices of the Royal Astronomical Society: Letters
+DO  - 10.1093/mnrasl/sly074
+UR  - https://doi.org/10.1093/mnrasl/sly074
+ER  -
+
+TY  - JOUR
+ID  - H45
+TI  - Dust bombardment can explain the extremely elongated shape of 1I/’Oumuamua and the lack of interstellar objects
+AU  - Vavilov, Dmitrii E
+AU  - Medvedev, Yurii D
+PY  - 2019
+JO  - Monthly Notices of the Royal Astronomical Society: Letters
+DO  - 10.1093/mnrasl/sly244
+UR  - https://doi.org/10.1093/mnrasl/sly244
+ER  -
+
+TY  - JOUR
+ID  - H46
+TI  - What and whence 1I/‘Oumuamua: a contact binary from the debris of a young planetary system?
+AU  - Gaidos, E
+PY  - 2018
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/sty1072
+UR  - https://doi.org/10.1093/mnras/sty1072
+ER  -
+
+TY  - JOUR
+ID  - H47
+TI  - Spinup and Disruption of Interstellar Asteroids by Mechanical Torques, and Implications for 1I/2017 U1 (‘Oumuamua)
+AU  - Hoang, Thiem
+AU  - Loeb, Abraham
+AU  - Lazarian, A.
+AU  - Cho, Jungyeon
+PY  - 2018
+JO  - The Astrophysical Journal
+DO  - 10.3847/1538-4357/aac3db
+UR  - https://doi.org/10.3847/1538-4357/aac3db
+ER  -
+
+TY  - JOUR
+ID  - H48
+TI  - Numerical Simulations of Tidal Deformation and Resulting Light Curves of Small Bodies: Material Constraints of 99942 Apophis and 1I/‘Oumuamua
+AU  - Taylor, Aster G.
+AU  - Seligman, Darryl Z.
+AU  - MacAyeal, Douglas R.
+AU  - Hainaut, Olivier R.
+AU  - Meech, Karen J.
+PY  - 2023
+JO  - The Planetary Science Journal
+DO  - 10.3847/psj/acccef
+UR  - https://doi.org/10.3847/psj/acccef
+ER  -
+
+TY  - JOUR
+ID  - H49
+TI  - ‘Oumuamua as a light sail: Evidence against artificial origin
+AU  - Curran, S. J.
+PY  - 2021
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/202141283
+UR  - https://doi.org/10.1051/0004-6361/202141283
+ER  -
+
+TY  - JOUR
+ID  - H50
+TI  - Evidence against non-gravitational acceleration of 1I/2017 U1 ‘Oumuamua
+AU  - Katz, J. I.
+PY  - 2019
+JO  - Astrophysics and Space Science
+DO  - 10.1007/s10509-019-3542-z
+UR  - https://doi.org/10.1007/s10509-019-3542-z
+ER  -
+
+TY  - JOUR
+ID  - H51
+TI  - Discerning between Different ’Oumuamua Models by Optical and Infrared Observations
+AU  - Flekkøy, Eirik G.
+AU  - Brodin, Joachim F.
+PY  - 2022
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ac4b62
+UR  - https://doi.org/10.3847/2041-8213/ac4b62
+ER  -
+
+TY  - JOUR
+ID  - H52
+TI  - ‘Oumuamua Is Not a Probe Sent to Our Solar System by an Alien Civilization
+AU  - Zuckerman, Ben
+PY  - 2022
+JO  - Astrobiology
+DO  - 10.1089/ast.2021.0168
+UR  - https://doi.org/10.1089/ast.2021.0168
+ER  -
+
+TY  - JOUR
+ID  - O13
+TI  - The Excited Spin State of 1I/2017 U1 ‘Oumuamua
+AU  - Belton, Michael J. S.
+AU  - Hainaut, Olivier R.
+AU  - Meech, Karen J.
+AU  - Mueller, Beatrice E. A.
+AU  - Kleyna, Jan T.
+AU  - Weaver, Harold A.
+AU  - Buie, Marc W.
+AU  - Drahus, Michał
+AU  - Guzik, Piotr
+AU  - Wainscoat, Richard J.
+AU  - Waniak, Wacław
+AU  - Handzlik, Barbara
+AU  - Kurowski, Sebastian
+AU  - Xu, Siyi
+AU  - Sheppard, Scott S.
+AU  - Micheli, Marco
+AU  - Ebeling, Harald
+AU  - Keane, Jacqueline V.
+PY  - 2018
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aab370
+UR  - https://doi.org/10.3847/2041-8213/aab370
+ER  -
+
+TY  - JOUR
+ID  - O14
+TI  - APO Time-resolved Color Photometry of Highly Elongated Interstellar Object 1I/‘Oumuamua
+AU  - Bolin, Bryce T.
+AU  - Weaver, Harold A.
+AU  - Fernandez, Yanga R.
+AU  - Lisse, Carey M.
+AU  - Huppenkothen, Daniela
+AU  - Jones, R. Lynne
+AU  - Jurić, Mario
+AU  - Moeyens, Joachim
+AU  - Schambeau, Charles A.
+AU  - Slater, Colin. T.
+AU  - Ivezić, Željko
+AU  - Connolly, Andrew J.
+PY  - 2017
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aaa0c9
+UR  - https://doi.org/10.3847/2041-8213/aaa0c9
+ER  -
+
+TY  - JOUR
+ID  - O15
+TI  - Tumbling motion of 1I/‘Oumuamua and its implications for the body’s distant past
+AU  - Drahus, Michał
+AU  - Guzik, Piotr
+AU  - Waniak, Wacław
+AU  - Handzlik, Barbara
+AU  - Kurowski, Sebastian
+AU  - Xu, Siyi
+PY  - 2018
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-018-0440-1
+UR  - https://doi.org/10.1038/s41550-018-0440-1
+ER  -
+
+TY  - JOUR
+ID  - O16
+TI  - 1I/2017 U1 (‘Oumuamua) is Hot: Imaging, Spectroscopy, and Search of Meteor Activity
+AU  - Ye 叶, Quan-Zhi 泉志
+AU  - Zhang, Qicheng
+AU  - Kelley, Michael S. P.
+AU  - Brown, Peter G.
+PY  - 2017
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aa9a34
+UR  - https://doi.org/10.3847/2041-8213/aa9a34
+ER  -
+
+TY  - JOUR
+ID  - O17
+TI  - On the Rotation Period and Shape of the Hyperbolic Asteroid 1I/‘Oumuamua (2017 U1) from Its Lightcurve
+AU  - Knight, Matthew M.
+AU  - Protopapa, Silvia
+AU  - Kelley, Michael S. P.
+AU  - Farnham, Tony L.
+AU  - Bauer, James M.
+AU  - Bodewits, Dennis
+AU  - Feaga, Lori M.
+AU  - Sunshine, Jessica M.
+PY  - 2017
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aa9d81
+UR  - https://doi.org/10.3847/2041-8213/aa9d81
+ER  -
+
+TY  - JOUR
+ID  - O18
+TI  - Constraining the orientation of the spin axes of extrasolar minor bodies 1I/2017 U1 (‘Oumuamua) and 2I/Borisov
+AU  - de la Fuente Marcos, C.
+AU  - de la Fuente Marcos, R.
+PY  - 2020
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/202037447
+UR  - https://doi.org/10.1051/0004-6361/202037447
+ER  -
+
+TY  - JOUR
+ID  - O19
+TI  - Radio SETI observations of the interstellar object ′OUMUAMUA
+AU  - Harp, G.R.
+AU  - Richards, Jon
+AU  - Jenniskens, Peter
+AU  - Shostak, Seth
+AU  - Tarter, Jill C.
+PY  - 2019
+JO  - Acta Astronautica
+DO  - 10.1016/j.actaastro.2018.10.046
+UR  - https://doi.org/10.1016/j.actaastro.2018.10.046
+ER  -
+
+TY  - JOUR
+ID  - C18
+TI  - Project Lyra: Another possible trajectory to 1I/’Oumuamua
+AU  - Hibberd, Adam
+PY  - 2023
+JO  - Acta Astronautica
+DO  - 10.1016/j.actaastro.2023.06.029
+UR  - https://doi.org/10.1016/j.actaastro.2023.06.029
+ER  -
+
+TY  - JOUR
+ID  - C19
+TI  - Project Lyra: Catching 1I/‘Oumuamua–Using Nuclear Thermal Rockets
+AU  - Hibberd, Adam
+AU  - Hein, Andreas M.
+PY  - 2021
+JO  - Acta Astronautica
+DO  - 10.1016/j.actaastro.2020.11.038
+UR  - https://doi.org/10.1016/j.actaastro.2020.11.038
+ER  -
+
+TY  - JOUR
+ID  - C20
+TI  - Project Lyra: Catching 1I/‘Oumuamua – Mission opportunities after 2024
+AU  - Hibberd, Adam
+AU  - Hein, Andreas M.
+AU  - Eubanks, T. Marshall
+PY  - 2020
+JO  - Acta Astronautica
+DO  - 10.1016/j.actaastro.2020.01.018
+UR  - https://doi.org/10.1016/j.actaastro.2020.01.018
+ER  -
+
+TY  - JOUR
+ID  - C21
+TI  - Physical Considerations for an Intercept Mission to a 1I/’Oumuamua-Like Interstellar Object
+AU  - Siraj, Amir
+AU  - Loeb, Abraham
+AU  - Moro-Martín, Amaya
+AU  - Elowitz, Mark
+AU  - White, Abigail
+AU  - Watters, Wesley A.
+AU  - Melnick, Gary J.
+AU  - Cloete, Richard
+AU  - Grindlay, Jonathan
+AU  - Laukien, Frank
+PY  - 2023
+JO  - Journal of Astronomical Instrumentation
+DO  - 10.1142/s2251171723400019
+UR  - https://doi.org/10.1142/s2251171723400019
+ER  -
+
+TY  - JOUR
+ID  - C22
+TI  - The Feasibility and Benefits of In Situ Exploration of ‘Oumuamua-like Objects
+AU  - Seligman, Darryl
+AU  - Laughlin, Gregory
+PY  - 2018
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/aabd37
+UR  - https://doi.org/10.3847/1538-3881/aabd37
+ER  -
+
+TY  - JOUR
+ID  - C23
+TI  - Project Lyra: Sending a spacecraft to 1I/’Oumuamua (former A/2017 U1), the interstellar asteroid
+AU  - Hein, Andreas M.
+AU  - Perakis, Nikolaos
+AU  - Eubanks, T. Marshall
+AU  - Hibberd, Adam
+AU  - Crowl, Adam
+AU  - Hayward, Kieran
+AU  - Kennedy, Robert G.
+AU  - Osborne, Richard
+PY  - 2019
+JO  - Acta Astronautica
+DO  - 10.1016/j.actaastro.2018.12.042
+UR  - https://doi.org/10.1016/j.actaastro.2018.12.042
+ER  -
+
+TY  - JOUR
+ID  - C24
+TI  - Sending a spacecraft to interstellar comet 2I/Borisov
+AU  - Hibberd, Adam
+AU  - Perakis, Nikolaos
+AU  - Hein, Andreas M.
+PY  - 2021
+JO  - Acta Astronautica
+DO  - 10.1016/j.actaastro.2021.09.006
+UR  - https://doi.org/10.1016/j.actaastro.2021.09.006
+ER  -
+
+TY  - JOUR
+ID  - C25
+TI  - Interstellar Now! Missions to Explore Nearby Interstellar Objects
+AU  - Hein, Andreas M.
+AU  - Eubanks, T. Marshall
+AU  - Lingam, Manasvi
+AU  - Hibberd, Adam
+AU  - Fries, Dan
+AU  - Schneider, Jean
+AU  - Kervella, Pierre
+AU  - Kennedy, Robert
+AU  - Perakis, Nikolaos
+AU  - Dachwald, Bernd
+PY  - 2022
+JO  - Advances in Space Research
+DO  - 10.1016/j.asr.2021.06.052
+UR  - https://doi.org/10.1016/j.asr.2021.06.052
+ER  -
+
+TY  - JOUR
+ID  - C26
+TI  - Constraints on the Occurrence of ‘Oumuamua-Like Objects
+AU  - Levine, W. Garrett
+AU  - Cabot, Samuel H. C.
+AU  - Seligman, Darryl
+AU  - Laughlin, Gregory
+PY  - 2021
+JO  - The Astrophysical Journal
+DO  - 10.3847/1538-4357/ac1fe6
+UR  - https://doi.org/10.3847/1538-4357/ac1fe6
+ER  -
+
+TY  - JOUR
+ID  - C27
+TI  - Interstellar Interlopers: Number Density and Origin of ‘Oumuamua-like Objects
+AU  - Do, Aaron
+AU  - Tucker, Michael A.
+AU  - Tonry, John
+PY  - 2018
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aaae67
+UR  - https://doi.org/10.3847/2041-8213/aaae67
+ER  -
+
+TY  - JOUR
+ID  - C28
+TI  - Statistical implications of the n = 1 observation of 1I/‘Oumuamua
+AU  - Flekkøy, Eirik Grude
+AU  - Toussaint, Renaud
+PY  - 2023
+JO  - Monthly Notices of the Royal Astronomical Society: Letters
+DO  - 10.1093/mnrasl/slad049
+UR  - https://doi.org/10.1093/mnrasl/slad049
+ER  -
+
+TY  - JOUR
+ID  - C29
+TI  - Initial characterization of interstellar comet 2I/Borisov
+AU  - Guzik, Piotr
+AU  - Drahus, Michał
+AU  - Rusek, Krzysztof
+AU  - Waniak, Wacław
+AU  - Cannizzaro, Giacomo
+AU  - Pastor-Marazuela, Inés
+PY  - 2019
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-019-0931-8
+UR  - https://doi.org/10.1038/s41550-019-0931-8
+ER  -
+
+TY  - JOUR
+ID  - C30
+TI  - The Nucleus of Interstellar Comet 2I/Borisov
+AU  - Jewitt, David
+AU  - Hui, Man-To
+AU  - Kim, Yoonyoung
+AU  - Mutchler, Max
+AU  - Weaver, Harold
+AU  - Agarwal, Jessica
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab621b
+UR  - https://doi.org/10.3847/2041-8213/ab621b
+ER  -
+
+TY  - JOUR
+ID  - C31
+TI  - Early Observations of the Interstellar Comet 2I/Borisov
+AU  - Lee, Chien-Hsiu
+PY  - 2019
+JO  - Geosciences
+DO  - 10.3390/geosciences9120519
+UR  - https://doi.org/10.3390/geosciences9120519
+ER  -
+
+TY  - JOUR
+ID  - C32
+TI  - Outburst and Splitting of Interstellar Comet 2I/Borisov
+AU  - Jewitt, David
+AU  - Kim, Yoonyoung
+AU  - Mutchler, Max
+AU  - Weaver, Harold
+AU  - Agarwal, Jessica
+AU  - Hui, Man-To
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab99cb
+UR  - https://doi.org/10.3847/2041-8213/ab99cb
+ER  -
+
+TY  - JOUR
+ID  - C33
+TI  - Unusual polarimetric properties for interstellar comet 2I/Borisov
+AU  - Bagnulo, S.
+AU  - Cellino, A.
+AU  - Kolokolova, L.
+AU  - Nežič, R.
+AU  - Santana-Ros, T.
+AU  - Borisov, G.
+AU  - Christou, A. A.
+AU  - Bendjoya, Ph.
+AU  - Devogèle, M.
+PY  - 2021
+JO  - Nature Communications
+DO  - 10.1038/s41467-021-22000-x
+UR  - https://doi.org/10.1038/s41467-021-22000-x
+ER  -
+
+TY  - JOUR
+ID  - C34
+TI  - Probing the Plasma Tail of Interstellar Comet 2I/Borisov
+AU  - Manoharan, P. K.
+AU  - Perillat, Phil
+AU  - Salter, C. J.
+AU  - Ghosh, Tapasi
+AU  - Raizada, Shikha
+AU  - Lynch, Ryan S.
+AU  - Bonsall-Pisano, Amber
+AU  - Joshi, B. C.
+AU  - Roshi, Anish
+AU  - Brum, Christiano
+AU  - Venkataraman, Arun
+PY  - 2022
+JO  - The Planetary Science Journal
+DO  - 10.3847/psj/aca09f
+UR  - https://doi.org/10.3847/psj/aca09f
+ER  -
+
+TY  - JOUR
+ID  - C35
+TI  - Dust Environment Model of the Interstellar Comet 2I/Borisov
+AU  - Cremonese, G.
+AU  - Fulle, M.
+AU  - Cambianica, P.
+AU  - Munaretto, G.
+AU  - Capria, M. T.
+AU  - Forgia, F. La
+AU  - Lazzarin, M.
+AU  - Migliorini, A.
+AU  - Boschin, W.
+AU  - Milani, G.
+AU  - Aletti, A.
+AU  - Arlic, G.
+AU  - Bacci, P.
+AU  - Bacci, R.
+AU  - Bryssinck, E.
+AU  - Carosati, D.
+AU  - Castellano, D.
+AU  - Buzzi, L.
+AU  - Rubbo, S. Di
+AU  - Facchini, M.
+AU  - Guido, E.
+AU  - Kugel, F.
+AU  - Ligustri, R.
+AU  - Maestripieri, M.
+AU  - Mantero, A.
+AU  - Nicolas, J.
+AU  - Ochner, P.
+AU  - Perrella, C.
+AU  - Trabatti, R.
+AU  - Valvasori, A.
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab8455
+UR  - https://doi.org/10.3847/2041-8213/ab8455
+ER  -
+
+TY  - JOUR
+ID  - C36
+TI  - Pre-perihelion monitoring of interstellar comet 2I/Borisov
+AU  - Prodan, George P
+AU  - Popescu, Marcel
+AU  - Licandro, Javier
+AU  - Akhlaghi, Mohammad
+AU  - de León, Julia
+AU  - Tatsumi, Eri
+AU  - Pastrav, Bogdan Adrian
+AU  - Hibbert, Jacob M
+AU  - Vǎduvescu, Ovidiu
+AU  - Simion, Nicolae Gabriel
+AU  - Pallé, Enric
+AU  - Narita, Norio
+AU  - Fukui, Akihiko
+AU  - Murgas, Felipe
+PY  - 2024
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/stae539
+UR  - https://doi.org/10.1093/mnras/stae539
+ER  -
+
+TY  - JOUR
+ID  - C37
+TI  - A colour portrait of the interstellar comet 2I/Borisov
+AU  - Mazzotta Epifani, E.
+AU  - Dotto, E.
+AU  - Perna, D.
+AU  - Ieva, S.
+AU  - Giunta, A.
+AU  - Palumbo, P.
+AU  - Micheli, M.
+PY  - 2021
+JO  - Planetary and Space Science
+DO  - 10.1016/j.pss.2021.105341
+UR  - https://doi.org/10.1016/j.pss.2021.105341
+ER  -
+
+TY  - JOUR
+ID  - C38
+TI  - Physical Characterization of Interstellar Comet 2I/2019 Q4 (Borisov)
+AU  - Hui 許, Man-To 文韜
+AU  - Ye 葉, Quan-Zhi 泉志
+AU  - Föhring, Dora
+AU  - Hung, Denise
+AU  - Tholen, David J.
+PY  - 2020
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/ab9df8
+UR  - https://doi.org/10.3847/1538-3881/ab9df8
+ER  -
+
+TY  - JOUR
+ID  - C39
+TI  - Dust Production of Interstellar Comet 2I/Borisov Throughout Perihelion
+AU  - Clements, Tiffany D.
+PY  - 2021
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/ac0fd8
+UR  - https://doi.org/10.3847/1538-3881/ac0fd8
+ER  -
+
+TY  - JOUR
+ID  - C40
+TI  - Coma Anisotropy and the Rotation Pole of Interstellar Comet 2I/Borisov
+AU  - Kim, Yoonyoung
+AU  - Jewitt, David
+AU  - Mutchler, Max
+AU  - Agarwal, Jessica
+AU  - Hui, Man-To
+AU  - Weaver, Harold
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab9228
+UR  - https://doi.org/10.3847/2041-8213/ab9228
+ER  -
+
+TY  - JOUR
+ID  - C41
+TI  - Pre-discovery Activity of New Interstellar Comet 2I/Borisov beyond 5 au
+AU  - Ye 叶, Quanzhi 泉志
+AU  - Kelley, Michael S. P.
+AU  - Bolin, Bryce T.
+AU  - Bodewits, Dennis
+AU  - Farnocchia, Davide
+AU  - Masci, Frank J.
+AU  - Meech, Karen J.
+AU  - Micheli, Marco
+AU  - Weryk, Robert
+AU  - Bellm, Eric C.
+AU  - Christensen, Eric
+AU  - Dekany, Richard
+AU  - Delacroix, Alexandre
+AU  - Graham, Matthew J.
+AU  - Kulkarni, Shrinivas R.
+AU  - Laher, Russ R.
+AU  - Rusholme, Ben
+AU  - Smith, Roger M.
+PY  - 2020
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/ab659b
+UR  - https://doi.org/10.3847/1538-3881/ab659b
+ER  -
+
+TY  - JOUR
+ID  - C42
+TI  - Interstellar comet 2I/Borisov exhibits a structure similar to native Solar system comets
+AU  - Manzini, F
+AU  - Oldani, V
+AU  - Ochner, P
+AU  - Bedin, L R
+PY  - 2020
+JO  - Monthly Notices of the Royal Astronomical Society: Letters
+DO  - 10.1093/mnrasl/slaa061
+UR  - https://doi.org/10.1093/mnrasl/slaa061
+ER  -
+
+TY  - JOUR
+ID  - C43
+TI  - Compact pebbles and the evolution of volatiles in the interstellar comet 2I/Borisov
+AU  - Yang, Bin
+AU  - Li, Aigen
+AU  - Cordiner, Martin A.
+AU  - Chang, Chin-Shin
+AU  - Hainaut, Olivier R.
+AU  - Williams, Jonathan P.
+AU  - Meech, Karen J.
+AU  - Keane, Jacqueline V.
+AU  - Villard, Eric
+PY  - 2021
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-021-01336-w
+UR  - https://doi.org/10.1038/s41550-021-01336-w
+ER  -
+
+TY  - JOUR
+ID  - C44
+TI  - Constraints on the spin-pole orientation, jet morphology, and rotation of interstellar comet 2I/Borisov with deep HST imaging
+AU  - Bolin, Bryce T
+AU  - Lisse, Carey M
+PY  - 2020
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/staa2192
+UR  - https://doi.org/10.1093/mnras/staa2192
+ER  -
+
+TY  - JOUR
+ID  - C45
+TI  - Characterization of the Nucleus, Morphology, and Activity of Interstellar Comet 2I/Borisov by Optical and Near-infrared GROWTH, Apache Point, IRTF, ZTF, and Keck Observations
+AU  - Bolin, Bryce T.
+AU  - Lisse, Carey M.
+AU  - Kasliwal, Mansi M.
+AU  - Quimby, Robert
+AU  - Tan, Hanjie
+AU  - Copperwheat, Chris M.
+AU  - Lin, Zhong-Yi
+AU  - Morbidelli, Alessandro
+AU  - Abe, Lyu
+AU  - Bendjoya, Philippe
+AU  - Burdge, Kevin B.
+AU  - Coughlin, Michael
+AU  - Fremling, Christoffer
+AU  - Itoh, Ryosuke
+AU  - Koss, Michael
+AU  - Masci, Frank J.
+AU  - Maeno, Syota
+AU  - Mamajek, Eric E.
+AU  - Marocco, Federico
+AU  - Murata, Katsuhiro
+AU  - Rivet, Jean-Pierre
+AU  - Sitko, Michael L.
+AU  - Stern, Daniel
+AU  - Vernet, David
+AU  - Walters, Richard
+AU  - Yan, Lin
+AU  - Andreoni, Igor
+AU  - Bhalerao, Varun
+AU  - Bodewits, Dennis
+AU  - De, Kishalay
+AU  - Deshmukh, Kunal P.
+AU  - Bellm, Eric C.
+AU  - Blagorodnova, Nadejda
+AU  - Buzasi, Derek
+AU  - Cenko, S. Bradley
+AU  - Chang, Chan-Kao
+AU  - Chojnowski, Drew
+AU  - Dekany, Richard
+AU  - Duev, Dmitry A.
+AU  - Graham, Matthew
+AU  - Jurić, Mario
+AU  - Kulkarni, Shrinivas R.
+AU  - Kupfer, Thomas
+AU  - Mahabal, Ashish
+AU  - Neill, James D.
+AU  - Ngeow, Chow-Choong
+AU  - Penprase, Bryan
+AU  - Riddle, Reed
+AU  - Rodriguez, Hector
+AU  - Smith, Roger M.
+AU  - Rosnet, Philippe
+AU  - Sollerman, Jesper
+AU  - Soumagnac, Maayane T.
+PY  - 2020
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/ab9305
+UR  - https://doi.org/10.3847/1538-3881/ab9305
+ER  -
+
+TY  - JOUR
+ID  - C46
+TI  - The carbon monoxide-rich interstellar comet 2I/Borisov
+AU  - Bodewits, D.
+AU  - Noonan, J. W.
+AU  - Feldman, P. D.
+AU  - Bannister, M. T.
+AU  - Farnocchia, D.
+AU  - Harris, W. M.
+AU  - Li, J.-Y.
+AU  - Mandt, K. E.
+AU  - Parker, J. Wm.
+AU  - Xing, Z.-X.
+PY  - 2020
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-020-1095-2
+UR  - https://doi.org/10.1038/s41550-020-1095-2
+ER  -
+
+TY  - JOUR
+ID  - C47
+TI  - Detection of CN Gas in Interstellar Object 2I/Borisov
+AU  - Fitzsimmons, Alan
+AU  - Hainaut, Olivier
+AU  - Meech, Karen J.
+AU  - Jehin, Emmanuel
+AU  - Moulane, Youssef
+AU  - Opitom, Cyrielle
+AU  - Yang, Bin
+AU  - Keane, Jacqueline V.
+AU  - Kleyna, Jan T.
+AU  - Micheli, Marco
+AU  - Snodgrass, Colin
+PY  - 2019
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab49fc
+UR  - https://doi.org/10.3847/2041-8213/ab49fc
+ER  -
+
+TY  - JOUR
+ID  - C48
+TI  - Detection of a Water Tracer in Interstellar Comet 2I/Borisov
+AU  - McKay, Adam J.
+AU  - Cochran, Anita L.
+AU  - Dello Russo, Neil
+AU  - DiSanti, Michael A.
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab64ed
+UR  - https://doi.org/10.3847/2041-8213/ab64ed
+ER  -
+
+TY  - JOUR
+ID  - C49
+TI  - Water Production Rates and Activity of Interstellar Comet 2I/Borisov
+AU  - Xing 邢泽, Zexi 曦
+AU  - Bodewits, Dennis
+AU  - Noonan, John
+AU  - Bannister, Michele T.
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab86be
+UR  - https://doi.org/10.3847/2041-8213/ab86be
+ER  -
+
+TY  - JOUR
+ID  - C50
+TI  - 2I/Borisov: A C 2 -depleted interstellar comet
+AU  - Opitom, Cyrielle
+AU  - Fitzsimmons, Alan
+AU  - Jehin, Emmanuel
+AU  - Moulane, Youssef
+AU  - Hainaut, Olivier
+AU  - Meech, Karen J.
+AU  - Yang, Bin
+AU  - Snodgrass, Colin
+AU  - Micheli, Marco
+AU  - Keane, Jacqueline V.
+AU  - Benkhaldoun, Zouhair
+AU  - Kleyna, Jan T.
+PY  - 2019
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/201936959
+UR  - https://doi.org/10.1051/0004-6361/201936959
+ER  -
+
+TY  - JOUR
+ID  - C51
+TI  - Gaseous atomic nickel in the coma of interstellar comet 2I/Borisov
+AU  - Guzik, Piotr
+AU  - Drahus, Michał
+PY  - 2021
+JO  - Nature
+DO  - 10.1038/s41586-021-03485-4
+UR  - https://doi.org/10.1038/s41586-021-03485-4
+ER  -
+
+TY  - JOUR
+ID  - C52
+TI  - Interstellar comet 2I/Borisov: dust composition from multiband photometry and modelling
+AU  - Busarev, Vladimir V
+AU  - Petrova, Elena V
+AU  - Shcherbina, Marina P
+AU  - Ikonnikova, Natalia P
+AU  - Burlak, Marina A
+AU  - Belinski, Alexander A
+PY  - 2021
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/staa4022
+UR  - https://doi.org/10.1093/mnras/staa4022
+ER  -
+
+TY  - JOUR
+ID  - C53
+TI  - Searching for water ice in the coma of interstellar object 2I/Borisov
+AU  - Yang, Bin
+AU  - Kelley, Michael S. P.
+AU  - Meech, Karen J.
+AU  - Keane, Jacqueline V.
+AU  - Protopapa, Silvia
+AU  - Bus, Schelte J.
+PY  - 2020
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/201937129
+UR  - https://doi.org/10.1051/0004-6361/201937129
+ER  -
+
+TY  - JOUR
+ID  - C54
+TI  - Gas-phase Modeling of the Cometary Coma of Interstellar Comet 2I/Borisov
+AU  - Ahmed, Sana
+AU  - Acharyya, Kinsuk
+PY  - 2021
+JO  - The Astrophysical Journal
+DO  - 10.3847/1538-4357/ac2a42
+UR  - https://doi.org/10.3847/1538-4357/ac2a42
+ER  -
+
+TY  - JOUR
+ID  - C55
+TI  - Carbon Chain Depletion of 2I/Borisov
+AU  - Kareta, Theodore
+AU  - Andrews, Jennifer
+AU  - Noonan, John W.
+AU  - Harris, Walter M.
+AU  - Smith, Nathan
+AU  - O’Brien, Patrick
+AU  - Sharkey, Benjamin N. L.
+AU  - Reddy, Vishnu
+AU  - Springmann, Alessondra
+AU  - Lejoly, Cassandra
+AU  - Volk, Kathryn
+AU  - Conrad, Albert
+AU  - Veillet, Christian
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab6a08
+UR  - https://doi.org/10.3847/2041-8213/ab6a08
+ER  -
+
+TY  - JOUR
+ID  - C56
+TI  - Infrared Observations of 2I/Borisov near Perihelion
+AU  - Lee 李見, Chien-Hsiu 修
+AU  - Lin 林省, Hsing-Wen 文
+AU  - Chen 陳英, Ying-Tung 同
+AU  - Yen 顏聖, Sheng-Feng 峰
+PY  - 2020
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/aba8f8
+UR  - https://doi.org/10.3847/1538-3881/aba8f8
+ER  -
+
+TY  - JOUR
+ID  - C57
+TI  - A Portrait throughout Perihelion of the NH 2 -rich Interstellar Comet 2I/Borisov
+AU  - Deam, Sophie E.
+AU  - Bannister, Michele T.
+AU  - Opitom, Cyrielle
+AU  - Knight, Matthew M.
+AU  - Ferellec, Léa
+AU  - Ridden-Harper, Ryan
+AU  - Seligman, Darryl Z.
+AU  - Fitzsimmons, Alan
+AU  - Guilbert-Lepoutre, Aurélie
+AU  - Jehin, Emmanuel
+AU  - Jorda, Laurent
+AU  - Marsset, Michael
+AU  - Moulane, Youssef
+AU  - Rousselot, Philippe
+AU  - Vernazza, Pierre
+AU  - Yang, Bin
+PY  - 2026
+JO  - The Planetary Science Journal
+DO  - 10.3847/psj/ae5244
+UR  - https://doi.org/10.3847/psj/ae5244
+ER  -
+
+TY  - JOUR
+ID  - C58
+TI  - Detection of Diatomic Carbon in 2I/Borisov
+AU  - Lin 林省, Hsing Wen 文
+AU  - Lee 李見, Chien-Hsiu 修
+AU  - Gerdes, D. W.
+AU  - Adams, Fred C.
+AU  - Becker, Juliette
+AU  - Napier, Kevin
+AU  - Markwardt, Larissa
+PY  - 2020
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ab6bd9
+UR  - https://doi.org/10.3847/2041-8213/ab6bd9
+ER  -
+
+TY  - JOUR
+ID  - C59
+TI  - Visible and near-infrared observations of interstellar comet 2I/Borisov with the 10.4-m GTC and the 3.6-m TNG telescopes
+AU  - de León, J
+AU  - Licandro, J
+AU  - de la Fuente Marcos, C
+AU  - de la Fuente Marcos, R
+AU  - Lara, L M
+AU  - Moreno, F
+AU  - Pinilla-Alonso, N
+AU  - Serra-Ricart, M
+AU  - De Prá, M
+AU  - Tozzi, G P
+AU  - Souza-Feliciano, A C
+AU  - Popescu, M
+AU  - Scarpa, R
+AU  - Font Serra, J
+AU  - Geier, S
+AU  - Lorenzi, V
+AU  - Harutyunyan, A
+AU  - Cabrera-Lavers, A
+PY  - 2020
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/staa1190
+UR  - https://doi.org/10.1093/mnras/staa1190
+ER  -
+
+TY  - JOUR
+ID  - C60
+TI  - ATLAS Photometry of Interstellar Object 3I/ATLAS
+AU  - Tonry, John L.
+AU  - Denneau, Larry
+AU  - Alarcón, Miguel R.
+AU  - Clocchiatti, Alejandro
+AU  - Erasmus, Nicolas
+AU  - Fitzsimmons, Alan
+AU  - Licandro, Javier
+AU  - Meech, Karen J.
+AU  - Siverd, Robert
+AU  - Weiland, Henry
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae1f12
+UR  - https://doi.org/10.3847/2041-8213/ae1f12
+ER  -
+
+TY  - JOUR
+ID  - C61
+TI  - Preperihelion Development of Interstellar Comet 3I/ATLAS
+AU  - Jewitt, David
+AU  - Luu, Jane
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae1832
+UR  - https://doi.org/10.3847/2041-8213/ae1832
+ER  -
+
+TY  - JOUR
+ID  - C62
+TI  - Dynamical Simulation of the Interstellar Comet 3I/ATLAS
+AU  - Ahuja, Goldy
+AU  - Ganesh, Shashikiran
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae21cf
+UR  - https://doi.org/10.3847/2041-8213/ae21cf
+ER  -
+
+TY  - JOUR
+ID  - C63
+TI  - Prediscovery TESS Observations of Interstellar Object 3I/ATLAS
+AU  - Martinez-Palomera, Jorge
+AU  - Tuson, Amy
+AU  - Hedges, Christina
+AU  - Dotson, Jessie
+AU  - Barclay, Thomas
+AU  - Powell, Brian
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae1f91
+UR  - https://doi.org/10.3847/2041-8213/ae1f91
+ER  -
+
+TY  - JOUR
+ID  - C64
+TI  - Interstellar comet 3I/ATLAS: discovery and physical description
+AU  - Bolin, Bryce T
+AU  - Belyakov, Matthew
+AU  - Fremling, Christoffer
+AU  - Graham, Matthew J
+AU  - Abdelaziz, Ahmed M
+AU  - Elhosseiny, Eslam
+AU  - Gray, Candace L
+AU  - Ingebretsen, Carl
+AU  - Jewett, Gracyn
+AU  - Lisse, Carey M
+AU  - Karpov, Sergey
+AU  - Kilic, Mukremin
+AU  - Mašek, Martin
+AU  - Molham, Mona
+AU  - Roderick, Diana
+AU  - Takey, Ali
+AU  - Abron, Laura-May
+AU  - Coughlin, Michael W
+AU  - Hsieh, Cheng-Han
+AU  - Noll, Keith S
+AU  - Wong, Ian
+PY  - 2025
+JO  - Monthly Notices of the Royal Astronomical Society: Letters
+DO  - 10.1093/mnrasl/slaf078
+UR  - https://doi.org/10.1093/mnrasl/slaf078
+ER  -
+
+TY  - JOUR
+ID  - C65
+TI  - Extreme Negative Polarization of New Interstellar Comet 3I/ATLAS
+AU  - Gray, Zuri
+AU  - Bagnulo, Stefano
+AU  - Borisov, Galin
+AU  - Kwon, Yuna G.
+AU  - Cellino, Alberto
+AU  - Kolokolova, Ludmilla
+AU  - Dorsey, Rosemary C.
+AU  - Fedorets, Grigori
+AU  - Granvik, Mikael
+AU  - MacLennan, Eric
+AU  - Muñoz, Olga
+AU  - Bendjoya, Philippe
+AU  - Devogèle, Maxime
+AU  - Ieva, Simone
+AU  - Penttilä, Antti
+AU  - Muinonen, Karri
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae0c08
+UR  - https://doi.org/10.3847/2041-8213/ae0c08
+ER  -
+
+TY  - JOUR
+ID  - C66
+TI  - Very Large Telescope observations of interstellar comet 3I/ATLAS
+AU  - Luco, Baltasar
+AU  - Puzia, Thomas H.
+AU  - Rahatgaonkar, Rohan
+AU  - Carvajal, Juan Pablo
+AU  - Nayak, Prasanta K.
+PY  - 2026
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/202660647
+UR  - https://doi.org/10.1051/0004-6361/202660647
+ER  -
+
+TY  - JOUR
+ID  - C67
+TI  - Analysis of Nongravitational Acceleration of Interstellar Comet 3I/ATLAS
+AU  - Medvedev, Yu. D.
+AU  - Pavlov, S. R.
+AU  - Tolstoi, A. L.
+PY  - 2026
+JO  - Solar System Research
+DO  - 10.1134/s0038094625601161
+UR  - https://doi.org/10.1134/s0038094625601161
+ER  -
+
+TY  - JOUR
+ID  - C68
+TI  - Hubble Space Telescope Observations of the Interstellar Interloper 3I/ATLAS
+AU  - Jewitt, David
+AU  - Hui, Man-To
+AU  - Mutchler, Max
+AU  - Kim, Yoonyoung
+AU  - Agarwal, Jessica
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/adf8d8
+UR  - https://doi.org/10.3847/2041-8213/adf8d8
+ER  -
+
+TY  - JOUR
+ID  - C69
+TI  - Potential thermal profiles of the third interstellar object 3I/ATLAS
+AU  - Yaginuma, Atsuhiro
+AU  - Taylor, Aster G
+AU  - Seligman, Darryl Z
+PY  - 2026
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/stag162
+UR  - https://doi.org/10.1093/mnras/stag162
+ER  -
+
+TY  - JOUR
+ID  - C70
+TI  - Characterization of the anisotropic dust activity of interstellar comet 3I/ATLAS
+AU  - Liu, Bin
+AU  - Zhang, Xiaoping
+AU  - Liu, Xiaodong
+AU  - Hui, Man-To
+PY  - 2026
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/202663204
+UR  - https://doi.org/10.1051/0004-6361/202663204
+ER  -
+
+TY  - JOUR
+ID  - C71
+TI  - Near-discovery SOAR photometry of the third interstellar object: 3I/ATLAS
+AU  - Frincke, Tessa T
+AU  - Yaginuma, Atsuhiro
+AU  - Noonan, John W
+AU  - Hsieh, Henry H
+AU  - Seligman, Darryl Z
+AU  - Holt, Carrie E
+AU  - Strader, Jay
+AU  - Do, Thomas
+AU  - Craig, Peter
+AU  - Molina, Isabella
+PY  - 2025
+JO  - Monthly Notices of the Royal Astronomical Society
+DO  - 10.1093/mnras/staf1994
+UR  - https://doi.org/10.1093/mnras/staf1994
+ER  -
+
+TY  - JOUR
+ID  - C72
+TI  - Discovery and Preliminary Characterization of a Third Interstellar Object: 3I/ATLAS
+AU  - Seligman, Darryl Z.
+AU  - Micheli, Marco
+AU  - Farnocchia, Davide
+AU  - Denneau, Larry
+AU  - Noonan, John W.
+AU  - Hsieh, Henry H.
+AU  - Santana-Ros, Toni
+AU  - Tonry, John
+AU  - Auchettl, Katie
+AU  - Conversi, Luca
+AU  - Devogèle, Maxime
+AU  - Faggioli, Laura
+AU  - Feinstein, Adina D.
+AU  - Fenucci, Marco
+AU  - Ferrais, Marin
+AU  - Frincke, Tessa
+AU  - Gillon, Michael
+AU  - Hainaut, Olivier R.
+AU  - Hart, Kyle
+AU  - Hoffman, Andrew
+AU  - Holt, Carrie E.
+AU  - Hoogendam, Willem B.
+AU  - Huber, Mark E.
+AU  - Jehin, Emmanuel
+AU  - Kareta, Theodore
+AU  - Keane, Jacqueline V.
+AU  - Kelley, Michael S. P.
+AU  - Lister, Tim
+AU  - Mandt, Kathleen
+AU  - Manfroid, Jean
+AU  - Marčeta, Dušan
+AU  - Meech, Karen J.
+AU  - Amine Miftah, Mohamed
+AU  - Morgan, Marvin
+AU  - Ocaña, Francisco
+AU  - Peña-Asensio, Eloy
+AU  - Shappee, Benjamin J.
+AU  - Siverd, Robert J.
+AU  - Taylor, Aster G.
+AU  - Tucker, Michael A.
+AU  - Wainscoat, Richard
+AU  - Weryk, Robert
+AU  - Wray, James J.
+AU  - Yaginuma, Atsuhiro
+AU  - Yang, Bin
+AU  - Ye 叶, Quanzhi 泉志
+AU  - Zhang, Qicheng
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/adf49a
+UR  - https://doi.org/10.3847/2041-8213/adf49a
+ER  -
+
+TY  - JOUR
+ID  - C73
+TI  - HATPI Preperihelion Time-series Photometry of the Interstellar Comet 3I/ATLAS
+AU  - Hartman, Joel D.
+AU  - Bakos, Gáspár Á.
+AU  - Jordán, Andrés
+AU  - Thiele, Sarah
+AU  - Csubry, Zoltán
+AU  - Talens, Geert Jan
+AU  - Bódi, Attila
+AU  - Pigai, Sándor
+AU  - Domsa, István
+AU  - Keyes, Anthony
+AU  - Suc, Vincent
+AU  - Gaitan, Adriana
+AU  - Thibault, Antoine
+PY  - 2026
+JO  - The Astronomical Journal
+DO  - 10.3847/1538-3881/ae4a99
+UR  - https://doi.org/10.3847/1538-3881/ae4a99
+ER  -
+
+TY  - JOUR
+ID  - C74
+TI  - Interstellar Object 3I/ATLAS Observed from Mars by China’s Tianwen-1 Spacecraft
+AU  - Ren 任, Xin 鑫
+AU  - Yan 严, Wei 韦
+AU  - Zhao 赵, Ruining 瑞宁
+AU  - Wang 王, Shu 舒
+AU  - Gao 高, Xingye 兴烨
+AU  - Fu 付, Qiang 强
+AU  - Zhang 张, Qing 庆
+AU  - Yang 杨, Bin 彬
+AU  - Hui 許, Man-To 文韜
+AU  - Xiao 肖, Zhiyong 智勇
+AU  - Liu 刘, Xiaodong 晓东
+AU  - Li 李, Cunhui 存惠
+AU  - Tian 田, Renhao 仁浩
+AU  - Liu 刘, Wenguang 文光
+AU  - Wang 王, Dong 栋
+AU  - Liu 刘, Shaoran 少然
+AU  - Ren 任, Cong 聪
+AU  - Dong 董, Jie 捷
+AU  - Zhu 朱, Xinbo 新波
+AU  - Xie 谢, Pan 攀
+AU  - Li 李, Jian-Yang 荐扬
+AU  - Geng 耿, Yan 言
+AU  - Liu 刘, Jianjun 建军
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae61b3
+UR  - https://doi.org/10.3847/2041-8213/ae61b3
+ER  -
+
+TY  - JOUR
+ID  - C75
+TI  - Polarimetric and Photometric Characteristics of the Interstellar Comet 3I/ATLAS: Main Features
+AU  - Kiselev, N.
+AU  - Shcherbina, M.
+AU  - Petrov, D.
+AU  - Zhuzhulina, E.
+AU  - Chazov, M.
+AU  - Karpov, N.
+AU  - Shein, A.
+AU  - Salakhotdinova, A.
+AU  - Sokolov, I.
+AU  - Andreev, D.
+AU  - Kapitanov, N.
+AU  - Dyachenko, G.
+PY  - 2026
+JO  - Solar System Research
+DO  - 10.1134/s0038094626600678
+UR  - https://doi.org/10.1134/s0038094626600678
+ER  -
+
+TY  - JOUR
+ID  - C76
+TI  - Time-domain photometry and activity evolution of interstellar comet 3I/ATLAS with BHTOM
+AU  - Gillan, A. Fraser
+AU  - Wyrzykowski, Łukasz
+AU  - Mikołajczyk, Przemysław J.
+AU  - Kotysz, Krzysztof
+AU  - Bufanda, Erica
+AU  - Chandler, Colin O.
+AU  - Fişek, Süleyman
+AU  - Hsieh, Henry H.
+AU  - Kelley, Michael S. P.
+AU  - Pessi, Priscila J.
+AU  - Robinson, James E.
+AU  - Aliş, Sinan
+AU  - Bykowski, Wieńczysław
+AU  - Cannon, Richard E.
+AU  - Dominik, Martin
+AU  - Handzlik, Barbara
+AU  - İçen, Mehmet
+AU  - Kurowski, Sebastian
+AU  - Kutluay, Ahmet Cem
+AU  - Majumdar, Joysankar
+AU  - Nehir, Çağlayan
+AU  - O’Neill, David
+AU  - Ötken, Sibel
+AU  - Pu, Kangming
+AU  - Şimşir, Özlem
+AU  - Snodgrass, Colin
+AU  - Tezcan, Cihan Tuğrul
+AU  - Tezcan, Fatma
+AU  - Wicker, Mauritz
+AU  - Korhan Yelkenci, Fuat
+AU  - Żejmo, Michał
+AU  - Ackley, Kendall
+AU  - Andersen, Michael
+AU  - Ávalos-Vega, Catalina
+AU  - Belkin, Sergey
+AU  - Bozza, Valerio
+AU  - Breton, Rene P.
+AU  - Burgdorf, Martin J.
+AU  - Casares, Jorge
+AU  - Dhillon, Vik
+AU  - Donaldson, Abbie
+AU  - Dyer, Martin J.
+AU  - Figuera Jaimes, Roberto
+AU  - Galloway, Duncan K.
+AU  - Hinse, Tobias C.
+AU  - Hundertmark, Markus
+AU  - Khalouei, Elahe
+AU  - Killestein, Thomas
+AU  - Kotak, Rubina
+AU  - Kumar, Amit
+AU  - Liu, Feng-Yuan Frey
+AU  - Longa-Peña, Penelope
+AU  - Lyman, Joe
+AU  - Mancini, Luigi
+AU  - Moharana, Ayush
+AU  - Molina, Valeska
+AU  - Noysena, Kanthanakorn
+AU  - Nuttall, Laura Kate
+AU  - O’Brien, Paul
+AU  - Okoth, Vincent
+AU  - Opitom, Cyrielle
+AU  - Pollacco, Don
+AU  - Rabus, Markus
+AU  - Ramsay, Gavin
+AU  - Sajadian, Sedighe
+AU  - Salinas San Martin, A.
+AU  - Skottfelt, Jesper
+AU  - Southworth, John
+AU  - Steeghs, Danny
+AU  - Tregloan-Reed, Jeremy
+AU  - Ulaczyk, Krzysztof
+AU  - Vieliute, Roberta
+PY  - 2026
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/202659913
+UR  - https://doi.org/10.1051/0004-6361/202659913
+ER  -
+
+TY  - JOUR
+ID  - C77
+TI  - NSF-DOE Vera C. Rubin Observatory Observations of Interstellar Comet 3I/ATLAS (C/2025 N1)
+AU  - Chandler, Colin Orion
+AU  - Bernardinelli, Pedro H.
+AU  - Jurić, Mario
+AU  - Singh, Devanshi
+AU  - Hsieh, Henry H.
+AU  - Sullivan, Ian
+AU  - Jones, R. Lynne
+AU  - Kurlander, Jacob A.
+AU  - Vavilov, Dmitrii
+AU  - Eggl, Siegfried
+AU  - Holman, Matthew
+AU  - Spoto, Federica
+AU  - Schwamb, Megan E.
+AU  - MacArthur, Lauren A.
+AU  - Makadia, Rahil
+AU  - Micheli, Marco
+AU  - Heinze, Aren
+AU  - Christensen, Eric J.
+AU  - Beebe, Wilson
+AU  - Roodman, Aaron
+AU  - Lim, Kian-Tat
+AU  - Jenness, Tim
+AU  - Bosch, James
+AU  - Smart, Brianna M.
+AU  - Bellm, Eric
+AU  - MacBride, Sean
+AU  - Rawls, Meredith L.
+AU  - Greenstreet, Sarah
+AU  - Slater, Colin
+AU  - Ivezić, Željko
+AU  - Blum, Robert D.
+AU  - Connolly, Andrew
+AU  - Daues, Gregory
+AU  - Gower, Michelle
+AU  - Kalmbach, J. Bryce
+AU  - Bannister, Michele T.
+AU  - Dones, Luke
+AU  - Dorsey, Rosemary C.
+AU  - Farnocchia, Davide
+AU  - Fraser, Wesley C.
+AU  - Forbes, John C.
+AU  - Fuentes, Cesar
+AU  - Holt, Carrie E.
+AU  - Inno, Laura
+AU  - Jones, Geraint H.
+AU  - Knight, Matthew M.
+AU  - Lintott, Chris J.
+AU  - Lister, Tim
+AU  - Lupton, Robert
+AU  - Magbanua, Mark Jesus M.
+AU  - Malhotra, Renu
+AU  - Mueller, Beatrice E. A.
+AU  - Murtagh, Joseph
+AU  - Pandey, Nitya
+AU  - Reach, William T.
+AU  - Samarasinha, Nalin H.
+AU  - Seligman, Darryl Z.
+AU  - Snodgrass, Colin
+AU  - Solontoi, Michael
+AU  - Szabó, Gyula M.
+AU  - Vereš, Peter
+AU  - White, Ellie
+AU  - Womack, Maria
+AU  - Young, Leslie A.
+AU  - Allbery, Russ
+AU  - Anand, Shreya
+AU  - Armellin, Roberto
+AU  - Aubourg, Éric
+AU  - Avdellidou, Chrysa
+AU  - Azfar, Farrukh
+AU  - Bauer, James
+AU  - Bechtol, Keith
+AU  - Becker, Valerie
+AU  - Belyakov, Matthew
+AU  - Benecchi, Susan D.
+AU  - Bertini, Ivano
+AU  - Bodewits, Dennis
+AU  - Boeshaar, Patricia
+AU  - Bolin, Bryce T.
+AU  - Bose, Maitrayee
+AU  - Boucaud, Alexandre
+AU  - Boufleur, Rodrigo C.
+AU  - Boutigny, Dominique
+AU  - Bradshaw, Andrew
+AU  - Braga-Ribas, Felipe
+AU  - Bregeon, Johan
+AU  - Buchanan, Laura E.
+AU  - Calabrese, Daniel
+AU  - Camargo, J. I. B.
+AU  - Caplar, Neven
+AU  - Carlin, Jeffrey L.
+AU  - Carry, Benoit
+AU  - Carvajal, Juan Pablo
+AU  - Ceballo, Ross
+AU  - Chiang, Hsin-Fang
+AU  - Choi, Yumi
+AU  - Combet, Céline
+AU  - da Costa, Luiz
+AU  - Cowan, Preeti
+AU  - Crenshaw, John Franklin
+AU  - Croft, Steve
+AU  - Ćuk, Matija
+AU  - Daly, Philip N.
+AU  - D’Ammando, Filippo
+AU  - Daruich, Felipe
+AU  - Daubard, Guillaume
+AU  - Davenport, James R. A.
+AU  - Daylan, Tansu
+AU  - Delgado, Jennifer
+AU  - Devillepoix, Hadrien A. R.
+AU  - Doherty, Peter E.
+AU  - Donaldson, Abbie
+AU  - Drass, Holger
+AU  - Deppe, Stephanie J. H.
+AU  - Dubois-Felsmann, Gregory P.
+AU  - Ferguson, Peter S.
+AU  - Economou, Frossie
+AU  - Eduardo, Marielle R.
+AU  - Sotuela Elorriaga, Ioana
+AU  - Englert, Anthony
+AU  - Karavakis, Edward
+AU  - Fanning, Kevin
+AU  - Frissell, Maxwell K.
+AU  - Fedorets, Grigori
+AU  - Fernandes, Maryann Benny
+AU  - Ferté, Agnès
+AU  - Fisher-Levine, Merlin
+AU  - Freytag, Mark L
+AU  - Fulle, Marco
+AU  - Gandhi, Poshak
+AU  - Gates, John
+AU  - Gerdes, David W.
+AU  - Gibbs, Alex R.
+AU  - Gillan, A. Fraser
+AU  - Giordano Orsini, Massimiliano
+AU  - Glanzman, T.
+AU  - Goodenow, Iain
+AU  - Gomes-Júnior, Altair Ramos
+AU  - Gorsuch, Miranda R.
+AU  - Granvik, Mikael
+AU  - Guan, Wen
+AU  - Guy, Leanne P.
+AU  - Hammergren, Mark
+AU  - Hanushevsky, Andrew
+AU  - Hernandez, Fabio
+AU  - Herrold, Ǎdis
+AU  - Hestroffer, Daniel
+AU  - Hoblitt, Joshua
+AU  - Megias Homar, Guillem
+AU  - Hopkins, Matthew J.
+AU  - Ieva, Simone
+AU  - Ingraham, Patrick
+AU  - Irving, David H.
+AU  - Jannuzi, Buell T.
+AU  - Jee, M. James
+AU  - Jimenez, David
+AU  - Juramy, Claire
+AU  - Kahn, Steven M.
+AU  - Kang, Yijung
+AU  - Kannawadi, Arun
+AU  - Kavelaars, JJ
+AU  - Kelley, Michael S. P.
+AU  - Kelkar, Kshitija
+AU  - Kelvin, Lee S.
+AU  - Kotov, Ivan
+AU  - Koumjian, Alec
+AU  - Kovács, Gábor
+AU  - Krughoff, K. Simon
+AU  - Kryszczyńska, Agnieszka
+AU  - Kubánek, Petr
+AU  - Lage, Craig
+AU  - Lange, Travis J.
+AU  - Léget, Pierre-François
+AU  - Le Guillou, Laurent
+AU  - Levine, Benjamin
+AU  - Levine, W. Garrett
+AU  - Li, Zhuofu (Chester)
+AU  - Liang, Shuang
+AU  - Licandro, Javier
+AU  - Lin 林, Hsing Wen 省文
+AU  - Lisse, Carey
+AU  - Lust, Nate B.
+AU  - Lyttle, Ryan R.
+AU  - Mahabal, Ashish A.
+AU  - Mahlke, Max
+AU  - Mainetti, Gabriele
+AU  - Mandelbaum, Rachel
+AU  - Margheim, Steven J.
+AU  - Margoti, Giuliano
+AU  - Marshall, Phil
+AU  - Plazas Malagón, Andrés A.
+AU  - Marčeta, Dušan
+AU  - Melita, Mario D.
+AU  - Menanteau, Felipe
+AU  - Meyers, Joshua
+AU  - Mills, Dave
+AU  - Moniez, Marc
+AU  - Morales Marín, C.A.L.
+AU  - Morato, Naomi
+AU  - More, Surhud
+AU  - Morrison, Christopher B.
+AU  - Mortensen, Kris
+AU  - Moulane, Youssef
+AU  - Mrakovčić, Karlo
+AU  - Mueller, Fritz
+AU  - Muñoz-Gutiérrez, Marco A.
+AU  - Neal, Homer
+AU  - Newcomer, F. M.
+AU  - Nourbakhsh, Erfan
+AU  - O’Connor, Paul
+AU  - Oldag, Drew
+AU  - Oldroyd, William J.
+AU  - O’Mullane, William
+AU  - Opitom, Cyrielle
+AU  - Oszkiewicz, Dagmara
+AU  - Page, Gary L.
+AU  - Patterson, Jack
+AU  - Patterson, Maria T
+AU  - Payne, Matthew J.
+AU  - Pedersen, Eske M.
+AU  - Peloton, Julien
+AU  - Pereira, Chrystian Luciano
+AU  - Peterson, John R.
+AU  - Pietrowicz, Stephen R.
+AU  - Podlewska-Gaca, Edyta
+AU  - Polen, Rebekah
+AU  - Polin, Daniel
+AU  - Pollek, Hannah Mary Margaret
+AU  - Qiu, Yongqiang
+AU  - Quint, Bruno
+AU  - Rabus, Markus
+AU  - Ragozzine, Darin
+AU  - Rajagopal, Jayadev
+AU  - Ranabhat, Arianna
+AU  - Reil, Kevin
+AU  - Ribeiro, Tiago
+AU  - Rice, Malena
+AU  - Ridgway, Stephen T.
+AU  - Ritz, Steven M.
+AU  - Rivkin, Andrew S.
+AU  - Robinson, James E.
+AU  - Rożek, Agata
+AU  - Rykoff, Eli
+AU  - Salazar Manzano, Luis E.
+AU  - Salnikov, Andrei
+AU  - Sánchez, Bruno O.
+AU  - Sanmartim, David
+AU  - Sarid, Gal
+AU  - Schambeau, Charles A.
+AU  - Schindler, Rafe H.
+AU  - Schmidt, Samuel J.
+AU  - Schumacher, German
+AU  - Schutt, Theo
+AU  - Scolnic, Daniel
+AU  - Seaman, Robert
+AU  - Sebag, Jacques
+AU  - Sedaghat, Nima
+AU  - Seron, Jacqueline
+AU  - Shaw, Richard A.
+AU  - Shugart, Alysha
+AU  - Sick, Jonathan
+AU  - Singhal, Jaladh
+AU  - Siraj, Amir
+AU  - Sitarz, Michael C.
+AU  - Snyder, Adam
+AU  - Sobhani, Shahram
+AU  - Soldahl, Christine
+AU  - Spencer, Dallin
+AU  - Stalder, Brian
+AU  - Stetzler, Steven
+AU  - Strauss, Alan
+AU  - Stubbs, Christopher W.
+AU  - Suberlak, Krzysztof L.
+AU  - Swinbank, John D.
+AU  - Szigeti, László
+AU  - Taranu, Dan S.
+AU  - Tauraso, Michael
+AU  - Thayer, John Gregg
+AU  - Thomas, Sandrine
+AU  - Thornton, Adam
+AU  - Tonietti, Luca
+AU  - Toribio San Cipriano, Laura
+AU  - Trilling, David E.
+AU  - Trujillo, Chadwick A.
+AU  - Tsai, Te-Wei
+AU  - Tucker, Douglas L.
+AU  - Turri, Max
+AU  - Tyson, Tony
+AU  - Urbach, Elana K.
+AU  - van Reeven, Wouter
+AU  - Villarreal, Antonia Sierra
+AU  - Voutsinas, Stelios
+AU  - Walter, Christopher W.
+AU  - Wang, Yuankun (David)
+AU  - Ward, Charlotte
+AU  - Warner, Michael
+AU  - West, Maxine
+AU  - Whittaker, Emerson
+AU  - Wong, Ian
+AU  - Wood-Vasey, W. M.
+AU  - Yang, Bin
+AU  - Ye 叶, Quanzhi 泉志
+AU  - Yoachim, Peter
+AU  - Zanmar Sanchez, R.
+AU  - Zhang, Jinshuo
+AU  - Zhou, Conghao
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae4b3a
+UR  - https://doi.org/10.3847/2041-8213/ae4b3a
+ER  -
+
+TY  - JOUR
+ID  - C78
+TI  - Water Production Rates of the Interstellar Object 3I/ATLAS
+AU  - Xing, Zexi
+AU  - Oset, Shawn
+AU  - Noonan, John
+AU  - Bodewits, Dennis
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae08ab
+UR  - https://doi.org/10.3847/2041-8213/ae08ab
+ER  -
+
+TY  - JOUR
+ID  - C79
+TI  - Preperihelion CN Production Rate of Interstellar Comet 3I/ATLAS
+AU  - Lazzarin, M.
+AU  - Mura, A. C.
+AU  - La Forgia, F.
+AU  - Cremonese, G.
+AU  - Cambianica, P.
+AU  - Munaretto, G.
+AU  - Farina, A.
+AU  - Mazzotta Epifani, E.
+AU  - Ieva, S.
+AU  - Dotto, E.
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae3dd7
+UR  - https://doi.org/10.3847/2041-8213/ae3dd7
+ER  -
+
+TY  - JOUR
+ID  - C80
+TI  - Postperihelion Optical Low-resolution Spectroscopy of Interstellar Comet 3I/ATLAS
+AU  - Kawakita, Hideyo
+AU  - Tsujimoto, Ko
+AU  - Shinnaka, Yoshiharu
+AU  - Kobayashi, Hitomi
+AU  - Ootsubo, Takafumi
+AU  - Watanabe, Jun-ichi
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae4c5b
+UR  - https://doi.org/10.3847/2041-8213/ae4c5b
+ER  -
+
+TY  - JOUR
+ID  - C81
+TI  - Interstellar Comet 3I/ATLAS: Evidence for Galactic Cosmic-Ray Processing
+AU  - Maggiolo, Romain
+AU  - Dhooghe, Frederik
+AU  - Gronoff, Guillaume P.
+AU  - de Keyser, Johan
+AU  - Cessateur, Gaël
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae2fff
+UR  - https://doi.org/10.3847/2041-8213/ae2fff
+ER  -
+
+TY  - JOUR
+ID  - C82
+TI  - Postperihelion Integral Field Spectroscopy of the Interstellar Comet 3I/ATLAS
+AU  - Hoogendam, Willem B.
+AU  - Jones, David O.
+AU  - Yang, Bin
+AU  - Shappee, Benjamin J.
+AU  - Wray, James J.
+AU  - Meech, Karen J.
+AU  - Ashall, Christopher
+AU  - Desai, Dhvanil D.
+AU  - Hinkle, Jason T.
+AU  - Hoffman, Andrew M.
+AU  - Medler, Kyle
+AU  - Pfeffer, Cameron
+AU  - Zhao, Ruining
+PY  - 2026
+JO  - The Astrophysical Journal
+DO  - 10.3847/1538-4357/ae6243
+UR  - https://doi.org/10.3847/1538-4357/ae6243
+ER  -
+
+TY  - JOUR
+ID  - C83
+TI  - The Cosmic Sulfur Depletion Problem Extends to Interstellar Object 3I/ATLAS
+AU  - Noonan, John W.
+AU  - Bodewits, Dennis
+AU  - Cordiner, Martin
+AU  - Farnocchia, Davide
+AU  - Micheli, Marco
+AU  - Roth, Nathan X.
+AU  - Villanueva, Geronimo L.
+AU  - Bromley, Steven
+AU  - Li 李, Jian-Yang 荐扬
+AU  - Pinto, Olga Harrington
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae9290
+UR  - https://doi.org/10.3847/2041-8213/ae9290
+ER  -
+
+TY  - JOUR
+ID  - C84
+TI  - JWST/MIRI Finds ISM-like Amorphous Silicates in Interstellar Comet 3I/ATLAS
+AU  - Belyakov, Matthew
+AU  - Wong, Ian
+AU  - Lisse, Carey M.
+AU  - Davis, M. Ryleigh
+AU  - Bolin, Bryce T.
+AU  - Martin, Audrey
+AU  - Pontoppidan, Klaus M.
+AU  - Blake, Geoffrey A.
+AU  - Chen, Christine
+AU  - Brown, Michael E.
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/aea84e
+UR  - https://doi.org/10.3847/2041-8213/aea84e
+ER  -
+
+TY  - JOUR
+ID  - C85
+TI  - Spectroscopic Characterization of Interstellar Object 3I/ATLAS: Water Ice in the Coma
+AU  - Yang, Bin
+AU  - Meech, Karen J.
+AU  - Connelley, Michael
+AU  - Zhao, Ruining
+AU  - Keane, Jacqueline V.
+PY  - 2025
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae08a7
+UR  - https://doi.org/10.3847/2041-8213/ae08a7
+ER  -
+
+TY  - JOUR
+ID  - C86
+TI  - An enriched methane D/H ratio in the interstellar object 3I/ATLAS
+AU  - Roth, Nathan X.
+AU  - Cordiner, Martin
+AU  - Milam, Stefanie
+AU  - Villanueva, Geronimo
+AU  - Charnley, Steven
+AU  - Biver, Nicolas
+AU  - Bockelée-Morvan, Dominique
+AU  - Bodewits, Dennis
+AU  - Crovisier, Jacques
+AU  - Drozdovskaya, Maria N.
+AU  - Farnocchia, Davide
+AU  - Furuya, Kenji
+AU  - Kelley, Michael S. P.
+AU  - Micheli, Marco
+AU  - Noonan, John W.
+AU  - Opitom, Cyrielle
+AU  - Schwamb, Megan E.
+AU  - Thomas, Cristina A.
+PY  - 2026
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-026-03002-5
+UR  - https://doi.org/10.1038/s41550-026-03002-5
+ER  -
+
+TY  - JOUR
+ID  - C87
+TI  - High nitrogen and carbon isotopic ratios in the interstellar comet 3I/ATLAS
+AU  - Opitom, C.
+AU  - Manfroid, J.
+AU  - Hutsemékers, D.
+AU  - Jehin, E.
+AU  - Knight, M. M.
+AU  - Aravind, K.
+AU  - Ferellec, L.
+AU  - Bodewits, D.
+AU  - Guzmán, V. V.
+AU  - Cordiner, M.
+AU  - Dorsey, R. C.
+AU  - La Forgia, F.
+AU  - Lippi, M.
+AU  - Murphy, B. P.
+AU  - Snodgrass, C.
+AU  - Bannister, M.
+PY  - 2026
+JO  - Nature Astronomy
+DO  - 10.1038/s41550-026-02921-7
+UR  - https://doi.org/10.1038/s41550-026-02921-7
+ER  -
+
+TY  - JOUR
+ID  - C88
+TI  - Postperihelion Coma Composition of the Interstellar Comet 3I/ATLAS from Optical Spectroscopy
+AU  - Zhao 赵, Ruining 瑞宁
+AU  - Zhang 张, Xiliang 西亮
+AU  - Yang 杨, Bin 彬
+AU  - Fan, Xiangyu
+AU  - Wang 王, Shu 舒
+AU  - Huang 黄, Yang 样
+AU  - Liu 刘, Jifeng 继峰
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae73fe
+UR  - https://doi.org/10.3847/2041-8213/ae73fe
+ER  -
+
+TY  - JOUR
+ID  - C89
+TI  - Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS
+AU  - Tan, Hanjie
+AU  - Yan, Xiaoran
+AU  - Li, Jian-Yang
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae3c97
+UR  - https://doi.org/10.3847/2041-8213/ae3c97
+ER  -
+
+TY  - JOUR
+ID  - C90
+TI  - X-SHOOTER spectrum of comet 3I/ATLAS: Insights into a distant interstellar visitor
+AU  - Alvarez-Candal, A.
+AU  - Rizos, J. L.
+AU  - Lara, L. M.
+AU  - Santos-Sanz, P.
+AU  - Gutierrez, P. J.
+AU  - Ortiz, J. L.
+AU  - Morales, N.
+PY  - 2025
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/202556338
+UR  - https://doi.org/10.1051/0004-6361/202556338
+ER  -
+
+TY  - JOUR
+ID  - C91
+TI  - Perihelion observations of interstellar comet 3I/ATLAS with the IRAM 30-m telescope
+AU  - Biver, N.
+AU  - Bockelée-Morvan, D.
+AU  - Moreno, R.
+AU  - Crovisier, J.
+AU  - Paubert, G.
+AU  - Zakharov, V.
+AU  - Boissier, J.
+AU  - Cordiner, M. A.
+AU  - Roth, N. X.
+PY  - 2026
+JO  - Astronomy & Astrophysics
+DO  - 10.1051/0004-6361/202659316
+UR  - https://doi.org/10.1051/0004-6361/202659316
+ER  -
+
+TY  - JOUR
+ID  - C92
+TI  - Water Production of Interstellar Comet 3I/ATLAS from SOHO/SWAN Observations after Perihelion
+AU  - Combi, M. R.
+AU  - Mäkinen, T.
+AU  - Bertaux, J. L.
+AU  - Quémerais, E.
+AU  - Ferron, S.
+AU  - Lallement, R.
+AU  - Schmidt, W.
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae3bd8
+UR  - https://doi.org/10.3847/2041-8213/ae3bd8
+ER  -
+
+TY  - JOUR
+ID  - C93
+TI  - Dust Activity Evolution and Constraints on Icy Grains in the Interstellar Comet 3I/ATLAS
+AU  - Liu, Bin
+AU  - Zhang, Xiaoping
+AU  - Liu, Xiaodong
+AU  - Hui, Man-To
+PY  - 2026
+JO  - The Astrophysical Journal Letters
+DO  - 10.3847/2041-8213/ae9a89
+UR  - https://doi.org/10.3847/2041-8213/ae9a89
+ER  -

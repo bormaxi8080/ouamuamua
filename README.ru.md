@@ -1,6 +1,6 @@
 # 1I/ʻOumuamua · Исследования
 
-[English](README.md) · [Библиотека](research/bibliography.md) · [Таблица источников](research/sources.csv) · [История версий](CHANGELOG.md)
+[English](README.md) · [Словарь](docs/glossary.md) · [Экспорт и цитирование](research/README.md) · [Библиотека](research/bibliography.md) · [Таблица источников](research/sources.csv) · [История версий](CHANGELOG.md)
 
 [Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 

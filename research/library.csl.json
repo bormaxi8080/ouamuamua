@@ -1,0 +1,8612 @@
+[
+ {
+  "id": "D01",
+  "type": "webpage",
+  "title": "C/2017 U1 (PANSTARRS) · MPEC 2017-U181",
+  "URL": "https://www.minorplanetcenter.net/mpec/K17/K17UI1.html",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "D02",
+  "type": "webpage",
+  "title": "A/2017 U1 · MPEC 2017-U183",
+  "URL": "https://www.minorplanetcenter.net/mpec/K17/K17UI3.html",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "D03",
+  "type": "webpage",
+  "title": "MPEC 2017-V17 · New designation scheme for interstellar objects",
+  "URL": "https://www.minorplanetcenter.net/mpec/K17/K17V17.html",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "D04",
+  "type": "webpage",
+  "title": "Small Asteroid or Comet ‘Visits’ from Beyond the Solar System",
+  "URL": "https://www.jpl.nasa.gov/news/small-asteroid-or-comet-visits-from-beyond-the-solar-system/",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "D05",
+  "type": "webpage",
+  "title": "What We Know and Don’t Know About ʻOumuamua",
+  "URL": "https://science.nasa.gov/solar-system/what-we-knowand-dont-knowabout-oumuamua/"
+ },
+ {
+  "id": "D06",
+  "type": "webpage",
+  "title": "ESO/K. Meech et al. · eso1737b",
+  "URL": "https://www.eso.org/public/images/eso1737b/",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "D07",
+  "type": "webpage",
+  "title": "ESO/M. Kornmesser · eso1737a",
+  "URL": "https://www.eso.org/public/images/eso1737a/",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "D08",
+  "type": "webpage",
+  "title": "JPL Small-Body Database · 1I",
+  "URL": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1I&full-prec=true"
+ },
+ {
+  "id": "D09",
+  "type": "webpage",
+  "title": "JPL SBDB API",
+  "URL": "https://ssd-api.jpl.nasa.gov/doc/sbdb.html"
+ },
+ {
+  "id": "D10",
+  "type": "webpage",
+  "title": "JPL Horizons API",
+  "URL": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+ },
+ {
+  "id": "D11",
+  "type": "webpage",
+  "title": "STScI · 15405 · Which way home?",
+  "URL": "https://www.stsci.edu/hst/phase2-public/15405.pdf",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "D12",
+  "type": "webpage",
+  "title": "MAST · Hubble Space Telescope",
+  "URL": "https://archive.stsci.edu/missions-and-data/hst"
+ },
+ {
+  "id": "D13",
+  "type": "webpage",
+  "title": "CANFAR · Col-OSSOS / Interstellar",
+  "URL": "https://www.canfar.net/storage/list/ColOSSOS/Interstellar"
+ },
+ {
+  "id": "D14",
+  "type": "webpage",
+  "title": "STScI · 15447 · Which way home? Part II",
+  "URL": "https://www.stsci.edu/hst/phase2-public/15447.pdf",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "O01",
+  "type": "article-journal",
+  "title": "A brief visit from a red and extremely elongated interstellar asteroid",
+  "URL": "https://doi.org/10.1038/nature25020",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.1038/nature25020",
+  "container-title": "Nature",
+  "author": [
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Robert",
+    "family": "Weryk"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Jan T.",
+    "family": "Kleyna"
+   },
+   {
+    "given": "Olivier R.",
+    "family": "Hainaut"
+   },
+   {
+    "given": "Robert",
+    "family": "Jedicke"
+   },
+   {
+    "given": "Richard J.",
+    "family": "Wainscoat"
+   },
+   {
+    "given": "Kenneth C.",
+    "family": "Chambers"
+   },
+   {
+    "given": "Jacqueline V.",
+    "family": "Keane"
+   },
+   {
+    "given": "Andreea",
+    "family": "Petric"
+   },
+   {
+    "given": "Larry",
+    "family": "Denneau"
+   },
+   {
+    "given": "Eugene",
+    "family": "Magnier"
+   },
+   {
+    "given": "Travis",
+    "family": "Berger"
+   },
+   {
+    "given": "Mark E.",
+    "family": "Huber"
+   },
+   {
+    "given": "Heather",
+    "family": "Flewelling"
+   },
+   {
+    "given": "Chris",
+    "family": "Waters"
+   },
+   {
+    "given": "Eva",
+    "family": "Schunova-Lilly"
+   },
+   {
+    "given": "Serge",
+    "family": "Chastel"
+   }
+  ]
+ },
+ {
+  "id": "O02",
+  "type": "article-journal",
+  "title": "Col-OSSOS: Colors of the Interstellar Planetesimal 1I/‘Oumuamua",
+  "URL": "https://doi.org/10.3847/2041-8213/aaa07c",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aaa07c",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Michele T.",
+    "family": "Bannister"
+   },
+   {
+    "given": "Megan E.",
+    "family": "Schwamb"
+   },
+   {
+    "given": "Wesley C.",
+    "family": "Fraser"
+   },
+   {
+    "given": "Michael",
+    "family": "Marsset"
+   },
+   {
+    "given": "Alan",
+    "family": "Fitzsimmons"
+   },
+   {
+    "given": "Susan D.",
+    "family": "Benecchi"
+   },
+   {
+    "given": "Pedro",
+    "family": "Lacerda"
+   },
+   {
+    "given": "Rosemary E.",
+    "family": "Pike"
+   },
+   {
+    "given": "J. J.",
+    "family": "Kavelaars"
+   },
+   {
+    "given": "Adam B.",
+    "family": "Smith"
+   },
+   {
+    "given": "Sunny O.",
+    "family": "Stewart"
+   },
+   {
+    "given": "Shiang-Yu 宇",
+    "family": "Wang 王祥"
+   },
+   {
+    "given": "Matthew J.",
+    "family": "Lehner"
+   }
+  ]
+ },
+ {
+  "id": "O03",
+  "type": "article-journal",
+  "title": "The tumbling rotational state of 1I/‘Oumuamua",
+  "URL": "https://doi.org/10.1038/s41550-018-0398-z",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-018-0398-z",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "Wesley C.",
+    "family": "Fraser"
+   },
+   {
+    "given": "Petr",
+    "family": "Pravec"
+   },
+   {
+    "given": "Alan",
+    "family": "Fitzsimmons"
+   },
+   {
+    "given": "Pedro",
+    "family": "Lacerda"
+   },
+   {
+    "given": "Michele T.",
+    "family": "Bannister"
+   },
+   {
+    "given": "Colin",
+    "family": "Snodgrass"
+   },
+   {
+    "given": "Igor",
+    "family": "Smolić"
+   }
+  ]
+ },
+ {
+  "id": "O04",
+  "type": "article-journal",
+  "title": "Spectroscopy and thermal modelling of the first interstellar object 1I/2017 U1 ‘Oumuamua",
+  "URL": "https://doi.org/10.1038/s41550-017-0361-4",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-017-0361-4",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "Alan",
+    "family": "Fitzsimmons"
+   },
+   {
+    "given": "Colin",
+    "family": "Snodgrass"
+   },
+   {
+    "given": "Ben",
+    "family": "Rozitis"
+   },
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Méabh",
+    "family": "Hyland"
+   },
+   {
+    "given": "Tom",
+    "family": "Seccull"
+   },
+   {
+    "given": "Michele T.",
+    "family": "Bannister"
+   },
+   {
+    "given": "Wesley C.",
+    "family": "Fraser"
+   },
+   {
+    "given": "Robert",
+    "family": "Jedicke"
+   },
+   {
+    "given": "Pedro",
+    "family": "Lacerda"
+   }
+  ]
+ },
+ {
+  "id": "O05",
+  "type": "article-journal",
+  "title": "Non-gravitational acceleration in the trajectory of 1I/2017 U1 (‘Oumuamua)",
+  "URL": "https://doi.org/10.1038/s41586-018-0254-4",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41586-018-0254-4",
+  "container-title": "Nature",
+  "author": [
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Marc W.",
+    "family": "Buie"
+   },
+   {
+    "given": "Olivier R.",
+    "family": "Hainaut"
+   },
+   {
+    "given": "Dina",
+    "family": "Prialnik"
+   },
+   {
+    "given": "Norbert",
+    "family": "Schörghofer"
+   },
+   {
+    "given": "Harold A.",
+    "family": "Weaver"
+   },
+   {
+    "given": "Paul W.",
+    "family": "Chodas"
+   },
+   {
+    "given": "Jan T.",
+    "family": "Kleyna"
+   },
+   {
+    "given": "Robert",
+    "family": "Weryk"
+   },
+   {
+    "given": "Richard J.",
+    "family": "Wainscoat"
+   },
+   {
+    "given": "Harald",
+    "family": "Ebeling"
+   },
+   {
+    "given": "Jacqueline V.",
+    "family": "Keane"
+   },
+   {
+    "given": "Kenneth C.",
+    "family": "Chambers"
+   },
+   {
+    "given": "Detlef",
+    "family": "Koschny"
+   },
+   {
+    "given": "Anastassios E.",
+    "family": "Petropoulos"
+   }
+  ]
+ },
+ {
+  "id": "O06",
+  "type": "article-journal",
+  "title": "Spitzer Observations of Interstellar Object 1I/‘Oumuamua",
+  "URL": "https://doi.org/10.3847/1538-3881/aae88f",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/aae88f",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "David E.",
+    "family": "Trilling"
+   },
+   {
+    "given": "Michael",
+    "family": "Mommert"
+   },
+   {
+    "given": "Joseph L.",
+    "family": "Hora"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Paul",
+    "family": "Chodas"
+   },
+   {
+    "given": "Jon",
+    "family": "Giorgini"
+   },
+   {
+    "given": "Howard A.",
+    "family": "Smith"
+   },
+   {
+    "given": "Sean",
+    "family": "Carey"
+   },
+   {
+    "given": "Carey M.",
+    "family": "Lisse"
+   },
+   {
+    "given": "Michael",
+    "family": "Werner"
+   },
+   {
+    "given": "Andrew",
+    "family": "McNeill"
+   },
+   {
+    "given": "Steven R.",
+    "family": "Chesley"
+   },
+   {
+    "given": "Joshua P.",
+    "family": "Emery"
+   },
+   {
+    "given": "Giovanni",
+    "family": "Fazio"
+   },
+   {
+    "given": "Yanga R.",
+    "family": "Fernandez"
+   },
+   {
+    "given": "Alan",
+    "family": "Harris"
+   },
+   {
+    "given": "Massimo",
+    "family": "Marengo"
+   },
+   {
+    "given": "Michael",
+    "family": "Mueller"
+   },
+   {
+    "given": "Alissa",
+    "family": "Roegge"
+   },
+   {
+    "given": "Nathan",
+    "family": "Smith"
+   },
+   {
+    "given": "H. A.",
+    "family": "Weaver"
+   },
+   {
+    "given": "Karen",
+    "family": "Meech"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   }
+  ]
+ },
+ {
+  "id": "O07",
+  "type": "article-journal",
+  "title": "New Insights into Interstellar Object 1I/2017 U1 (‘Oumuamua) from SOHO/STEREO Nondetections",
+  "URL": "https://doi.org/10.3847/1538-3881/ab50b8",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/ab50b8",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Man-To 文韜",
+    "family": "Hui 許"
+   },
+   {
+    "given": "Matthew M.",
+    "family": "Knight"
+   }
+  ]
+ },
+ {
+  "id": "O08",
+  "type": "article-journal",
+  "title": "Modelling the light curve of ‘Oumuamua: evidence for torque and disc-like shape",
+  "URL": "https://doi.org/10.1093/mnras/stz2380",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/stz2380",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "Sergey",
+    "family": "Mashchenko"
+   }
+  ]
+ },
+ {
+  "id": "O09",
+  "type": "article-journal",
+  "title": "Spin Evolution and Cometary Interpretation of the Interstellar Minor Object 1I/2017 ’Oumuamua",
+  "URL": "https://doi.org/10.3847/2041-8213/aae977",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aae977",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Roman R.",
+    "family": "Rafikov"
+   }
+  ]
+ },
+ {
+  "id": "O10",
+  "type": "article-journal",
+  "title": "Fitting the Light Curve of 1I/‘Oumuamua with a Nonprincipal Axis Rotational Model and Outgassing Torques",
+  "URL": "https://doi.org/10.3847/PSJ/acf617",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.3847/PSJ/acf617",
+  "container-title": "The Planetary Science Journal",
+  "author": [
+   {
+    "given": "Aster G.",
+    "family": "Taylor"
+   },
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   },
+   {
+    "given": "Olivier R.",
+    "family": "Hainaut"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   }
+  ]
+ },
+ {
+  "id": "O11",
+  "type": "article-journal",
+  "title": "The natural history of ‘Oumuamua",
+  "URL": "https://doi.org/10.1038/s41550-019-0816-x",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-019-0816-x",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "literal": "The ‘Oumuamua ISSI Team"
+   },
+   {
+    "given": "Michele T.",
+    "family": "Bannister"
+   },
+   {
+    "given": "Asmita",
+    "family": "Bhandare"
+   },
+   {
+    "given": "Piotr A.",
+    "family": "Dybczyński"
+   },
+   {
+    "given": "Alan",
+    "family": "Fitzsimmons"
+   },
+   {
+    "given": "Aurélie",
+    "family": "Guilbert-Lepoutre"
+   },
+   {
+    "given": "Robert",
+    "family": "Jedicke"
+   },
+   {
+    "given": "Matthew M.",
+    "family": "Knight"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Andrew",
+    "family": "McNeill"
+   },
+   {
+    "given": "Susanne",
+    "family": "Pfalzner"
+   },
+   {
+    "given": "Sean N.",
+    "family": "Raymond"
+   },
+   {
+    "given": "Colin",
+    "family": "Snodgrass"
+   },
+   {
+    "given": "David E.",
+    "family": "Trilling"
+   },
+   {
+    "given": "Quanzhi",
+    "family": "Ye"
+   }
+  ]
+ },
+ {
+  "id": "O12",
+  "type": "article-journal",
+  "title": "The Interstellar Interlopers",
+  "URL": "https://doi.org/10.1146/annurev-astro-071221-054221",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1146/annurev-astro-071221-054221",
+  "container-title": "Annual Review of Astronomy and Astrophysics",
+  "author": [
+   {
+    "given": "David",
+    "family": "Jewitt"
+   },
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   }
+  ]
+ },
+ {
+  "id": "H01",
+  "type": "article-journal",
+  "title": "Acceleration of 1I/‘Oumuamua from radiolytically produced H2 in H2O ice",
+  "URL": "https://doi.org/10.1038/s41586-022-05687-w",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41586-022-05687-w",
+  "container-title": "Nature",
+  "author": [
+   {
+    "given": "Jennifer B.",
+    "family": "Bergner"
+   },
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   }
+  ]
+ },
+ {
+  "id": "H02",
+  "type": "article-journal",
+  "title": "Accelerating ‘Oumuamua with H2 is challenging",
+  "URL": "https://doi.org/10.1038/s41586-023-06697-y",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41586-023-06697-y",
+  "container-title": "Nature",
+  "author": [
+   {
+    "given": "Niels F. W.",
+    "family": "Ligterink"
+   }
+  ]
+ },
+ {
+  "id": "H03",
+  "type": "article-journal",
+  "title": "Reply to: Accelerating ‘Oumuamua with H2 is challenging",
+  "URL": "https://doi.org/10.1038/s41586-023-06698-x",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41586-023-06698-x",
+  "container-title": "Nature",
+  "author": [
+   {
+    "given": "Jennifer B.",
+    "family": "Bergner"
+   },
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   }
+  ]
+ },
+ {
+  "id": "H04",
+  "type": "article-journal",
+  "title": "Implications of Evaporative Cooling by H2 for 1I/‘Oumuamua",
+  "URL": "https://doi.org/10.3847/2041-8213/acdf57",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/acdf57",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Thiem",
+    "family": "Hoang"
+   },
+   {
+    "given": "Abraham",
+    "family": "Loeb"
+   }
+  ]
+ },
+ {
+  "id": "H05",
+  "type": "article-journal",
+  "title": "Radiolytic Production, Trapping, and Desorption of H2 at Elevated Temperatures in Amorphous and Crystalline Astrophysical and Planetary H2O Ice Analogs",
+  "URL": "https://doi.org/10.1021/acsearthspacechem.6c00205",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1021/acsearthspacechem.6c00205",
+  "container-title": "ACS Earth and Space Chemistry",
+  "author": [
+   {
+    "given": "Rahul K.",
+    "family": "Kushwaha"
+   },
+   {
+    "given": "Murthy S.",
+    "family": "Gudipati"
+   },
+   {
+    "given": "Bryana L.",
+    "family": "Henderson"
+   }
+  ]
+ },
+ {
+  "id": "H06",
+  "type": "article-journal",
+  "title": "Evidence that 1I/2017 U1 (‘Oumuamua) was Composed of Molecular Hydrogen Ice",
+  "URL": "https://doi.org/10.3847/2041-8213/ab963f",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab963f",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Darryl",
+    "family": "Seligman"
+   },
+   {
+    "given": "Gregory",
+    "family": "Laughlin"
+   }
+  ]
+ },
+ {
+  "id": "H07",
+  "type": "article-journal",
+  "title": "Destruction of Molecular Hydrogen Ice and Implications for 1I/2017 U1 (‘Oumuamua)",
+  "URL": "https://doi.org/10.3847/2041-8213/abab0c",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/abab0c",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Thiem",
+    "family": "Hoang"
+   },
+   {
+    "given": "Abraham",
+    "family": "Loeb"
+   }
+  ]
+ },
+ {
+  "id": "H08",
+  "type": "article-journal",
+  "title": "1I/‘Oumuamua as an N2 Ice Fragment of an exo‐Pluto Surface: I. Size and Compositional Constraints",
+  "URL": "https://doi.org/10.1029/2020JE006706",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1029/2020JE006706",
+  "container-title": "Journal of Geophysical Research: Planets",
+  "author": [
+   {
+    "given": "Alan P.",
+    "family": "Jackson"
+   },
+   {
+    "given": "Steven J.",
+    "family": "Desch"
+   }
+  ]
+ },
+ {
+  "id": "H09",
+  "type": "article-journal",
+  "title": "1I/‘Oumuamua as an N2 Ice Fragment of an Exo‐Pluto Surface II: Generation of N2 Ice Fragments and the Origin of ‘Oumuamua",
+  "URL": "https://doi.org/10.1029/2020JE006807",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1029/2020JE006807",
+  "container-title": "Journal of Geophysical Research: Planets",
+  "author": [
+   {
+    "given": "S. J.",
+    "family": "Desch"
+   },
+   {
+    "given": "A. P.",
+    "family": "Jackson"
+   }
+  ]
+ },
+ {
+  "id": "H10",
+  "type": "article-journal",
+  "title": "The mass budget necessary to explain ‘Oumuamua as a nitrogen iceberg",
+  "URL": "https://doi.org/10.1016/j.newast.2021.101730",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.newast.2021.101730",
+  "container-title": "New Astronomy",
+  "author": [
+   {
+    "given": "A.",
+    "family": "Siraj"
+   },
+   {
+    "given": "A.",
+    "family": "Loeb"
+   }
+  ]
+ },
+ {
+  "id": "H11",
+  "type": "article-journal",
+  "title": "Could Solar Radiation Pressure Explain ‘Oumuamua’s Peculiar Acceleration?",
+  "URL": "https://doi.org/10.3847/2041-8213/aaeda8",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aaeda8",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Shmuel",
+    "family": "Bialy"
+   },
+   {
+    "given": "Abraham",
+    "family": "Loeb"
+   }
+  ]
+ },
+ {
+  "id": "H12",
+  "type": "webpage",
+  "title": "Zhou et al. · Observational tests of a light sail",
+  "URL": "https://arxiv.org/abs/2208.13818",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  }
+ },
+ {
+  "id": "H13",
+  "type": "article-journal",
+  "title": "Breakthrough Listen Observations of 1I/′Oumuamua with the GBT",
+  "URL": "https://doi.org/10.3847/2515-5172/aaa6c9",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2515-5172/aaa6c9",
+  "container-title": "Research Notes of the AAS",
+  "author": [
+   {
+    "given": "J. Emilio",
+    "family": "Enriquez"
+   },
+   {
+    "given": "Andrew",
+    "family": "Siemion"
+   },
+   {
+    "given": "T. Joseph W.",
+    "family": "Lazio"
+   },
+   {
+    "given": "Matt",
+    "family": "Lebofsky"
+   },
+   {
+    "given": "David H. E.",
+    "family": "MacMahon"
+   },
+   {
+    "given": "Ryan S.",
+    "family": "Park"
+   },
+   {
+    "given": "Steve",
+    "family": "Croft"
+   },
+   {
+    "given": "David",
+    "family": "DeBoer"
+   },
+   {
+    "given": "Nectaria",
+    "family": "Gizani"
+   },
+   {
+    "given": "Vishal",
+    "family": "Gajjar"
+   },
+   {
+    "given": "Greg",
+    "family": "Hellbourg"
+   },
+   {
+    "given": "Howard",
+    "family": "Isaacson"
+   },
+   {
+    "given": "Danny C.",
+    "family": "Price"
+   }
+  ]
+ },
+ {
+  "id": "H14",
+  "type": "article-journal",
+  "title": "Tidal fragmentation as the origin of 1I/2017 U1 (‘Oumuamua)",
+  "URL": "https://doi.org/10.1038/s41550-020-1065-8",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-020-1065-8",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "Yun",
+    "family": "Zhang"
+   },
+   {
+    "given": "Douglas N. C.",
+    "family": "Lin"
+   }
+  ]
+ },
+ {
+  "id": "H15",
+  "type": "article-journal",
+  "title": "Configuration of single giant planet systems generating ‘Oumuamua-like interstellar asteroids",
+  "URL": "https://doi.org/10.1093/mnras/staf234",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/staf234",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "Xi-Ling",
+    "family": "Zheng"
+   },
+   {
+    "given": "Ji-Lin",
+    "family": "Zhou"
+   }
+  ]
+ },
+ {
+  "id": "H16",
+  "type": "article-journal",
+  "title": "Plausible Home Stars of the Interstellar Object ‘Oumuamua Found in Gaia DR2",
+  "URL": "https://doi.org/10.3847/1538-3881/aae3eb",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/aae3eb",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Coryn A. L.",
+    "family": "Bailer-Jones"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Ramon",
+    "family": "Brasser"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Sukanya",
+    "family": "Chakrabarti"
+   },
+   {
+    "given": "Marc W.",
+    "family": "Buie"
+   },
+   {
+    "given": "Olivier R.",
+    "family": "Hainaut"
+   }
+  ]
+ },
+ {
+  "id": "H17",
+  "type": "article-journal",
+  "title": "On the Anomalous Acceleration of 1I/2017 U1 ‘Oumuamua",
+  "URL": "https://doi.org/10.3847/2041-8213/ab0bb5",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab0bb5",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Darryl",
+    "family": "Seligman"
+   },
+   {
+    "given": "Gregory",
+    "family": "Laughlin"
+   },
+   {
+    "given": "Konstantin",
+    "family": "Batygin"
+   }
+  ]
+ },
+ {
+  "id": "H18",
+  "type": "article-journal",
+  "title": "On the Spin Dynamics of Elongated Minor Bodies with Applications to a Possible Solar System Analogue Composition for ‘Oumuamua",
+  "URL": "https://doi.org/10.3847/1538-4357/ac1594",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-4357/ac1594",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   },
+   {
+    "given": "W. Garrett",
+    "family": "Levine"
+   },
+   {
+    "given": "Samuel H. C.",
+    "family": "Cabot"
+   },
+   {
+    "given": "Gregory",
+    "family": "Laughlin"
+   },
+   {
+    "given": "Karen",
+    "family": "Meech"
+   }
+  ]
+ },
+ {
+  "id": "H19",
+  "type": "article-journal",
+  "title": "Could 1I/’Oumuamua be an Icy Fractal Aggregate?",
+  "URL": "https://doi.org/10.3847/2041-8213/ab05df",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab05df",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Amaya",
+    "family": "Moro-Martín"
+   }
+  ]
+ },
+ {
+  "id": "H20",
+  "type": "article-journal",
+  "title": "The Interstellar Object ’Oumuamua as a Fractal Dust Aggregate",
+  "URL": "https://doi.org/10.3847/2041-8213/ab4f78",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab4f78",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Eirik G.",
+    "family": "Flekkøy"
+   },
+   {
+    "given": "Jane",
+    "family": "Luu"
+   },
+   {
+    "given": "Renaud",
+    "family": "Toussaint"
+   }
+  ]
+ },
+ {
+  "id": "H21",
+  "type": "article-journal",
+  "title": "’Oumuamua as a Cometary Fractal Aggregate: The “Dust Bunny” Model",
+  "URL": "https://doi.org/10.3847/2041-8213/abafa7",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/abafa7",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Jane X.",
+    "family": "Luu"
+   },
+   {
+    "given": "Eirik G.",
+    "family": "Flekkøy"
+   },
+   {
+    "given": "Renaud",
+    "family": "Toussaint"
+   }
+  ]
+ },
+ {
+  "id": "H22",
+  "type": "article-journal",
+  "title": "A Serendipitous MWA Search for Narrowband Signals from ‘Oumuamua",
+  "URL": "https://doi.org/10.3847/1538-4357/aab359",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-4357/aab359",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "S. J.",
+    "family": "Tingay"
+   },
+   {
+    "given": "D. L.",
+    "family": "Kaplan"
+   },
+   {
+    "given": "E.",
+    "family": "Lenc"
+   },
+   {
+    "given": "S.",
+    "family": "Croft"
+   },
+   {
+    "given": "B.",
+    "family": "McKinley"
+   },
+   {
+    "given": "A.",
+    "family": "Beardsley"
+   },
+   {
+    "given": "B.",
+    "family": "Crosse"
+   },
+   {
+    "given": "D.",
+    "family": "Emrich"
+   },
+   {
+    "given": "T. M. O.",
+    "family": "Franzen"
+   },
+   {
+    "given": "B. M.",
+    "family": "Gaensler"
+   },
+   {
+    "given": "L.",
+    "family": "Horsley"
+   },
+   {
+    "given": "M.",
+    "family": "Johnston-Hollitt"
+   },
+   {
+    "given": "D.",
+    "family": "Kenney"
+   },
+   {
+    "given": "M. F.",
+    "family": "Morales"
+   },
+   {
+    "given": "D.",
+    "family": "Pallot"
+   },
+   {
+    "given": "K.",
+    "family": "Steele"
+   },
+   {
+    "given": "C. M.",
+    "family": "Trott"
+   },
+   {
+    "given": "M.",
+    "family": "Walker"
+   },
+   {
+    "given": "R. B.",
+    "family": "Wayth"
+   },
+   {
+    "given": "A.",
+    "family": "Williams"
+   },
+   {
+    "given": "C.",
+    "family": "Wu"
+   }
+  ]
+ },
+ {
+  "id": "C01",
+  "type": "article-journal",
+  "title": "Unusually high CO abundance of the first active interstellar comet",
+  "URL": "https://doi.org/10.1038/s41550-020-1087-2",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-020-1087-2",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "M. A.",
+    "family": "Cordiner"
+   },
+   {
+    "given": "S. N.",
+    "family": "Milam"
+   },
+   {
+    "given": "N.",
+    "family": "Biver"
+   },
+   {
+    "given": "D.",
+    "family": "Bockelée-Morvan"
+   },
+   {
+    "given": "N. X.",
+    "family": "Roth"
+   },
+   {
+    "given": "E. A.",
+    "family": "Bergin"
+   },
+   {
+    "given": "E.",
+    "family": "Jehin"
+   },
+   {
+    "given": "A. J.",
+    "family": "Remijan"
+   },
+   {
+    "given": "S. B.",
+    "family": "Charnley"
+   },
+   {
+    "given": "M. J.",
+    "family": "Mumma"
+   },
+   {
+    "given": "J.",
+    "family": "Boissier"
+   },
+   {
+    "given": "J.",
+    "family": "Crovisier"
+   },
+   {
+    "given": "L.",
+    "family": "Paganini"
+   },
+   {
+    "given": "Y.-J.",
+    "family": "Kuan"
+   },
+   {
+    "given": "D. C.",
+    "family": "Lis"
+   }
+  ]
+ },
+ {
+  "id": "C02",
+  "type": "article-journal",
+  "title": "JWST Detection of a Carbon-dioxide-dominated Gas Coma Surrounding Interstellar Object 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae0647",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae0647",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Martin A.",
+    "family": "Cordiner"
+   },
+   {
+    "given": "Nathan X.",
+    "family": "Roth"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Steven B.",
+    "family": "Charnley"
+   },
+   {
+    "given": "Maria N.",
+    "family": "Drozdovskaya"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Stefanie N.",
+    "family": "Milam"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Megan E.",
+    "family": "Schwamb"
+   },
+   {
+    "given": "Cristina A.",
+    "family": "Thomas"
+   },
+   {
+    "given": "Stefano",
+    "family": "Bagnulo"
+   }
+  ]
+ },
+ {
+  "id": "C03",
+  "type": "article-journal",
+  "title": "Coma Physics of an Interstellar Object: JWST Spatial–Spectral Mapping of 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae7443",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae7443",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Nathan X.",
+    "family": "Roth"
+   },
+   {
+    "given": "Martin A.",
+    "family": "Cordiner"
+   },
+   {
+    "given": "Stefanie N.",
+    "family": "Milam"
+   },
+   {
+    "given": "Geronimo L.",
+    "family": "Villanueva"
+   },
+   {
+    "given": "Steven B.",
+    "family": "Charnley"
+   },
+   {
+    "given": "Nicolas",
+    "family": "Biver"
+   },
+   {
+    "given": "Dominique",
+    "family": "Bockelée-Morvan"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Steven J.",
+    "family": "Bromley"
+   },
+   {
+    "given": "Jacques",
+    "family": "Crovisier"
+   },
+   {
+    "given": "Maria N.",
+    "family": "Drozdovskaya"
+   },
+   {
+    "given": "Sara",
+    "family": "Faggi"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Kenji",
+    "family": "Furuya"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "John W.",
+    "family": "Noonan"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Megan E.",
+    "family": "Schwamb"
+   },
+   {
+    "given": "Cristina A.",
+    "family": "Thomas"
+   }
+  ]
+ },
+ {
+  "id": "C04",
+  "type": "article-journal",
+  "title": "Galactic trajectories of interstellar objects 1I/’Oumuamua, 2I/Borisov, and 3I/ATLAS",
+  "URL": "https://doi.org/10.1051/0004-6361/202556405",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202556405",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "Shokhruz",
+    "family": "Kakharov"
+   },
+   {
+    "given": "Abraham",
+    "family": "Loeb"
+   }
+  ]
+ },
+ {
+  "id": "C05",
+  "type": "webpage",
+  "title": "Seligman et al. · Two dark comet populations",
+  "URL": "https://arxiv.org/abs/2412.07603",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "C06",
+  "type": "article-journal",
+  "title": "Non-gravitational acceleration indicative of cometary activity of near-Earth object",
+  "URL": "https://doi.org/10.1038/s41550-026-02913-7",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-026-02913-7",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "D.",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "O. R.",
+    "family": "Hainaut"
+   },
+   {
+    "given": "D. Z.",
+    "family": "Seligman"
+   },
+   {
+    "given": "R.",
+    "family": "Weryk"
+   },
+   {
+    "given": "L. A. M.",
+    "family": "Benner"
+   },
+   {
+    "given": "M.",
+    "family": "Brozović"
+   },
+   {
+    "given": "L.",
+    "family": "Denneau"
+   },
+   {
+    "given": "A.",
+    "family": "Galád"
+   },
+   {
+    "given": "J. D.",
+    "family": "Giorgini"
+   },
+   {
+    "given": "K.",
+    "family": "Hornoch"
+   },
+   {
+    "given": "M.",
+    "family": "Micheli"
+   },
+   {
+    "given": "S. P.",
+    "family": "Naidu"
+   },
+   {
+    "given": "R. S.",
+    "family": "Park"
+   },
+   {
+    "given": "P.",
+    "family": "Pravec"
+   },
+   {
+    "given": "R. J.",
+    "family": "Wainscoat"
+   }
+  ]
+ },
+ {
+  "id": "C07",
+  "type": "webpage",
+  "title": "Albornoz-Montenegro & Fuentes · Size distribution and survey selection",
+  "URL": "https://arxiv.org/abs/2609.25488",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "C08",
+  "type": "webpage",
+  "title": "ESA · Comet Interceptor",
+  "URL": "https://www.esa.int/articles/about-us/directorates/science/comet-interceptor/comet-interceptor-factsheet"
+ },
+ {
+  "id": "C09",
+  "type": "webpage",
+  "title": "N + 1 · The hydrogen iceberg critique (Russian)",
+  "URL": "https://nplus1.ru/news/2020/08/18/oumuamua-not-hydrogen-ice",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  }
+ },
+ {
+  "id": "C10",
+  "type": "webpage",
+  "title": "N + 1 · Molecular hydrogen trapped in water ice (Russian)",
+  "URL": "https://nplus1.ru/news/2023/03/23/oumuamua-acceleration",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  }
+ },
+ {
+  "id": "C11",
+  "type": "webpage",
+  "title": "Hubble · 2I/Borisov",
+  "URL": "https://esahubble.org/images/heic1918a/",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  }
+ },
+ {
+  "id": "C12",
+  "type": "webpage",
+  "title": "Hubble · 3I/ATLAS",
+  "URL": "https://esahubble.org/images/heic2509a/",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "C13",
+  "type": "webpage",
+  "title": "Hibberd et al. · Project Lyra",
+  "URL": "https://arxiv.org/abs/2201.04240",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  }
+ },
+ {
+  "id": "C14",
+  "type": "webpage",
+  "title": "JWST · 3I/ATLAS · 5094",
+  "URL": "https://doi.org/10.17909/1jvn-1z72",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "C15",
+  "type": "webpage",
+  "title": "2I/Borisov",
+  "URL": "https://science.nasa.gov/solar-system/comets/2i-borisov/"
+ },
+ {
+  "id": "C16",
+  "type": "webpage",
+  "title": "3I/ATLAS",
+  "URL": "https://science.nasa.gov/solar-system/comets/3i-atlas/"
+ },
+ {
+  "id": "C17",
+  "type": "webpage",
+  "title": "JWST · 3I/ATLAS · December",
+  "URL": "https://doi.org/10.17909/0ek5-h758",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "H23",
+  "type": "article-journal",
+  "title": "Hidden Planets: Implications from ’Oumuamua and DSHARP",
+  "URL": "https://doi.org/10.3847/2041-8213/ab4422",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab4422",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "Malena",
+    "family": "Rice"
+   },
+   {
+    "given": "Gregory",
+    "family": "Laughlin"
+   }
+  ]
+ },
+ {
+  "id": "H24",
+  "type": "article-journal",
+  "title": "Origin of 1I/’Oumuamua. I. An Ejected Protoplanetary Disk Object?",
+  "URL": "https://doi.org/10.3847/1538-4357/aadf34",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-4357/aadf34",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "Amaya",
+    "family": "Moro-Martín"
+   }
+  ]
+ },
+ {
+  "id": "H25",
+  "type": "article-journal",
+  "title": "The origin of interstellar asteroidal objects like 1I/2017 U1 ‘Oumuamua",
+  "URL": "https://doi.org/10.1093/mnrasl/sly088",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnrasl/sly088",
+  "container-title": "Monthly Notices of the Royal Astronomical Society: Letters",
+  "author": [
+   {
+    "given": "Simon",
+    "family": "Portegies Zwart"
+   },
+   {
+    "given": "Santiago",
+    "family": "Torres"
+   },
+   {
+    "given": "Inti",
+    "family": "Pelupessy"
+   },
+   {
+    "given": "Jeroen",
+    "family": "Bédorf"
+   },
+   {
+    "given": "Maxwell X",
+    "family": "Cai"
+   }
+  ]
+ },
+ {
+  "id": "H26",
+  "type": "article-journal",
+  "title": "Origin of 1I/’Oumuamua. II. An Ejected Exo-Oort Cloud Object?",
+  "URL": "https://doi.org/10.3847/1538-3881/aafda6",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/aafda6",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Amaya",
+    "family": "Moro-Martín"
+   }
+  ]
+ },
+ {
+  "id": "H27",
+  "type": "article-journal",
+  "title": "Implications for Planetary System Formation from Interstellar Object 1I/2017 U1 (‘Oumuamua)",
+  "URL": "https://doi.org/10.3847/2041-8213/aa9989",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aa9989",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "David E.",
+    "family": "Trilling"
+   },
+   {
+    "given": "Tyler",
+    "family": "Robinson"
+   },
+   {
+    "given": "Alissa",
+    "family": "Roegge"
+   },
+   {
+    "given": "Colin Orion",
+    "family": "Chandler"
+   },
+   {
+    "given": "Nathan",
+    "family": "Smith"
+   },
+   {
+    "given": "Mark",
+    "family": "Loeffler"
+   },
+   {
+    "given": "Chad",
+    "family": "Trujillo"
+   },
+   {
+    "given": "Samuel",
+    "family": "Navarro-Meza"
+   },
+   {
+    "given": "Lori M.",
+    "family": "Glaspie"
+   }
+  ]
+ },
+ {
+  "id": "H28",
+  "type": "article-journal",
+  "title": "Interstellar Object ’Oumuamua as an Extinct Fragment of an Ejected Cometary Planetesimal",
+  "URL": "https://doi.org/10.3847/2041-8213/aab4f6",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aab4f6",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Sean N.",
+    "family": "Raymond"
+   },
+   {
+    "given": "Philip J.",
+    "family": "Armitage"
+   },
+   {
+    "given": "Dimitri",
+    "family": "Veras"
+   }
+  ]
+ },
+ {
+  "id": "H29",
+  "type": "article-journal",
+  "title": "1I/‘Oumuamua as a Tidal Disruption Fragment from a Binary Star System",
+  "URL": "https://doi.org/10.3847/2041-8213/aaa3db",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aaa3db",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Matija",
+    "family": "Ćuk"
+   }
+  ]
+ },
+ {
+  "id": "H30",
+  "type": "article-journal",
+  "title": "Ejection of rocky and icy material from binary star systems: implications for the origin and composition of 1I/‘Oumuamua",
+  "URL": "https://doi.org/10.1093/mnrasl/sly033",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnrasl/sly033",
+  "container-title": "Monthly Notices of the Royal Astronomical Society: Letters",
+  "author": [
+   {
+    "given": "Alan P",
+    "family": "Jackson"
+   },
+   {
+    "given": "Daniel",
+    "family": "Tamayo"
+   },
+   {
+    "given": "Noah",
+    "family": "Hammond"
+   },
+   {
+    "given": "Mohamad",
+    "family": "Ali-Dib"
+   },
+   {
+    "given": "Hanno",
+    "family": "Rein"
+   }
+  ]
+ },
+ {
+  "id": "H31",
+  "type": "article-journal",
+  "title": "The fate of planetesimal discs in young open clusters: implications for 1I/’Oumuamua, the Kuiper belt, the Oort cloud, and more",
+  "URL": "https://doi.org/10.1093/mnras/stz1069",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/stz1069",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "T O",
+    "family": "Hands"
+   },
+   {
+    "given": "W",
+    "family": "Dehnen"
+   },
+   {
+    "given": "A",
+    "family": "Gration"
+   },
+   {
+    "given": "J",
+    "family": "Stadel"
+   },
+   {
+    "given": "B",
+    "family": "Moore"
+   }
+  ]
+ },
+ {
+  "id": "H32",
+  "type": "article-journal",
+  "title": "‘Oumuamua as a Messenger from the Local Association",
+  "URL": "https://doi.org/10.3847/2041-8213/aaa404",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aaa404",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "F.",
+    "family": "Feng"
+   },
+   {
+    "given": "H. R. A.",
+    "family": "Jones"
+   }
+  ]
+ },
+ {
+  "id": "H33",
+  "type": "article-journal",
+  "title": "Prospects for Backtracing 1I/‘Oumuamua and Future Interstellar Objects",
+  "URL": "https://doi.org/10.3847/2041-8213/aaa2f7",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aaa2f7",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Qicheng",
+    "family": "Zhang"
+   }
+  ]
+ },
+ {
+  "id": "H34",
+  "type": "article-journal",
+  "title": "A kinematical age for the interstellar object 1I/’Oumuamua",
+  "URL": "https://doi.org/10.1093/mnras/sty2202",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/sty2202",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "F",
+    "family": "Almeida-Fernandes"
+   },
+   {
+    "given": "H J",
+    "family": "Rocha-Pinto"
+   }
+  ]
+ },
+ {
+  "id": "H35",
+  "type": "article-journal",
+  "title": "Investigating the dynamical history of the interstellar object ’Oumuamua",
+  "URL": "https://doi.org/10.1051/0004-6361/201732309",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/201732309",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "Piotr A.",
+    "family": "Dybczyński"
+   },
+   {
+    "given": "Małgorzata",
+    "family": "Królikowska"
+   }
+  ]
+ },
+ {
+  "id": "H36",
+  "type": "article-journal",
+  "title": "Evidence Suggesting That ‘Oumuamua Is the ∼30 Myr Old Product of a Molecular Cloud",
+  "URL": "https://doi.org/10.3847/1538-4357/ac0729",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-4357/ac0729",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "Cheng-Han",
+    "family": "Hsieh"
+   },
+   {
+    "given": "Gregory",
+    "family": "Laughlin"
+   },
+   {
+    "given": "Héctor G.",
+    "family": "Arce"
+   }
+  ]
+ },
+ {
+  "id": "H37",
+  "type": "article-journal",
+  "title": "A General Method for Assessing the Origin of Interstellar Small Bodies: The Case of 1I/2017 U1 (‘Oumuamua)",
+  "URL": "https://doi.org/10.3847/1538-3881/aabd7c",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/aabd7c",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Jorge I.",
+    "family": "Zuluaga"
+   },
+   {
+    "given": "Oscar",
+    "family": "Sánchez-Hernández"
+   },
+   {
+    "given": "Mario",
+    "family": "Sucerquia"
+   },
+   {
+    "given": "Ignacio",
+    "family": "Ferrín"
+   }
+  ]
+ },
+ {
+  "id": "H38",
+  "type": "article-journal",
+  "title": "The Dynamics of Interstellar Asteroids and Comets within the Galaxy: An Assessment of Local Candidate Source Regions for 1I/’Oumuamua and 2I/Borisov",
+  "URL": "https://doi.org/10.3847/1538-3881/ab7336",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/ab7336",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Tim",
+    "family": "Hallatt"
+   },
+   {
+    "given": "Paul",
+    "family": "Wiegert"
+   }
+  ]
+ },
+ {
+  "id": "H39",
+  "type": "article-journal",
+  "title": "Effects of tidal torques on 1I/2017 U1 (‘Oumuamua)",
+  "URL": "https://doi.org/10.1016/j.icarus.2018.04.005",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.icarus.2018.04.005",
+  "container-title": "Icarus",
+  "author": [
+   {
+    "given": "James A.",
+    "family": "Kwiecinski"
+   },
+   {
+    "given": "Andrew L.",
+    "family": "Krause"
+   },
+   {
+    "given": "Robert A.",
+    "family": "Van Gorder"
+   }
+  ]
+ },
+ {
+  "id": "H40",
+  "type": "article-journal",
+  "title": "Collisional elongation: Possible origin of extremely elongated shape of 1I/‘Oumuamua",
+  "URL": "https://doi.org/10.1016/j.icarus.2019.03.014",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.icarus.2019.03.014",
+  "container-title": "Icarus",
+  "author": [
+   {
+    "given": "Keisuke",
+    "family": "Sugiura"
+   },
+   {
+    "given": "Hiroshi",
+    "family": "Kobayashi"
+   },
+   {
+    "given": "Shu-ichiro",
+    "family": "Inutsuka"
+   }
+  ]
+ },
+ {
+  "id": "H41",
+  "type": "article-journal",
+  "title": "Constraints on the Density and Internal Strength of 1I/’Oumuamua",
+  "URL": "https://doi.org/10.3847/2041-8213/aab9ab",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aab9ab",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Andrew",
+    "family": "McNeill"
+   },
+   {
+    "given": "David E.",
+    "family": "Trilling"
+   },
+   {
+    "given": "Michael",
+    "family": "Mommert"
+   }
+  ]
+ },
+ {
+  "id": "H42",
+  "type": "article-journal",
+  "title": "On the aspect ratio of ’Oumuamua : less elongated shape for irregular surface properties",
+  "URL": "https://doi.org/10.1093/mnras/staa252",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/staa252",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "Allona",
+    "family": "Vazan"
+   },
+   {
+    "given": "Re’em",
+    "family": "Sari"
+   }
+  ]
+ },
+ {
+  "id": "H43",
+  "type": "article-journal",
+  "title": "Relaxation of viscoelastic tumblers with application to 1I/2017 (‘Oumuamua) and 4179 Toutatis",
+  "URL": "https://doi.org/10.1093/mnras/staa1933",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/staa1933",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "James A",
+    "family": "Kwiecinski"
+   }
+  ]
+ },
+ {
+  "id": "H44",
+  "type": "article-journal",
+  "title": "Why is interstellar object 1I/2017 U1 (‘Oumuamua) rocky, tumbling and possibly very prolate?",
+  "URL": "https://doi.org/10.1093/mnrasl/sly074",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnrasl/sly074",
+  "container-title": "Monthly Notices of the Royal Astronomical Society: Letters",
+  "author": [
+   {
+    "given": "J I",
+    "family": "Katz"
+   }
+  ]
+ },
+ {
+  "id": "H45",
+  "type": "article-journal",
+  "title": "Dust bombardment can explain the extremely elongated shape of 1I/’Oumuamua and the lack of interstellar objects",
+  "URL": "https://doi.org/10.1093/mnrasl/sly244",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnrasl/sly244",
+  "container-title": "Monthly Notices of the Royal Astronomical Society: Letters",
+  "author": [
+   {
+    "given": "Dmitrii E",
+    "family": "Vavilov"
+   },
+   {
+    "given": "Yurii D",
+    "family": "Medvedev"
+   }
+  ]
+ },
+ {
+  "id": "H46",
+  "type": "article-journal",
+  "title": "What and whence 1I/‘Oumuamua: a contact binary from the debris of a young planetary system?",
+  "URL": "https://doi.org/10.1093/mnras/sty1072",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/sty1072",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "E",
+    "family": "Gaidos"
+   }
+  ]
+ },
+ {
+  "id": "H47",
+  "type": "article-journal",
+  "title": "Spinup and Disruption of Interstellar Asteroids by Mechanical Torques, and Implications for 1I/2017 U1 (‘Oumuamua)",
+  "URL": "https://doi.org/10.3847/1538-4357/aac3db",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-4357/aac3db",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "Thiem",
+    "family": "Hoang"
+   },
+   {
+    "given": "Abraham",
+    "family": "Loeb"
+   },
+   {
+    "given": "A.",
+    "family": "Lazarian"
+   },
+   {
+    "given": "Jungyeon",
+    "family": "Cho"
+   }
+  ]
+ },
+ {
+  "id": "H48",
+  "type": "article-journal",
+  "title": "Numerical Simulations of Tidal Deformation and Resulting Light Curves of Small Bodies: Material Constraints of 99942 Apophis and 1I/‘Oumuamua",
+  "URL": "https://doi.org/10.3847/psj/acccef",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.3847/psj/acccef",
+  "container-title": "The Planetary Science Journal",
+  "author": [
+   {
+    "given": "Aster G.",
+    "family": "Taylor"
+   },
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   },
+   {
+    "given": "Douglas R.",
+    "family": "MacAyeal"
+   },
+   {
+    "given": "Olivier R.",
+    "family": "Hainaut"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   }
+  ]
+ },
+ {
+  "id": "H49",
+  "type": "article-journal",
+  "title": "‘Oumuamua as a light sail: Evidence against artificial origin",
+  "URL": "https://doi.org/10.1051/0004-6361/202141283",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202141283",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "S. J.",
+    "family": "Curran"
+   }
+  ]
+ },
+ {
+  "id": "H50",
+  "type": "article-journal",
+  "title": "Evidence against non-gravitational acceleration of 1I/2017 U1 ‘Oumuamua",
+  "URL": "https://doi.org/10.1007/s10509-019-3542-z",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1007/s10509-019-3542-z",
+  "container-title": "Astrophysics and Space Science",
+  "author": [
+   {
+    "given": "J. I.",
+    "family": "Katz"
+   }
+  ]
+ },
+ {
+  "id": "H51",
+  "type": "article-journal",
+  "title": "Discerning between Different ’Oumuamua Models by Optical and Infrared Observations",
+  "URL": "https://doi.org/10.3847/2041-8213/ac4b62",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ac4b62",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Eirik G.",
+    "family": "Flekkøy"
+   },
+   {
+    "given": "Joachim F.",
+    "family": "Brodin"
+   }
+  ]
+ },
+ {
+  "id": "H52",
+  "type": "article-journal",
+  "title": "‘Oumuamua Is Not a Probe Sent to Our Solar System by an Alien Civilization",
+  "URL": "https://doi.org/10.1089/ast.2021.0168",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.1089/ast.2021.0168",
+  "container-title": "Astrobiology",
+  "author": [
+   {
+    "given": "Ben",
+    "family": "Zuckerman"
+   }
+  ]
+ },
+ {
+  "id": "O13",
+  "type": "article-journal",
+  "title": "The Excited Spin State of 1I/2017 U1 ‘Oumuamua",
+  "URL": "https://doi.org/10.3847/2041-8213/aab370",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aab370",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Michael J. S.",
+    "family": "Belton"
+   },
+   {
+    "given": "Olivier R.",
+    "family": "Hainaut"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Beatrice E. A.",
+    "family": "Mueller"
+   },
+   {
+    "given": "Jan T.",
+    "family": "Kleyna"
+   },
+   {
+    "given": "Harold A.",
+    "family": "Weaver"
+   },
+   {
+    "given": "Marc W.",
+    "family": "Buie"
+   },
+   {
+    "given": "Michał",
+    "family": "Drahus"
+   },
+   {
+    "given": "Piotr",
+    "family": "Guzik"
+   },
+   {
+    "given": "Richard J.",
+    "family": "Wainscoat"
+   },
+   {
+    "given": "Wacław",
+    "family": "Waniak"
+   },
+   {
+    "given": "Barbara",
+    "family": "Handzlik"
+   },
+   {
+    "given": "Sebastian",
+    "family": "Kurowski"
+   },
+   {
+    "given": "Siyi",
+    "family": "Xu"
+   },
+   {
+    "given": "Scott S.",
+    "family": "Sheppard"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Harald",
+    "family": "Ebeling"
+   },
+   {
+    "given": "Jacqueline V.",
+    "family": "Keane"
+   }
+  ]
+ },
+ {
+  "id": "O14",
+  "type": "article-journal",
+  "title": "APO Time-resolved Color Photometry of Highly Elongated Interstellar Object 1I/‘Oumuamua",
+  "URL": "https://doi.org/10.3847/2041-8213/aaa0c9",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aaa0c9",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Bryce T.",
+    "family": "Bolin"
+   },
+   {
+    "given": "Harold A.",
+    "family": "Weaver"
+   },
+   {
+    "given": "Yanga R.",
+    "family": "Fernandez"
+   },
+   {
+    "given": "Carey M.",
+    "family": "Lisse"
+   },
+   {
+    "given": "Daniela",
+    "family": "Huppenkothen"
+   },
+   {
+    "given": "R. Lynne",
+    "family": "Jones"
+   },
+   {
+    "given": "Mario",
+    "family": "Jurić"
+   },
+   {
+    "given": "Joachim",
+    "family": "Moeyens"
+   },
+   {
+    "given": "Charles A.",
+    "family": "Schambeau"
+   },
+   {
+    "given": "Colin. T.",
+    "family": "Slater"
+   },
+   {
+    "given": "Željko",
+    "family": "Ivezić"
+   },
+   {
+    "given": "Andrew J.",
+    "family": "Connolly"
+   }
+  ]
+ },
+ {
+  "id": "O15",
+  "type": "article-journal",
+  "title": "Tumbling motion of 1I/‘Oumuamua and its implications for the body’s distant past",
+  "URL": "https://doi.org/10.1038/s41550-018-0440-1",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-018-0440-1",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "Michał",
+    "family": "Drahus"
+   },
+   {
+    "given": "Piotr",
+    "family": "Guzik"
+   },
+   {
+    "given": "Wacław",
+    "family": "Waniak"
+   },
+   {
+    "given": "Barbara",
+    "family": "Handzlik"
+   },
+   {
+    "given": "Sebastian",
+    "family": "Kurowski"
+   },
+   {
+    "given": "Siyi",
+    "family": "Xu"
+   }
+  ]
+ },
+ {
+  "id": "O16",
+  "type": "article-journal",
+  "title": "1I/2017 U1 (‘Oumuamua) is Hot: Imaging, Spectroscopy, and Search of Meteor Activity",
+  "URL": "https://doi.org/10.3847/2041-8213/aa9a34",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aa9a34",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Quan-Zhi 泉志",
+    "family": "Ye 叶"
+   },
+   {
+    "given": "Qicheng",
+    "family": "Zhang"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Peter G.",
+    "family": "Brown"
+   }
+  ]
+ },
+ {
+  "id": "O17",
+  "type": "article-journal",
+  "title": "On the Rotation Period and Shape of the Hyperbolic Asteroid 1I/‘Oumuamua (2017 U1) from Its Lightcurve",
+  "URL": "https://doi.org/10.3847/2041-8213/aa9d81",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aa9d81",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Matthew M.",
+    "family": "Knight"
+   },
+   {
+    "given": "Silvia",
+    "family": "Protopapa"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Tony L.",
+    "family": "Farnham"
+   },
+   {
+    "given": "James M.",
+    "family": "Bauer"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Lori M.",
+    "family": "Feaga"
+   },
+   {
+    "given": "Jessica M.",
+    "family": "Sunshine"
+   }
+  ]
+ },
+ {
+  "id": "O18",
+  "type": "article-journal",
+  "title": "Constraining the orientation of the spin axes of extrasolar minor bodies 1I/2017 U1 (‘Oumuamua) and 2I/Borisov",
+  "URL": "https://doi.org/10.1051/0004-6361/202037447",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202037447",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "C.",
+    "family": "de la Fuente Marcos"
+   },
+   {
+    "given": "R.",
+    "family": "de la Fuente Marcos"
+   }
+  ]
+ },
+ {
+  "id": "O19",
+  "type": "article-journal",
+  "title": "Radio SETI observations of the interstellar object ′OUMUAMUA",
+  "URL": "https://doi.org/10.1016/j.actaastro.2018.10.046",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.actaastro.2018.10.046",
+  "container-title": "Acta Astronautica",
+  "author": [
+   {
+    "given": "G.R.",
+    "family": "Harp"
+   },
+   {
+    "given": "Jon",
+    "family": "Richards"
+   },
+   {
+    "given": "Peter",
+    "family": "Jenniskens"
+   },
+   {
+    "given": "Seth",
+    "family": "Shostak"
+   },
+   {
+    "given": "Jill C.",
+    "family": "Tarter"
+   }
+  ]
+ },
+ {
+  "id": "C18",
+  "type": "article-journal",
+  "title": "Project Lyra: Another possible trajectory to 1I/’Oumuamua",
+  "URL": "https://doi.org/10.1016/j.actaastro.2023.06.029",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.actaastro.2023.06.029",
+  "container-title": "Acta Astronautica",
+  "author": [
+   {
+    "given": "Adam",
+    "family": "Hibberd"
+   }
+  ]
+ },
+ {
+  "id": "C19",
+  "type": "article-journal",
+  "title": "Project Lyra: Catching 1I/‘Oumuamua–Using Nuclear Thermal Rockets",
+  "URL": "https://doi.org/10.1016/j.actaastro.2020.11.038",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.actaastro.2020.11.038",
+  "container-title": "Acta Astronautica",
+  "author": [
+   {
+    "given": "Adam",
+    "family": "Hibberd"
+   },
+   {
+    "given": "Andreas M.",
+    "family": "Hein"
+   }
+  ]
+ },
+ {
+  "id": "C20",
+  "type": "article-journal",
+  "title": "Project Lyra: Catching 1I/‘Oumuamua – Mission opportunities after 2024",
+  "URL": "https://doi.org/10.1016/j.actaastro.2020.01.018",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.actaastro.2020.01.018",
+  "container-title": "Acta Astronautica",
+  "author": [
+   {
+    "given": "Adam",
+    "family": "Hibberd"
+   },
+   {
+    "given": "Andreas M.",
+    "family": "Hein"
+   },
+   {
+    "given": "T. Marshall",
+    "family": "Eubanks"
+   }
+  ]
+ },
+ {
+  "id": "C21",
+  "type": "article-journal",
+  "title": "Physical Considerations for an Intercept Mission to a 1I/’Oumuamua-Like Interstellar Object",
+  "URL": "https://doi.org/10.1142/s2251171723400019",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1142/s2251171723400019",
+  "container-title": "Journal of Astronomical Instrumentation",
+  "author": [
+   {
+    "given": "Amir",
+    "family": "Siraj"
+   },
+   {
+    "given": "Abraham",
+    "family": "Loeb"
+   },
+   {
+    "given": "Amaya",
+    "family": "Moro-Martín"
+   },
+   {
+    "given": "Mark",
+    "family": "Elowitz"
+   },
+   {
+    "given": "Abigail",
+    "family": "White"
+   },
+   {
+    "given": "Wesley A.",
+    "family": "Watters"
+   },
+   {
+    "given": "Gary J.",
+    "family": "Melnick"
+   },
+   {
+    "given": "Richard",
+    "family": "Cloete"
+   },
+   {
+    "given": "Jonathan",
+    "family": "Grindlay"
+   },
+   {
+    "given": "Frank",
+    "family": "Laukien"
+   }
+  ]
+ },
+ {
+  "id": "C22",
+  "type": "article-journal",
+  "title": "The Feasibility and Benefits of In Situ Exploration of ‘Oumuamua-like Objects",
+  "URL": "https://doi.org/10.3847/1538-3881/aabd37",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/aabd37",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Darryl",
+    "family": "Seligman"
+   },
+   {
+    "given": "Gregory",
+    "family": "Laughlin"
+   }
+  ]
+ },
+ {
+  "id": "C23",
+  "type": "article-journal",
+  "title": "Project Lyra: Sending a spacecraft to 1I/’Oumuamua (former A/2017 U1), the interstellar asteroid",
+  "URL": "https://doi.org/10.1016/j.actaastro.2018.12.042",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.actaastro.2018.12.042",
+  "container-title": "Acta Astronautica",
+  "author": [
+   {
+    "given": "Andreas M.",
+    "family": "Hein"
+   },
+   {
+    "given": "Nikolaos",
+    "family": "Perakis"
+   },
+   {
+    "given": "T. Marshall",
+    "family": "Eubanks"
+   },
+   {
+    "given": "Adam",
+    "family": "Hibberd"
+   },
+   {
+    "given": "Adam",
+    "family": "Crowl"
+   },
+   {
+    "given": "Kieran",
+    "family": "Hayward"
+   },
+   {
+    "given": "Robert G.",
+    "family": "Kennedy"
+   },
+   {
+    "given": "Richard",
+    "family": "Osborne"
+   }
+  ]
+ },
+ {
+  "id": "C24",
+  "type": "article-journal",
+  "title": "Sending a spacecraft to interstellar comet 2I/Borisov",
+  "URL": "https://doi.org/10.1016/j.actaastro.2021.09.006",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.actaastro.2021.09.006",
+  "container-title": "Acta Astronautica",
+  "author": [
+   {
+    "given": "Adam",
+    "family": "Hibberd"
+   },
+   {
+    "given": "Nikolaos",
+    "family": "Perakis"
+   },
+   {
+    "given": "Andreas M.",
+    "family": "Hein"
+   }
+  ]
+ },
+ {
+  "id": "C25",
+  "type": "article-journal",
+  "title": "Interstellar Now! Missions to Explore Nearby Interstellar Objects",
+  "URL": "https://doi.org/10.1016/j.asr.2021.06.052",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.asr.2021.06.052",
+  "container-title": "Advances in Space Research",
+  "author": [
+   {
+    "given": "Andreas M.",
+    "family": "Hein"
+   },
+   {
+    "given": "T. Marshall",
+    "family": "Eubanks"
+   },
+   {
+    "given": "Manasvi",
+    "family": "Lingam"
+   },
+   {
+    "given": "Adam",
+    "family": "Hibberd"
+   },
+   {
+    "given": "Dan",
+    "family": "Fries"
+   },
+   {
+    "given": "Jean",
+    "family": "Schneider"
+   },
+   {
+    "given": "Pierre",
+    "family": "Kervella"
+   },
+   {
+    "given": "Robert",
+    "family": "Kennedy"
+   },
+   {
+    "given": "Nikolaos",
+    "family": "Perakis"
+   },
+   {
+    "given": "Bernd",
+    "family": "Dachwald"
+   }
+  ]
+ },
+ {
+  "id": "C26",
+  "type": "article-journal",
+  "title": "Constraints on the Occurrence of ‘Oumuamua-Like Objects",
+  "URL": "https://doi.org/10.3847/1538-4357/ac1fe6",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-4357/ac1fe6",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "W. Garrett",
+    "family": "Levine"
+   },
+   {
+    "given": "Samuel H. C.",
+    "family": "Cabot"
+   },
+   {
+    "given": "Darryl",
+    "family": "Seligman"
+   },
+   {
+    "given": "Gregory",
+    "family": "Laughlin"
+   }
+  ]
+ },
+ {
+  "id": "C27",
+  "type": "article-journal",
+  "title": "Interstellar Interlopers: Number Density and Origin of ‘Oumuamua-like Objects",
+  "URL": "https://doi.org/10.3847/2041-8213/aaae67",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aaae67",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Aaron",
+    "family": "Do"
+   },
+   {
+    "given": "Michael A.",
+    "family": "Tucker"
+   },
+   {
+    "given": "John",
+    "family": "Tonry"
+   }
+  ]
+ },
+ {
+  "id": "C28",
+  "type": "article-journal",
+  "title": "Statistical implications of the n = 1 observation of 1I/‘Oumuamua",
+  "URL": "https://doi.org/10.1093/mnrasl/slad049",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnrasl/slad049",
+  "container-title": "Monthly Notices of the Royal Astronomical Society: Letters",
+  "author": [
+   {
+    "given": "Eirik Grude",
+    "family": "Flekkøy"
+   },
+   {
+    "given": "Renaud",
+    "family": "Toussaint"
+   }
+  ]
+ },
+ {
+  "id": "C29",
+  "type": "article-journal",
+  "title": "Initial characterization of interstellar comet 2I/Borisov",
+  "URL": "https://doi.org/10.1038/s41550-019-0931-8",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-019-0931-8",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "Piotr",
+    "family": "Guzik"
+   },
+   {
+    "given": "Michał",
+    "family": "Drahus"
+   },
+   {
+    "given": "Krzysztof",
+    "family": "Rusek"
+   },
+   {
+    "given": "Wacław",
+    "family": "Waniak"
+   },
+   {
+    "given": "Giacomo",
+    "family": "Cannizzaro"
+   },
+   {
+    "given": "Inés",
+    "family": "Pastor-Marazuela"
+   }
+  ]
+ },
+ {
+  "id": "C30",
+  "type": "article-journal",
+  "title": "The Nucleus of Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3847/2041-8213/ab621b",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab621b",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "David",
+    "family": "Jewitt"
+   },
+   {
+    "given": "Man-To",
+    "family": "Hui"
+   },
+   {
+    "given": "Yoonyoung",
+    "family": "Kim"
+   },
+   {
+    "given": "Max",
+    "family": "Mutchler"
+   },
+   {
+    "given": "Harold",
+    "family": "Weaver"
+   },
+   {
+    "given": "Jessica",
+    "family": "Agarwal"
+   }
+  ]
+ },
+ {
+  "id": "C31",
+  "type": "article-journal",
+  "title": "Early Observations of the Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3390/geosciences9120519",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.3390/geosciences9120519",
+  "container-title": "Geosciences",
+  "author": [
+   {
+    "given": "Chien-Hsiu",
+    "family": "Lee"
+   }
+  ]
+ },
+ {
+  "id": "C32",
+  "type": "article-journal",
+  "title": "Outburst and Splitting of Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3847/2041-8213/ab99cb",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab99cb",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "David",
+    "family": "Jewitt"
+   },
+   {
+    "given": "Yoonyoung",
+    "family": "Kim"
+   },
+   {
+    "given": "Max",
+    "family": "Mutchler"
+   },
+   {
+    "given": "Harold",
+    "family": "Weaver"
+   },
+   {
+    "given": "Jessica",
+    "family": "Agarwal"
+   },
+   {
+    "given": "Man-To",
+    "family": "Hui"
+   }
+  ]
+ },
+ {
+  "id": "C33",
+  "type": "article-journal",
+  "title": "Unusual polarimetric properties for interstellar comet 2I/Borisov",
+  "URL": "https://doi.org/10.1038/s41467-021-22000-x",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41467-021-22000-x",
+  "container-title": "Nature Communications",
+  "author": [
+   {
+    "given": "S.",
+    "family": "Bagnulo"
+   },
+   {
+    "given": "A.",
+    "family": "Cellino"
+   },
+   {
+    "given": "L.",
+    "family": "Kolokolova"
+   },
+   {
+    "given": "R.",
+    "family": "Nežič"
+   },
+   {
+    "given": "T.",
+    "family": "Santana-Ros"
+   },
+   {
+    "given": "G.",
+    "family": "Borisov"
+   },
+   {
+    "given": "A. A.",
+    "family": "Christou"
+   },
+   {
+    "given": "Ph.",
+    "family": "Bendjoya"
+   },
+   {
+    "given": "M.",
+    "family": "Devogèle"
+   }
+  ]
+ },
+ {
+  "id": "C34",
+  "type": "article-journal",
+  "title": "Probing the Plasma Tail of Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3847/psj/aca09f",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.3847/psj/aca09f",
+  "container-title": "The Planetary Science Journal",
+  "author": [
+   {
+    "given": "P. K.",
+    "family": "Manoharan"
+   },
+   {
+    "given": "Phil",
+    "family": "Perillat"
+   },
+   {
+    "given": "C. J.",
+    "family": "Salter"
+   },
+   {
+    "given": "Tapasi",
+    "family": "Ghosh"
+   },
+   {
+    "given": "Shikha",
+    "family": "Raizada"
+   },
+   {
+    "given": "Ryan S.",
+    "family": "Lynch"
+   },
+   {
+    "given": "Amber",
+    "family": "Bonsall-Pisano"
+   },
+   {
+    "given": "B. C.",
+    "family": "Joshi"
+   },
+   {
+    "given": "Anish",
+    "family": "Roshi"
+   },
+   {
+    "given": "Christiano",
+    "family": "Brum"
+   },
+   {
+    "given": "Arun",
+    "family": "Venkataraman"
+   }
+  ]
+ },
+ {
+  "id": "C35",
+  "type": "article-journal",
+  "title": "Dust Environment Model of the Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3847/2041-8213/ab8455",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab8455",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "G.",
+    "family": "Cremonese"
+   },
+   {
+    "given": "M.",
+    "family": "Fulle"
+   },
+   {
+    "given": "P.",
+    "family": "Cambianica"
+   },
+   {
+    "given": "G.",
+    "family": "Munaretto"
+   },
+   {
+    "given": "M. T.",
+    "family": "Capria"
+   },
+   {
+    "given": "F. La",
+    "family": "Forgia"
+   },
+   {
+    "given": "M.",
+    "family": "Lazzarin"
+   },
+   {
+    "given": "A.",
+    "family": "Migliorini"
+   },
+   {
+    "given": "W.",
+    "family": "Boschin"
+   },
+   {
+    "given": "G.",
+    "family": "Milani"
+   },
+   {
+    "given": "A.",
+    "family": "Aletti"
+   },
+   {
+    "given": "G.",
+    "family": "Arlic"
+   },
+   {
+    "given": "P.",
+    "family": "Bacci"
+   },
+   {
+    "given": "R.",
+    "family": "Bacci"
+   },
+   {
+    "given": "E.",
+    "family": "Bryssinck"
+   },
+   {
+    "given": "D.",
+    "family": "Carosati"
+   },
+   {
+    "given": "D.",
+    "family": "Castellano"
+   },
+   {
+    "given": "L.",
+    "family": "Buzzi"
+   },
+   {
+    "given": "S. Di",
+    "family": "Rubbo"
+   },
+   {
+    "given": "M.",
+    "family": "Facchini"
+   },
+   {
+    "given": "E.",
+    "family": "Guido"
+   },
+   {
+    "given": "F.",
+    "family": "Kugel"
+   },
+   {
+    "given": "R.",
+    "family": "Ligustri"
+   },
+   {
+    "given": "M.",
+    "family": "Maestripieri"
+   },
+   {
+    "given": "A.",
+    "family": "Mantero"
+   },
+   {
+    "given": "J.",
+    "family": "Nicolas"
+   },
+   {
+    "given": "P.",
+    "family": "Ochner"
+   },
+   {
+    "given": "C.",
+    "family": "Perrella"
+   },
+   {
+    "given": "R.",
+    "family": "Trabatti"
+   },
+   {
+    "given": "A.",
+    "family": "Valvasori"
+   }
+  ]
+ },
+ {
+  "id": "C36",
+  "type": "article-journal",
+  "title": "Pre-perihelion monitoring of interstellar comet 2I/Borisov",
+  "URL": "https://doi.org/10.1093/mnras/stae539",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/stae539",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "George P",
+    "family": "Prodan"
+   },
+   {
+    "given": "Marcel",
+    "family": "Popescu"
+   },
+   {
+    "given": "Javier",
+    "family": "Licandro"
+   },
+   {
+    "given": "Mohammad",
+    "family": "Akhlaghi"
+   },
+   {
+    "given": "Julia",
+    "family": "de León"
+   },
+   {
+    "given": "Eri",
+    "family": "Tatsumi"
+   },
+   {
+    "given": "Bogdan Adrian",
+    "family": "Pastrav"
+   },
+   {
+    "given": "Jacob M",
+    "family": "Hibbert"
+   },
+   {
+    "given": "Ovidiu",
+    "family": "Vǎduvescu"
+   },
+   {
+    "given": "Nicolae Gabriel",
+    "family": "Simion"
+   },
+   {
+    "given": "Enric",
+    "family": "Pallé"
+   },
+   {
+    "given": "Norio",
+    "family": "Narita"
+   },
+   {
+    "given": "Akihiko",
+    "family": "Fukui"
+   },
+   {
+    "given": "Felipe",
+    "family": "Murgas"
+   }
+  ]
+ },
+ {
+  "id": "C37",
+  "type": "article-journal",
+  "title": "A colour portrait of the interstellar comet 2I/Borisov",
+  "URL": "https://doi.org/10.1016/j.pss.2021.105341",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.pss.2021.105341",
+  "container-title": "Planetary and Space Science",
+  "author": [
+   {
+    "given": "E.",
+    "family": "Mazzotta Epifani"
+   },
+   {
+    "given": "E.",
+    "family": "Dotto"
+   },
+   {
+    "given": "D.",
+    "family": "Perna"
+   },
+   {
+    "given": "S.",
+    "family": "Ieva"
+   },
+   {
+    "given": "A.",
+    "family": "Giunta"
+   },
+   {
+    "given": "P.",
+    "family": "Palumbo"
+   },
+   {
+    "given": "M.",
+    "family": "Micheli"
+   }
+  ]
+ },
+ {
+  "id": "C38",
+  "type": "article-journal",
+  "title": "Physical Characterization of Interstellar Comet 2I/2019 Q4 (Borisov)",
+  "URL": "https://doi.org/10.3847/1538-3881/ab9df8",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/ab9df8",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Man-To 文韜",
+    "family": "Hui 許"
+   },
+   {
+    "given": "Quan-Zhi 泉志",
+    "family": "Ye 葉"
+   },
+   {
+    "given": "Dora",
+    "family": "Föhring"
+   },
+   {
+    "given": "Denise",
+    "family": "Hung"
+   },
+   {
+    "given": "David J.",
+    "family": "Tholen"
+   }
+  ]
+ },
+ {
+  "id": "C39",
+  "type": "article-journal",
+  "title": "Dust Production of Interstellar Comet 2I/Borisov Throughout Perihelion",
+  "URL": "https://doi.org/10.3847/1538-3881/ac0fd8",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/ac0fd8",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Tiffany D.",
+    "family": "Clements"
+   }
+  ]
+ },
+ {
+  "id": "C40",
+  "type": "article-journal",
+  "title": "Coma Anisotropy and the Rotation Pole of Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3847/2041-8213/ab9228",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab9228",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Yoonyoung",
+    "family": "Kim"
+   },
+   {
+    "given": "David",
+    "family": "Jewitt"
+   },
+   {
+    "given": "Max",
+    "family": "Mutchler"
+   },
+   {
+    "given": "Jessica",
+    "family": "Agarwal"
+   },
+   {
+    "given": "Man-To",
+    "family": "Hui"
+   },
+   {
+    "given": "Harold",
+    "family": "Weaver"
+   }
+  ]
+ },
+ {
+  "id": "C41",
+  "type": "article-journal",
+  "title": "Pre-discovery Activity of New Interstellar Comet 2I/Borisov beyond 5 au",
+  "URL": "https://doi.org/10.3847/1538-3881/ab659b",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/ab659b",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Quanzhi 泉志",
+    "family": "Ye 叶"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Bryce T.",
+    "family": "Bolin"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Frank J.",
+    "family": "Masci"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Robert",
+    "family": "Weryk"
+   },
+   {
+    "given": "Eric C.",
+    "family": "Bellm"
+   },
+   {
+    "given": "Eric",
+    "family": "Christensen"
+   },
+   {
+    "given": "Richard",
+    "family": "Dekany"
+   },
+   {
+    "given": "Alexandre",
+    "family": "Delacroix"
+   },
+   {
+    "given": "Matthew J.",
+    "family": "Graham"
+   },
+   {
+    "given": "Shrinivas R.",
+    "family": "Kulkarni"
+   },
+   {
+    "given": "Russ R.",
+    "family": "Laher"
+   },
+   {
+    "given": "Ben",
+    "family": "Rusholme"
+   },
+   {
+    "given": "Roger M.",
+    "family": "Smith"
+   }
+  ]
+ },
+ {
+  "id": "C42",
+  "type": "article-journal",
+  "title": "Interstellar comet 2I/Borisov exhibits a structure similar to native Solar system comets",
+  "URL": "https://doi.org/10.1093/mnrasl/slaa061",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnrasl/slaa061",
+  "container-title": "Monthly Notices of the Royal Astronomical Society: Letters",
+  "author": [
+   {
+    "given": "F",
+    "family": "Manzini"
+   },
+   {
+    "given": "V",
+    "family": "Oldani"
+   },
+   {
+    "given": "P",
+    "family": "Ochner"
+   },
+   {
+    "given": "L R",
+    "family": "Bedin"
+   }
+  ]
+ },
+ {
+  "id": "C43",
+  "type": "article-journal",
+  "title": "Compact pebbles and the evolution of volatiles in the interstellar comet 2I/Borisov",
+  "URL": "https://doi.org/10.1038/s41550-021-01336-w",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-021-01336-w",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Aigen",
+    "family": "Li"
+   },
+   {
+    "given": "Martin A.",
+    "family": "Cordiner"
+   },
+   {
+    "given": "Chin-Shin",
+    "family": "Chang"
+   },
+   {
+    "given": "Olivier R.",
+    "family": "Hainaut"
+   },
+   {
+    "given": "Jonathan P.",
+    "family": "Williams"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Jacqueline V.",
+    "family": "Keane"
+   },
+   {
+    "given": "Eric",
+    "family": "Villard"
+   }
+  ]
+ },
+ {
+  "id": "C44",
+  "type": "article-journal",
+  "title": "Constraints on the spin-pole orientation, jet morphology, and rotation of interstellar comet 2I/Borisov with deep HST imaging",
+  "URL": "https://doi.org/10.1093/mnras/staa2192",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/staa2192",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "Bryce T",
+    "family": "Bolin"
+   },
+   {
+    "given": "Carey M",
+    "family": "Lisse"
+   }
+  ]
+ },
+ {
+  "id": "C45",
+  "type": "article-journal",
+  "title": "Characterization of the Nucleus, Morphology, and Activity of Interstellar Comet 2I/Borisov by Optical and Near-infrared GROWTH, Apache Point, IRTF, ZTF, and Keck Observations",
+  "URL": "https://doi.org/10.3847/1538-3881/ab9305",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/ab9305",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Bryce T.",
+    "family": "Bolin"
+   },
+   {
+    "given": "Carey M.",
+    "family": "Lisse"
+   },
+   {
+    "given": "Mansi M.",
+    "family": "Kasliwal"
+   },
+   {
+    "given": "Robert",
+    "family": "Quimby"
+   },
+   {
+    "given": "Hanjie",
+    "family": "Tan"
+   },
+   {
+    "given": "Chris M.",
+    "family": "Copperwheat"
+   },
+   {
+    "given": "Zhong-Yi",
+    "family": "Lin"
+   },
+   {
+    "given": "Alessandro",
+    "family": "Morbidelli"
+   },
+   {
+    "given": "Lyu",
+    "family": "Abe"
+   },
+   {
+    "given": "Philippe",
+    "family": "Bendjoya"
+   },
+   {
+    "given": "Kevin B.",
+    "family": "Burdge"
+   },
+   {
+    "given": "Michael",
+    "family": "Coughlin"
+   },
+   {
+    "given": "Christoffer",
+    "family": "Fremling"
+   },
+   {
+    "given": "Ryosuke",
+    "family": "Itoh"
+   },
+   {
+    "given": "Michael",
+    "family": "Koss"
+   },
+   {
+    "given": "Frank J.",
+    "family": "Masci"
+   },
+   {
+    "given": "Syota",
+    "family": "Maeno"
+   },
+   {
+    "given": "Eric E.",
+    "family": "Mamajek"
+   },
+   {
+    "given": "Federico",
+    "family": "Marocco"
+   },
+   {
+    "given": "Katsuhiro",
+    "family": "Murata"
+   },
+   {
+    "given": "Jean-Pierre",
+    "family": "Rivet"
+   },
+   {
+    "given": "Michael L.",
+    "family": "Sitko"
+   },
+   {
+    "given": "Daniel",
+    "family": "Stern"
+   },
+   {
+    "given": "David",
+    "family": "Vernet"
+   },
+   {
+    "given": "Richard",
+    "family": "Walters"
+   },
+   {
+    "given": "Lin",
+    "family": "Yan"
+   },
+   {
+    "given": "Igor",
+    "family": "Andreoni"
+   },
+   {
+    "given": "Varun",
+    "family": "Bhalerao"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Kishalay",
+    "family": "De"
+   },
+   {
+    "given": "Kunal P.",
+    "family": "Deshmukh"
+   },
+   {
+    "given": "Eric C.",
+    "family": "Bellm"
+   },
+   {
+    "given": "Nadejda",
+    "family": "Blagorodnova"
+   },
+   {
+    "given": "Derek",
+    "family": "Buzasi"
+   },
+   {
+    "given": "S. Bradley",
+    "family": "Cenko"
+   },
+   {
+    "given": "Chan-Kao",
+    "family": "Chang"
+   },
+   {
+    "given": "Drew",
+    "family": "Chojnowski"
+   },
+   {
+    "given": "Richard",
+    "family": "Dekany"
+   },
+   {
+    "given": "Dmitry A.",
+    "family": "Duev"
+   },
+   {
+    "given": "Matthew",
+    "family": "Graham"
+   },
+   {
+    "given": "Mario",
+    "family": "Jurić"
+   },
+   {
+    "given": "Shrinivas R.",
+    "family": "Kulkarni"
+   },
+   {
+    "given": "Thomas",
+    "family": "Kupfer"
+   },
+   {
+    "given": "Ashish",
+    "family": "Mahabal"
+   },
+   {
+    "given": "James D.",
+    "family": "Neill"
+   },
+   {
+    "given": "Chow-Choong",
+    "family": "Ngeow"
+   },
+   {
+    "given": "Bryan",
+    "family": "Penprase"
+   },
+   {
+    "given": "Reed",
+    "family": "Riddle"
+   },
+   {
+    "given": "Hector",
+    "family": "Rodriguez"
+   },
+   {
+    "given": "Roger M.",
+    "family": "Smith"
+   },
+   {
+    "given": "Philippe",
+    "family": "Rosnet"
+   },
+   {
+    "given": "Jesper",
+    "family": "Sollerman"
+   },
+   {
+    "given": "Maayane T.",
+    "family": "Soumagnac"
+   }
+  ]
+ },
+ {
+  "id": "C46",
+  "type": "article-journal",
+  "title": "The carbon monoxide-rich interstellar comet 2I/Borisov",
+  "URL": "https://doi.org/10.1038/s41550-020-1095-2",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-020-1095-2",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "D.",
+    "family": "Bodewits"
+   },
+   {
+    "given": "J. W.",
+    "family": "Noonan"
+   },
+   {
+    "given": "P. D.",
+    "family": "Feldman"
+   },
+   {
+    "given": "M. T.",
+    "family": "Bannister"
+   },
+   {
+    "given": "D.",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "W. M.",
+    "family": "Harris"
+   },
+   {
+    "given": "J.-Y.",
+    "family": "Li"
+   },
+   {
+    "given": "K. E.",
+    "family": "Mandt"
+   },
+   {
+    "given": "J. Wm.",
+    "family": "Parker"
+   },
+   {
+    "given": "Z.-X.",
+    "family": "Xing"
+   }
+  ]
+ },
+ {
+  "id": "C47",
+  "type": "article-journal",
+  "title": "Detection of CN Gas in Interstellar Object 2I/Borisov",
+  "URL": "https://doi.org/10.3847/2041-8213/ab49fc",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab49fc",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Alan",
+    "family": "Fitzsimmons"
+   },
+   {
+    "given": "Olivier",
+    "family": "Hainaut"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Emmanuel",
+    "family": "Jehin"
+   },
+   {
+    "given": "Youssef",
+    "family": "Moulane"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Jacqueline V.",
+    "family": "Keane"
+   },
+   {
+    "given": "Jan T.",
+    "family": "Kleyna"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Colin",
+    "family": "Snodgrass"
+   }
+  ]
+ },
+ {
+  "id": "C48",
+  "type": "article-journal",
+  "title": "Detection of a Water Tracer in Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3847/2041-8213/ab64ed",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab64ed",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Adam J.",
+    "family": "McKay"
+   },
+   {
+    "given": "Anita L.",
+    "family": "Cochran"
+   },
+   {
+    "given": "Neil",
+    "family": "Dello Russo"
+   },
+   {
+    "given": "Michael A.",
+    "family": "DiSanti"
+   }
+  ]
+ },
+ {
+  "id": "C49",
+  "type": "article-journal",
+  "title": "Water Production Rates and Activity of Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3847/2041-8213/ab86be",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab86be",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Zexi 曦",
+    "family": "Xing 邢泽"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "John",
+    "family": "Noonan"
+   },
+   {
+    "given": "Michele T.",
+    "family": "Bannister"
+   }
+  ]
+ },
+ {
+  "id": "C50",
+  "type": "article-journal",
+  "title": "2I/Borisov: A C 2 -depleted interstellar comet",
+  "URL": "https://doi.org/10.1051/0004-6361/201936959",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/201936959",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Alan",
+    "family": "Fitzsimmons"
+   },
+   {
+    "given": "Emmanuel",
+    "family": "Jehin"
+   },
+   {
+    "given": "Youssef",
+    "family": "Moulane"
+   },
+   {
+    "given": "Olivier",
+    "family": "Hainaut"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Colin",
+    "family": "Snodgrass"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Jacqueline V.",
+    "family": "Keane"
+   },
+   {
+    "given": "Zouhair",
+    "family": "Benkhaldoun"
+   },
+   {
+    "given": "Jan T.",
+    "family": "Kleyna"
+   }
+  ]
+ },
+ {
+  "id": "C51",
+  "type": "article-journal",
+  "title": "Gaseous atomic nickel in the coma of interstellar comet 2I/Borisov",
+  "URL": "https://doi.org/10.1038/s41586-021-03485-4",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41586-021-03485-4",
+  "container-title": "Nature",
+  "author": [
+   {
+    "given": "Piotr",
+    "family": "Guzik"
+   },
+   {
+    "given": "Michał",
+    "family": "Drahus"
+   }
+  ]
+ },
+ {
+  "id": "C52",
+  "type": "article-journal",
+  "title": "Interstellar comet 2I/Borisov: dust composition from multiband photometry and modelling",
+  "URL": "https://doi.org/10.1093/mnras/staa4022",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/staa4022",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "Vladimir V",
+    "family": "Busarev"
+   },
+   {
+    "given": "Elena V",
+    "family": "Petrova"
+   },
+   {
+    "given": "Marina P",
+    "family": "Shcherbina"
+   },
+   {
+    "given": "Natalia P",
+    "family": "Ikonnikova"
+   },
+   {
+    "given": "Marina A",
+    "family": "Burlak"
+   },
+   {
+    "given": "Alexander A",
+    "family": "Belinski"
+   }
+  ]
+ },
+ {
+  "id": "C53",
+  "type": "article-journal",
+  "title": "Searching for water ice in the coma of interstellar object 2I/Borisov",
+  "URL": "https://doi.org/10.1051/0004-6361/201937129",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/201937129",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Jacqueline V.",
+    "family": "Keane"
+   },
+   {
+    "given": "Silvia",
+    "family": "Protopapa"
+   },
+   {
+    "given": "Schelte J.",
+    "family": "Bus"
+   }
+  ]
+ },
+ {
+  "id": "C54",
+  "type": "article-journal",
+  "title": "Gas-phase Modeling of the Cometary Coma of Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3847/1538-4357/ac2a42",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-4357/ac2a42",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "Sana",
+    "family": "Ahmed"
+   },
+   {
+    "given": "Kinsuk",
+    "family": "Acharyya"
+   }
+  ]
+ },
+ {
+  "id": "C55",
+  "type": "article-journal",
+  "title": "Carbon Chain Depletion of 2I/Borisov",
+  "URL": "https://doi.org/10.3847/2041-8213/ab6a08",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab6a08",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Theodore",
+    "family": "Kareta"
+   },
+   {
+    "given": "Jennifer",
+    "family": "Andrews"
+   },
+   {
+    "given": "John W.",
+    "family": "Noonan"
+   },
+   {
+    "given": "Walter M.",
+    "family": "Harris"
+   },
+   {
+    "given": "Nathan",
+    "family": "Smith"
+   },
+   {
+    "given": "Patrick",
+    "family": "O’Brien"
+   },
+   {
+    "given": "Benjamin N. L.",
+    "family": "Sharkey"
+   },
+   {
+    "given": "Vishnu",
+    "family": "Reddy"
+   },
+   {
+    "given": "Alessondra",
+    "family": "Springmann"
+   },
+   {
+    "given": "Cassandra",
+    "family": "Lejoly"
+   },
+   {
+    "given": "Kathryn",
+    "family": "Volk"
+   },
+   {
+    "given": "Albert",
+    "family": "Conrad"
+   },
+   {
+    "given": "Christian",
+    "family": "Veillet"
+   }
+  ]
+ },
+ {
+  "id": "C56",
+  "type": "article-journal",
+  "title": "Infrared Observations of 2I/Borisov near Perihelion",
+  "URL": "https://doi.org/10.3847/1538-3881/aba8f8",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/aba8f8",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Chien-Hsiu 修",
+    "family": "Lee 李見"
+   },
+   {
+    "given": "Hsing-Wen 文",
+    "family": "Lin 林省"
+   },
+   {
+    "given": "Ying-Tung 同",
+    "family": "Chen 陳英"
+   },
+   {
+    "given": "Sheng-Feng 峰",
+    "family": "Yen 顏聖"
+   }
+  ]
+ },
+ {
+  "id": "C57",
+  "type": "article-journal",
+  "title": "A Portrait throughout Perihelion of the NH 2 -rich Interstellar Comet 2I/Borisov",
+  "URL": "https://doi.org/10.3847/psj/ae5244",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/psj/ae5244",
+  "container-title": "The Planetary Science Journal",
+  "author": [
+   {
+    "given": "Sophie E.",
+    "family": "Deam"
+   },
+   {
+    "given": "Michele T.",
+    "family": "Bannister"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Matthew M.",
+    "family": "Knight"
+   },
+   {
+    "given": "Léa",
+    "family": "Ferellec"
+   },
+   {
+    "given": "Ryan",
+    "family": "Ridden-Harper"
+   },
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   },
+   {
+    "given": "Alan",
+    "family": "Fitzsimmons"
+   },
+   {
+    "given": "Aurélie",
+    "family": "Guilbert-Lepoutre"
+   },
+   {
+    "given": "Emmanuel",
+    "family": "Jehin"
+   },
+   {
+    "given": "Laurent",
+    "family": "Jorda"
+   },
+   {
+    "given": "Michael",
+    "family": "Marsset"
+   },
+   {
+    "given": "Youssef",
+    "family": "Moulane"
+   },
+   {
+    "given": "Philippe",
+    "family": "Rousselot"
+   },
+   {
+    "given": "Pierre",
+    "family": "Vernazza"
+   },
+   {
+    "given": "Bin",
+    "family": "Yang"
+   }
+  ]
+ },
+ {
+  "id": "C58",
+  "type": "article-journal",
+  "title": "Detection of Diatomic Carbon in 2I/Borisov",
+  "URL": "https://doi.org/10.3847/2041-8213/ab6bd9",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ab6bd9",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Hsing Wen 文",
+    "family": "Lin 林省"
+   },
+   {
+    "given": "Chien-Hsiu 修",
+    "family": "Lee 李見"
+   },
+   {
+    "given": "D. W.",
+    "family": "Gerdes"
+   },
+   {
+    "given": "Fred C.",
+    "family": "Adams"
+   },
+   {
+    "given": "Juliette",
+    "family": "Becker"
+   },
+   {
+    "given": "Kevin",
+    "family": "Napier"
+   },
+   {
+    "given": "Larissa",
+    "family": "Markwardt"
+   }
+  ]
+ },
+ {
+  "id": "C59",
+  "type": "article-journal",
+  "title": "Visible and near-infrared observations of interstellar comet 2I/Borisov with the 10.4-m GTC and the 3.6-m TNG telescopes",
+  "URL": "https://doi.org/10.1093/mnras/staa1190",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/staa1190",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "J",
+    "family": "de León"
+   },
+   {
+    "given": "J",
+    "family": "Licandro"
+   },
+   {
+    "given": "C",
+    "family": "de la Fuente Marcos"
+   },
+   {
+    "given": "R",
+    "family": "de la Fuente Marcos"
+   },
+   {
+    "given": "L M",
+    "family": "Lara"
+   },
+   {
+    "given": "F",
+    "family": "Moreno"
+   },
+   {
+    "given": "N",
+    "family": "Pinilla-Alonso"
+   },
+   {
+    "given": "M",
+    "family": "Serra-Ricart"
+   },
+   {
+    "given": "M",
+    "family": "De Prá"
+   },
+   {
+    "given": "G P",
+    "family": "Tozzi"
+   },
+   {
+    "given": "A C",
+    "family": "Souza-Feliciano"
+   },
+   {
+    "given": "M",
+    "family": "Popescu"
+   },
+   {
+    "given": "R",
+    "family": "Scarpa"
+   },
+   {
+    "given": "J",
+    "family": "Font Serra"
+   },
+   {
+    "given": "S",
+    "family": "Geier"
+   },
+   {
+    "given": "V",
+    "family": "Lorenzi"
+   },
+   {
+    "given": "A",
+    "family": "Harutyunyan"
+   },
+   {
+    "given": "A",
+    "family": "Cabrera-Lavers"
+   }
+  ]
+ },
+ {
+  "id": "C60",
+  "type": "article-journal",
+  "title": "ATLAS Photometry of Interstellar Object 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae1f12",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae1f12",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "John L.",
+    "family": "Tonry"
+   },
+   {
+    "given": "Larry",
+    "family": "Denneau"
+   },
+   {
+    "given": "Miguel R.",
+    "family": "Alarcón"
+   },
+   {
+    "given": "Alejandro",
+    "family": "Clocchiatti"
+   },
+   {
+    "given": "Nicolas",
+    "family": "Erasmus"
+   },
+   {
+    "given": "Alan",
+    "family": "Fitzsimmons"
+   },
+   {
+    "given": "Javier",
+    "family": "Licandro"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Robert",
+    "family": "Siverd"
+   },
+   {
+    "given": "Henry",
+    "family": "Weiland"
+   }
+  ]
+ },
+ {
+  "id": "C61",
+  "type": "article-journal",
+  "title": "Preperihelion Development of Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae1832",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae1832",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "David",
+    "family": "Jewitt"
+   },
+   {
+    "given": "Jane",
+    "family": "Luu"
+   }
+  ]
+ },
+ {
+  "id": "C62",
+  "type": "article-journal",
+  "title": "Dynamical Simulation of the Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae21cf",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae21cf",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Goldy",
+    "family": "Ahuja"
+   },
+   {
+    "given": "Shashikiran",
+    "family": "Ganesh"
+   }
+  ]
+ },
+ {
+  "id": "C63",
+  "type": "article-journal",
+  "title": "Prediscovery TESS Observations of Interstellar Object 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae1f91",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae1f91",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Jorge",
+    "family": "Martinez-Palomera"
+   },
+   {
+    "given": "Amy",
+    "family": "Tuson"
+   },
+   {
+    "given": "Christina",
+    "family": "Hedges"
+   },
+   {
+    "given": "Jessie",
+    "family": "Dotson"
+   },
+   {
+    "given": "Thomas",
+    "family": "Barclay"
+   },
+   {
+    "given": "Brian",
+    "family": "Powell"
+   }
+  ]
+ },
+ {
+  "id": "C64",
+  "type": "article-journal",
+  "title": "Interstellar comet 3I/ATLAS: discovery and physical description",
+  "URL": "https://doi.org/10.1093/mnrasl/slaf078",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnrasl/slaf078",
+  "container-title": "Monthly Notices of the Royal Astronomical Society: Letters",
+  "author": [
+   {
+    "given": "Bryce T",
+    "family": "Bolin"
+   },
+   {
+    "given": "Matthew",
+    "family": "Belyakov"
+   },
+   {
+    "given": "Christoffer",
+    "family": "Fremling"
+   },
+   {
+    "given": "Matthew J",
+    "family": "Graham"
+   },
+   {
+    "given": "Ahmed M",
+    "family": "Abdelaziz"
+   },
+   {
+    "given": "Eslam",
+    "family": "Elhosseiny"
+   },
+   {
+    "given": "Candace L",
+    "family": "Gray"
+   },
+   {
+    "given": "Carl",
+    "family": "Ingebretsen"
+   },
+   {
+    "given": "Gracyn",
+    "family": "Jewett"
+   },
+   {
+    "given": "Carey M",
+    "family": "Lisse"
+   },
+   {
+    "given": "Sergey",
+    "family": "Karpov"
+   },
+   {
+    "given": "Mukremin",
+    "family": "Kilic"
+   },
+   {
+    "given": "Martin",
+    "family": "Mašek"
+   },
+   {
+    "given": "Mona",
+    "family": "Molham"
+   },
+   {
+    "given": "Diana",
+    "family": "Roderick"
+   },
+   {
+    "given": "Ali",
+    "family": "Takey"
+   },
+   {
+    "given": "Laura-May",
+    "family": "Abron"
+   },
+   {
+    "given": "Michael W",
+    "family": "Coughlin"
+   },
+   {
+    "given": "Cheng-Han",
+    "family": "Hsieh"
+   },
+   {
+    "given": "Keith S",
+    "family": "Noll"
+   },
+   {
+    "given": "Ian",
+    "family": "Wong"
+   }
+  ]
+ },
+ {
+  "id": "C65",
+  "type": "article-journal",
+  "title": "Extreme Negative Polarization of New Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae0c08",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae0c08",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Zuri",
+    "family": "Gray"
+   },
+   {
+    "given": "Stefano",
+    "family": "Bagnulo"
+   },
+   {
+    "given": "Galin",
+    "family": "Borisov"
+   },
+   {
+    "given": "Yuna G.",
+    "family": "Kwon"
+   },
+   {
+    "given": "Alberto",
+    "family": "Cellino"
+   },
+   {
+    "given": "Ludmilla",
+    "family": "Kolokolova"
+   },
+   {
+    "given": "Rosemary C.",
+    "family": "Dorsey"
+   },
+   {
+    "given": "Grigori",
+    "family": "Fedorets"
+   },
+   {
+    "given": "Mikael",
+    "family": "Granvik"
+   },
+   {
+    "given": "Eric",
+    "family": "MacLennan"
+   },
+   {
+    "given": "Olga",
+    "family": "Muñoz"
+   },
+   {
+    "given": "Philippe",
+    "family": "Bendjoya"
+   },
+   {
+    "given": "Maxime",
+    "family": "Devogèle"
+   },
+   {
+    "given": "Simone",
+    "family": "Ieva"
+   },
+   {
+    "given": "Antti",
+    "family": "Penttilä"
+   },
+   {
+    "given": "Karri",
+    "family": "Muinonen"
+   }
+  ]
+ },
+ {
+  "id": "C66",
+  "type": "article-journal",
+  "title": "Very Large Telescope observations of interstellar comet 3I/ATLAS",
+  "URL": "https://doi.org/10.1051/0004-6361/202660647",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202660647",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "Baltasar",
+    "family": "Luco"
+   },
+   {
+    "given": "Thomas H.",
+    "family": "Puzia"
+   },
+   {
+    "given": "Rohan",
+    "family": "Rahatgaonkar"
+   },
+   {
+    "given": "Juan Pablo",
+    "family": "Carvajal"
+   },
+   {
+    "given": "Prasanta K.",
+    "family": "Nayak"
+   }
+  ]
+ },
+ {
+  "id": "C67",
+  "type": "article-journal",
+  "title": "Analysis of Nongravitational Acceleration of Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.1134/s0038094625601161",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1134/s0038094625601161",
+  "container-title": "Solar System Research",
+  "author": [
+   {
+    "given": "Yu. D.",
+    "family": "Medvedev"
+   },
+   {
+    "given": "S. R.",
+    "family": "Pavlov"
+   },
+   {
+    "given": "A. L.",
+    "family": "Tolstoi"
+   }
+  ]
+ },
+ {
+  "id": "C68",
+  "type": "article-journal",
+  "title": "Hubble Space Telescope Observations of the Interstellar Interloper 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/adf8d8",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/adf8d8",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "David",
+    "family": "Jewitt"
+   },
+   {
+    "given": "Man-To",
+    "family": "Hui"
+   },
+   {
+    "given": "Max",
+    "family": "Mutchler"
+   },
+   {
+    "given": "Yoonyoung",
+    "family": "Kim"
+   },
+   {
+    "given": "Jessica",
+    "family": "Agarwal"
+   }
+  ]
+ },
+ {
+  "id": "C69",
+  "type": "article-journal",
+  "title": "Potential thermal profiles of the third interstellar object 3I/ATLAS",
+  "URL": "https://doi.org/10.1093/mnras/stag162",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/stag162",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "Atsuhiro",
+    "family": "Yaginuma"
+   },
+   {
+    "given": "Aster G",
+    "family": "Taylor"
+   },
+   {
+    "given": "Darryl Z",
+    "family": "Seligman"
+   }
+  ]
+ },
+ {
+  "id": "C70",
+  "type": "article-journal",
+  "title": "Characterization of the anisotropic dust activity of interstellar comet 3I/ATLAS",
+  "URL": "https://doi.org/10.1051/0004-6361/202663204",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202663204",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "Bin",
+    "family": "Liu"
+   },
+   {
+    "given": "Xiaoping",
+    "family": "Zhang"
+   },
+   {
+    "given": "Xiaodong",
+    "family": "Liu"
+   },
+   {
+    "given": "Man-To",
+    "family": "Hui"
+   }
+  ]
+ },
+ {
+  "id": "C71",
+  "type": "article-journal",
+  "title": "Near-discovery SOAR photometry of the third interstellar object: 3I/ATLAS",
+  "URL": "https://doi.org/10.1093/mnras/staf1994",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.1093/mnras/staf1994",
+  "container-title": "Monthly Notices of the Royal Astronomical Society",
+  "author": [
+   {
+    "given": "Tessa T",
+    "family": "Frincke"
+   },
+   {
+    "given": "Atsuhiro",
+    "family": "Yaginuma"
+   },
+   {
+    "given": "John W",
+    "family": "Noonan"
+   },
+   {
+    "given": "Henry H",
+    "family": "Hsieh"
+   },
+   {
+    "given": "Darryl Z",
+    "family": "Seligman"
+   },
+   {
+    "given": "Carrie E",
+    "family": "Holt"
+   },
+   {
+    "given": "Jay",
+    "family": "Strader"
+   },
+   {
+    "given": "Thomas",
+    "family": "Do"
+   },
+   {
+    "given": "Peter",
+    "family": "Craig"
+   },
+   {
+    "given": "Isabella",
+    "family": "Molina"
+   }
+  ]
+ },
+ {
+  "id": "C72",
+  "type": "article-journal",
+  "title": "Discovery and Preliminary Characterization of a Third Interstellar Object: 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/adf49a",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/adf49a",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Larry",
+    "family": "Denneau"
+   },
+   {
+    "given": "John W.",
+    "family": "Noonan"
+   },
+   {
+    "given": "Henry H.",
+    "family": "Hsieh"
+   },
+   {
+    "given": "Toni",
+    "family": "Santana-Ros"
+   },
+   {
+    "given": "John",
+    "family": "Tonry"
+   },
+   {
+    "given": "Katie",
+    "family": "Auchettl"
+   },
+   {
+    "given": "Luca",
+    "family": "Conversi"
+   },
+   {
+    "given": "Maxime",
+    "family": "Devogèle"
+   },
+   {
+    "given": "Laura",
+    "family": "Faggioli"
+   },
+   {
+    "given": "Adina D.",
+    "family": "Feinstein"
+   },
+   {
+    "given": "Marco",
+    "family": "Fenucci"
+   },
+   {
+    "given": "Marin",
+    "family": "Ferrais"
+   },
+   {
+    "given": "Tessa",
+    "family": "Frincke"
+   },
+   {
+    "given": "Michael",
+    "family": "Gillon"
+   },
+   {
+    "given": "Olivier R.",
+    "family": "Hainaut"
+   },
+   {
+    "given": "Kyle",
+    "family": "Hart"
+   },
+   {
+    "given": "Andrew",
+    "family": "Hoffman"
+   },
+   {
+    "given": "Carrie E.",
+    "family": "Holt"
+   },
+   {
+    "given": "Willem B.",
+    "family": "Hoogendam"
+   },
+   {
+    "given": "Mark E.",
+    "family": "Huber"
+   },
+   {
+    "given": "Emmanuel",
+    "family": "Jehin"
+   },
+   {
+    "given": "Theodore",
+    "family": "Kareta"
+   },
+   {
+    "given": "Jacqueline V.",
+    "family": "Keane"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Tim",
+    "family": "Lister"
+   },
+   {
+    "given": "Kathleen",
+    "family": "Mandt"
+   },
+   {
+    "given": "Jean",
+    "family": "Manfroid"
+   },
+   {
+    "given": "Dušan",
+    "family": "Marčeta"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Mohamed",
+    "family": "Amine Miftah"
+   },
+   {
+    "given": "Marvin",
+    "family": "Morgan"
+   },
+   {
+    "given": "Francisco",
+    "family": "Ocaña"
+   },
+   {
+    "given": "Eloy",
+    "family": "Peña-Asensio"
+   },
+   {
+    "given": "Benjamin J.",
+    "family": "Shappee"
+   },
+   {
+    "given": "Robert J.",
+    "family": "Siverd"
+   },
+   {
+    "given": "Aster G.",
+    "family": "Taylor"
+   },
+   {
+    "given": "Michael A.",
+    "family": "Tucker"
+   },
+   {
+    "given": "Richard",
+    "family": "Wainscoat"
+   },
+   {
+    "given": "Robert",
+    "family": "Weryk"
+   },
+   {
+    "given": "James J.",
+    "family": "Wray"
+   },
+   {
+    "given": "Atsuhiro",
+    "family": "Yaginuma"
+   },
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Quanzhi 泉志",
+    "family": "Ye 叶"
+   },
+   {
+    "given": "Qicheng",
+    "family": "Zhang"
+   }
+  ]
+ },
+ {
+  "id": "C73",
+  "type": "article-journal",
+  "title": "HATPI Preperihelion Time-series Photometry of the Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/1538-3881/ae4a99",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-3881/ae4a99",
+  "container-title": "The Astronomical Journal",
+  "author": [
+   {
+    "given": "Joel D.",
+    "family": "Hartman"
+   },
+   {
+    "given": "Gáspár Á.",
+    "family": "Bakos"
+   },
+   {
+    "given": "Andrés",
+    "family": "Jordán"
+   },
+   {
+    "given": "Sarah",
+    "family": "Thiele"
+   },
+   {
+    "given": "Zoltán",
+    "family": "Csubry"
+   },
+   {
+    "given": "Geert Jan",
+    "family": "Talens"
+   },
+   {
+    "given": "Attila",
+    "family": "Bódi"
+   },
+   {
+    "given": "Sándor",
+    "family": "Pigai"
+   },
+   {
+    "given": "István",
+    "family": "Domsa"
+   },
+   {
+    "given": "Anthony",
+    "family": "Keyes"
+   },
+   {
+    "given": "Vincent",
+    "family": "Suc"
+   },
+   {
+    "given": "Adriana",
+    "family": "Gaitan"
+   },
+   {
+    "given": "Antoine",
+    "family": "Thibault"
+   }
+  ]
+ },
+ {
+  "id": "C74",
+  "type": "article-journal",
+  "title": "Interstellar Object 3I/ATLAS Observed from Mars by China’s Tianwen-1 Spacecraft",
+  "URL": "https://doi.org/10.3847/2041-8213/ae61b3",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae61b3",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Xin 鑫",
+    "family": "Ren 任"
+   },
+   {
+    "given": "Wei 韦",
+    "family": "Yan 严"
+   },
+   {
+    "given": "Ruining 瑞宁",
+    "family": "Zhao 赵"
+   },
+   {
+    "given": "Shu 舒",
+    "family": "Wang 王"
+   },
+   {
+    "given": "Xingye 兴烨",
+    "family": "Gao 高"
+   },
+   {
+    "given": "Qiang 强",
+    "family": "Fu 付"
+   },
+   {
+    "given": "Qing 庆",
+    "family": "Zhang 张"
+   },
+   {
+    "given": "Bin 彬",
+    "family": "Yang 杨"
+   },
+   {
+    "given": "Man-To 文韜",
+    "family": "Hui 許"
+   },
+   {
+    "given": "Zhiyong 智勇",
+    "family": "Xiao 肖"
+   },
+   {
+    "given": "Xiaodong 晓东",
+    "family": "Liu 刘"
+   },
+   {
+    "given": "Cunhui 存惠",
+    "family": "Li 李"
+   },
+   {
+    "given": "Renhao 仁浩",
+    "family": "Tian 田"
+   },
+   {
+    "given": "Wenguang 文光",
+    "family": "Liu 刘"
+   },
+   {
+    "given": "Dong 栋",
+    "family": "Wang 王"
+   },
+   {
+    "given": "Shaoran 少然",
+    "family": "Liu 刘"
+   },
+   {
+    "given": "Cong 聪",
+    "family": "Ren 任"
+   },
+   {
+    "given": "Jie 捷",
+    "family": "Dong 董"
+   },
+   {
+    "given": "Xinbo 新波",
+    "family": "Zhu 朱"
+   },
+   {
+    "given": "Pan 攀",
+    "family": "Xie 谢"
+   },
+   {
+    "given": "Jian-Yang 荐扬",
+    "family": "Li 李"
+   },
+   {
+    "given": "Yan 言",
+    "family": "Geng 耿"
+   },
+   {
+    "given": "Jianjun 建军",
+    "family": "Liu 刘"
+   }
+  ]
+ },
+ {
+  "id": "C75",
+  "type": "article-journal",
+  "title": "Polarimetric and Photometric Characteristics of the Interstellar Comet 3I/ATLAS: Main Features",
+  "URL": "https://doi.org/10.1134/s0038094626600678",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1134/s0038094626600678",
+  "container-title": "Solar System Research",
+  "author": [
+   {
+    "given": "N.",
+    "family": "Kiselev"
+   },
+   {
+    "given": "M.",
+    "family": "Shcherbina"
+   },
+   {
+    "given": "D.",
+    "family": "Petrov"
+   },
+   {
+    "given": "E.",
+    "family": "Zhuzhulina"
+   },
+   {
+    "given": "M.",
+    "family": "Chazov"
+   },
+   {
+    "given": "N.",
+    "family": "Karpov"
+   },
+   {
+    "given": "A.",
+    "family": "Shein"
+   },
+   {
+    "given": "A.",
+    "family": "Salakhotdinova"
+   },
+   {
+    "given": "I.",
+    "family": "Sokolov"
+   },
+   {
+    "given": "D.",
+    "family": "Andreev"
+   },
+   {
+    "given": "N.",
+    "family": "Kapitanov"
+   },
+   {
+    "given": "G.",
+    "family": "Dyachenko"
+   }
+  ]
+ },
+ {
+  "id": "C76",
+  "type": "article-journal",
+  "title": "Time-domain photometry and activity evolution of interstellar comet 3I/ATLAS with BHTOM",
+  "URL": "https://doi.org/10.1051/0004-6361/202659913",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202659913",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "A. Fraser",
+    "family": "Gillan"
+   },
+   {
+    "given": "Łukasz",
+    "family": "Wyrzykowski"
+   },
+   {
+    "given": "Przemysław J.",
+    "family": "Mikołajczyk"
+   },
+   {
+    "given": "Krzysztof",
+    "family": "Kotysz"
+   },
+   {
+    "given": "Erica",
+    "family": "Bufanda"
+   },
+   {
+    "given": "Colin O.",
+    "family": "Chandler"
+   },
+   {
+    "given": "Süleyman",
+    "family": "Fişek"
+   },
+   {
+    "given": "Henry H.",
+    "family": "Hsieh"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Priscila J.",
+    "family": "Pessi"
+   },
+   {
+    "given": "James E.",
+    "family": "Robinson"
+   },
+   {
+    "given": "Sinan",
+    "family": "Aliş"
+   },
+   {
+    "given": "Wieńczysław",
+    "family": "Bykowski"
+   },
+   {
+    "given": "Richard E.",
+    "family": "Cannon"
+   },
+   {
+    "given": "Martin",
+    "family": "Dominik"
+   },
+   {
+    "given": "Barbara",
+    "family": "Handzlik"
+   },
+   {
+    "given": "Mehmet",
+    "family": "İçen"
+   },
+   {
+    "given": "Sebastian",
+    "family": "Kurowski"
+   },
+   {
+    "given": "Ahmet Cem",
+    "family": "Kutluay"
+   },
+   {
+    "given": "Joysankar",
+    "family": "Majumdar"
+   },
+   {
+    "given": "Çağlayan",
+    "family": "Nehir"
+   },
+   {
+    "given": "David",
+    "family": "O’Neill"
+   },
+   {
+    "given": "Sibel",
+    "family": "Ötken"
+   },
+   {
+    "given": "Kangming",
+    "family": "Pu"
+   },
+   {
+    "given": "Özlem",
+    "family": "Şimşir"
+   },
+   {
+    "given": "Colin",
+    "family": "Snodgrass"
+   },
+   {
+    "given": "Cihan Tuğrul",
+    "family": "Tezcan"
+   },
+   {
+    "given": "Fatma",
+    "family": "Tezcan"
+   },
+   {
+    "given": "Mauritz",
+    "family": "Wicker"
+   },
+   {
+    "given": "Fuat",
+    "family": "Korhan Yelkenci"
+   },
+   {
+    "given": "Michał",
+    "family": "Żejmo"
+   },
+   {
+    "given": "Kendall",
+    "family": "Ackley"
+   },
+   {
+    "given": "Michael",
+    "family": "Andersen"
+   },
+   {
+    "given": "Catalina",
+    "family": "Ávalos-Vega"
+   },
+   {
+    "given": "Sergey",
+    "family": "Belkin"
+   },
+   {
+    "given": "Valerio",
+    "family": "Bozza"
+   },
+   {
+    "given": "Rene P.",
+    "family": "Breton"
+   },
+   {
+    "given": "Martin J.",
+    "family": "Burgdorf"
+   },
+   {
+    "given": "Jorge",
+    "family": "Casares"
+   },
+   {
+    "given": "Vik",
+    "family": "Dhillon"
+   },
+   {
+    "given": "Abbie",
+    "family": "Donaldson"
+   },
+   {
+    "given": "Martin J.",
+    "family": "Dyer"
+   },
+   {
+    "given": "Roberto",
+    "family": "Figuera Jaimes"
+   },
+   {
+    "given": "Duncan K.",
+    "family": "Galloway"
+   },
+   {
+    "given": "Tobias C.",
+    "family": "Hinse"
+   },
+   {
+    "given": "Markus",
+    "family": "Hundertmark"
+   },
+   {
+    "given": "Elahe",
+    "family": "Khalouei"
+   },
+   {
+    "given": "Thomas",
+    "family": "Killestein"
+   },
+   {
+    "given": "Rubina",
+    "family": "Kotak"
+   },
+   {
+    "given": "Amit",
+    "family": "Kumar"
+   },
+   {
+    "given": "Feng-Yuan Frey",
+    "family": "Liu"
+   },
+   {
+    "given": "Penelope",
+    "family": "Longa-Peña"
+   },
+   {
+    "given": "Joe",
+    "family": "Lyman"
+   },
+   {
+    "given": "Luigi",
+    "family": "Mancini"
+   },
+   {
+    "given": "Ayush",
+    "family": "Moharana"
+   },
+   {
+    "given": "Valeska",
+    "family": "Molina"
+   },
+   {
+    "given": "Kanthanakorn",
+    "family": "Noysena"
+   },
+   {
+    "given": "Laura Kate",
+    "family": "Nuttall"
+   },
+   {
+    "given": "Paul",
+    "family": "O’Brien"
+   },
+   {
+    "given": "Vincent",
+    "family": "Okoth"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Don",
+    "family": "Pollacco"
+   },
+   {
+    "given": "Markus",
+    "family": "Rabus"
+   },
+   {
+    "given": "Gavin",
+    "family": "Ramsay"
+   },
+   {
+    "given": "Sedighe",
+    "family": "Sajadian"
+   },
+   {
+    "given": "A.",
+    "family": "Salinas San Martin"
+   },
+   {
+    "given": "Jesper",
+    "family": "Skottfelt"
+   },
+   {
+    "given": "John",
+    "family": "Southworth"
+   },
+   {
+    "given": "Danny",
+    "family": "Steeghs"
+   },
+   {
+    "given": "Jeremy",
+    "family": "Tregloan-Reed"
+   },
+   {
+    "given": "Krzysztof",
+    "family": "Ulaczyk"
+   },
+   {
+    "given": "Roberta",
+    "family": "Vieliute"
+   }
+  ]
+ },
+ {
+  "id": "C77",
+  "type": "article-journal",
+  "title": "NSF-DOE Vera C. Rubin Observatory Observations of Interstellar Comet 3I/ATLAS (C/2025 N1)",
+  "URL": "https://doi.org/10.3847/2041-8213/ae4b3a",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae4b3a",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Colin Orion",
+    "family": "Chandler"
+   },
+   {
+    "given": "Pedro H.",
+    "family": "Bernardinelli"
+   },
+   {
+    "given": "Mario",
+    "family": "Jurić"
+   },
+   {
+    "given": "Devanshi",
+    "family": "Singh"
+   },
+   {
+    "given": "Henry H.",
+    "family": "Hsieh"
+   },
+   {
+    "given": "Ian",
+    "family": "Sullivan"
+   },
+   {
+    "given": "R. Lynne",
+    "family": "Jones"
+   },
+   {
+    "given": "Jacob A.",
+    "family": "Kurlander"
+   },
+   {
+    "given": "Dmitrii",
+    "family": "Vavilov"
+   },
+   {
+    "given": "Siegfried",
+    "family": "Eggl"
+   },
+   {
+    "given": "Matthew",
+    "family": "Holman"
+   },
+   {
+    "given": "Federica",
+    "family": "Spoto"
+   },
+   {
+    "given": "Megan E.",
+    "family": "Schwamb"
+   },
+   {
+    "given": "Lauren A.",
+    "family": "MacArthur"
+   },
+   {
+    "given": "Rahil",
+    "family": "Makadia"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Aren",
+    "family": "Heinze"
+   },
+   {
+    "given": "Eric J.",
+    "family": "Christensen"
+   },
+   {
+    "given": "Wilson",
+    "family": "Beebe"
+   },
+   {
+    "given": "Aaron",
+    "family": "Roodman"
+   },
+   {
+    "given": "Kian-Tat",
+    "family": "Lim"
+   },
+   {
+    "given": "Tim",
+    "family": "Jenness"
+   },
+   {
+    "given": "James",
+    "family": "Bosch"
+   },
+   {
+    "given": "Brianna M.",
+    "family": "Smart"
+   },
+   {
+    "given": "Eric",
+    "family": "Bellm"
+   },
+   {
+    "given": "Sean",
+    "family": "MacBride"
+   },
+   {
+    "given": "Meredith L.",
+    "family": "Rawls"
+   },
+   {
+    "given": "Sarah",
+    "family": "Greenstreet"
+   },
+   {
+    "given": "Colin",
+    "family": "Slater"
+   },
+   {
+    "given": "Željko",
+    "family": "Ivezić"
+   },
+   {
+    "given": "Robert D.",
+    "family": "Blum"
+   },
+   {
+    "given": "Andrew",
+    "family": "Connolly"
+   },
+   {
+    "given": "Gregory",
+    "family": "Daues"
+   },
+   {
+    "given": "Michelle",
+    "family": "Gower"
+   },
+   {
+    "given": "J. Bryce",
+    "family": "Kalmbach"
+   },
+   {
+    "given": "Michele T.",
+    "family": "Bannister"
+   },
+   {
+    "given": "Luke",
+    "family": "Dones"
+   },
+   {
+    "given": "Rosemary C.",
+    "family": "Dorsey"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Wesley C.",
+    "family": "Fraser"
+   },
+   {
+    "given": "John C.",
+    "family": "Forbes"
+   },
+   {
+    "given": "Cesar",
+    "family": "Fuentes"
+   },
+   {
+    "given": "Carrie E.",
+    "family": "Holt"
+   },
+   {
+    "given": "Laura",
+    "family": "Inno"
+   },
+   {
+    "given": "Geraint H.",
+    "family": "Jones"
+   },
+   {
+    "given": "Matthew M.",
+    "family": "Knight"
+   },
+   {
+    "given": "Chris J.",
+    "family": "Lintott"
+   },
+   {
+    "given": "Tim",
+    "family": "Lister"
+   },
+   {
+    "given": "Robert",
+    "family": "Lupton"
+   },
+   {
+    "given": "Mark Jesus M.",
+    "family": "Magbanua"
+   },
+   {
+    "given": "Renu",
+    "family": "Malhotra"
+   },
+   {
+    "given": "Beatrice E. A.",
+    "family": "Mueller"
+   },
+   {
+    "given": "Joseph",
+    "family": "Murtagh"
+   },
+   {
+    "given": "Nitya",
+    "family": "Pandey"
+   },
+   {
+    "given": "William T.",
+    "family": "Reach"
+   },
+   {
+    "given": "Nalin H.",
+    "family": "Samarasinha"
+   },
+   {
+    "given": "Darryl Z.",
+    "family": "Seligman"
+   },
+   {
+    "given": "Colin",
+    "family": "Snodgrass"
+   },
+   {
+    "given": "Michael",
+    "family": "Solontoi"
+   },
+   {
+    "given": "Gyula M.",
+    "family": "Szabó"
+   },
+   {
+    "given": "Peter",
+    "family": "Vereš"
+   },
+   {
+    "given": "Ellie",
+    "family": "White"
+   },
+   {
+    "given": "Maria",
+    "family": "Womack"
+   },
+   {
+    "given": "Leslie A.",
+    "family": "Young"
+   },
+   {
+    "given": "Russ",
+    "family": "Allbery"
+   },
+   {
+    "given": "Shreya",
+    "family": "Anand"
+   },
+   {
+    "given": "Roberto",
+    "family": "Armellin"
+   },
+   {
+    "given": "Éric",
+    "family": "Aubourg"
+   },
+   {
+    "given": "Chrysa",
+    "family": "Avdellidou"
+   },
+   {
+    "given": "Farrukh",
+    "family": "Azfar"
+   },
+   {
+    "given": "James",
+    "family": "Bauer"
+   },
+   {
+    "given": "Keith",
+    "family": "Bechtol"
+   },
+   {
+    "given": "Valerie",
+    "family": "Becker"
+   },
+   {
+    "given": "Matthew",
+    "family": "Belyakov"
+   },
+   {
+    "given": "Susan D.",
+    "family": "Benecchi"
+   },
+   {
+    "given": "Ivano",
+    "family": "Bertini"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Patricia",
+    "family": "Boeshaar"
+   },
+   {
+    "given": "Bryce T.",
+    "family": "Bolin"
+   },
+   {
+    "given": "Maitrayee",
+    "family": "Bose"
+   },
+   {
+    "given": "Alexandre",
+    "family": "Boucaud"
+   },
+   {
+    "given": "Rodrigo C.",
+    "family": "Boufleur"
+   },
+   {
+    "given": "Dominique",
+    "family": "Boutigny"
+   },
+   {
+    "given": "Andrew",
+    "family": "Bradshaw"
+   },
+   {
+    "given": "Felipe",
+    "family": "Braga-Ribas"
+   },
+   {
+    "given": "Johan",
+    "family": "Bregeon"
+   },
+   {
+    "given": "Laura E.",
+    "family": "Buchanan"
+   },
+   {
+    "given": "Daniel",
+    "family": "Calabrese"
+   },
+   {
+    "given": "J. I. B.",
+    "family": "Camargo"
+   },
+   {
+    "given": "Neven",
+    "family": "Caplar"
+   },
+   {
+    "given": "Jeffrey L.",
+    "family": "Carlin"
+   },
+   {
+    "given": "Benoit",
+    "family": "Carry"
+   },
+   {
+    "given": "Juan Pablo",
+    "family": "Carvajal"
+   },
+   {
+    "given": "Ross",
+    "family": "Ceballo"
+   },
+   {
+    "given": "Hsin-Fang",
+    "family": "Chiang"
+   },
+   {
+    "given": "Yumi",
+    "family": "Choi"
+   },
+   {
+    "given": "Céline",
+    "family": "Combet"
+   },
+   {
+    "given": "Luiz",
+    "family": "da Costa"
+   },
+   {
+    "given": "Preeti",
+    "family": "Cowan"
+   },
+   {
+    "given": "John Franklin",
+    "family": "Crenshaw"
+   },
+   {
+    "given": "Steve",
+    "family": "Croft"
+   },
+   {
+    "given": "Matija",
+    "family": "Ćuk"
+   },
+   {
+    "given": "Philip N.",
+    "family": "Daly"
+   },
+   {
+    "given": "Filippo",
+    "family": "D’Ammando"
+   },
+   {
+    "given": "Felipe",
+    "family": "Daruich"
+   },
+   {
+    "given": "Guillaume",
+    "family": "Daubard"
+   },
+   {
+    "given": "James R. A.",
+    "family": "Davenport"
+   },
+   {
+    "given": "Tansu",
+    "family": "Daylan"
+   },
+   {
+    "given": "Jennifer",
+    "family": "Delgado"
+   },
+   {
+    "given": "Hadrien A. R.",
+    "family": "Devillepoix"
+   },
+   {
+    "given": "Peter E.",
+    "family": "Doherty"
+   },
+   {
+    "given": "Abbie",
+    "family": "Donaldson"
+   },
+   {
+    "given": "Holger",
+    "family": "Drass"
+   },
+   {
+    "given": "Stephanie J. H.",
+    "family": "Deppe"
+   },
+   {
+    "given": "Gregory P.",
+    "family": "Dubois-Felsmann"
+   },
+   {
+    "given": "Peter S.",
+    "family": "Ferguson"
+   },
+   {
+    "given": "Frossie",
+    "family": "Economou"
+   },
+   {
+    "given": "Marielle R.",
+    "family": "Eduardo"
+   },
+   {
+    "given": "Ioana",
+    "family": "Sotuela Elorriaga"
+   },
+   {
+    "given": "Anthony",
+    "family": "Englert"
+   },
+   {
+    "given": "Edward",
+    "family": "Karavakis"
+   },
+   {
+    "given": "Kevin",
+    "family": "Fanning"
+   },
+   {
+    "given": "Maxwell K.",
+    "family": "Frissell"
+   },
+   {
+    "given": "Grigori",
+    "family": "Fedorets"
+   },
+   {
+    "given": "Maryann Benny",
+    "family": "Fernandes"
+   },
+   {
+    "given": "Agnès",
+    "family": "Ferté"
+   },
+   {
+    "given": "Merlin",
+    "family": "Fisher-Levine"
+   },
+   {
+    "given": "Mark L",
+    "family": "Freytag"
+   },
+   {
+    "given": "Marco",
+    "family": "Fulle"
+   },
+   {
+    "given": "Poshak",
+    "family": "Gandhi"
+   },
+   {
+    "given": "John",
+    "family": "Gates"
+   },
+   {
+    "given": "David W.",
+    "family": "Gerdes"
+   },
+   {
+    "given": "Alex R.",
+    "family": "Gibbs"
+   },
+   {
+    "given": "A. Fraser",
+    "family": "Gillan"
+   },
+   {
+    "given": "Massimiliano",
+    "family": "Giordano Orsini"
+   },
+   {
+    "given": "T.",
+    "family": "Glanzman"
+   },
+   {
+    "given": "Iain",
+    "family": "Goodenow"
+   },
+   {
+    "given": "Altair Ramos",
+    "family": "Gomes-Júnior"
+   },
+   {
+    "given": "Miranda R.",
+    "family": "Gorsuch"
+   },
+   {
+    "given": "Mikael",
+    "family": "Granvik"
+   },
+   {
+    "given": "Wen",
+    "family": "Guan"
+   },
+   {
+    "given": "Leanne P.",
+    "family": "Guy"
+   },
+   {
+    "given": "Mark",
+    "family": "Hammergren"
+   },
+   {
+    "given": "Andrew",
+    "family": "Hanushevsky"
+   },
+   {
+    "given": "Fabio",
+    "family": "Hernandez"
+   },
+   {
+    "given": "Ǎdis",
+    "family": "Herrold"
+   },
+   {
+    "given": "Daniel",
+    "family": "Hestroffer"
+   },
+   {
+    "given": "Joshua",
+    "family": "Hoblitt"
+   },
+   {
+    "given": "Guillem",
+    "family": "Megias Homar"
+   },
+   {
+    "given": "Matthew J.",
+    "family": "Hopkins"
+   },
+   {
+    "given": "Simone",
+    "family": "Ieva"
+   },
+   {
+    "given": "Patrick",
+    "family": "Ingraham"
+   },
+   {
+    "given": "David H.",
+    "family": "Irving"
+   },
+   {
+    "given": "Buell T.",
+    "family": "Jannuzi"
+   },
+   {
+    "given": "M. James",
+    "family": "Jee"
+   },
+   {
+    "given": "David",
+    "family": "Jimenez"
+   },
+   {
+    "given": "Claire",
+    "family": "Juramy"
+   },
+   {
+    "given": "Steven M.",
+    "family": "Kahn"
+   },
+   {
+    "given": "Yijung",
+    "family": "Kang"
+   },
+   {
+    "given": "Arun",
+    "family": "Kannawadi"
+   },
+   {
+    "given": "JJ",
+    "family": "Kavelaars"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Kshitija",
+    "family": "Kelkar"
+   },
+   {
+    "given": "Lee S.",
+    "family": "Kelvin"
+   },
+   {
+    "given": "Ivan",
+    "family": "Kotov"
+   },
+   {
+    "given": "Alec",
+    "family": "Koumjian"
+   },
+   {
+    "given": "Gábor",
+    "family": "Kovács"
+   },
+   {
+    "given": "K. Simon",
+    "family": "Krughoff"
+   },
+   {
+    "given": "Agnieszka",
+    "family": "Kryszczyńska"
+   },
+   {
+    "given": "Petr",
+    "family": "Kubánek"
+   },
+   {
+    "given": "Craig",
+    "family": "Lage"
+   },
+   {
+    "given": "Travis J.",
+    "family": "Lange"
+   },
+   {
+    "given": "Pierre-François",
+    "family": "Léget"
+   },
+   {
+    "given": "Laurent",
+    "family": "Le Guillou"
+   },
+   {
+    "given": "Benjamin",
+    "family": "Levine"
+   },
+   {
+    "given": "W. Garrett",
+    "family": "Levine"
+   },
+   {
+    "given": "Zhuofu (Chester)",
+    "family": "Li"
+   },
+   {
+    "given": "Shuang",
+    "family": "Liang"
+   },
+   {
+    "given": "Javier",
+    "family": "Licandro"
+   },
+   {
+    "given": "Hsing Wen 省文",
+    "family": "Lin 林"
+   },
+   {
+    "given": "Carey",
+    "family": "Lisse"
+   },
+   {
+    "given": "Nate B.",
+    "family": "Lust"
+   },
+   {
+    "given": "Ryan R.",
+    "family": "Lyttle"
+   },
+   {
+    "given": "Ashish A.",
+    "family": "Mahabal"
+   },
+   {
+    "given": "Max",
+    "family": "Mahlke"
+   },
+   {
+    "given": "Gabriele",
+    "family": "Mainetti"
+   },
+   {
+    "given": "Rachel",
+    "family": "Mandelbaum"
+   },
+   {
+    "given": "Steven J.",
+    "family": "Margheim"
+   },
+   {
+    "given": "Giuliano",
+    "family": "Margoti"
+   },
+   {
+    "given": "Phil",
+    "family": "Marshall"
+   },
+   {
+    "given": "Andrés A.",
+    "family": "Plazas Malagón"
+   },
+   {
+    "given": "Dušan",
+    "family": "Marčeta"
+   },
+   {
+    "given": "Mario D.",
+    "family": "Melita"
+   },
+   {
+    "given": "Felipe",
+    "family": "Menanteau"
+   },
+   {
+    "given": "Joshua",
+    "family": "Meyers"
+   },
+   {
+    "given": "Dave",
+    "family": "Mills"
+   },
+   {
+    "given": "Marc",
+    "family": "Moniez"
+   },
+   {
+    "given": "C.A.L.",
+    "family": "Morales Marín"
+   },
+   {
+    "given": "Naomi",
+    "family": "Morato"
+   },
+   {
+    "given": "Surhud",
+    "family": "More"
+   },
+   {
+    "given": "Christopher B.",
+    "family": "Morrison"
+   },
+   {
+    "given": "Kris",
+    "family": "Mortensen"
+   },
+   {
+    "given": "Youssef",
+    "family": "Moulane"
+   },
+   {
+    "given": "Karlo",
+    "family": "Mrakovčić"
+   },
+   {
+    "given": "Fritz",
+    "family": "Mueller"
+   },
+   {
+    "given": "Marco A.",
+    "family": "Muñoz-Gutiérrez"
+   },
+   {
+    "given": "Homer",
+    "family": "Neal"
+   },
+   {
+    "given": "F. M.",
+    "family": "Newcomer"
+   },
+   {
+    "given": "Erfan",
+    "family": "Nourbakhsh"
+   },
+   {
+    "given": "Paul",
+    "family": "O’Connor"
+   },
+   {
+    "given": "Drew",
+    "family": "Oldag"
+   },
+   {
+    "given": "William J.",
+    "family": "Oldroyd"
+   },
+   {
+    "given": "William",
+    "family": "O’Mullane"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Dagmara",
+    "family": "Oszkiewicz"
+   },
+   {
+    "given": "Gary L.",
+    "family": "Page"
+   },
+   {
+    "given": "Jack",
+    "family": "Patterson"
+   },
+   {
+    "given": "Maria T",
+    "family": "Patterson"
+   },
+   {
+    "given": "Matthew J.",
+    "family": "Payne"
+   },
+   {
+    "given": "Eske M.",
+    "family": "Pedersen"
+   },
+   {
+    "given": "Julien",
+    "family": "Peloton"
+   },
+   {
+    "given": "Chrystian Luciano",
+    "family": "Pereira"
+   },
+   {
+    "given": "John R.",
+    "family": "Peterson"
+   },
+   {
+    "given": "Stephen R.",
+    "family": "Pietrowicz"
+   },
+   {
+    "given": "Edyta",
+    "family": "Podlewska-Gaca"
+   },
+   {
+    "given": "Rebekah",
+    "family": "Polen"
+   },
+   {
+    "given": "Daniel",
+    "family": "Polin"
+   },
+   {
+    "given": "Hannah Mary Margaret",
+    "family": "Pollek"
+   },
+   {
+    "given": "Yongqiang",
+    "family": "Qiu"
+   },
+   {
+    "given": "Bruno",
+    "family": "Quint"
+   },
+   {
+    "given": "Markus",
+    "family": "Rabus"
+   },
+   {
+    "given": "Darin",
+    "family": "Ragozzine"
+   },
+   {
+    "given": "Jayadev",
+    "family": "Rajagopal"
+   },
+   {
+    "given": "Arianna",
+    "family": "Ranabhat"
+   },
+   {
+    "given": "Kevin",
+    "family": "Reil"
+   },
+   {
+    "given": "Tiago",
+    "family": "Ribeiro"
+   },
+   {
+    "given": "Malena",
+    "family": "Rice"
+   },
+   {
+    "given": "Stephen T.",
+    "family": "Ridgway"
+   },
+   {
+    "given": "Steven M.",
+    "family": "Ritz"
+   },
+   {
+    "given": "Andrew S.",
+    "family": "Rivkin"
+   },
+   {
+    "given": "James E.",
+    "family": "Robinson"
+   },
+   {
+    "given": "Agata",
+    "family": "Rożek"
+   },
+   {
+    "given": "Eli",
+    "family": "Rykoff"
+   },
+   {
+    "given": "Luis E.",
+    "family": "Salazar Manzano"
+   },
+   {
+    "given": "Andrei",
+    "family": "Salnikov"
+   },
+   {
+    "given": "Bruno O.",
+    "family": "Sánchez"
+   },
+   {
+    "given": "David",
+    "family": "Sanmartim"
+   },
+   {
+    "given": "Gal",
+    "family": "Sarid"
+   },
+   {
+    "given": "Charles A.",
+    "family": "Schambeau"
+   },
+   {
+    "given": "Rafe H.",
+    "family": "Schindler"
+   },
+   {
+    "given": "Samuel J.",
+    "family": "Schmidt"
+   },
+   {
+    "given": "German",
+    "family": "Schumacher"
+   },
+   {
+    "given": "Theo",
+    "family": "Schutt"
+   },
+   {
+    "given": "Daniel",
+    "family": "Scolnic"
+   },
+   {
+    "given": "Robert",
+    "family": "Seaman"
+   },
+   {
+    "given": "Jacques",
+    "family": "Sebag"
+   },
+   {
+    "given": "Nima",
+    "family": "Sedaghat"
+   },
+   {
+    "given": "Jacqueline",
+    "family": "Seron"
+   },
+   {
+    "given": "Richard A.",
+    "family": "Shaw"
+   },
+   {
+    "given": "Alysha",
+    "family": "Shugart"
+   },
+   {
+    "given": "Jonathan",
+    "family": "Sick"
+   },
+   {
+    "given": "Jaladh",
+    "family": "Singhal"
+   },
+   {
+    "given": "Amir",
+    "family": "Siraj"
+   },
+   {
+    "given": "Michael C.",
+    "family": "Sitarz"
+   },
+   {
+    "given": "Adam",
+    "family": "Snyder"
+   },
+   {
+    "given": "Shahram",
+    "family": "Sobhani"
+   },
+   {
+    "given": "Christine",
+    "family": "Soldahl"
+   },
+   {
+    "given": "Dallin",
+    "family": "Spencer"
+   },
+   {
+    "given": "Brian",
+    "family": "Stalder"
+   },
+   {
+    "given": "Steven",
+    "family": "Stetzler"
+   },
+   {
+    "given": "Alan",
+    "family": "Strauss"
+   },
+   {
+    "given": "Christopher W.",
+    "family": "Stubbs"
+   },
+   {
+    "given": "Krzysztof L.",
+    "family": "Suberlak"
+   },
+   {
+    "given": "John D.",
+    "family": "Swinbank"
+   },
+   {
+    "given": "László",
+    "family": "Szigeti"
+   },
+   {
+    "given": "Dan S.",
+    "family": "Taranu"
+   },
+   {
+    "given": "Michael",
+    "family": "Tauraso"
+   },
+   {
+    "given": "John Gregg",
+    "family": "Thayer"
+   },
+   {
+    "given": "Sandrine",
+    "family": "Thomas"
+   },
+   {
+    "given": "Adam",
+    "family": "Thornton"
+   },
+   {
+    "given": "Luca",
+    "family": "Tonietti"
+   },
+   {
+    "given": "Laura",
+    "family": "Toribio San Cipriano"
+   },
+   {
+    "given": "David E.",
+    "family": "Trilling"
+   },
+   {
+    "given": "Chadwick A.",
+    "family": "Trujillo"
+   },
+   {
+    "given": "Te-Wei",
+    "family": "Tsai"
+   },
+   {
+    "given": "Douglas L.",
+    "family": "Tucker"
+   },
+   {
+    "given": "Max",
+    "family": "Turri"
+   },
+   {
+    "given": "Tony",
+    "family": "Tyson"
+   },
+   {
+    "given": "Elana K.",
+    "family": "Urbach"
+   },
+   {
+    "given": "Wouter",
+    "family": "van Reeven"
+   },
+   {
+    "given": "Antonia Sierra",
+    "family": "Villarreal"
+   },
+   {
+    "given": "Stelios",
+    "family": "Voutsinas"
+   },
+   {
+    "given": "Christopher W.",
+    "family": "Walter"
+   },
+   {
+    "given": "Yuankun (David)",
+    "family": "Wang"
+   },
+   {
+    "given": "Charlotte",
+    "family": "Ward"
+   },
+   {
+    "given": "Michael",
+    "family": "Warner"
+   },
+   {
+    "given": "Maxine",
+    "family": "West"
+   },
+   {
+    "given": "Emerson",
+    "family": "Whittaker"
+   },
+   {
+    "given": "Ian",
+    "family": "Wong"
+   },
+   {
+    "given": "W. M.",
+    "family": "Wood-Vasey"
+   },
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Quanzhi 泉志",
+    "family": "Ye 叶"
+   },
+   {
+    "given": "Peter",
+    "family": "Yoachim"
+   },
+   {
+    "given": "R.",
+    "family": "Zanmar Sanchez"
+   },
+   {
+    "given": "Jinshuo",
+    "family": "Zhang"
+   },
+   {
+    "given": "Conghao",
+    "family": "Zhou"
+   }
+  ]
+ },
+ {
+  "id": "C78",
+  "type": "article-journal",
+  "title": "Water Production Rates of the Interstellar Object 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae08ab",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae08ab",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Zexi",
+    "family": "Xing"
+   },
+   {
+    "given": "Shawn",
+    "family": "Oset"
+   },
+   {
+    "given": "John",
+    "family": "Noonan"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   }
+  ]
+ },
+ {
+  "id": "C79",
+  "type": "article-journal",
+  "title": "Preperihelion CN Production Rate of Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae3dd7",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae3dd7",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "M.",
+    "family": "Lazzarin"
+   },
+   {
+    "given": "A. C.",
+    "family": "Mura"
+   },
+   {
+    "given": "F.",
+    "family": "La Forgia"
+   },
+   {
+    "given": "G.",
+    "family": "Cremonese"
+   },
+   {
+    "given": "P.",
+    "family": "Cambianica"
+   },
+   {
+    "given": "G.",
+    "family": "Munaretto"
+   },
+   {
+    "given": "A.",
+    "family": "Farina"
+   },
+   {
+    "given": "E.",
+    "family": "Mazzotta Epifani"
+   },
+   {
+    "given": "S.",
+    "family": "Ieva"
+   },
+   {
+    "given": "E.",
+    "family": "Dotto"
+   }
+  ]
+ },
+ {
+  "id": "C80",
+  "type": "article-journal",
+  "title": "Postperihelion Optical Low-resolution Spectroscopy of Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae4c5b",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae4c5b",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Hideyo",
+    "family": "Kawakita"
+   },
+   {
+    "given": "Ko",
+    "family": "Tsujimoto"
+   },
+   {
+    "given": "Yoshiharu",
+    "family": "Shinnaka"
+   },
+   {
+    "given": "Hitomi",
+    "family": "Kobayashi"
+   },
+   {
+    "given": "Takafumi",
+    "family": "Ootsubo"
+   },
+   {
+    "given": "Jun-ichi",
+    "family": "Watanabe"
+   }
+  ]
+ },
+ {
+  "id": "C81",
+  "type": "article-journal",
+  "title": "Interstellar Comet 3I/ATLAS: Evidence for Galactic Cosmic-Ray Processing",
+  "URL": "https://doi.org/10.3847/2041-8213/ae2fff",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae2fff",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Romain",
+    "family": "Maggiolo"
+   },
+   {
+    "given": "Frederik",
+    "family": "Dhooghe"
+   },
+   {
+    "given": "Guillaume P.",
+    "family": "Gronoff"
+   },
+   {
+    "given": "Johan",
+    "family": "de Keyser"
+   },
+   {
+    "given": "Gaël",
+    "family": "Cessateur"
+   }
+  ]
+ },
+ {
+  "id": "C82",
+  "type": "article-journal",
+  "title": "Postperihelion Integral Field Spectroscopy of the Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/1538-4357/ae6243",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/1538-4357/ae6243",
+  "container-title": "The Astrophysical Journal",
+  "author": [
+   {
+    "given": "Willem B.",
+    "family": "Hoogendam"
+   },
+   {
+    "given": "David O.",
+    "family": "Jones"
+   },
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Benjamin J.",
+    "family": "Shappee"
+   },
+   {
+    "given": "James J.",
+    "family": "Wray"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Christopher",
+    "family": "Ashall"
+   },
+   {
+    "given": "Dhvanil D.",
+    "family": "Desai"
+   },
+   {
+    "given": "Jason T.",
+    "family": "Hinkle"
+   },
+   {
+    "given": "Andrew M.",
+    "family": "Hoffman"
+   },
+   {
+    "given": "Kyle",
+    "family": "Medler"
+   },
+   {
+    "given": "Cameron",
+    "family": "Pfeffer"
+   },
+   {
+    "given": "Ruining",
+    "family": "Zhao"
+   }
+  ]
+ },
+ {
+  "id": "C83",
+  "type": "article-journal",
+  "title": "The Cosmic Sulfur Depletion Problem Extends to Interstellar Object 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae9290",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae9290",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "John W.",
+    "family": "Noonan"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Martin",
+    "family": "Cordiner"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Nathan X.",
+    "family": "Roth"
+   },
+   {
+    "given": "Geronimo L.",
+    "family": "Villanueva"
+   },
+   {
+    "given": "Steven",
+    "family": "Bromley"
+   },
+   {
+    "given": "Jian-Yang 荐扬",
+    "family": "Li 李"
+   },
+   {
+    "given": "Olga Harrington",
+    "family": "Pinto"
+   }
+  ]
+ },
+ {
+  "id": "C84",
+  "type": "article-journal",
+  "title": "JWST/MIRI Finds ISM-like Amorphous Silicates in Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/aea84e",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/aea84e",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Matthew",
+    "family": "Belyakov"
+   },
+   {
+    "given": "Ian",
+    "family": "Wong"
+   },
+   {
+    "given": "Carey M.",
+    "family": "Lisse"
+   },
+   {
+    "given": "M. Ryleigh",
+    "family": "Davis"
+   },
+   {
+    "given": "Bryce T.",
+    "family": "Bolin"
+   },
+   {
+    "given": "Audrey",
+    "family": "Martin"
+   },
+   {
+    "given": "Klaus M.",
+    "family": "Pontoppidan"
+   },
+   {
+    "given": "Geoffrey A.",
+    "family": "Blake"
+   },
+   {
+    "given": "Christine",
+    "family": "Chen"
+   },
+   {
+    "given": "Michael E.",
+    "family": "Brown"
+   }
+  ]
+ },
+ {
+  "id": "C85",
+  "type": "article-journal",
+  "title": "Spectroscopic Characterization of Interstellar Object 3I/ATLAS: Water Ice in the Coma",
+  "URL": "https://doi.org/10.3847/2041-8213/ae08a7",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae08a7",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Bin",
+    "family": "Yang"
+   },
+   {
+    "given": "Karen J.",
+    "family": "Meech"
+   },
+   {
+    "given": "Michael",
+    "family": "Connelley"
+   },
+   {
+    "given": "Ruining",
+    "family": "Zhao"
+   },
+   {
+    "given": "Jacqueline V.",
+    "family": "Keane"
+   }
+  ]
+ },
+ {
+  "id": "C86",
+  "type": "article-journal",
+  "title": "An enriched methane D/H ratio in the interstellar object 3I/ATLAS",
+  "URL": "https://doi.org/10.1038/s41550-026-03002-5",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-026-03002-5",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "Nathan X.",
+    "family": "Roth"
+   },
+   {
+    "given": "Martin",
+    "family": "Cordiner"
+   },
+   {
+    "given": "Stefanie",
+    "family": "Milam"
+   },
+   {
+    "given": "Geronimo",
+    "family": "Villanueva"
+   },
+   {
+    "given": "Steven",
+    "family": "Charnley"
+   },
+   {
+    "given": "Nicolas",
+    "family": "Biver"
+   },
+   {
+    "given": "Dominique",
+    "family": "Bockelée-Morvan"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Jacques",
+    "family": "Crovisier"
+   },
+   {
+    "given": "Maria N.",
+    "family": "Drozdovskaya"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Kenji",
+    "family": "Furuya"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "John W.",
+    "family": "Noonan"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Megan E.",
+    "family": "Schwamb"
+   },
+   {
+    "given": "Cristina A.",
+    "family": "Thomas"
+   }
+  ]
+ },
+ {
+  "id": "C87",
+  "type": "article-journal",
+  "title": "High nitrogen and carbon isotopic ratios in the interstellar comet 3I/ATLAS",
+  "URL": "https://doi.org/10.1038/s41550-026-02921-7",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-026-02921-7",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "C.",
+    "family": "Opitom"
+   },
+   {
+    "given": "J.",
+    "family": "Manfroid"
+   },
+   {
+    "given": "D.",
+    "family": "Hutsemékers"
+   },
+   {
+    "given": "E.",
+    "family": "Jehin"
+   },
+   {
+    "given": "M. M.",
+    "family": "Knight"
+   },
+   {
+    "given": "K.",
+    "family": "Aravind"
+   },
+   {
+    "given": "L.",
+    "family": "Ferellec"
+   },
+   {
+    "given": "D.",
+    "family": "Bodewits"
+   },
+   {
+    "given": "V. V.",
+    "family": "Guzmán"
+   },
+   {
+    "given": "M.",
+    "family": "Cordiner"
+   },
+   {
+    "given": "R. C.",
+    "family": "Dorsey"
+   },
+   {
+    "given": "F.",
+    "family": "La Forgia"
+   },
+   {
+    "given": "M.",
+    "family": "Lippi"
+   },
+   {
+    "given": "B. P.",
+    "family": "Murphy"
+   },
+   {
+    "given": "C.",
+    "family": "Snodgrass"
+   },
+   {
+    "given": "M.",
+    "family": "Bannister"
+   }
+  ]
+ },
+ {
+  "id": "C88",
+  "type": "article-journal",
+  "title": "Postperihelion Coma Composition of the Interstellar Comet 3I/ATLAS from Optical Spectroscopy",
+  "URL": "https://doi.org/10.3847/2041-8213/ae73fe",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae73fe",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Ruining 瑞宁",
+    "family": "Zhao 赵"
+   },
+   {
+    "given": "Xiliang 西亮",
+    "family": "Zhang 张"
+   },
+   {
+    "given": "Bin 彬",
+    "family": "Yang 杨"
+   },
+   {
+    "given": "Xiangyu",
+    "family": "Fan"
+   },
+   {
+    "given": "Shu 舒",
+    "family": "Wang 王"
+   },
+   {
+    "given": "Yang 样",
+    "family": "Huang 黄"
+   },
+   {
+    "given": "Jifeng 继峰",
+    "family": "Liu 刘"
+   }
+  ]
+ },
+ {
+  "id": "C89",
+  "type": "article-journal",
+  "title": "Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae3c97",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae3c97",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Hanjie",
+    "family": "Tan"
+   },
+   {
+    "given": "Xiaoran",
+    "family": "Yan"
+   },
+   {
+    "given": "Jian-Yang",
+    "family": "Li"
+   }
+  ]
+ },
+ {
+  "id": "C90",
+  "type": "article-journal",
+  "title": "X-SHOOTER spectrum of comet 3I/ATLAS: Insights into a distant interstellar visitor",
+  "URL": "https://doi.org/10.1051/0004-6361/202556338",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202556338",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "A.",
+    "family": "Alvarez-Candal"
+   },
+   {
+    "given": "J. L.",
+    "family": "Rizos"
+   },
+   {
+    "given": "L. M.",
+    "family": "Lara"
+   },
+   {
+    "given": "P.",
+    "family": "Santos-Sanz"
+   },
+   {
+    "given": "P. J.",
+    "family": "Gutierrez"
+   },
+   {
+    "given": "J. L.",
+    "family": "Ortiz"
+   },
+   {
+    "given": "N.",
+    "family": "Morales"
+   }
+  ]
+ },
+ {
+  "id": "C91",
+  "type": "article-journal",
+  "title": "Perihelion observations of interstellar comet 3I/ATLAS with the IRAM 30-m telescope",
+  "URL": "https://doi.org/10.1051/0004-6361/202659316",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1051/0004-6361/202659316",
+  "container-title": "Astronomy & Astrophysics",
+  "author": [
+   {
+    "given": "N.",
+    "family": "Biver"
+   },
+   {
+    "given": "D.",
+    "family": "Bockelée-Morvan"
+   },
+   {
+    "given": "R.",
+    "family": "Moreno"
+   },
+   {
+    "given": "J.",
+    "family": "Crovisier"
+   },
+   {
+    "given": "G.",
+    "family": "Paubert"
+   },
+   {
+    "given": "V.",
+    "family": "Zakharov"
+   },
+   {
+    "given": "J.",
+    "family": "Boissier"
+   },
+   {
+    "given": "M. A.",
+    "family": "Cordiner"
+   },
+   {
+    "given": "N. X.",
+    "family": "Roth"
+   }
+  ]
+ },
+ {
+  "id": "C92",
+  "type": "article-journal",
+  "title": "Water Production of Interstellar Comet 3I/ATLAS from SOHO/SWAN Observations after Perihelion",
+  "URL": "https://doi.org/10.3847/2041-8213/ae3bd8",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae3bd8",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "M. R.",
+    "family": "Combi"
+   },
+   {
+    "given": "T.",
+    "family": "Mäkinen"
+   },
+   {
+    "given": "J. L.",
+    "family": "Bertaux"
+   },
+   {
+    "given": "E.",
+    "family": "Quémerais"
+   },
+   {
+    "given": "S.",
+    "family": "Ferron"
+   },
+   {
+    "given": "R.",
+    "family": "Lallement"
+   },
+   {
+    "given": "W.",
+    "family": "Schmidt"
+   }
+  ]
+ },
+ {
+  "id": "C93",
+  "type": "article-journal",
+  "title": "Dust Activity Evolution and Constraints on Icy Grains in the Interstellar Comet 3I/ATLAS",
+  "URL": "https://doi.org/10.3847/2041-8213/ae9a89",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae9a89",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Bin",
+    "family": "Liu"
+   },
+   {
+    "given": "Xiaoping",
+    "family": "Zhang"
+   },
+   {
+    "given": "Xiaodong",
+    "family": "Liu"
+   },
+   {
+    "given": "Man-To",
+    "family": "Hui"
+   }
+  ]
+ }
+]

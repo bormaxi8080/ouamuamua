@@ -71,6 +71,13 @@ class Publication(unittest.TestCase):
         self.assertEqual(text('research/bibliography.md'), render())
         self.assertEqual(text('web/data.js'), payload())
 
+    def test_exports(self):
+        ids = {r["id"] for r in csv.DictReader(text("research/sources.csv").splitlines())}
+        self.assertEqual(ids, {r["id"] for r in json.loads(text("research/library.csl.json"))})
+        self.assertEqual(len(ids), text("research/library.ris").count("ER  -"))
+        self.assertEqual(len(ids), len(re.findall(r"^@\w+\{",text("research/library.bib"), re.M)))
+        self.assertIn(" -> ", text("research/citations.dot"))
+
     def test_link_report(self):
         self.assertEqual(verdict("404", "410"), "check target")
         self.assertEqual(verdict("410", "200"), "reachable")
@@ -78,7 +85,7 @@ class Publication(unittest.TestCase):
             self.assertEqual(verdict(status), "review manually")
 
     def test_links(self):
-        docs = list(ROOT.glob('*.md')) + list(ROOT.glob('docs/*.md')) + list(ROOT.glob('research/*.md'))
+        docs = list(ROOT.glob('*.md')) + list(ROOT.glob('docs/**/*.md')) + list(ROOT.glob('research/*.md'))
         docs += list(ROOT.glob('data/**/*.md')) + list(ROOT.glob('img/*.md'))
         for file in docs + list(ROOT.glob('notebooks/*.ipynb')):
             for url in re.findall(r'\]\(<?([^)>]+)>?\)', text(file)):

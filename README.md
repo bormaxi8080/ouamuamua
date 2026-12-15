@@ -1,6 +1,6 @@
 # 1I/ʻOumuamua Investigations
 
-[Русская версия](README.ru.md) · [Research library](research/bibliography.md) · [Source catalogue](research/sources.csv) · [Releases](CHANGELOG.md)
+[English field guide](docs/en/guide.md) · [Exports](research/README.md) · [Glossary](docs/glossary.md) · [Русская версия](README.ru.md) · [Research library](research/bibliography.md) · [Source catalogue](research/sources.csv) · [Releases](CHANGELOG.md)
 
 [Interactive guide](https://bormaxi8080.github.io/ouamuamua/) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline to explore all 617 epochs and search the sources.
 

@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.1.0 — 2026-12-15
+
+- Added 113 screened journal records, author metadata, directed DOI links, BibTeX, CSL JSON and RIS exports.
+- Published a bilingual glossary and an English field guide covering discovery, measurements, competing hypotheses and archives.
+
 ## 1.0.0 — 2026-12-15
 
 - Published the first stable research edition with four figures and their underlying data in the bilingual guide.

@@ -1,8 +1,8 @@
 # Research library · Библиотека исследований
 
-[English](../README.md) · [Русский](../README.ru.md) · [CSV](sources.csv) · [Link audit / Проверка адресов](link-review.md)
+[English](../README.md) · [Русский](../README.ru.md) · [CSV](sources.csv) · [Exports and selection / Экспорт и отбор](README.md) · [Link audit / Проверка адресов](link-review.md)
 
-65 records · 38 article DOI records · Last review 2026-12-15
+178 records · 151 article DOI records · Last review 2026-12-15
 
 Begin with D03 and D06, then read O03, O05 and O06. For the hydrogen debate read H01–H05 together.
 
@@ -322,6 +322,90 @@ A review of 1I, 2I and discovery selection effects published before 3I.
 
 [Open version / Открытая версия](https://arxiv.org/abs/2209.08182)
 
+### O13
+
+[The Excited Spin State of 1I/2017 U1 ‘Oumuamua](https://doi.org/10.3847/2041-8213/aab370)
+
+Статья · библиографический отбор · 2018 · The Astrophysical Journal Letters · Фотометрия 1I
+
+**Belton и др. · The Excited Spin State of 1I/2017 U1 ‘Oumuamua** · DOI `10.3847/2041-8213/aab370`
+
+Сверьте временное покрытие, геометрию наблюдения и допущения об ориентации с исходными кривыми блеска.
+
+Compare the time coverage, viewing geometry and orientation assumptions with the underlying light curves.
+
+### O14
+
+[APO Time-resolved Color Photometry of Highly Elongated Interstellar Object 1I/‘Oumuamua](https://doi.org/10.3847/2041-8213/aaa0c9)
+
+Статья · библиографический отбор · 2017 · The Astrophysical Journal Letters · Фотометрия 1I
+
+**Bolin и др. · APO Time-resolved Color Photometry of Highly Elongated Interstellar Object 1I/‘Oumuamua** · DOI `10.3847/2041-8213/aaa0c9`
+
+Сверьте временное покрытие, геометрию наблюдения и допущения об ориентации с исходными кривыми блеска.
+
+Compare the time coverage, viewing geometry and orientation assumptions with the underlying light curves.
+
+### O15
+
+[Tumbling motion of 1I/‘Oumuamua and its implications for the body’s distant past](https://doi.org/10.1038/s41550-018-0440-1)
+
+Статья · библиографический отбор · 2018 · Nature Astronomy · Фотометрия 1I
+
+**Drahus и др. · Tumbling motion of 1I/‘Oumuamua and its implications for the body’s distant past** · DOI `10.1038/s41550-018-0440-1`
+
+Сверьте временное покрытие, геометрию наблюдения и допущения об ориентации с исходными кривыми блеска.
+
+Compare the time coverage, viewing geometry and orientation assumptions with the underlying light curves.
+
+### O16
+
+[1I/2017 U1 (‘Oumuamua) is Hot: Imaging, Spectroscopy, and Search of Meteor Activity](https://doi.org/10.3847/2041-8213/aa9a34)
+
+Статья · библиографический отбор · 2017 · The Astrophysical Journal Letters · Фотометрия 1I
+
+**Ye 叶 и др. · 1I/2017 U1 (‘Oumuamua) is Hot: Imaging, Spectroscopy, and Search of Meteor Activity** · DOI `10.3847/2041-8213/aa9a34`
+
+Сверьте временное покрытие, геометрию наблюдения и допущения об ориентации с исходными кривыми блеска.
+
+Compare the time coverage, viewing geometry and orientation assumptions with the underlying light curves.
+
+### O17
+
+[On the Rotation Period and Shape of the Hyperbolic Asteroid 1I/‘Oumuamua (2017 U1) from Its Lightcurve](https://doi.org/10.3847/2041-8213/aa9d81)
+
+Статья · библиографический отбор · 2017 · The Astrophysical Journal Letters · Фотометрия 1I
+
+**Knight и др. · On the Rotation Period and Shape of the Hyperbolic Asteroid 1I/‘Oumuamua (2017 U1) from Its Lightcurve** · DOI `10.3847/2041-8213/aa9d81`
+
+Сверьте временное покрытие, геометрию наблюдения и допущения об ориентации с исходными кривыми блеска.
+
+Compare the time coverage, viewing geometry and orientation assumptions with the underlying light curves.
+
+### O18
+
+[Constraining the orientation of the spin axes of extrasolar minor bodies 1I/2017 U1 (‘Oumuamua) and 2I/Borisov](https://doi.org/10.1051/0004-6361/202037447)
+
+Статья · библиографический отбор · 2020 · Astronomy & Astrophysics · Фотометрия 1I
+
+**de la Fuente Marcos и др. · Constraining the orientation of the spin axes of extrasolar minor bodies 1I/2017 U1 (‘Oumuamua) and 2I/Borisov** · DOI `10.1051/0004-6361/202037447`
+
+Сверьте временное покрытие, геометрию наблюдения и допущения об ориентации с исходными кривыми блеска.
+
+Compare the time coverage, viewing geometry and orientation assumptions with the underlying light curves.
+
+### O19
+
+[Radio SETI observations of the interstellar object ′OUMUAMUA](https://doi.org/10.1016/j.actaastro.2018.10.046)
+
+Статья · библиографический отбор · 2019 · Acta Astronautica · Поиск сигналов
+
+**Harp и др. · Radio SETI observations of the interstellar object ′OUMUAMUA** · DOI `10.1016/j.actaastro.2018.10.046`
+
+Сопоставьте частоту, время и чувствительность с двумя поисками из главы о техносигнатурах.
+
+Check frequency coverage and sensitivity against the other two radio searches.
+
 ## Hypotheses & tests · Гипотезы и ограничения
 
 ### H01
@@ -624,6 +708,366 @@ Low-frequency MWA observations complement the higher-frequency Green Bank search
 
 [Open version / Открытая версия](https://arxiv.org/abs/1802.09276)
 
+### H23
+
+[Hidden Planets: Implications from ’Oumuamua and DSHARP](https://doi.org/10.3847/2041-8213/ab4422)
+
+Статья · библиографический отбор · 2019 · The Astrophysical Journal · Родительские системы
+
+**Rice и др. · Hidden Planets: Implications from ’Oumuamua and DSHARP** · DOI `10.3847/2041-8213/ab4422`
+
+Какая доля вещества должна пережить выброс из системы? Сравните с оценкой необходимой плотности объектов в пространстве.
+
+Compare the material surviving ejection with the population density required by discovery surveys.
+
+### H24
+
+[Origin of 1I/’Oumuamua. I. An Ejected Protoplanetary Disk Object?](https://doi.org/10.3847/1538-4357/aadf34)
+
+Статья · библиографический отбор · 2018 · The Astrophysical Journal · Родительские системы
+
+**Moro-Martín · Origin of 1I/’Oumuamua. I. An Ejected Protoplanetary Disk Object?** · DOI `10.3847/1538-4357/aadf34`
+
+Какая доля вещества должна пережить выброс из системы? Сравните с оценкой необходимой плотности объектов в пространстве.
+
+Compare the material surviving ejection with the population density required by discovery surveys.
+
+### H25
+
+[The origin of interstellar asteroidal objects like 1I/2017 U1 ‘Oumuamua](https://doi.org/10.1093/mnrasl/sly088)
+
+Статья · библиографический отбор · 2018 · Monthly Notices of the Royal Astronomical Society: Letters · Родительские системы
+
+**Portegies Zwart и др. · The origin of interstellar asteroidal objects like 1I/2017 U1 ‘Oumuamua** · DOI `10.1093/mnrasl/sly088`
+
+Какая доля вещества должна пережить выброс из системы? Сравните с оценкой необходимой плотности объектов в пространстве.
+
+Compare the material surviving ejection with the population density required by discovery surveys.
+
+### H26
+
+[Origin of 1I/’Oumuamua. II. An Ejected Exo-Oort Cloud Object?](https://doi.org/10.3847/1538-3881/aafda6)
+
+Статья · библиографический отбор · 2019 · The Astronomical Journal · Родительские системы
+
+**Moro-Martín · Origin of 1I/’Oumuamua. II. An Ejected Exo-Oort Cloud Object?** · DOI `10.3847/1538-3881/aafda6`
+
+Какая доля вещества должна пережить выброс из системы? Сравните с оценкой необходимой плотности объектов в пространстве.
+
+Compare the material surviving ejection with the population density required by discovery surveys.
+
+### H27
+
+[Implications for Planetary System Formation from Interstellar Object 1I/2017 U1 (‘Oumuamua)](https://doi.org/10.3847/2041-8213/aa9989)
+
+Статья · библиографический отбор · 2017 · The Astrophysical Journal Letters · Родительские системы
+
+**Trilling и др. · Implications for Planetary System Formation from Interstellar Object 1I/2017 U1 (‘Oumuamua)** · DOI `10.3847/2041-8213/aa9989`
+
+Какая доля вещества должна пережить выброс из системы? Сравните с оценкой необходимой плотности объектов в пространстве.
+
+Compare the material surviving ejection with the population density required by discovery surveys.
+
+### H28
+
+[Interstellar Object ’Oumuamua as an Extinct Fragment of an Ejected Cometary Planetesimal](https://doi.org/10.3847/2041-8213/aab4f6)
+
+Статья · библиографический отбор · 2018 · The Astrophysical Journal Letters · Родительские системы
+
+**Raymond и др. · Interstellar Object ’Oumuamua as an Extinct Fragment of an Ejected Cometary Planetesimal** · DOI `10.3847/2041-8213/aab4f6`
+
+Какая доля вещества должна пережить выброс из системы? Сравните с оценкой необходимой плотности объектов в пространстве.
+
+Compare the material surviving ejection with the population density required by discovery surveys.
+
+### H29
+
+[1I/‘Oumuamua as a Tidal Disruption Fragment from a Binary Star System](https://doi.org/10.3847/2041-8213/aaa3db)
+
+Статья · библиографический отбор · 2018 · The Astrophysical Journal Letters · Родительские системы
+
+**Ćuk · 1I/‘Oumuamua as a Tidal Disruption Fragment from a Binary Star System** · DOI `10.3847/2041-8213/aaa3db`
+
+Какая доля вещества должна пережить выброс из системы? Сравните с оценкой необходимой плотности объектов в пространстве.
+
+Compare the material surviving ejection with the population density required by discovery surveys.
+
+### H30
+
+[Ejection of rocky and icy material from binary star systems: implications for the origin and composition of 1I/‘Oumuamua](https://doi.org/10.1093/mnrasl/sly033)
+
+Статья · библиографический отбор · 2018 · Monthly Notices of the Royal Astronomical Society: Letters · Родительские системы
+
+**Jackson и др. · Ejection of rocky and icy material from binary star systems: implications for the origin and composition of 1I/‘Oumuamua** · DOI `10.1093/mnrasl/sly033`
+
+Какая доля вещества должна пережить выброс из системы? Сравните с оценкой необходимой плотности объектов в пространстве.
+
+Compare the material surviving ejection with the population density required by discovery surveys.
+
+### H31
+
+[The fate of planetesimal discs in young open clusters: implications for 1I/’Oumuamua, the Kuiper belt, the Oort cloud, and more](https://doi.org/10.1093/mnras/stz1069)
+
+Статья · библиографический отбор · 2019 · Monthly Notices of the Royal Astronomical Society · Родительские системы
+
+**Hands и др. · The fate of planetesimal discs in young open clusters: implications for 1I/’Oumuamua, the Kuiper belt, the Oort cloud, and more** · DOI `10.1093/mnras/stz1069`
+
+Какая доля вещества должна пережить выброс из системы? Сравните с оценкой необходимой плотности объектов в пространстве.
+
+Compare the material surviving ejection with the population density required by discovery surveys.
+
+### H32
+
+[‘Oumuamua as a Messenger from the Local Association](https://doi.org/10.3847/2041-8213/aaa404)
+
+Статья · библиографический отбор · 2018 · The Astrophysical Journal Letters · Кинематический возраст
+
+**Feng и др. · ‘Oumuamua as a Messenger from the Local Association** · DOI `10.3847/2041-8213/aaa404`
+
+Сопоставьте скорость выброса и ошибки обратного интегрирования. Возраст популяции и время перелёта могут различаться.
+
+Compare velocity assumptions and uncertainties in tracing a trajectory back to its source.
+
+### H33
+
+[Prospects for Backtracing 1I/‘Oumuamua and Future Interstellar Objects](https://doi.org/10.3847/2041-8213/aaa2f7)
+
+Статья · библиографический отбор · 2018 · The Astrophysical Journal Letters · Кинематический возраст
+
+**Zhang · Prospects for Backtracing 1I/‘Oumuamua and Future Interstellar Objects** · DOI `10.3847/2041-8213/aaa2f7`
+
+Сопоставьте скорость выброса и ошибки обратного интегрирования. Возраст популяции и время перелёта могут различаться.
+
+Compare velocity assumptions and uncertainties in tracing a trajectory back to its source.
+
+### H34
+
+[A kinematical age for the interstellar object 1I/’Oumuamua](https://doi.org/10.1093/mnras/sty2202)
+
+Статья · библиографический отбор · 2018 · Monthly Notices of the Royal Astronomical Society · Кинематический возраст
+
+**Almeida-Fernandes и др. · A kinematical age for the interstellar object 1I/’Oumuamua** · DOI `10.1093/mnras/sty2202`
+
+Сопоставьте скорость выброса и ошибки обратного интегрирования. Возраст популяции и время перелёта могут различаться.
+
+Compare velocity assumptions and uncertainties in tracing a trajectory back to its source.
+
+### H35
+
+[Investigating the dynamical history of the interstellar object ’Oumuamua](https://doi.org/10.1051/0004-6361/201732309)
+
+Статья · библиографический отбор · 2018 · Astronomy & Astrophysics · Кинематический возраст
+
+**Dybczyński и др. · Investigating the dynamical history of the interstellar object ’Oumuamua** · DOI `10.1051/0004-6361/201732309`
+
+Сопоставьте скорость выброса и ошибки обратного интегрирования. Возраст популяции и время перелёта могут различаться.
+
+Compare velocity assumptions and uncertainties in tracing a trajectory back to its source.
+
+### H36
+
+[Evidence Suggesting That ‘Oumuamua Is the ∼30 Myr Old Product of a Molecular Cloud](https://doi.org/10.3847/1538-4357/ac0729)
+
+Статья · библиографический отбор · 2021 · The Astrophysical Journal · Кинематический возраст
+
+**Hsieh и др. · Evidence Suggesting That ‘Oumuamua Is the ∼30 Myr Old Product of a Molecular Cloud** · DOI `10.3847/1538-4357/ac0729`
+
+Сопоставьте скорость выброса и ошибки обратного интегрирования. Возраст популяции и время перелёта могут различаться.
+
+Compare velocity assumptions and uncertainties in tracing a trajectory back to its source.
+
+### H37
+
+[A General Method for Assessing the Origin of Interstellar Small Bodies: The Case of 1I/2017 U1 (‘Oumuamua)](https://doi.org/10.3847/1538-3881/aabd7c)
+
+Статья · библиографический отбор · 2018 · The Astronomical Journal · Кинематический возраст
+
+**Zuluaga и др. · A General Method for Assessing the Origin of Interstellar Small Bodies: The Case of 1I/2017 U1 (‘Oumuamua)** · DOI `10.3847/1538-3881/aabd7c`
+
+Сопоставьте скорость выброса и ошибки обратного интегрирования. Возраст популяции и время перелёта могут различаться.
+
+Compare velocity assumptions and uncertainties in tracing a trajectory back to its source.
+
+### H38
+
+[The Dynamics of Interstellar Asteroids and Comets within the Galaxy: An Assessment of Local Candidate Source Regions for 1I/’Oumuamua and 2I/Borisov](https://doi.org/10.3847/1538-3881/ab7336)
+
+Статья · библиографический отбор · 2020 · The Astronomical Journal · Кинематический возраст
+
+**Hallatt и др. · The Dynamics of Interstellar Asteroids and Comets within the Galaxy: An Assessment of Local Candidate Source Regions for 1I/’Oumuamua and 2I/Borisov** · DOI `10.3847/1538-3881/ab7336`
+
+Сопоставьте скорость выброса и ошибки обратного интегрирования. Возраст популяции и время перелёта могут различаться.
+
+Compare velocity assumptions and uncertainties in tracing a trajectory back to its source.
+
+### H39
+
+[Effects of tidal torques on 1I/2017 U1 (‘Oumuamua)](https://doi.org/10.1016/j.icarus.2018.04.005)
+
+Статья · библиографический отбор · 2018 · Icarus · Эволюция формы
+
+**Kwiecinski и др. · Effects of tidal torques on 1I/2017 U1 (‘Oumuamua)** · DOI `10.1016/j.icarus.2018.04.005`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H40
+
+[Collisional elongation: Possible origin of extremely elongated shape of 1I/‘Oumuamua](https://doi.org/10.1016/j.icarus.2019.03.014)
+
+Статья · библиографический отбор · 2019 · Icarus · Эволюция формы
+
+**Sugiura и др. · Collisional elongation: Possible origin of extremely elongated shape of 1I/‘Oumuamua** · DOI `10.1016/j.icarus.2019.03.014`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H41
+
+[Constraints on the Density and Internal Strength of 1I/’Oumuamua](https://doi.org/10.3847/2041-8213/aab9ab)
+
+Статья · библиографический отбор · 2018 · The Astrophysical Journal Letters · Эволюция формы
+
+**McNeill и др. · Constraints on the Density and Internal Strength of 1I/’Oumuamua** · DOI `10.3847/2041-8213/aab9ab`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H42
+
+[On the aspect ratio of ’Oumuamua : less elongated shape for irregular surface properties](https://doi.org/10.1093/mnras/staa252)
+
+Статья · библиографический отбор · 2020 · Monthly Notices of the Royal Astronomical Society · Эволюция формы
+
+**Vazan и др. · On the aspect ratio of ’Oumuamua : less elongated shape for irregular surface properties** · DOI `10.1093/mnras/staa252`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H43
+
+[Relaxation of viscoelastic tumblers with application to 1I/2017 (‘Oumuamua) and 4179 Toutatis](https://doi.org/10.1093/mnras/staa1933)
+
+Статья · библиографический отбор · 2020 · Monthly Notices of the Royal Astronomical Society · Эволюция формы
+
+**Kwiecinski · Relaxation of viscoelastic tumblers with application to 1I/2017 (‘Oumuamua) and 4179 Toutatis** · DOI `10.1093/mnras/staa1933`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H44
+
+[Why is interstellar object 1I/2017 U1 (‘Oumuamua) rocky, tumbling and possibly very prolate?](https://doi.org/10.1093/mnrasl/sly074)
+
+Статья · библиографический отбор · 2018 · Monthly Notices of the Royal Astronomical Society: Letters · Эволюция формы
+
+**Katz · Why is interstellar object 1I/2017 U1 (‘Oumuamua) rocky, tumbling and possibly very prolate?** · DOI `10.1093/mnrasl/sly074`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H45
+
+[Dust bombardment can explain the extremely elongated shape of 1I/’Oumuamua and the lack of interstellar objects](https://doi.org/10.1093/mnrasl/sly244)
+
+Статья · библиографический отбор · 2019 · Monthly Notices of the Royal Astronomical Society: Letters · Эволюция формы
+
+**Vavilov и др. · Dust bombardment can explain the extremely elongated shape of 1I/’Oumuamua and the lack of interstellar objects** · DOI `10.1093/mnrasl/sly244`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H46
+
+[What and whence 1I/‘Oumuamua: a contact binary from the debris of a young planetary system?](https://doi.org/10.1093/mnras/sty1072)
+
+Статья · библиографический отбор · 2018 · Monthly Notices of the Royal Astronomical Society · Эволюция формы
+
+**Gaidos · What and whence 1I/‘Oumuamua: a contact binary from the debris of a young planetary system?** · DOI `10.1093/mnras/sty1072`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H47
+
+[Spinup and Disruption of Interstellar Asteroids by Mechanical Torques, and Implications for 1I/2017 U1 (‘Oumuamua)](https://doi.org/10.3847/1538-4357/aac3db)
+
+Статья · библиографический отбор · 2018 · The Astrophysical Journal · Эволюция формы
+
+**Hoang и др. · Spinup and Disruption of Interstellar Asteroids by Mechanical Torques, and Implications for 1I/2017 U1 (‘Oumuamua)** · DOI `10.3847/1538-4357/aac3db`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H48
+
+[Numerical Simulations of Tidal Deformation and Resulting Light Curves of Small Bodies: Material Constraints of 99942 Apophis and 1I/‘Oumuamua](https://doi.org/10.3847/psj/acccef)
+
+Статья · библиографический отбор · 2023 · The Planetary Science Journal · Эволюция формы
+
+**Taylor и др. · Numerical Simulations of Tidal Deformation and Resulting Light Curves of Small Bodies: Material Constraints of 99942 Apophis and 1I/‘Oumuamua** · DOI `10.3847/psj/acccef`
+
+Проверьте предположения о прочности, начальном вращении и законе рассеяния. Сохраняется ли вывод при смене ориентации?
+
+Test sensitivity to strength, initial spin, viewing geometry and surface scattering.
+
+### H49
+
+[‘Oumuamua as a light sail: Evidence against artificial origin](https://doi.org/10.1051/0004-6361/202141283)
+
+Статья · библиографический отбор · 2021 · Astronomy & Astrophysics · Динамика и проверка гипотез
+
+**Curran · ‘Oumuamua as a light sail: Evidence against artificial origin** · DOI `10.1051/0004-6361/202141283`
+
+Уточните, какая независимая проверка отличает эту интерпретацию от других объяснений тех же наблюдений.
+
+Identify which independent observable could test the proposed explanation.
+
+### H50
+
+[Evidence against non-gravitational acceleration of 1I/2017 U1 ‘Oumuamua](https://doi.org/10.1007/s10509-019-3542-z)
+
+Статья · библиографический отбор · 2019 · Astrophysics and Space Science · Динамика и проверка гипотез
+
+**Katz · Evidence against non-gravitational acceleration of 1I/2017 U1 ‘Oumuamua** · DOI `10.1007/s10509-019-3542-z`
+
+Уточните, какая независимая проверка отличает эту интерпретацию от других объяснений тех же наблюдений.
+
+Identify which independent observable could test the proposed explanation.
+
+### H51
+
+[Discerning between Different ’Oumuamua Models by Optical and Infrared Observations](https://doi.org/10.3847/2041-8213/ac4b62)
+
+Статья · библиографический отбор · 2022 · The Astrophysical Journal Letters · Динамика и проверка гипотез
+
+**Flekkøy и др. · Discerning between Different ’Oumuamua Models by Optical and Infrared Observations** · DOI `10.3847/2041-8213/ac4b62`
+
+Уточните, какая независимая проверка отличает эту интерпретацию от других объяснений тех же наблюдений.
+
+Identify which independent observable could test the proposed explanation.
+
+### H52
+
+[‘Oumuamua Is Not a Probe Sent to Our Solar System by an Alien Civilization](https://doi.org/10.1089/ast.2021.0168)
+
+Статья · библиографический отбор · 2022 · Astrobiology · Динамика и проверка гипотез
+
+**Zuckerman · ‘Oumuamua Is Not a Probe Sent to Our Solar System by an Alien Civilization** · DOI `10.1089/ast.2021.0168`
+
+Уточните, какая независимая проверка отличает эту интерпретацию от других объяснений тех же наблюдений.
+
+Identify which independent observable could test the proposed explanation.
+
 ## Comparisons & context · Сравнение и контекст
 
 ### C01
@@ -819,3 +1263,915 @@ NASA account of the discovery and follow-up of 3I/ATLAS.
 Декабрьская серия JWST из C03. Для сравнения с C14 нужны отношения молекул с общим знаменателем.
 
 MAST data behind C03. Use the same denominator when comparing molecular ratios.
+
+### C18
+
+[Project Lyra: Another possible trajectory to 1I/’Oumuamua](https://doi.org/10.1016/j.actaastro.2023.06.029)
+
+Статья · библиографический отбор · 2023 · Acta Astronautica · Миссии
+
+**Hibberd · Project Lyra: Another possible trajectory to 1I/’Oumuamua** · DOI `10.1016/j.actaastro.2023.06.029`
+
+Для сопоставления выпишите год отправления, время перелёта, пролётную скорость и допустимую массу полезной нагрузки.
+
+Compare launch epoch, flight duration, encounter speed and payload assumptions across mission concepts.
+
+### C19
+
+[Project Lyra: Catching 1I/‘Oumuamua–Using Nuclear Thermal Rockets](https://doi.org/10.1016/j.actaastro.2020.11.038)
+
+Статья · библиографический отбор · 2021 · Acta Astronautica · Миссии
+
+**Hibberd и др. · Project Lyra: Catching 1I/‘Oumuamua–Using Nuclear Thermal Rockets** · DOI `10.1016/j.actaastro.2020.11.038`
+
+Для сопоставления выпишите год отправления, время перелёта, пролётную скорость и допустимую массу полезной нагрузки.
+
+Compare launch epoch, flight duration, encounter speed and payload assumptions across mission concepts.
+
+### C20
+
+[Project Lyra: Catching 1I/‘Oumuamua – Mission opportunities after 2024](https://doi.org/10.1016/j.actaastro.2020.01.018)
+
+Статья · библиографический отбор · 2020 · Acta Astronautica · Миссии
+
+**Hibberd и др. · Project Lyra: Catching 1I/‘Oumuamua – Mission opportunities after 2024** · DOI `10.1016/j.actaastro.2020.01.018`
+
+Для сопоставления выпишите год отправления, время перелёта, пролётную скорость и допустимую массу полезной нагрузки.
+
+Compare launch epoch, flight duration, encounter speed and payload assumptions across mission concepts.
+
+### C21
+
+[Physical Considerations for an Intercept Mission to a 1I/’Oumuamua-Like Interstellar Object](https://doi.org/10.1142/s2251171723400019)
+
+Статья · библиографический отбор · 2023 · Journal of Astronomical Instrumentation · Миссии
+
+**Siraj и др. · Physical Considerations for an Intercept Mission to a 1I/’Oumuamua-Like Interstellar Object** · DOI `10.1142/s2251171723400019`
+
+Для сопоставления выпишите год отправления, время перелёта, пролётную скорость и допустимую массу полезной нагрузки.
+
+Compare launch epoch, flight duration, encounter speed and payload assumptions across mission concepts.
+
+### C22
+
+[The Feasibility and Benefits of In Situ Exploration of ‘Oumuamua-like Objects](https://doi.org/10.3847/1538-3881/aabd37)
+
+Статья · библиографический отбор · 2018 · The Astronomical Journal · Миссии
+
+**Seligman и др. · The Feasibility and Benefits of In Situ Exploration of ‘Oumuamua-like Objects** · DOI `10.3847/1538-3881/aabd37`
+
+Для сопоставления выпишите год отправления, время перелёта, пролётную скорость и допустимую массу полезной нагрузки.
+
+Compare launch epoch, flight duration, encounter speed and payload assumptions across mission concepts.
+
+### C23
+
+[Project Lyra: Sending a spacecraft to 1I/’Oumuamua (former A/2017 U1), the interstellar asteroid](https://doi.org/10.1016/j.actaastro.2018.12.042)
+
+Статья · библиографический отбор · 2019 · Acta Astronautica · Миссии
+
+**Hein и др. · Project Lyra: Sending a spacecraft to 1I/’Oumuamua (former A/2017 U1), the interstellar asteroid** · DOI `10.1016/j.actaastro.2018.12.042`
+
+Для сопоставления выпишите год отправления, время перелёта, пролётную скорость и допустимую массу полезной нагрузки.
+
+Compare launch epoch, flight duration, encounter speed and payload assumptions across mission concepts.
+
+### C24
+
+[Sending a spacecraft to interstellar comet 2I/Borisov](https://doi.org/10.1016/j.actaastro.2021.09.006)
+
+Статья · библиографический отбор · 2021 · Acta Astronautica · Миссии
+
+**Hibberd и др. · Sending a spacecraft to interstellar comet 2I/Borisov** · DOI `10.1016/j.actaastro.2021.09.006`
+
+Для сопоставления выпишите год отправления, время перелёта, пролётную скорость и допустимую массу полезной нагрузки.
+
+Compare launch epoch, flight duration, encounter speed and payload assumptions across mission concepts.
+
+### C25
+
+[Interstellar Now! Missions to Explore Nearby Interstellar Objects](https://doi.org/10.1016/j.asr.2021.06.052)
+
+Статья · библиографический отбор · 2022 · Advances in Space Research · Миссии
+
+**Hein и др. · Interstellar Now! Missions to Explore Nearby Interstellar Objects** · DOI `10.1016/j.asr.2021.06.052`
+
+Для сопоставления выпишите год отправления, время перелёта, пролётную скорость и допустимую массу полезной нагрузки.
+
+Compare launch epoch, flight duration, encounter speed and payload assumptions across mission concepts.
+
+### C26
+
+[Constraints on the Occurrence of ‘Oumuamua-Like Objects](https://doi.org/10.3847/1538-4357/ac1fe6)
+
+Статья · библиографический отбор · 2021 · The Astrophysical Journal · Отбор и численность
+
+**Levine и др. · Constraints on the Occurrence of ‘Oumuamua-Like Objects** · DOI `10.3847/1538-4357/ac1fe6`
+
+Уточните эффективный объём обзора, принятый закон распределения размеров и чувствительность к одной регистрации.
+
+Check survey volume, size distribution and sensitivity to a single detection.
+
+### C27
+
+[Interstellar Interlopers: Number Density and Origin of ‘Oumuamua-like Objects](https://doi.org/10.3847/2041-8213/aaae67)
+
+Статья · библиографический отбор · 2018 · The Astrophysical Journal Letters · Отбор и численность
+
+**Do и др. · Interstellar Interlopers: Number Density and Origin of ‘Oumuamua-like Objects** · DOI `10.3847/2041-8213/aaae67`
+
+Уточните эффективный объём обзора, принятый закон распределения размеров и чувствительность к одной регистрации.
+
+Check survey volume, size distribution and sensitivity to a single detection.
+
+### C28
+
+[Statistical implications of the n = 1 observation of 1I/‘Oumuamua](https://doi.org/10.1093/mnrasl/slad049)
+
+Статья · библиографический отбор · 2023 · Monthly Notices of the Royal Astronomical Society: Letters · Отбор и численность
+
+**Flekkøy и др. · Statistical implications of the n = 1 observation of 1I/‘Oumuamua** · DOI `10.1093/mnrasl/slad049`
+
+Уточните эффективный объём обзора, принятый закон распределения размеров и чувствительность к одной регистрации.
+
+Check survey volume, size distribution and sensitivity to a single detection.
+
+### C29
+
+[Initial characterization of interstellar comet 2I/Borisov](https://doi.org/10.1038/s41550-019-0931-8)
+
+Статья · библиографический отбор · 2019 · Nature Astronomy · 2I · ядро и морфология
+
+**Guzik и др. · Initial characterization of interstellar comet 2I/Borisov** · DOI `10.1038/s41550-019-0931-8`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C30
+
+[The Nucleus of Interstellar Comet 2I/Borisov](https://doi.org/10.3847/2041-8213/ab621b)
+
+Статья · библиографический отбор · 2020 · The Astrophysical Journal Letters · 2I · ядро и морфология
+
+**Jewitt и др. · The Nucleus of Interstellar Comet 2I/Borisov** · DOI `10.3847/2041-8213/ab621b`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C31
+
+[Early Observations of the Interstellar Comet 2I/Borisov](https://doi.org/10.3390/geosciences9120519)
+
+Статья · библиографический отбор · 2019 · Geosciences · 2I · ядро и морфология
+
+**Lee · Early Observations of the Interstellar Comet 2I/Borisov** · DOI `10.3390/geosciences9120519`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C32
+
+[Outburst and Splitting of Interstellar Comet 2I/Borisov](https://doi.org/10.3847/2041-8213/ab99cb)
+
+Статья · библиографический отбор · 2020 · The Astrophysical Journal Letters · 2I · ядро и морфология
+
+**Jewitt и др. · Outburst and Splitting of Interstellar Comet 2I/Borisov** · DOI `10.3847/2041-8213/ab99cb`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C33
+
+[Unusual polarimetric properties for interstellar comet 2I/Borisov](https://doi.org/10.1038/s41467-021-22000-x)
+
+Статья · библиографический отбор · 2021 · Nature Communications · 2I · ядро и морфология
+
+**Bagnulo и др. · Unusual polarimetric properties for interstellar comet 2I/Borisov** · DOI `10.1038/s41467-021-22000-x`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C34
+
+[Probing the Plasma Tail of Interstellar Comet 2I/Borisov](https://doi.org/10.3847/psj/aca09f)
+
+Статья · библиографический отбор · 2022 · The Planetary Science Journal · 2I · ядро и морфология
+
+**Manoharan и др. · Probing the Plasma Tail of Interstellar Comet 2I/Borisov** · DOI `10.3847/psj/aca09f`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C35
+
+[Dust Environment Model of the Interstellar Comet 2I/Borisov](https://doi.org/10.3847/2041-8213/ab8455)
+
+Статья · библиографический отбор · 2020 · The Astrophysical Journal Letters · 2I · ядро и морфология
+
+**Cremonese и др. · Dust Environment Model of the Interstellar Comet 2I/Borisov** · DOI `10.3847/2041-8213/ab8455`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C36
+
+[Pre-perihelion monitoring of interstellar comet 2I/Borisov](https://doi.org/10.1093/mnras/stae539)
+
+Статья · библиографический отбор · 2024 · Monthly Notices of the Royal Astronomical Society · 2I · ядро и морфология
+
+**Prodan и др. · Pre-perihelion monitoring of interstellar comet 2I/Borisov** · DOI `10.1093/mnras/stae539`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C37
+
+[A colour portrait of the interstellar comet 2I/Borisov](https://doi.org/10.1016/j.pss.2021.105341)
+
+Статья · библиографический отбор · 2021 · Planetary and Space Science · 2I · ядро и морфология
+
+**Mazzotta Epifani и др. · A colour portrait of the interstellar comet 2I/Borisov** · DOI `10.1016/j.pss.2021.105341`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C38
+
+[Physical Characterization of Interstellar Comet 2I/2019 Q4 (Borisov)](https://doi.org/10.3847/1538-3881/ab9df8)
+
+Статья · библиографический отбор · 2020 · The Astronomical Journal · 2I · ядро и морфология
+
+**Hui 許 и др. · Physical Characterization of Interstellar Comet 2I/2019 Q4 (Borisov)** · DOI `10.3847/1538-3881/ab9df8`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C39
+
+[Dust Production of Interstellar Comet 2I/Borisov Throughout Perihelion](https://doi.org/10.3847/1538-3881/ac0fd8)
+
+Статья · библиографический отбор · 2021 · The Astronomical Journal · 2I · ядро и морфология
+
+**Clements · Dust Production of Interstellar Comet 2I/Borisov Throughout Perihelion** · DOI `10.3847/1538-3881/ac0fd8`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C40
+
+[Coma Anisotropy and the Rotation Pole of Interstellar Comet 2I/Borisov](https://doi.org/10.3847/2041-8213/ab9228)
+
+Статья · библиографический отбор · 2020 · The Astrophysical Journal Letters · 2I · ядро и морфология
+
+**Kim и др. · Coma Anisotropy and the Rotation Pole of Interstellar Comet 2I/Borisov** · DOI `10.3847/2041-8213/ab9228`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C41
+
+[Pre-discovery Activity of New Interstellar Comet 2I/Borisov beyond 5 au](https://doi.org/10.3847/1538-3881/ab659b)
+
+Статья · библиографический отбор · 2020 · The Astronomical Journal · 2I · ядро и морфология
+
+**Ye 叶 и др. · Pre-discovery Activity of New Interstellar Comet 2I/Borisov beyond 5 au** · DOI `10.3847/1538-3881/ab659b`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C42
+
+[Interstellar comet 2I/Borisov exhibits a structure similar to native Solar system comets](https://doi.org/10.1093/mnrasl/slaa061)
+
+Статья · библиографический отбор · 2020 · Monthly Notices of the Royal Astronomical Society: Letters · 2I · ядро и морфология
+
+**Manzini и др. · Interstellar comet 2I/Borisov exhibits a structure similar to native Solar system comets** · DOI `10.1093/mnrasl/slaa061`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C43
+
+[Compact pebbles and the evolution of volatiles in the interstellar comet 2I/Borisov](https://doi.org/10.1038/s41550-021-01336-w)
+
+Статья · библиографический отбор · 2021 · Nature Astronomy · 2I · ядро и морфология
+
+**Yang и др. · Compact pebbles and the evolution of volatiles in the interstellar comet 2I/Borisov** · DOI `10.1038/s41550-021-01336-w`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C44
+
+[Constraints on the spin-pole orientation, jet morphology, and rotation of interstellar comet 2I/Borisov with deep HST imaging](https://doi.org/10.1093/mnras/staa2192)
+
+Статья · библиографический отбор · 2020 · Monthly Notices of the Royal Astronomical Society · 2I · ядро и морфология
+
+**Bolin и др. · Constraints on the spin-pole orientation, jet morphology, and rotation of interstellar comet 2I/Borisov with deep HST imaging** · DOI `10.1093/mnras/staa2192`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C45
+
+[Characterization of the Nucleus, Morphology, and Activity of Interstellar Comet 2I/Borisov by Optical and Near-infrared GROWTH, Apache Point, IRTF, ZTF, and Keck Observations](https://doi.org/10.3847/1538-3881/ab9305)
+
+Статья · библиографический отбор · 2020 · The Astronomical Journal · 2I · ядро и морфология
+
+**Bolin и др. · Characterization of the Nucleus, Morphology, and Activity of Interstellar Comet 2I/Borisov by Optical and Near-infrared GROWTH, Apache Point, IRTF, ZTF, and Keck Observations** · DOI `10.3847/1538-3881/ab9305`
+
+Сравните эпоху и физический размер апертуры. Какие характеристики относятся к ядру, а какие к его окружению?
+
+Record the epoch and projected aperture. Separate constraints on the nucleus from coma or tail properties.
+
+### C46
+
+[The carbon monoxide-rich interstellar comet 2I/Borisov](https://doi.org/10.1038/s41550-020-1095-2)
+
+Статья · библиографический отбор · 2020 · Nature Astronomy · 2I · спектры и летучие вещества
+
+**Bodewits и др. · The carbon monoxide-rich interstellar comet 2I/Borisov** · DOI `10.1038/s41550-020-1095-2`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C47
+
+[Detection of CN Gas in Interstellar Object 2I/Borisov](https://doi.org/10.3847/2041-8213/ab49fc)
+
+Статья · библиографический отбор · 2019 · The Astrophysical Journal Letters · 2I · спектры и летучие вещества
+
+**Fitzsimmons и др. · Detection of CN Gas in Interstellar Object 2I/Borisov** · DOI `10.3847/2041-8213/ab49fc`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C48
+
+[Detection of a Water Tracer in Interstellar Comet 2I/Borisov](https://doi.org/10.3847/2041-8213/ab64ed)
+
+Статья · библиографический отбор · 2020 · The Astrophysical Journal Letters · 2I · спектры и летучие вещества
+
+**McKay и др. · Detection of a Water Tracer in Interstellar Comet 2I/Borisov** · DOI `10.3847/2041-8213/ab64ed`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C49
+
+[Water Production Rates and Activity of Interstellar Comet 2I/Borisov](https://doi.org/10.3847/2041-8213/ab86be)
+
+Статья · библиографический отбор · 2020 · The Astrophysical Journal Letters · 2I · спектры и летучие вещества
+
+**Xing 邢泽 и др. · Water Production Rates and Activity of Interstellar Comet 2I/Borisov** · DOI `10.3847/2041-8213/ab86be`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C50
+
+[2I/Borisov: A C 2 -depleted interstellar comet](https://doi.org/10.1051/0004-6361/201936959)
+
+Статья · библиографический отбор · 2019 · Astronomy & Astrophysics · 2I · спектры и летучие вещества
+
+**Opitom и др. · 2I/Borisov: A C 2 -depleted interstellar comet** · DOI `10.1051/0004-6361/201936959`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C51
+
+[Gaseous atomic nickel in the coma of interstellar comet 2I/Borisov](https://doi.org/10.1038/s41586-021-03485-4)
+
+Статья · библиографический отбор · 2021 · Nature · 2I · спектры и летучие вещества
+
+**Guzik и др. · Gaseous atomic nickel in the coma of interstellar comet 2I/Borisov** · DOI `10.1038/s41586-021-03485-4`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C52
+
+[Interstellar comet 2I/Borisov: dust composition from multiband photometry and modelling](https://doi.org/10.1093/mnras/staa4022)
+
+Статья · библиографический отбор · 2021 · Monthly Notices of the Royal Astronomical Society · 2I · спектры и летучие вещества
+
+**Busarev и др. · Interstellar comet 2I/Borisov: dust composition from multiband photometry and modelling** · DOI `10.1093/mnras/staa4022`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C53
+
+[Searching for water ice in the coma of interstellar object 2I/Borisov](https://doi.org/10.1051/0004-6361/201937129)
+
+Статья · библиографический отбор · 2020 · Astronomy & Astrophysics · 2I · спектры и летучие вещества
+
+**Yang и др. · Searching for water ice in the coma of interstellar object 2I/Borisov** · DOI `10.1051/0004-6361/201937129`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C54
+
+[Gas-phase Modeling of the Cometary Coma of Interstellar Comet 2I/Borisov](https://doi.org/10.3847/1538-4357/ac2a42)
+
+Статья · библиографический отбор · 2021 · The Astrophysical Journal · 2I · спектры и летучие вещества
+
+**Ahmed и др. · Gas-phase Modeling of the Cometary Coma of Interstellar Comet 2I/Borisov** · DOI `10.3847/1538-4357/ac2a42`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C55
+
+[Carbon Chain Depletion of 2I/Borisov](https://doi.org/10.3847/2041-8213/ab6a08)
+
+Статья · библиографический отбор · 2020 · The Astrophysical Journal Letters · 2I · спектры и летучие вещества
+
+**Kareta и др. · Carbon Chain Depletion of 2I/Borisov** · DOI `10.3847/2041-8213/ab6a08`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C56
+
+[Infrared Observations of 2I/Borisov near Perihelion](https://doi.org/10.3847/1538-3881/aba8f8)
+
+Статья · библиографический отбор · 2020 · The Astronomical Journal · 2I · спектры и летучие вещества
+
+**Lee 李見 и др. · Infrared Observations of 2I/Borisov near Perihelion** · DOI `10.3847/1538-3881/aba8f8`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C57
+
+[A Portrait throughout Perihelion of the NH 2 -rich Interstellar Comet 2I/Borisov](https://doi.org/10.3847/psj/ae5244)
+
+Статья · библиографический отбор · 2026 · The Planetary Science Journal · 2I · спектры и летучие вещества
+
+**Deam и др. · A Portrait throughout Perihelion of the NH 2 -rich Interstellar Comet 2I/Borisov** · DOI `10.3847/psj/ae5244`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C58
+
+[Detection of Diatomic Carbon in 2I/Borisov](https://doi.org/10.3847/2041-8213/ab6bd9)
+
+Статья · библиографический отбор · 2020 · The Astrophysical Journal Letters · 2I · спектры и летучие вещества
+
+**Lin 林省 и др. · Detection of Diatomic Carbon in 2I/Borisov** · DOI `10.3847/2041-8213/ab6bd9`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C59
+
+[Visible and near-infrared observations of interstellar comet 2I/Borisov with the 10.4-m GTC and the 3.6-m TNG telescopes](https://doi.org/10.1093/mnras/staa1190)
+
+Статья · библиографический отбор · 2020 · Monthly Notices of the Royal Astronomical Society · 2I · спектры и летучие вещества
+
+**de León и др. · Visible and near-infrared observations of interstellar comet 2I/Borisov with the 10.4-m GTC and the 3.6-m TNG telescopes** · DOI `10.1093/mnras/staa1190`
+
+Проверьте переход от сигнала детектора к составу комы. Для отношений веществ сравнивайте одинаковые знаменатели.
+
+Trace the steps from measured signal to abundance. Match denominators before comparing production ratios.
+
+### C60
+
+[ATLAS Photometry of Interstellar Object 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae1f12)
+
+Статья · библиографический отбор · 2025 · The Astrophysical Journal Letters · 3I · траектория и активность
+
+**Tonry и др. · ATLAS Photometry of Interstellar Object 3I/ATLAS** · DOI `10.3847/2041-8213/ae1f12`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C61
+
+[Preperihelion Development of Interstellar Comet 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae1832)
+
+Статья · библиографический отбор · 2025 · The Astrophysical Journal Letters · 3I · траектория и активность
+
+**Jewitt и др. · Preperihelion Development of Interstellar Comet 3I/ATLAS** · DOI `10.3847/2041-8213/ae1832`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C62
+
+[Dynamical Simulation of the Interstellar Comet 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae21cf)
+
+Статья · библиографический отбор · 2025 · The Astrophysical Journal Letters · 3I · траектория и активность
+
+**Ahuja и др. · Dynamical Simulation of the Interstellar Comet 3I/ATLAS** · DOI `10.3847/2041-8213/ae21cf`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C63
+
+[Prediscovery TESS Observations of Interstellar Object 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae1f91)
+
+Статья · библиографический отбор · 2025 · The Astrophysical Journal Letters · 3I · траектория и активность
+
+**Martinez-Palomera и др. · Prediscovery TESS Observations of Interstellar Object 3I/ATLAS** · DOI `10.3847/2041-8213/ae1f91`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C64
+
+[Interstellar comet 3I/ATLAS: discovery and physical description](https://doi.org/10.1093/mnrasl/slaf078)
+
+Статья · библиографический отбор · 2025 · Monthly Notices of the Royal Astronomical Society: Letters · 3I · траектория и активность
+
+**Bolin и др. · Interstellar comet 3I/ATLAS: discovery and physical description** · DOI `10.1093/mnrasl/slaf078`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C65
+
+[Extreme Negative Polarization of New Interstellar Comet 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae0c08)
+
+Статья · библиографический отбор · 2025 · The Astrophysical Journal Letters · 3I · траектория и активность
+
+**Gray и др. · Extreme Negative Polarization of New Interstellar Comet 3I/ATLAS** · DOI `10.3847/2041-8213/ae0c08`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C66
+
+[Very Large Telescope observations of interstellar comet 3I/ATLAS](https://doi.org/10.1051/0004-6361/202660647)
+
+Статья · библиографический отбор · 2026 · Astronomy & Astrophysics · 3I · траектория и активность
+
+**Luco и др. · Very Large Telescope observations of interstellar comet 3I/ATLAS** · DOI `10.1051/0004-6361/202660647`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C67
+
+[Analysis of Nongravitational Acceleration of Interstellar Comet 3I/ATLAS](https://doi.org/10.1134/s0038094625601161)
+
+Статья · библиографический отбор · 2026 · Solar System Research · 3I · траектория и активность
+
+**Medvedev и др. · Analysis of Nongravitational Acceleration of Interstellar Comet 3I/ATLAS** · DOI `10.1134/s0038094625601161`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C68
+
+[Hubble Space Telescope Observations of the Interstellar Interloper 3I/ATLAS](https://doi.org/10.3847/2041-8213/adf8d8)
+
+Статья · библиографический отбор · 2025 · The Astrophysical Journal Letters · 3I · траектория и активность
+
+**Jewitt и др. · Hubble Space Telescope Observations of the Interstellar Interloper 3I/ATLAS** · DOI `10.3847/2041-8213/adf8d8`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C69
+
+[Potential thermal profiles of the third interstellar object 3I/ATLAS](https://doi.org/10.1093/mnras/stag162)
+
+Статья · библиографический отбор · 2026 · Monthly Notices of the Royal Astronomical Society · 3I · траектория и активность
+
+**Yaginuma и др. · Potential thermal profiles of the third interstellar object 3I/ATLAS** · DOI `10.1093/mnras/stag162`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C70
+
+[Characterization of the anisotropic dust activity of interstellar comet 3I/ATLAS](https://doi.org/10.1051/0004-6361/202663204)
+
+Статья · библиографический отбор · 2026 · Astronomy & Astrophysics · 3I · траектория и активность
+
+**Liu и др. · Characterization of the anisotropic dust activity of interstellar comet 3I/ATLAS** · DOI `10.1051/0004-6361/202663204`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C71
+
+[Near-discovery SOAR photometry of the third interstellar object: 3I/ATLAS](https://doi.org/10.1093/mnras/staf1994)
+
+Статья · библиографический отбор · 2025 · Monthly Notices of the Royal Astronomical Society · 3I · траектория и активность
+
+**Frincke и др. · Near-discovery SOAR photometry of the third interstellar object: 3I/ATLAS** · DOI `10.1093/mnras/staf1994`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C72
+
+[Discovery and Preliminary Characterization of a Third Interstellar Object: 3I/ATLAS](https://doi.org/10.3847/2041-8213/adf49a)
+
+Статья · библиографический отбор · 2025 · The Astrophysical Journal Letters · 3I · траектория и активность
+
+**Seligman и др. · Discovery and Preliminary Characterization of a Third Interstellar Object: 3I/ATLAS** · DOI `10.3847/2041-8213/adf49a`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C73
+
+[HATPI Preperihelion Time-series Photometry of the Interstellar Comet 3I/ATLAS](https://doi.org/10.3847/1538-3881/ae4a99)
+
+Статья · библиографический отбор · 2026 · The Astronomical Journal · 3I · траектория и активность
+
+**Hartman и др. · HATPI Preperihelion Time-series Photometry of the Interstellar Comet 3I/ATLAS** · DOI `10.3847/1538-3881/ae4a99`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C74
+
+[Interstellar Object 3I/ATLAS Observed from Mars by China’s Tianwen-1 Spacecraft](https://doi.org/10.3847/2041-8213/ae61b3)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · траектория и активность
+
+**Ren 任 и др. · Interstellar Object 3I/ATLAS Observed from Mars by China’s Tianwen-1 Spacecraft** · DOI `10.3847/2041-8213/ae61b3`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C75
+
+[Polarimetric and Photometric Characteristics of the Interstellar Comet 3I/ATLAS: Main Features](https://doi.org/10.1134/s0038094626600678)
+
+Статья · библиографический отбор · 2026 · Solar System Research · 3I · траектория и активность
+
+**Kiselev и др. · Polarimetric and Photometric Characteristics of the Interstellar Comet 3I/ATLAS: Main Features** · DOI `10.1134/s0038094626600678`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C76
+
+[Time-domain photometry and activity evolution of interstellar comet 3I/ATLAS with BHTOM](https://doi.org/10.1051/0004-6361/202659913)
+
+Статья · библиографический отбор · 2026 · Astronomy & Astrophysics · 3I · траектория и активность
+
+**Gillan и др. · Time-domain photometry and activity evolution of interstellar comet 3I/ATLAS with BHTOM** · DOI `10.1051/0004-6361/202659913`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C77
+
+[NSF-DOE Vera C. Rubin Observatory Observations of Interstellar Comet 3I/ATLAS (C/2025 N1)](https://doi.org/10.3847/2041-8213/ae4b3a)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · траектория и активность
+
+**Chandler и др. · NSF-DOE Vera C. Rubin Observatory Observations of Interstellar Comet 3I/ATLAS (C/2025 N1)** · DOI `10.3847/2041-8213/ae4b3a`
+
+Отметьте положение относительно перигелия и геометрию съёмки. Сверьте результаты с другими эпохами 3I.
+
+Place the measurement or simulation relative to perihelion and compare the viewing geometry across epochs.
+
+### C78
+
+[Water Production Rates of the Interstellar Object 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae08ab)
+
+Статья · библиографический отбор · 2025 · The Astrophysical Journal Letters · 3I · химия
+
+**Xing и др. · Water Production Rates of the Interstellar Object 3I/ATLAS** · DOI `10.3847/2041-8213/ae08ab`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C79
+
+[Preperihelion CN Production Rate of Interstellar Comet 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae3dd7)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Lazzarin и др. · Preperihelion CN Production Rate of Interstellar Comet 3I/ATLAS** · DOI `10.3847/2041-8213/ae3dd7`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C80
+
+[Postperihelion Optical Low-resolution Spectroscopy of Interstellar Comet 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae4c5b)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Kawakita и др. · Postperihelion Optical Low-resolution Spectroscopy of Interstellar Comet 3I/ATLAS** · DOI `10.3847/2041-8213/ae4c5b`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C81
+
+[Interstellar Comet 3I/ATLAS: Evidence for Galactic Cosmic-Ray Processing](https://doi.org/10.3847/2041-8213/ae2fff)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Maggiolo и др. · Interstellar Comet 3I/ATLAS: Evidence for Galactic Cosmic-Ray Processing** · DOI `10.3847/2041-8213/ae2fff`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C82
+
+[Postperihelion Integral Field Spectroscopy of the Interstellar Comet 3I/ATLAS](https://doi.org/10.3847/1538-4357/ae6243)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal · 3I · химия
+
+**Hoogendam и др. · Postperihelion Integral Field Spectroscopy of the Interstellar Comet 3I/ATLAS** · DOI `10.3847/1538-4357/ae6243`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C83
+
+[The Cosmic Sulfur Depletion Problem Extends to Interstellar Object 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae9290)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Noonan и др. · The Cosmic Sulfur Depletion Problem Extends to Interstellar Object 3I/ATLAS** · DOI `10.3847/2041-8213/ae9290`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C84
+
+[JWST/MIRI Finds ISM-like Amorphous Silicates in Interstellar Comet 3I/ATLAS](https://doi.org/10.3847/2041-8213/aea84e)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Belyakov и др. · JWST/MIRI Finds ISM-like Amorphous Silicates in Interstellar Comet 3I/ATLAS** · DOI `10.3847/2041-8213/aea84e`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C85
+
+[Spectroscopic Characterization of Interstellar Object 3I/ATLAS: Water Ice in the Coma](https://doi.org/10.3847/2041-8213/ae08a7)
+
+Статья · библиографический отбор · 2025 · The Astrophysical Journal Letters · 3I · химия
+
+**Yang и др. · Spectroscopic Characterization of Interstellar Object 3I/ATLAS: Water Ice in the Coma** · DOI `10.3847/2041-8213/ae08a7`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C86
+
+[An enriched methane D/H ratio in the interstellar object 3I/ATLAS](https://doi.org/10.1038/s41550-026-03002-5)
+
+Статья · библиографический отбор · 2026 · Nature Astronomy · 3I · химия
+
+**Roth и др. · An enriched methane D/H ratio in the interstellar object 3I/ATLAS** · DOI `10.1038/s41550-026-03002-5`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C87
+
+[High nitrogen and carbon isotopic ratios in the interstellar comet 3I/ATLAS](https://doi.org/10.1038/s41550-026-02921-7)
+
+Статья · библиографический отбор · 2026 · Nature Astronomy · 3I · химия
+
+**Opitom и др. · High nitrogen and carbon isotopic ratios in the interstellar comet 3I/ATLAS** · DOI `10.1038/s41550-026-02921-7`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C88
+
+[Postperihelion Coma Composition of the Interstellar Comet 3I/ATLAS from Optical Spectroscopy](https://doi.org/10.3847/2041-8213/ae73fe)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Zhao 赵 и др. · Postperihelion Coma Composition of the Interstellar Comet 3I/ATLAS from Optical Spectroscopy** · DOI `10.3847/2041-8213/ae73fe`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C89
+
+[Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae3c97)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Tan и др. · Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS** · DOI `10.3847/2041-8213/ae3c97`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C90
+
+[X-SHOOTER spectrum of comet 3I/ATLAS: Insights into a distant interstellar visitor](https://doi.org/10.1051/0004-6361/202556338)
+
+Статья · библиографический отбор · 2025 · Astronomy & Astrophysics · 3I · химия
+
+**Alvarez-Candal и др. · X-SHOOTER spectrum of comet 3I/ATLAS: Insights into a distant interstellar visitor** · DOI `10.1051/0004-6361/202556338`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C91
+
+[Perihelion observations of interstellar comet 3I/ATLAS with the IRAM 30-m telescope](https://doi.org/10.1051/0004-6361/202659316)
+
+Статья · библиографический отбор · 2026 · Astronomy & Astrophysics · 3I · химия
+
+**Biver и др. · Perihelion observations of interstellar comet 3I/ATLAS with the IRAM 30-m telescope** · DOI `10.1051/0004-6361/202659316`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C92
+
+[Water Production of Interstellar Comet 3I/ATLAS from SOHO/SWAN Observations after Perihelion](https://doi.org/10.3847/2041-8213/ae3bd8)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Combi и др. · Water Production of Interstellar Comet 3I/ATLAS from SOHO/SWAN Observations after Perihelion** · DOI `10.3847/2041-8213/ae3bd8`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
+
+### C93
+
+[Dust Activity Evolution and Constraints on Icy Grains in the Interstellar Comet 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae9a89)
+
+Статья · библиографический отбор · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Liu и др. · Dust Activity Evolution and Constraints on Icy Grains in the Interstellar Comet 3I/ATLAS** · DOI `10.3847/2041-8213/ae9a89`
+
+Различайте молекулы, пыль и изотопные отношения. Проверьте апертуру, модель возбуждения и эпоху наблюдения.
+
+Distinguish molecules, dust and isotope ratios. Check aperture, excitation assumptions and observing epoch.
