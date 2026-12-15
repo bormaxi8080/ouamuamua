@@ -4,6 +4,8 @@
 
 **How to read these alternatives.** The astrometry constrains the net force per unit mass. Photometric changes constrain torques and shape. Thermal and spectroscopic limits constrain particular volatiles. Cometary recoil, exotic ices and photon pressure must meet these tests together. Several formation histories can lead to the same present-day mechanism. The data provide no positive evidence of an engineered origin.
 
+[Двенадцать карточек и матрица наблюдений](matrix.md)
+
 ## Один объект, несколько разных задач
 
 Рассмотрим простую проверку порядка величины. Для струи с эффективной скоростью истечения v и долей направленного импульса f изменение скорости тела описывается приближением a ≈ f × ṁ × v / M, где ṁ — положительный расход вещества, M — масса ядра. Если газ уходит во все стороны симметрично, f близка к нулю. Если источник смещён относительно центра масс, появляется вращающий момент. Одного совпадения с величиной ускорения недостаточно.

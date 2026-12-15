@@ -23,5 +23,6 @@ jobs:
           python3 scripts/check.py
           node --check web/app.js
           node --check web/data.js
+          for file in lab/*.js; do node --check "$file"; done
           git diff --exit-code
           test -z "$(git ls-files --others --exclude-standard)"

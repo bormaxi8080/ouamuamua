@@ -123,6 +123,17 @@ class Publication(unittest.TestCase):
             self.assertTrue(svg.findtext('{*}title'))
             self.assertNotRegex(text(path), r'\b(?:nan|inf)\b')
 
+    def test_labs(self):
+        for file in (ROOT/'lab').glob('*.html'):
+            page = Page()
+            page.feed(text(file))
+            self.assertEqual(len(page.ids), len(set(page.ids)))
+            for target in page.controls:
+                self.assertIn(target, page.ids)
+            for url in page.links:
+                self.link(file, url)
+        self.assertEqual(len(list((ROOT/'docs/models').glob('*.md'))), 12)
+
     def test_station_sensitivity(self):
         baseline, *omissions = read("astrometry/stations.csv")
         source = [r for r in read("astrometry/residuals.csv") if r["accept"] == "1"]
