@@ -21,5 +21,10 @@
 On 19 October 2017 Robert Weryk identified a moving source in Pan-STARRS1 data. The [initial circular](https://www.minorplanetcenter.net/mpec/K17/K17UI1.html) includes positions from 18 October. The [later orbital solution](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1I&full-prec=true) includes Catalina data from 14 October. Searching earlier frames after a discovery extends the observed arc. [JPL account](https://www.jpl.nasa.gov/news/small-asteroid-or-comet-visits-from-beyond-the-solar-system/) · [Detailed chronology in Russian](docs/discovery.md)
 
 **Names for archive searches** · 1I/2017 U1 · ʻOumuamua · Oumuamua · A/2017 U1 · C/2017 U1 (PANSTARRS).
+## Reconstruct the passage
+
+![Earth and Sun distance minima a month apart](figures/distance.svg)
+
+[Projected orbit and distances](docs/orbit.md) · [617 computed epochs](data/orbital/distances.csv) · [JPL query parameters](data/orbital/README.md)
 
 [Media archive](docs/media.md) · [Image credits](img/CREDITS.md) · [Support the project](https://www.buymeacoffee.com/osintech)

@@ -2,6 +2,12 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 0.2.0 — 2026-12-15
+
+- Archived JPL solution 16 and two Horizons responses with the original queries.
+- Added a six-hour distance series, projected orbit and distance diagrams with offline rebuild scripts.
+- Connected the discovery timeline to the distinction between model epochs and observed positions.
+
 ## 0.1.0 — 2026-12-15
 
 - Introduced English and Russian entry points, the discovery timeline and the history of the designations.
