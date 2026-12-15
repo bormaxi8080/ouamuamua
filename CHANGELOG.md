@@ -2,6 +2,14 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.1.0 — 2026-12-15
+
+- Added a bilingual source review, revised the CO conversion from Spitzer, and compared 180 conditional recoil scenarios. Updated the PDF and EPUB editions to 35 chapters and model cards.
+- Tested 15,931 pairs of ground observations and reintegrated 48 diagnostic fits. The published selection remains unknown.
+- Matched the seven WHT series to 53 headers and inspected pixel sums on three NIRI products at five aperture radii.
+- Compared 3I water and methane isotope results by version. Added three articles, screened 164 DOIs in a 191-record catalogue and rebuilt 1,994 citation links. Added detection of Crossref correction relations.
+- Introduced automated accessibility checks on 32 browser states. Fixed in-text link cues, contrast and keyboard access to the station table. Documented limitations and the research roadmap.
+
 ## 2.0.0 — 2026-12-15
 
 - Published the bilingual research atlas on GitHub Pages. The new entry point is index.html. The original guide is available at explorer.html, with redirects for its named sections.

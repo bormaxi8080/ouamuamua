@@ -4,7 +4,9 @@
 
 [English](README.md) · [Словарь](docs/glossary.md) · [Экспорт и цитирование](research/README.md) · [Библиотека](research/bibliography.md) · [Таблица источников](research/sources.csv) · [История версий](CHANGELOG.md) · [TODO](TODO.md)
 
-**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.0.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.0.0.zip)
+[Что изменилось после проверки источников](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [План исследований и развития сайта](research/roadmap.md)
+
+**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.1.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.1.0.zip)
 
 [Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 
@@ -84,6 +86,6 @@ python3 scripts/check.py
 
 - [Калькулятор перелёта](lab/mission.html) · [Сценарии Project Lyra](docs/mission.md)
 
-[Английская редакция 34 глав и карточек](docs/en/index.md) · [Проверка доступа](research/access.csv)
+[Английская редакция 35 глав и карточек](docs/en/index.md) · [Проверка доступа](research/access.csv)
 
 [CC BY 4.0 · MIT](RIGHTS.md) · [CITATION.cff](CITATION.cff)

@@ -51,7 +51,7 @@ try {
      a.setAttribute('href',doc?'#c'+doc.n:site+href)
    }
    for(const el of document.querySelectorAll('p')){
-     if(el.textContent.length<190 && el.querySelectorAll('a').length>=2)el.classList.add('refs')
+     if(el.textContent.length<190 && el.querySelectorAll('a').length>=2 && !el.querySelector('strong'))el.classList.add('refs')
    }
    document.querySelectorAll('section').forEach(section=>{
     const items=section.querySelectorAll('li')

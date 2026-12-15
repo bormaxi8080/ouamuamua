@@ -5,7 +5,7 @@ const read = f => readFileSync('../'+f,'utf8')
 const data = vm.runInNewContext(read('web/collection.js')+';collection')
 const archive = vm.runInNewContext(read('web/data.js')+';archive')
 assert.equal(archive.version,read('VERSION').trim())
-assert.equal(Object.keys(data.articles).length,34)
+assert.equal(Object.keys(data.articles).length,35)
 for(const chapter of Object.values(data.articles)) for(const lang of ['ru','en']) {
   const {title,html} = chapter[lang]
   assert.ok(title && html.length>250,chapter.id)

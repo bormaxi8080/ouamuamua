@@ -287,7 +287,7 @@ class Publication(unittest.TestCase):
                 metadata = book.read('OPS/package.opf').decode()
                 self.assertIn(':'+lang+':'+text('VERSION').strip()+'<',metadata)
                 document = ET.fromstring(book.read('OPS/book.xhtml'))
-                self.assertEqual(len(document.findall('.//{*}section')),35)
+                self.assertEqual(len(document.findall('.//{*}section')),36)
                 ids = {el.get('id') for el in document.iter() if el.get('id')}
                 for el in document.iter():
                     dest = el.get('src') or el.get('href')

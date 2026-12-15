@@ -14,6 +14,14 @@ July SOAR and Hubble images constrain the dust contribution. NIRSpec measured vo
 
 CO₂/H₂O was 7.6 ± 0.3 in August. In December the two measurements were relative to CO. Dividing 42.4% by 44.4% gives about 0.95. Treating the two errors as independent can distort uncertainty because they share a denominator. Illumination, thermal delay, icy grains and aperture size all affect the inferred composition. Spatial profiles of CN and nickel, ice spectra and hydrogen imagery can help distinguish these effects.
 
+## Which molecule carries the deuterium?
+
+The [ALMA study](https://doi.org/10.1038/s41550-026-02850-5) reports a lower bound on water D/H. Its value depends on how water production and methanol are constrained. [JWST](https://doi.org/10.1038/s41586-026-10771-6) gives D/H = (0.98 ± 0.06)% in water. The HDO/H₂O molecular ratio of 1.95% is roughly twice that atomic ratio because H₂O has two hydrogen sites. A lower bound cannot be averaged with a measurement.
+
+In methane the [v3 preprint](https://arxiv.org/abs/2603.20445v3) gives (3.33 ± 0.31)%, while the [journal version](https://doi.org/10.1038/s41550-026-03002-5) gives (3.18 ± 0.30)%. The 0.15 percentage point difference belongs to two versions of one study. Using the journal value, methane D/H is about 3.24 times water D/H. This describes molecule-dependent enrichment. It does not identify a unique birthplace.
+
+[MIRI spectroscopy on 15–16 and 27 December](https://doi.org/10.3847/2041-8213/ae5700) illustrates why the aperture and epoch matter. Large apertures can include water from sublimating grains far from the nucleus.
+
 ## Motion
 
 Anisotropic emission carries net momentum away. Astrometry can also follow a shifting centre of light. Fits with different sublimation laws illustrate why evidence for a force can be stronger than evidence for a particular mechanism. The inverse-power tests for 1I probe a similar ambiguity.

@@ -18,6 +18,8 @@ Recoil instead relates gas momentum to mass. For a density of 500 kg/m³ one dyn
 
 Dividing the simultaneous ALMA rates yields approximately 630 CO molecules per HCN molecule. Recovering subsurface inventory also requires a thermal and transport model. Millimetre grains, polarization and gaseous atomic nickel probe grain structure, scattering and low-temperature metal release respectively. Optical colour alone cannot recover these quantities for 1I.
 
+[VLT polarimetry](https://doi.org/10.1038/s41467-021-22000-x) found unusually high polarization and a spatially homogeneous polarization pattern. Compare phase angles and possible gas-line contamination before using Hale–Bopp as a reference. The [large-grain model](https://doi.org/10.1038/s41550-021-01336-w) favours compact grains larger than roughly 1 mm in radius. The [author correction](https://doi.org/10.1038/s41550-021-01367-3) adds an affiliation. It leaves that result intact. A joint dust model should reproduce both measurements with wavelength-dependent grain weighting.
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

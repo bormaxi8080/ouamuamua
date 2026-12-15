@@ -4,7 +4,9 @@
 
 [English field guide](docs/en/guide.md) · [Exports](research/README.md) · [Glossary](docs/en/glossary.md) · [Русская версия](README.ru.md) · [Research library](research/bibliography.md) · [Source catalogue](research/sources.csv) · [Releases](CHANGELOG.md) · [TODO](TODO.md)
 
-**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.0.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.0.0.zip)
+[Source review](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [Research and website roadmap (Russian)](research/roadmap.md)
+
+**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.1.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.1.0.zip)
 
 [Interactive guide](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline. The original `explorer.html` covers 617 epochs.
 
@@ -87,6 +89,6 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 
 - [Direct trajectory calculator](lab/mission-en.html) · [Project Lyra comparison](docs/en/mission.md)
 
-[Read all 34 English chapters and hypothesis cards](docs/en/index.md) · [Access audit](research/access.csv)
+[Read all 35 English chapters and hypothesis cards](docs/en/index.md) · [Access audit](research/access.csv)
 
 [CC BY 4.0 · MIT](RIGHTS.md) · [CITATION.cff](CITATION.cff)

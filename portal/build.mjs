@@ -12,7 +12,7 @@ const groups = {
   theory: 'hypotheses matrix technosignatures origins refit robustness',
   objects: 'comparison borisov atlas meteors',
   labs: 'flyby spin backtrack mission',
-  reference: 'glossary media'
+  reference: 'evidence glossary media'
 }
 const filenames = new Map()
 for (const [section,list] of Object.entries(groups)) {
@@ -65,7 +65,9 @@ write('index.html',fs.readFileSync('dist/index.html','utf8'))
 
 const version=read('VERSION').trim()
 const assets=['index.html','explorer.html','manifest.webmanifest','output/pdf/SHA256SUMS','data/fit/sensitivity.csv',
- 'data/photometry/bannister.csv','data/flyby/events.csv','data/galaxy/encounters.csv',
+ 'data/photometry/bannister.csv','data/photometry/niri-apertures.csv','data/photometry/manifest.csv',
+ 'data/photometry/acam-timing.csv','data/physics/recoil.csv','data/fit/pair-counts.csv','data/fit/pair-checks.csv',
+ 'research/doi-status.csv','research/crossref-status.csv','data/flyby/events.csv','data/galaxy/encounters.csv',
  'research/sources.csv','research/citations.dot','research/library.csl.json','research/library.ris','research/library.bib',
  'data/mission/transfers.csv','data/mission/assists.csv','data/orbital/distances.csv']
 for(const folder of ['web','img','lab','figures','docs/plots','output/pdf']){

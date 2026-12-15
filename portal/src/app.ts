@@ -91,7 +91,7 @@ function home(){
  <div class="actions shortcuts">${link('#gallery',tr('Галерея','Gallery')+icon('next'))}${link('#graph',tr('Граф цитирования','Citation graph')+icon('next'))}${link('#faq',tr('Вопросы и заблуждения','Questions and misconceptions')+icon('next'))}${link('#downloads',tr('PDF и EPUB','PDF and EPUB')+icon('next'))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr('С чего начать','Where to start')}</h2>${link('#chapters',tr('Все главы','All chapters')+icon('next'))}</div>
- ${['acceleration','hypotheses','origins','mission'].map(id=>row('#read/'+id,escape(docs[id][lang].title))).join('')}</div>`
+ ${['evidence','acceleration','hypotheses','origins','mission'].map(id=>row('#read/'+id,escape(docs[id][lang].title))).join('')}</div>`
 }
 function objects(){
  return '<div class="grid">'+[
@@ -107,7 +107,7 @@ function readingMode(){
  <div class="path">${ids.map((id,i)=>row('#read/'+id,(i+1)+' · '+escape(docs[id][lang].title))).join('')}</div>`
 }
 function index(){
- return title('01 — 34',tr('Исследования','Research'))+readingMode()+Object.entries(groups).map(([g,labels])=>`<h2>${tr(...labels)}</h2>${all.filter(d=>d.group===g).map(d=>row('#read/'+d.id,escape(d[lang].title))).join('')}`).join('')
+ return title('01 — '+all.length,tr('Исследования','Research'))+readingMode()+Object.entries(groups).map(([g,labels])=>`<h2>${tr(...labels)}</h2>${all.filter(d=>d.group===g).map(d=>row('#read/'+d.id,escape(d[lang].title))).join('')}`).join('')
 }
 function read(c:Chapter){
  if(!c?.[lang])return missing()
@@ -170,6 +170,10 @@ function paper(id:string){
    return link('#library/author/'+encodeURIComponent(a),escape(a))+(orcid?.startsWith('https://orcid.org/')?' '+link(orcid,'ORCID','idlink'):'')
  }).join(' · ')+'</div></details>':''}
  <p>${escape(r.venue_crossref)} ${r.doi?' · DOI '+escape(r.doi):''}</p><p>${escape(tr(r.use_ru,r.note_en))}</p>
+ ${id==='C43'?link('https://doi.org/10.1038/s41550-021-01367-3',tr('Поправка об аффилиации','Author affiliation correction')):''}
+ ${id==='O06'?link('#paper/H18',tr('Пересмотр предела CO в H18','Revised CO conversion in H18')):''}
+ ${id==='H18'?chapter('physical-properties',tr('Проверка импульса','Momentum test')):''}
+ ${id==='C86'?chapter('atlas',tr('Версии оценки D/H','Compare D/H versions')):''}
  <div class="actions">${link(r.url,tr('Источник','Source')+icon('up'),'primary')}${r.additional_url?link(r.additional_url,tr('Открытая версия','Open version'),'secondary'):''}${saveButton('paper/'+id)}</div>
  ${meta[id]?`<h2>${tr('Связи в каталоге','Within this catalogue')}</h2><p>${tr('Ссылается на','References')} · ${cites.length}</p>${refs(cites)}
  <p>${tr('Цитируют','Cited by')} · ${citedBy.length}</p>${refs(citedBy.map(p=>p.id))}
@@ -252,9 +256,11 @@ function downloads(){
  const books=['ru','en'].map(code=>'<h2>'+(code==='ru'?'Русский':'English')+'</h2>'+
    row('output/pdf/oumuamua-'+code+'.pdf',tr('Для печати','Print edition'),'PDF')+
    row('output/pdf/oumuamua-'+code+'.epub',tr('Для электронной книги','Reflowable edition'),'EPUB')).join('')
- return title('v'+archive.version,tr('Книги и данные','Books and data'),tr('34 главы и карточки в каждом издании. При первом посещении дождитесь сохранения файлов перед отключением сети.','34 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.'))+
+ return title('v'+archive.version,tr('Книги и данные','Books and data'),tr('В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.','35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.'))+
  '<p role="status" id="offline"></p>'+books+'<h2>'+tr('Материалы','Resources')+'</h2>'+
  row(repo+'/archive/refs/tags/v'+archive.version+'.zip',tr('Полный репозиторий','Complete source archive'),'ZIP')+
+ row('data/physics/recoil.csv',tr('Проверка отдачи газа','Gas recoil scenarios'),'CSV')+
+ row('research/doi-status.csv','OpenAlex','CSV')+row('research/crossref-status.csv','Crossref','CSV')+
  row('output/pdf/SHA256SUMS',tr('Контрольные суммы книг','Book checksums'),'SHA-256')+
  row('research/sources.csv',tr('Каталог','Catalogue'),'CSV')+row('research/library.csl.json','CSL JSON')+
  row('research/library.bib','BibTeX')+row('research/library.ris','RIS')
@@ -272,12 +278,13 @@ function about(){
  row(repo+'/blob/main/analysis/README.md',tr('Воспроизведение расчётов','Reproduction guide'))+
  row(repo+'/blob/main/img/CREDITS.md',tr('Авторы изображений','Image credits'))+
  row(repo+'/blob/main/RIGHTS.md',tr('Лицензии','Licences'))+
+ row(repo+'/blob/main/research/roadmap.md',tr('План развития','Research roadmap (Russian)'))+
  row(repo+'/blob/main/TODO.md','TODO')+row(repo,'GitHub')
 }
 function explore(){
  return title('ʻOumuamua',tr('Все разделы','Explore the archive'))+
  [
- ['timeline','Хронология наблюдений','Timeline'],['gallery','Снимки и реконструкции','Image gallery'],['graph','Граф цитирования','Citation graph'],
+ ['read/evidence','Проверка источников','Source review'],['timeline','Хронология наблюдений','Timeline'],['gallery','Снимки и реконструкции','Image gallery'],['graph','Граф цитирования','Citation graph'],
  ['authors','Каталог исследователей','Researcher index'],['stations','Обсерватории и измерения','Observatories and measurements'],
  ['read/glossary','Словарь','Glossary'],['faq','Вопросы и заблуждения','Questions and misconceptions'],
  ['downloads','Скачать книги и данные','Download books and data'],['bookmarks','Закладки','Bookmarks'],['about','О проекте','About']

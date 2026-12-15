@@ -22,6 +22,12 @@ A uniform, elongated body seen from its equator can produce a large amplitude as
 
 Spitzer did not detect the object at 4.5 μm. Its 3σ limit of 0.3 μJy translates to different equivalent diameters under different thermal models. Reflected visible light constrains albedo times area. Together the observations narrow the possibilities without resolving the body. Limits on CO and CO₂ constrain those species at that epoch, leaving other gases and earlier activity open.
 
+### The revised CO limit
+
+[Trilling et al.](https://arxiv.org/pdf/1811.08072#page=8) inferred roughly 9 × 10²² molecules/s for CO₂. Their original CO estimate was 9 × 10²¹. The [later conversion by Seligman et al.](https://arxiv.org/pdf/2107.06834#page=9) gives **about 9 × 10²³ molecules/s for CO**. A less efficient emitter requires more molecules for the same signal. The measured flux limit is unchanged.
+
+At 2 au the inverse-square model gives 1.23 μm/s². A 100 m sphere of density 500 kg/m³ and a perfectly directed 500 m/s jet would require 1.39 × 10²⁵ CO molecules/s, or 15.4 times the revised benchmark. At 20 m the ratio is 0.123, though optical brightness also constrains size. A time-dependent coma model would need to update the flux conversion with speed. These tests keep the benchmark fixed. [Method](../../data/physics/README.md) · [All 180 trials](../../data/physics/recoil.csv).
+
 ## Sources and further reading
 
 - [README.md](../../README.md)

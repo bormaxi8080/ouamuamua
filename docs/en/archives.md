@@ -14,15 +14,24 @@ A reduction needs a sky model, masks, motion registration, aperture correction, 
 
 ### Matching archive products to published points
 
-The [44-file inventory](../../data/photometry/manifest.csv) and [reader](../../analysis/archive_headers.py) distinguish NIRI MJD_OBS from WHT MJD-OBS. All three NIRI times match the paper to five decimal places. EXPTIME is 120.001 seconds in each header. Multiplying by the published counts of 7, 7 and 6 recovers 840, 840 and 720 seconds to the nearest second.
+The [56-file inventory](../../data/photometry/manifest.csv) and [reader](../../analysis/archive_headers.py) distinguish NIRI MJD_OBS from WHT MJD-OBS. All three NIRI times match the paper to five decimal places. EXPTIME is 120.001 seconds in each header. Multiplying by the published counts of 7, 7 and 6 recovers 840, 840 and 720 seconds to the nearest second.
 
-| WHT band | Archive headers | Published frame count |
+| WHT band | Archive headers | Frames in reported magnitudes |
 |---|---:|---:|
 | g | 6 | 6 |
 | r | 25 | 19 |
 | i | 10 | 10 |
+| z | 12 | 0 |
 
-The last six r images start at MJD 58055.9041319, about 37 minutes after the last published point. The first five runs match the counts by band. Membership remains uncertain. Adding half an exposure to the mean of the first six header times gives a value 76.7 seconds earlier than the first ACAM point. Check the stack log and timing convention before assigning frames. SHA-256 covers each entire compressed NIRI file and only the first 28,800 bytes of each ACAM file. No ACAM pixels were analysed.
+[Bannister et al. §2.2](https://arxiv.org/pdf/1711.06214#page=4) report that the target was invisible in the z and fourth r stacks. These 18 exposures explain the difference between 53 ACAM frames and 35 contributing to five reported points. No zero flux can be assigned to the other two runs. The archive inventory hashes the first 28,800 bytes of each ACAM file and the full NIRI products.
+
+For even-length runs, adding half the exposure to the mean header time yields epochs 76–77 s early. Instead taking the fourth and fifth header times for six exposures, or the sixth and seventh for ten, and averaging them matches the published epochs within 0.45 s. For seven frames the fourth header time fits. This is a post hoc indexing hypothesis. The timing code is needed to test it. [All offsets](../../data/photometry/acam-timing.csv).
+
+### How sensitive is the J-band measurement?
+
+![Stack 3 exceeds stack 1 at radii 5 to 12 pixels but falls below it at 15](../plots/niri.svg)
+
+We located a common compact feature in the three reduced images and summed the original pixels above a local annulus median. At radii 5, 7, 9, 12 and 15 pixels the third-to-first instrumental ratios are 1.258, 1.268, 1.197, 1.087 and 0.740. Rounded magnitudes in the paper imply 1.202. Choosing only 9 pixels after looking at five results would overstate agreement. The widest aperture gives substantial scatter in 224 control positions. Independent calibration requires the original exposures and GD 246. [Method](../../data/photometry/README.md) · [Measurements](../../data/photometry/niri-apertures.csv).
 
 ## JWST and future visitors
 

@@ -4,6 +4,7 @@
 
 The English edition covers every topic and model in a shorter format. The linked Russian chapters include additional worked examples. Original source material, datasets and the words inside some figures remain in their source languages.
 
+- [What changed after checking the sources?](evidence.md)
 - [Three dates for one discovery](discovery.md)
 - [Reconstructing the flyby](orbit.md)
 - [From measured angles to an extra force](acceleration.md)
