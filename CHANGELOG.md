@@ -2,6 +2,10 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.3.0 — 2026-12-15
+
+- Added 27 JPL series with recorded queries, daily interpolation and a rotatable local viewer with three camera modes and synchronized relative dates.
+
 ## 1.2.0 — 2026-12-15
 
 - Added twelve linked cards with mechanisms, challenges and tests plus an offline comparison tool.

@@ -68,3 +68,5 @@ python3 scripts/check.py
 Download and unzip the repository. Open the HTML files in `lab` directly in a browser. GitHub displays the source. The controls and detailed model cards are in Russian.
 
 - [12 hypotheses](docs/matrix.md) · [Interactive matrix](lab/matrix.html)
+
+- [Three flybys in 3D](lab/flyby.html) · [Coordinates](docs/flyby.md)
