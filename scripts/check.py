@@ -158,6 +158,15 @@ class Publication(unittest.TestCase):
         hip = next(s for s in stars if s['name']=='HIP 3757')
         self.assertAlmostEqual(float(hip['distance_pc_nominal']),.5822,places=4)
 
+    def test_transfers(self):
+        rows=read("mission/transfers.csv")
+        self.assertEqual(len(rows),8938)
+        usable=[r for r in rows if float(r['min_sun_au'])>695700/149597870.7]
+        self.assertEqual(len(rows)-len(usable),209)
+        best=min(usable,key=lambda r:float(r['vinf_kms']))
+        self.assertEqual(best['departure'],'2029-06-19')
+        self.assertAlmostEqual(float(best['vinf_kms']),30.08684,places=4)
+
     def test_labs(self):
         for file in (ROOT/'lab').glob('*.html'):
             page = Page()

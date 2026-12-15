@@ -78,3 +78,5 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 - [Ten Gemini frames, aperture photometry and radial profiles](docs/gmos.md)
 
 - [Gaia DR2 encounter explorer](lab/galaxy.html) · [Backtracking assumptions](docs/backtrack.md)
+
+- [Direct trajectory calculator](lab/mission.html) · [Project Lyra comparison](docs/mission.md)

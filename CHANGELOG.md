@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.8.0 — 2026-12-15
+
+- Added 8,938 Lambert solutions, dated endpoints and an offline flyby calculator with solar crossings flagged.
+- Compared powered flybys, thermal propulsion and sails. Verified 24 mathematical solutions using independent forward propagation.
+
 ## 1.7.0 — 2026-12-15
 
 - Queried the 29 Gaia DR2 candidate rows and integrated a conditional uncertainty ensemble in two Galactic potentials.

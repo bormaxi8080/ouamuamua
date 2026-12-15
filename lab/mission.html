@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Можно ли догнать 1I? · 1I</title><link rel="stylesheet" href="lab.css">
+<script defer src="transfers.js"></script>
+<script defer src="mission.js"></script>
+</head><body><div class="tag">1I / ʻOumuamua · 05 · Задача Ламберта</div><h1>Можно ли догнать 1I?</h1>
+<p>Прямой перелёт из окрестности Земли к положению 1I в заданный день. Выберите старт, время в пути и дугу. Кривые показывают, как меняются требования при одном и том же старте.</p>
+<div class="controls"><label>Дата старта <select id="start"></select></label><label>Дуга <select id="arc"><option>Короткая</option><option>Длинная</option></select></label>
+<label>В пути <input id="years" type="range" min="5" max="45" value="26"></label><button id="best">Минимум v∞ на сетке</button></div>
+<output id="metrics"></output><p id="notice"></p>
+<canvas id="chart" width="1040" height="420"></canvas>
+<p>Бирюзовый — избыток скорости у Земли v∞, жёлтый — относительная скорость встречи, км/с. Столбцы с красной отметкой внизу пересекают Солнце. Горизонтальная шкала — годы полёта. Нажмите на график для выбора срока.</p>
+<p>Время округлено к ближайшему шагу эфемериды. Суммарный расход скорости и торможение для выхода на орбиту объекта не рассчитаны. <a href="../docs/mission.md">Сравнить с Project Lyra</a> · <a href="../data/mission/transfers.csv">CSV</a></p>
+<nav><a href="../README.ru.md">Содержание</a> · <a href="../research/bibliography.md">Библиотека</a></nav></body></html>
