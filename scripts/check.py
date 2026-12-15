@@ -137,6 +137,36 @@ class Publication(unittest.TestCase):
         self.assertTrue(all(1.2<=float(r['rp_Rj'])<=100 for r in routes))
         self.assertEqual(routes[0]['jupiter'],'2032-06-03')
 
+    def test_two_ground_rows(self):
+        from collections import Counter
+        from itertools import combinations
+        ab = [r for r in read('astrometry/residuals.csv') if r['accept']=='1']
+        def score(r):
+            return max(abs(float(r['ab_ra'])),abs(float(r['ab_dec'])))
+        ground = [score(r) for r in ab if r['mpc']!='250']
+        self.assertEqual(len(ground),179)
+        base = [sum(score(r)>t for r in ab) for t in (3,5)]
+        self.assertEqual(base,[30,10])
+        expected = Counter((30-(a>3)-(b>3),10-(a>5)-(b>5)) for a,b in combinations(ground,2))
+        rows = read('fit/pair-counts.csv')
+        observed = Counter()
+        for r in rows:
+            observed[int(r['fixed_gt3']),int(r['fixed_gt5'])] += int(r['n_pairs'])
+            self.assertEqual(int(r['radial_local_gt3']),0)
+        self.assertEqual(observed,expected)
+        self.assertEqual(sum(int(r['n_pairs']) for r in rows if r['gravity_local_gt3']=='25'),35)
+        checks = read('fit/pair-checks.csv')
+        self.assertEqual(len({(r['row_i'],r['row_j']) for r in checks}),48)
+        self.assertEqual(sum(r['nonlinear_gt3']=='25' for r in checks),35)
+        ids={r['source_row'] for r in ab if r['mpc']!='250'}
+        for r in checks:
+            self.assertTrue({r['row_i'],r['row_j']} <= ids)
+            self.assertLess(int(r['row_i']),int(r['row_j']))
+            self.assertAlmostEqual(float(r['local_A1']),float(r['nonlinear_A1']),places=6)
+            for name in ['gt3','gt5','radial_gt3']:
+                prefix = 'radial_' if name.startswith('radial') else ''
+                self.assertEqual(r[prefix+'local_'+name[-3:]],r[prefix+'nonlinear_'+name[-3:]])
+
     def test_archive_manifest(self):
         files = read('photometry/manifest.csv')
         self.assertEqual(len(files),44)

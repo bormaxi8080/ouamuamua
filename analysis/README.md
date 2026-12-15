@@ -26,6 +26,7 @@ python3.12 -m venv .venv
 python3 -m pip install -r analysis/requirements.txt
 python3 analysis/fit.py
 python3 analysis/robustness.py
+python3 analysis/pairs.py
 python3 analysis/encounters.py
 python3 analysis/validate_mission.py
 python3 analysis/gmos.py ../gemini-cache --download
