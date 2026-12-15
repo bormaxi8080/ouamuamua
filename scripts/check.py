@@ -261,6 +261,8 @@ class Publication(unittest.TestCase):
             self.assertFalse(asset.startswith(('/', 'http')))
         for file in (ROOT/'lab').glob('*.html'):
             self.assertIn('lab/'+file.name,assets)
+        for asset in (ROOT/'docs/plots').glob('*.svg'):
+            self.assertIn('docs/plots/'+asset.name,assets,'Rebuild the portal after adding a plot')
         self.assertEqual(json.loads(text('manifest.webmanifest'))['scope'],'./')
 
     def test_release(self):
