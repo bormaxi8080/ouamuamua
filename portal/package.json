@@ -3,10 +3,10 @@
     "@types/node": "22.20.8",
     "astro": "6.4.8",
     "dompurify": "3.5.1",
+    "esbuild": "0.27.7",
     "marked": "17.0.6",
     "playwright-core": "1.66.0",
-    "typescript": "5.9.3",
-    "esbuild": "0.27.7"
+    "typescript": "5.9.3"
   },
   "name": "oumuamua-portal",
   "private": true,
@@ -19,6 +19,10 @@
     "check": "tsc --noEmit && node test.mjs",
     "test": "node browser.mjs",
     "books": "node book.mjs",
-    "offline": "node offline.mjs"
+    "offline": "node offline.mjs",
+    "accessibility": "node accessibility.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1"
   }
 }

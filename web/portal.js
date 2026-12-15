@@ -2639,7 +2639,7 @@
     draw();
   }
   function stations() {
-    return title("MPC · 209", tr("Обсерватории", "Observatories"), tr("Принятые измерения и амплитуда ускорения при исключении каждой станции.", "Accepted observations and acceleration fitted after omitting each station.")) + `<div class="scroll"><table><thead><tr><th>MPC</th><th>${tr("Площадка", "Site")}</th><th>N</th><th>A₁ ± σ (μm/s²)</th></tr></thead><tbody>${collection.stations.map((r) => `<tr><td>${r.code}</td><td>${escape(r.name)}</td><td>${r.count}</td><td>${(+r.a).toFixed(3)} ± ${(+r.error).toFixed(3)}</td></tr>`).join("")}</tbody></table></div>
+    return title("MPC · 209", tr("Обсерватории", "Observatories"), tr("Принятые измерения и амплитуда ускорения при исключении каждой станции.", "Accepted observations and acceleration fitted after omitting each station.")) + `<div class="scroll" tabindex="0"><table><thead><tr><th>MPC</th><th>${tr("Площадка", "Site")}</th><th>N</th><th>A₁ ± σ (μm/s²)</th></tr></thead><tbody>${collection.stations.map((r) => `<tr><td>${r.code}</td><td>${escape(r.name)}</td><td>${r.count}</td><td>${(+r.a).toFixed(3)} ± ${(+r.error).toFixed(3)}</td></tr>`).join("")}</tbody></table></div>
  <div class="actions">${chapter("robustness", tr("Как считали", "Methods"))}${link("https://minorplanetcenter.net/iau/lists/ObsCodes.html", "MPC")}${link("data/fit/sensitivity.csv", "CSV")}</div>`;
   }
   function graph(id) {

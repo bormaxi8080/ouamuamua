@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {chromium} from 'playwright-core'
+import axe from 'axe-core'
+
+const b=await chromium.launch({executablePath:process.env.CHROME})
+const violations=[]
+let checked=0, manual=0
+const review=new Set()
+const url=file=>pathToFileURL(path.resolve('..',file)).href
+async function audit(p,id){
+ const result=await p.evaluate(async()=>{
+  const {violations,incomplete}=await window.axe.run(document,{
+   runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},
+   resultTypes:['violations','incomplete']
+  })
+  return {issues:violations.map(v=>[v.id,v.nodes.length,v.nodes[0].target,v.nodes[0].failureSummary]),manual:incomplete.map(v=>v.id+" "+v.nodes[0].target.join("/"))}
+ })
+ for(const issue of result.issues)violations.push([id,...issue])
+ manual+=result.manual.length
+ for(const id of result.manual)review.add(id)
+ checked++
+}
+try{
+ for(const width of [1280,320]){
+  const p=await b.newPage({viewport:{width,height:880}, reducedMotion:'reduce'})
+  await p.goto(url('index.html'))
+  if(width===320){
+   await p.click('#lang')
+   await p.click('#theme')
+  }
+  await p.addScriptTag({content:axe.source})
+  for(const route of ['home','chapters','read/archives','read/physical-properties','library','paper/O06','graph/O05','stations','downloads','lab']){
+   await p.evaluate(s=>location.hash=s,route)
+   await p.waitForFunction(s=>document.querySelector('main').dataset.route===s,route)
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))violations.push([width,route,'page overflow'])
+   if(route==='stations'){
+    const table=p.locator('.scroll')
+    await table.focus()
+    assert.ok(await table.evaluate(el=>document.activeElement===el))
+    if(width===320){
+     await p.keyboard.press('ArrowRight')
+     await p.waitForFunction(()=>document.querySelector('.scroll').scrollLeft>0)
+    }
+   }
+   await audit(p,width+' #'+route)
+  }
+  await p.keyboard.press('/')
+  await p.waitForSelector('#query:focus')
+  await audit(p,width+' search')
+  await p.keyboard.press('Escape')
+  for(const name of ['matrix','flyby','spin','mission','galaxy']){
+   await p.goto(url('lab/'+name+(width===320?'-en':'')+'.html'))
+   await p.addScriptTag({content:axe.source})
+   await audit(p,width+' '+name)
+  }
+  await p.close()
+ }
+ console.log({axe:axe.version,chromium:b.version(),checked,manual,review:[...review],violations:violations.length})
+ if(violations.length)console.log(JSON.stringify(violations))
+ assert.equal(violations.length,0)
+}finally{await b.close()}

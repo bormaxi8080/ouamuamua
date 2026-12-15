@@ -52,3 +52,11 @@ npm --prefix portal run offline
 ```
 
 **English.** Use the second command block after changing the version or book content. It prints and packages both editions, rebuilds the asset list and tests offline navigation with the network disabled. The Chrome path is an example for macOS. The repository ZIP includes the data tables and source code. External references require connectivity.
+
+## Доступность
+
+Из корня после установки зависимостей выполните `npm --prefix portal run accessibility` с заданным CHROME. [Тест axe-core](accessibility.mjs) открывает главную страницу, список глав, архивы, физические свойства, библиотеку, статью O06, граф O05, обсерватории, загрузки, список моделей, окно поиска и пять отдельных инструментов. Это 16 состояний для каждого из двух профилей. Профили — русский в тёмной теме при ширине 1280 и английский в светлой теме при 320 пикселях CSS. Модели имеют собственную тему. Тест проверяет правила WCAG A и AA, поддерживаемые движком, горизонтальную прокрутку таблицы с клавиатуры и ширину страниц портала. Любое автоматическое нарушение прерывает CI.
+
+До исправлений шесть сочетаний правила и страницы давали нарушения. Ссылки внутри текста получили подчёркивание, кнопка пуска на тёмном поле орбиты — отдельные цвета, прокручиваемая таблица — фокус клавиатуры. В повторном запуске axe-core 4.14.1 на Chrome 159 осталось семь сочетаний страницы и правила с неопределённым контрастом, включая текст на иллюстрации и подписи графа. Их нужно оценить вручную. Результаты incomplete выводятся отдельно. Один селектор в отчёте иллюстрирует правило, за которым могут стоять несколько элементов. Это выборочный тест, без сертификации соответствия [WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/). [Ограничения автоматизации](https://www.w3.org/WAI/test-evaluate/tools/selecting/).
+
+**English.** Run `npm --prefix portal run accessibility` after installation. Two viewport and language profiles cover 32 states. The test reports incomplete checks separately for manual review. Real screen readers, other browsers and every combination of themes and languages require further testing.
