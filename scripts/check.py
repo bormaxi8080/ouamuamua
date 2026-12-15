@@ -10,6 +10,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
+from discover import parse, screen, identifiers, queries
 from bibliography import ROOT, SECTIONS, render
 from links import verdict
 from measurements import read
@@ -86,6 +87,7 @@ class Publication(unittest.TestCase):
 
     def test_links(self):
         docs = list(ROOT.glob('*.md')) + list(ROOT.glob('docs/**/*.md')) + list(ROOT.glob('research/*.md'))
+        docs += list(ROOT.glob('analysis/*.md'))
         docs += list(ROOT.glob('data/**/*.md')) + list(ROOT.glob('img/*.md'))
         for file in docs + list(ROOT.glob('notebooks/*.ipynb')):
             for url in re.findall(r'\]\(<?([^)>]+)>?\)', text(file)):
@@ -118,7 +120,7 @@ class Publication(unittest.TestCase):
                 self.link(ROOT / 'index.html', url)
         for ref in re.findall(r"\$\('([\w-]+)'\)", text('web/app.js')):
             self.assertIn(ref, page.ids)
-        for path in (ROOT/'figures').glob('*.svg'):
+        for path in list((ROOT/'figures').glob('*.svg')) + list((ROOT/'docs/plots').glob('*.svg')):
             svg = ET.parse(path).getroot()
             self.assertTrue(svg.findtext('{*}title'))
             self.assertNotRegex(text(path), r'\b(?:nan|inf)\b')
@@ -166,6 +168,34 @@ class Publication(unittest.TestCase):
         best=min(usable,key=lambda r:float(r['vinf_kms']))
         self.assertEqual(best['departure'],'2029-06-19')
         self.assertAlmostEqual(float(best['vinf_kms']),30.08684,places=4)
+
+    def test_discovery(self):
+        self.assertEqual(identifiers("1I/ʻOumuamua",None,''),identifiers("1I/'Oumuamua",None,''))
+        records=[]
+        for provider, raw in [
+            ('crossref', json.dumps({'message':{'items':[{'title':['1I/ʻOumuamua'],
+             'published':{'date-parts':[[2026,11,1]]},'DOI':'10.1234/TEST'}]}})),
+            ('openalex',json.dumps({'results':[{'title':'About Oumuamua',
+             'publication_date':'2026-11-01','doi':'https://doi.org/10.1234/test','id':'https://openalex.org/W1'}]})),
+            ('arxiv','<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>3I/ATLAS photometry</title>'
+             '<published>2026-11-02T10:00:00Z</published><id>http://arxiv.org/abs/2611.12345v2</id></entry></feed>'),
+            ('ads',json.dumps({'response':{'docs':[{'title':['2I/Borisov coma'],'bibcode':'abc','pubdate':'2026-11-10'}]}}))]:
+            records.extend((provider,item) for item in parse(provider,raw))
+            self.assertEqual(len(list(queries(provider,'2026-10-01'))),3)
+        seen=identifiers('',None,'https://arxiv.org/abs/2611.12345v1')
+        candidates=screen(records,seen,'2026-10-01','2026-12-01')
+        self.assertEqual([r['source'] for r in candidates],['ads','crossref'])
+        self.assertEqual(candidates[-1]['doi'],'10.1234/test')
+        self.assertFalse(screen(records,set(),'2026-11-11','2026-12-01'))
+
+    def test_archived_review(self):
+        reports=ROOT/'research/runs'
+        for folder in reports.iterdir():
+            if folder.is_dir():
+                status=json.loads(text(folder/'status.json'))
+                items=json.loads(text(folder/'candidates.json'))
+                self.assertEqual(status['candidates'],len(items))
+                self.assertTrue(all(item['url'].startswith('https://') for item in items))
 
     def test_labs(self):
         for file in (ROOT/'lab').glob('*.html'):

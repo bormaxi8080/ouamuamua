@@ -16,8 +16,18 @@
 
 **Астрометрия.** Время `jd_ut` и флаг `accept` скопированы из файла издателя. Сопоставление по `source_row` сохраняет повторяющиеся эпохи. Код обсерватории `mpc` следует читать как строку. [Определения компонент](astrometry/README.md). Здесь доступны остатки готовых решений. Для новой орбиты нужны исходные углы и модель движения наблюдателей.
 
-Все CSV записаны в UTF-8 с запятой между полями и точкой в десятичных дробях. Хеши пяти входных файлов проверяет [скрипт](../scripts/check.py). При повторной загрузке сверяйте дату, версию и метаданные. Для пересборки используйте [инструкцию](../CONTRIBUTING.md).
+Все CSV записаны в UTF-8 с запятой между полями и точкой в десятичных дробях. Хеши 16 входных файлов проверяет [скрипт](../scripts/check.py). При повторной загрузке сверяйте дату, версию и метаданные. Для пересборки используйте [инструкцию](../CONTRIBUTING.md).
 
 **English.** The three groups contain computed geometric distances, published filter photometry and normalized residuals from two existing orbit fits. The time columns have different definitions. Do not join them on unconverted dates. The notebook checks a distance minimum, a flux ratio and residual counts. The repository does not contain raw FITS exposures. See the [archive guide](../docs/archives.md) for programme IDs.
 
 [Повторная подгонка по выписанным отдельно углам](../docs/refit.md) использует собственную модель наблюдений.
+
+## Дополнительные данные лаборатории
+
+| Набор | Метод | Основной результат |
+|---|---|---|
+| [27 рядов Horizons](flyby/vectors.csv) | [Сравнение пролётов](../docs/flyby.md) | Геометрия движения трёх объектов и планет |
+| [Астрометрия](fit/angles.csv) | [Подгонка](../docs/refit.md) | [Шесть решений](fit/solutions.csv) |
+| [GMOS](gmos/inputs.csv) | [Обработка десяти кадров](../docs/gmos.md) | [Апертура и фон](gmos/apertures.csv) |
+| [Gaia DR2](galaxy/gaia-dr2.csv) | [Два галактических поля](../docs/backtrack.md) | [Распределения по звёздам](galaxy/encounters.csv) |
+| [Граничные состояния](mission/endpoints.csv) | [Прямые перелёты](../docs/mission.md) | [Сетка Ламберта](mission/transfers.csv) |

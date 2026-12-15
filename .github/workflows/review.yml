@@ -1,0 +1,55 @@
+name: Literature review
+on:
+  workflow_dispatch:
+    inputs:
+      check_links:
+        description: Also probe external catalogue URLs
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 6 1 * *'
+
+permissions:
+  contents: read
+concurrency:
+  group: literature-review
+  cancel-in-progress: false
+
+jobs:
+  candidates:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Search indexes and exclude known papers
+        env:
+          ADS_TOKEN: ${{ secrets.ADS_TOKEN }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python3 scripts/discover.py --out "$RUNNER_TEMP/review"
+      - name: Retain the report, including partial service failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: literature-review
+          path: ${{ runner.temp }}/review/*.json
+          if-no-files-found: error
+          retention-days: 30
+  links:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.check_links)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the public catalogue
+        run: python3 -u scripts/links.py > "$RUNNER_TEMP/external-links.csv"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: external-links
+          path: ${{ runner.temp }}/external-links.csv
+          retention-days: 30

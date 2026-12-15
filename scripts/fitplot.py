@@ -5,7 +5,7 @@ from measurements import read
 
 def make():
     f = Figure('Radial acceleration at 1 au', 'Micrometres / s²   ·   Formal ±1σ from diagonal measurement errors', 544)
-    x = lambda a: 250 + (a-3.4)*305
+    x = lambda a: 250 + (a-3.4)*270
     for i in range(7,12):
         f.line(x(i/2),110,x(i/2),361)
         f.text(x(i/2),390,str(i/2),MUTED,16,'middle')

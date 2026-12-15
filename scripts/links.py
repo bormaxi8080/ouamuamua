@@ -14,7 +14,7 @@ from bibliography import ROOT
 def probe(url, context):
     if urlsplit(url).scheme != "https":
         raise ValueError("Expected an HTTPS catalogue URL")
-    request = Request(url, headers={"User-Agent": "OumuamuaResearch/1.0 (+https://github.com/bormaxi8080/ouamuamua)"})
+    request = Request(url, headers={"User-Agent": "OumuamuaResearch/1.9 (+https://github.com/bormaxi8080/ouamuamua)"})
     try:
         with urlopen(request, timeout=12, context=context) as response:
             return str(response.status)

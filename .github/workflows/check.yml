@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Rebuild all four plots, the library and the site data
+      - name: Rebuild the plots, library and offline experiments
         run: python3 scripts/build.py
       - name: Check data, internal links and reproducibility
         run: |

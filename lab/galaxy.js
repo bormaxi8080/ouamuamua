@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id), ctx=$('sky').getContext('2d');
 for(const r of galaxy.stars)$('star').add(new Option(r.name||'DR2 '+r.source_id,r.source_id));
+$('star').value='2525688198820543360';
 function current(){return galaxy.stars[$('star').selectedIndex];}
 function draw(){
   const r=current(), i=+$('epoch').value;

@@ -2,6 +2,12 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.9.0 — 2026-12-15
+
+- Added a read-only monthly discovery and link review workflow, optional ADS and OpenAlex credentials, a Crossref importer and a 32-candidate audit snapshot.
+- Expanded regression coverage to 17 tests and 16 pinned inputs. Improved flyby labelling and documented numerical reproduction.
+- Collected outstanding scientific, translation and future v2.0 portal work in TODO.md. No new portal was built.
+
 ## 1.8.0 — 2026-12-15
 
 - Added 8,938 Lambert solutions, dated endpoints and an offline flyby calculator with solar crossings flagged.

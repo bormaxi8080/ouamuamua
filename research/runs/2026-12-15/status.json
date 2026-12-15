@@ -1,0 +1,13 @@
+{
+  "since": "2026-10-14",
+  "until": "2026-12-15",
+  "queries": {
+    "crossref Oumuamua": 0,
+    "crossref 2I/Borisov": 8,
+    "crossref 3I/ATLAS": 60,
+    "openalex Oumuamua": 2,
+    "openalex 2I/Borisov": 1,
+    "openalex 3I/ATLAS": 32
+  },
+  "candidates": 32
+}

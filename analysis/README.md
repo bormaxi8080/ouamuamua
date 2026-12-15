@@ -1,0 +1,37 @@
+# Запуск исследований · Numerical reproduction
+
+[Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
+
+## Просмотр без установки
+
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v1.9.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+
+| Файл | Эксперимент | Что проверить |
+|---|---|---|
+| [matrix.html](../lab/matrix.html) | [12 объяснений](../docs/matrix.md) | Отберите гипотезы, испытывающие трудности с блеском |
+| [flyby.html](../lab/flyby.html) | [Три пролёта](../docs/flyby.md) | Смените камеру, найдите ближайшую к Земле дату и сравните с открытием |
+| [spin.html](../lab/spin.html) | [Пять форм](../docs/spin.md) | Измените ориентацию, сохраняя период и фильтр |
+| [galaxy.html](../lab/galaxy.html) | [Звёзды Gaia DR2](../docs/backtrack.md) | Сравните две модели поля для home-3 |
+| [mission.html](../lab/mission.html) | [Задача Ламберта](../docs/mission.md) | Сравните ветви при одинаковых датах вылета и прибытия |
+
+## Три уровня воспроизведения
+
+1. **Стандартная библиотека Python 3.10+.** Команды `python3 scripts/build.py` и `python3 scripts/check.py` в корне пересобирают каталог, графики, локальные данные и сетку Ламберта из зафиксированных таблиц. Тяжёлые расчёты и внешние запросы отдельно.
+2. **Численные исследования.** Используйте Python 3.12 в виртуальном окружении. После установки зависимостей расчёт орбит, звёздных встреч и проверка перелётов не требуют сети. Выходные таблицы перезаписываются. Для сравнения с версией выпуска используйте чистую копию.
+3. **Архивные кадры.** Для повторной обработки нужны полные [изображения Gemini](../data/gmos/inputs.csv). Оригинальные FITS хранятся во внешнем кэше. Алгоритм сверяет каждую контрольную сумму. Для просмотра результатов достаточно таблиц и SVG из проекта.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r analysis/requirements.txt
+python3 analysis/fit.py
+python3 analysis/encounters.py
+python3 analysis/validate_mission.py
+python3 analysis/gmos.py ../gemini-cache --download
+python3 scripts/build.py
+python3 scripts/check.py
+```
+
+Базовая сборка включена в [GitHub Actions](../.github/workflows/check.yml). Последние разряды численных решений могут меняться с платформой. Сравнивайте с указанной в главах точностью. Файл [SHA256SUMS](../data/SHA256SUMS) относится к входным таблицам, а не к новым прогонам экспериментов. Причины различий с журналами и ограничения вынесены в [динамику](../docs/refit.md), [фотометрический анализ](../docs/gmos.md) и [галактическую реконструкцию](../docs/backtrack.md).
+
+**English.** Extract the complete archive and open a lab file in a browser. To regenerate the publication from the archived tables, run the two scripts in step 1. For fresh fits and integrations run the optional Python 3.12 commands in the repository root. Only the dependency installation and the first retrieval of the ten FITS exposures require network access. The numerical scripts replace their derived CSVs. Keep baseline outputs for comparison.

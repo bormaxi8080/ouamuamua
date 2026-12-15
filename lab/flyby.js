@@ -38,9 +38,10 @@ function draw() {
       else ctx.lineTo(x,y);
     });ctx.stroke();ctx.setLineDash([]);
   };
+  const labels=[];
   const dot=([x,y],r,c,label)=>{
     ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
-    ctx.fillText(label,x+r+5,y+5);
+    if(x>=0 && x<w && y>=0 && y<h) labels.push({x,y,r,c,label});
   };
   if(camera!==2){
     for(const r of [0.5,1,2,5,10,20,30]){
@@ -66,6 +67,22 @@ function draw() {
     line(track,palette[k],k===n?3:2,k===n?[]:[7,7]);
     dot(track[i],k===n?7:5,palette[k],(k+1)+'I');
   });
+  const boxes=[[0,0,230,42]];
+  ctx.setLineDash([]);
+  for(const {x,y,r,c,label} of labels.reverse()){
+    const tw=ctx.measureText(label).width;
+    const candidates=[[x+r+6,y-12],[x-tw-r-6,y-12],[x+8,y-39],[x+8,y+10],[x-tw-8,y+10],[x-tw-8,y-39],[x+8,y-64],[x+8,y+38]];
+    for(const [u,v] of candidates){
+      if(u<1||u+tw>w-1||v<0||v+25>h)continue;
+      if(boxes.some(([l,t,z,b])=>u<z && u+tw>l && v<b && v+25>t))continue;
+      if(labels.some(p=>p.x+p.r>u-3 && p.x-p.r<u+tw+3 && p.y+p.r>v && p.y-p.r<v+25))continue;
+      boxes.push([u-5,v-3,u+tw+5,v+28]);
+      ctx.strokeStyle=c+'90';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);
+      ctx.lineTo(u>x?u:u+tw,v+12);ctx.stroke();
+      ctx.fillStyle='#06111de0';ctx.fillRect(u-2,v,tw+4,25);
+      ctx.fillStyle=c;ctx.fillText(label,u,v+19);break;
+    }
+  }
   ctx.fillStyle='#b4cddd';ctx.fillText(camera===2?'λ →    β ↑    /    сетка 30°':'XY · эклиптика J2000',18,32);
   $('status').textContent=date(body.jd+i)+' TDB   ·   Δt '+(i-180)+' д   ·   Солнце '+norm(target).toFixed(3)+' а.е.   ·   Земля '+norm(sub(target,earth)).toFixed(3)+' а.е.   ·   λ '+lon.toFixed(2)+'°   β '+lat.toFixed(2)+'°';
   for(const id of ['yaw','pitch','compare']) $(id).disabled=camera===2;
