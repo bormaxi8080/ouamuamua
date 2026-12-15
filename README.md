@@ -1,10 +1,12 @@
 # 1I/ʻOumuamua Investigations
 
-[English field guide](docs/en/guide.md) · [Exports](research/README.md) · [Glossary](docs/glossary.md) · [Русская версия](README.ru.md) · [Research library](research/bibliography.md) · [Source catalogue](research/sources.csv) · [Releases](CHANGELOG.md) · [TODO](TODO.md)
+**[Open atlas](https://bormaxi8080.github.io/ouamuamua/) · [Chapters](https://bormaxi8080.github.io/ouamuamua/#chapters) · [Lab](https://bormaxi8080.github.io/ouamuamua/#lab) · [Library](https://bormaxi8080.github.io/ouamuamua/#library) · [Citation graph](https://bormaxi8080.github.io/ouamuamua/#graph) · [PDF and EPUB books](https://bormaxi8080.github.io/ouamuamua/#downloads)**
 
-**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v1.9.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v1.9.0.zip)
+[English field guide](docs/en/guide.md) · [Exports](research/README.md) · [Glossary](docs/en/glossary.md) · [Русская версия](README.ru.md) · [Research library](research/bibliography.md) · [Source catalogue](research/sources.csv) · [Releases](CHANGELOG.md) · [TODO](TODO.md)
 
-[Interactive guide](https://bormaxi8080.github.io/ouamuamua/) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline to explore all 617 epochs and search the sources.
+**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.0.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.0.0.zip)
+
+[Interactive guide](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline. The original `explorer.html` covers 617 epochs.
 
 **How much can we learn from a point of light?** In 2017, astronomers identified the first confirmed interstellar visitor to the Solar System. Here we follow the observations, what they constrain and where explanations diverge.
 
@@ -22,7 +24,7 @@
 
 ## When was it discovered?
 
-On 19 October 2017 Robert Weryk identified a moving source in Pan-STARRS1 data. The [initial circular](https://www.minorplanetcenter.net/mpec/K17/K17UI1.html) includes positions from 18 October. The [later orbital solution](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1I&full-prec=true) includes Catalina data from 14 October. Searching earlier frames after a discovery extends the observed arc. [JPL account](https://www.jpl.nasa.gov/news/small-asteroid-or-comet-visits-from-beyond-the-solar-system/) · [Detailed chronology in Russian](docs/discovery.md)
+On 19 October 2017 Robert Weryk identified a moving source in Pan-STARRS1 data. The [initial circular](https://www.minorplanetcenter.net/mpec/K17/K17UI1.html) includes positions from 18 October. The [later orbital solution](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1I&full-prec=true) includes Catalina data from 14 October. Searching earlier frames after a discovery extends the observed arc. [JPL account](https://www.jpl.nasa.gov/news/small-asteroid-or-comet-visits-from-beyond-the-solar-system/) · [Discovery chronology](docs/en/discovery.md)
 
 **Names for archive searches** · 1I/2017 U1 · ʻOumuamua · Oumuamua · A/2017 U1 · C/2017 U1 (PANSTARRS).
 
@@ -30,11 +32,11 @@ On 19 October 2017 Robert Weryk identified a moving source in Pan-STARRS1 data. 
 
 ![Earth and Sun distance minima a month apart](figures/distance.svg)
 
-[Projected orbit and distances](docs/orbit.md) · [617 computed epochs](data/orbital/distances.csv) · [JPL query parameters](data/orbital/README.md)
+[Projected orbit and distances](docs/en/orbit.md) · [617 computed epochs](data/orbital/distances.csv) · [JPL query parameters](data/orbital/README.md)
 
 ## From measurements to constraints
 
-[Photometry, spin and Spitzer limits](docs/physical-properties.md) · [Two orbit models](docs/acceleration.md) · [Source workbook audit](data/astrometry/README.md)
+[Photometry, spin and Spitzer limits](docs/en/physical-properties.md) · [Two orbit models](docs/en/acceleration.md) · [Source workbook audit](data/astrometry/README.md)
 
 ![The residuals shrink with a radial acceleration term](figures/residuals.svg)
 
@@ -44,44 +46,46 @@ In the publisher’s workbook, 209 rows per fit have the acceptance flag set. Th
 
 | Chapter | Key question |
 |---|---|
-| [Recoil, ice and radiation pressure](docs/hypotheses.md) | Can each model explain the dynamics without violating thermal limits or spin constraints? |
-| [Origin and stellar encounters](docs/origins.md) | How do tidal breakup, planetary scattering and uncertain stellar velocities affect origin claims? |
-| [Technosignatures](docs/technosignatures.md) | What did two radio searches actually exclude? |
-| [1I, 2I/Borisov and 3I/ATLAS](docs/comparison.md) | Why did the most abundant gas in the observed coma of 3I change between epochs? |
-| [Archival field guide](docs/archives.md) | Which HST programmes, Gemini images and JWST datasets should you start with? |
+| [Recoil, ice and radiation pressure](docs/en/hypotheses.md) | Can each model explain the dynamics without violating thermal limits or spin constraints? |
+| [Origin and stellar encounters](docs/en/origins.md) | How do tidal breakup, planetary scattering and uncertain stellar velocities affect origin claims? |
+| [Technosignatures](docs/en/technosignatures.md) | What did two radio searches actually exclude? |
+| [1I, 2I/Borisov and 3I/ATLAS](docs/en/comparison.md) | Why did the most abundant gas in the observed coma of 3I change between epochs? |
+| [Archival field guide](docs/en/archives.md) | Which HST programmes, Gemini images and JWST datasets should you start with? |
 
-The detailed chapters are in Russian with English summaries, original papers and open data.
+The atlas opens in Russian by default. Select EN for a concise English edition. Press `/` to search both editions and the 188 catalogue records. From an article, follow its author links or explore its citation graph.
 
 ## Verify and contribute
 
 [Data guide](data/README.md) · [Open research questions](research/open-questions.md) · [Contributing](CONTRIBUTING.md) · [Citing and reusing materials](CITATION.md)
 
-Use Python 3.10+ to regenerate the figures, catalogue and website data offline. The checks verify the input hashes, local links, release metadata and numerical results.
+These Python 3.10+ commands regenerate tables, figures and the catalogue and verify the tracked publication. [Rebuilding the site and books](portal/README.md) also requires Node.js 22.12+ and Chromium. The checks verify the input hashes, local links, release metadata and numerical results.
 
 ```sh
 python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-[Media archive](docs/media.md) · [Image credits](img/CREDITS.md) · [Support the project](https://www.buymeacoffee.com/osintech)
+[Media archive](docs/en/media.md) · [Image credits](img/CREDITS.md) · [Support the project](https://www.buymeacoffee.com/osintech)
+
+[Observatory sensitivity](docs/en/robustness.md) · [Timeline](https://bormaxi8080.github.io/ouamuamua/#timeline) · [Gallery](https://bormaxi8080.github.io/ouamuamua/#gallery) · [FAQ](https://bormaxi8080.github.io/ouamuamua/#faq)
 
 ## Offline experiments
 
-Download and unzip the repository. Open the HTML files in `lab` directly in a browser. GitHub displays the source. The controls and detailed model cards are in Russian.
+Download and unzip the repository. Open the HTML files in `lab` directly in a browser. GitHub displays the source. English experiments use the `-en.html` suffix. The original Russian versions remain available.
 
-- [12 hypotheses](docs/matrix.md) · [Interactive matrix](lab/matrix.html)
+- [12 hypotheses](docs/en/matrix.md) · [Interactive matrix](lab/matrix-en.html)
 
-- [Three flybys in 3D](lab/flyby.html) · [Coordinates](docs/flyby.md)
+- [Three flybys in 3D](lab/flyby-en.html) · [Coordinates](docs/en/flyby.md)
 
-- [Rotating shapes and light curves](lab/spin.html) · [Assumptions](docs/spin.md)
+- [Rotating shapes and light curves](lab/spin-en.html) · [Assumptions](docs/en/spin.md)
 
-- [Independent orbit fit and uncertainty experiment](docs/refit.md)
+- [Independent orbit fit and uncertainty experiment](docs/en/refit.md)
 
-- [Ten Gemini frames, aperture photometry and radial profiles](docs/gmos.md)
+- [Ten Gemini frames, aperture photometry and radial profiles](docs/en/gmos.md)
 
-- [Gaia DR2 encounter explorer](lab/galaxy.html) · [Backtracking assumptions](docs/backtrack.md)
+- [Gaia DR2 encounter explorer](lab/galaxy-en.html) · [Backtracking assumptions](docs/en/backtrack.md)
 
-- [Direct trajectory calculator](lab/mission.html) · [Project Lyra comparison](docs/mission.md)
+- [Direct trajectory calculator](lab/mission-en.html) · [Project Lyra comparison](docs/en/mission.md)
 
 [Read all 34 English chapters and hypothesis cards](docs/en/index.md) · [Access audit](research/access.csv)
 

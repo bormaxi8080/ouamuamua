@@ -1,5 +1,5 @@
 const archive = {
- "version": "2.0.0-beta.2",
+ "version": "2.0.0",
  "times": [
   "2017-08-01T00:00",
   "2017-08-01T06:00",

@@ -8,20 +8,40 @@ const errors=[]
 try {
  for(const width of [1360,390]){
   const p=await b.newPage({viewport:{width,height:940},reducedMotion:'reduce'})
-  p.setDefaultTimeout(5000)
-  p.on('pageerror',e=>errors.push(e.message))
+  p.setDefaultTimeout(process.env.BASE ? 20000 : 7000)
+  p.on('pageerror',e=>{console.error(p.url(), e.message);errors.push(e.message)})
   p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())})
   const base=process.env.BASE||pathToFileURL(path.resolve('../index.html')).href
   const visit=async id=>{
    await p.goto(base+'#'+id)
    await p.waitForFunction(hash=>location.hash==='#'+hash, id)
-   await p.waitForTimeout(65)
+   await p.waitForFunction(id=>document.querySelector('main')?.dataset.route===id,id)
+  }
+  const lab=async id=>{
+   await visit('lab/'+id)
+   const frame=p.frameLocator('iframe')
+   await frame.locator('output:not(:empty)').first().waitFor({state:'attached'})
+   return frame
   }
   const checkSize=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.url())
   await visit('home')
   await p.waitForSelector('#search')
   if(process.env.SCREEN) await p.screenshot({path:'../../front-'+width+'.png'})
   await checkSize()
+  await p.keyboard.press('/')
+  await p.waitForSelector('#query:focus')
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('#dialog',{state:'hidden'})
+  if(width<850){
+   await p.click('#menu')
+   await p.waitForSelector('#links.open a:focus')
+   await p.keyboard.press('Escape')
+   assert.equal(await p.getAttribute('#menu','aria-expanded'),'false')
+   await p.keyboard.press('Enter')
+   await p.click('#links a[href="#chapters"]')
+   await p.waitForSelector('#startMode')
+   await visit('home')
+  }
   await p.click('.hero .secondary')
   await p.waitForSelector('article h1')
   await checkSize()
@@ -72,26 +92,41 @@ try {
   assert.ok(await p.inputValue('#author'))
   await visit('paper/H23')
   await p.waitForSelector('article')
-  await visit('lab/flyby')
-  const field=p.frameLocator('iframe')
+  const field=await lab('flyby')
   await field.locator('#near').click()
   assert.match(await field.locator('#topo').innerText(),/Δt/)
   assert.equal(await field.locator('#play').innerText(),'Play')
-  await visit('lab/mission')
+  await lab('mission')
   await field.locator('#assist').selectOption('1')
   assert.match(await field.locator('#jovian').innerText(),/m₂/)
-  await visit('lab/spin')
+  await lab('spin')
   await field.locator('#advanced').check()
   await field.locator('#shape').selectOption({index:2})
   await field.locator('#torque').fill('3')
   assert.doesNotMatch(await field.locator('#read').innerText(),/NaN|Infinity/)
-  await visit('lab/galaxy')
+  await lab('galaxy')
+  assert.equal(await p.getAttribute('main .primary','href'),'#read/backtrack')
   await field.locator('#star').selectOption('2502921019565490176')
   assert.match(await field.locator('#revision').innerText(),/1.04560/)
-  await visit('lab/matrix')
+  await lab('matrix')
   await field.locator('#group').selectOption({index:2})
   assert.equal(await field.locator('tbody tr:visible').count(),1)
   await checkSize()
+  await field.locator('article:visible a').first().click()
+  await p.waitForSelector('main[data-route^="read/models/"]')
+  if(width<850){
+   for(const language of ['en','ru']){
+    await visit('chapters')
+    if(await p.getAttribute('html','lang')!==language)await p.click('#lang')
+    const routes=await p.locator('main a[href^="#read/"]').evaluateAll(as=>Array.from(new Set(as.map(a=>a.hash.slice(1)))))
+    assert.equal(routes.length,34)
+    for(const id of routes){
+     await visit(id)
+     await p.waitForSelector('article h1')
+     await checkSize()
+    }
+   }
+  }
   await p.close()
  }
  assert.deepEqual(errors,[])

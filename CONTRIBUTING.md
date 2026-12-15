@@ -24,6 +24,10 @@ node --check web/data.js
 
 Сборка заново создаёт библиотеку, таблицы расстояний и астрометрии по станциям, семь SVG, экспорты, данные лаборатории и прежнего путеводителя. Включайте результат в тот же коммит. В чистой копии после сборки `git diff --exit-code` не должен показывать изменений. Откройте [index.html](index.html) локально и проверьте русскую и английскую версии, четыре даты, поиск и ссылку на CSV. [Состав данных и проверки](data/README.md).
 
+### Сборка портала и изданий
+
+При правке главы синхронизируйте английскую пару, запустите [сборку сайта](portal/README.md) с Node.js 22.12+ и проверьте мобильное меню, поиск и лабораторию. После изменения версии или книжного текста заново создайте четыре книги и контрольные суммы. Файлы в web и корневые index.html, sw.js формируются при сборке. Исходники интерфейса хранятся в portal/src, стили в web/portal.css.
+
 ### Внешние ссылки
 
 `python3 scripts/links.py D01 O05 H01` проверяет выбранные записи. Без аргументов скрипт проверяет весь каталог, включая открытые версии, последовательно с паузами. Сохранить отчёт можно через `python3 scripts/links.py > /tmp/oumuamua-links.csv`. Команда обращается к сторонним сайтам, запускайте её для проверенного списка URL. В обычную сборку она не входит.
@@ -39,6 +43,8 @@ node --check web/data.js
 ## English guide
 
 Suggest a specific correction with the figure, table or dataset ID and the observation epoch. Separate measurements, upper limits, fitted parameters and hypotheses. Give at least one test and a material limitation for each new model. Preserve source IDs, keep the article and its open version together, include both annotations and check image reuse terms. Edit the source CSV and rebuild the tracked outputs with the commands above. Recheck original inputs and their digests before changing reference numbers. The optional network command `python3 scripts/links.py` checks only the trusted catalogue. Review HTTP errors manually.
+
+See the [portal guide](portal/README.md) for the Node.js build, browser checks, offline test and book export.
 
 ## Версии · Releases
 

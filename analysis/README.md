@@ -4,7 +4,7 @@
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v1.9.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.0.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|
@@ -30,10 +30,13 @@ python3 analysis/encounters.py
 python3 analysis/validate_mission.py
 python3 analysis/gmos.py ../gemini-cache --download
 python3 analysis/injection.py ../gemini-cache
+python3 analysis/archive_headers.py ../gemini-cache --download
 python3 scripts/build.py
 python3 scripts/check.py
 ```
 
+Для [сверки времени](../docs/archives.md) нужны три суммы Gemini/NIRI и заголовки 41 файла WHT из gband, rband и iband. Скрипт archive_headers.py повторяет зафиксированный список. Сравните [журнал с SHA-256](../data/photometry/manifest.csv) с версией из тега через `git diff`. При повторном запуске без `--download` все файлы читаются из указанной папки. Для сборки самого сайта и книг см. [инструкцию](../portal/README.md).
+
 Базовая сборка включена в [GitHub Actions](../.github/workflows/check.yml). Последние разряды численных решений могут меняться с платформой. Сравнивайте с указанной в главах точностью. Файл [SHA256SUMS](../data/SHA256SUMS) относится к входным таблицам, а не к новым прогонам экспериментов. Причины различий с журналами и ограничения вынесены в [динамику](../docs/refit.md), [фотометрический анализ](../docs/gmos.md) и [галактическую реконструкцию](../docs/backtrack.md).
 
-**English.** Extract the complete archive and open a lab file in a browser. To regenerate the publication from the archived tables, run the two scripts in step 1. For fresh fits and integrations run the optional Python 3.12 commands in the repository root. Only the dependency installation and the first retrieval of the ten FITS exposures require network access. The numerical scripts replace their derived CSVs. Keep baseline outputs for comparison.
+**English.** Extract the complete archive and open a lab file in a browser. To regenerate the publication from the archived tables, run the two scripts in step 1. For fresh fits and integrations run the optional Python 3.12 commands in the repository root. Install dependencies and fetch the ten GMOS files, three NIRI stacks and 41 ACAM header blocks online. For later runs omit --download. See the [site build](../portal/README.md) for the portal and books. The numerical scripts replace their derived CSVs. Keep baseline outputs for comparison.

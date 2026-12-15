@@ -1,5 +1,6 @@
 // Build both print and reflowable editions from the same archived HTML.
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 import path from 'node:path'
 import {pathToFileURL} from 'node:url'
 import vm from 'node:vm'
@@ -78,3 +79,8 @@ try {
   await p.close()
  }
 } finally {await b.close()}
+
+const books=['en','ru'].flatMap(lang=>['epub','pdf'].map(ext=>`oumuamua-${lang}.${ext}`))
+fs.writeFileSync(target+'/SHA256SUMS',books.map(name=>
+  createHash('sha256').update(fs.readFileSync(target+'/'+name)).digest('hex')+'  '+name+'\n'
+).join(''))

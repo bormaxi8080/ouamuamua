@@ -9,12 +9,12 @@
 <div class="controls"><label>Дата старта <select id="start"></select></label><label>Дуга <select id="arc"><option>Короткая</option><option>Длинная</option></select></label>
 <label>В пути <input id="years" type="range" min="5" max="45" value="26"></label><button id="best">Минимум v∞ на сетке</button></div>
 <output id="metrics"></output><p id="notice"></p>
-<canvas id="chart" width="1040" height="420"></canvas>
+<canvas id="chart" aria-label="Скорости при разных сроках перелёта" width="1040" height="420"></canvas>
 <p>Бирюзовый — избыток скорости у Земли v∞, жёлтый — относительная скорость встречи, км/с. Столбцы с красной отметкой внизу пересекают Солнце. Горизонтальная шкала — годы полёта. Нажмите на график для выбора срока.</p>
-<p>Время округлено к ближайшему шагу эфемериды. Суммарный расход скорости и торможение для выхода на орбиту объекта не рассчитаны. <a href="../docs/mission.md">Сравнить с Project Lyra</a> · <a href="../data/mission/transfers.csv">CSV</a></p>
+<p>Время округлено к ближайшему шагу эфемериды. Суммарный расход скорости и торможение для выхода на орбиту объекта не рассчитаны. <a target="_top" href="../index.html#read/mission">Сравнить с Project Lyra</a> · <a href="../data/mission/transfers.csv">CSV</a></p>
 <h2>Манёвр у Юпитера</h2>
 <div class="controls"><label>Маршрут <select id="assist"></select></label>
 <label>Скорость истечения, км/с <input type="number" min="1" max="100" value="4.5" step=".1" id="exhaust"></label>
 <label>Радиус зоны, км <input type="number" min="1" max="100000000" value="10000" id="zone"></label></div>
 <output id="jovian"></output><p>Геометрическая оценка для двух дуг и мгновенного импульса. <a href="../data/mission/assists.csv">CSV</a></p>
-<nav><a href="../README.ru.md">Содержание</a> · <a href="../research/bibliography.md">Библиотека</a></nav></body></html>
+<nav><a target="_top" href="../index.html#chapters">Содержание</a> · <a target="_top" href="../index.html#library">Библиотека</a></nav></body></html>

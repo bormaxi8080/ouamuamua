@@ -2243,9 +2243,12 @@
     <div class="tools">${tool("search", tr("Поиск", "Search") + " (/)")}
     ${tool("theme", tr("Сменить тему", "Toggle theme"), store("theme") === "light" ? "moon" : "sun")}
     <button id="lang">${tr("EN", "RU")}</button>${tool("menu", tr("Меню", "Menu"))}</div></div>`;
+    $("menu").setAttribute("aria-controls", "links");
+    $("menu").setAttribute("aria-expanded", "false");
     $("menu").onclick = () => {
       const state2 = $("links").classList.toggle("open");
       $("menu").setAttribute("aria-expanded", String(state2));
+      if (state2) $("links").querySelector("a")?.focus();
     };
     $("theme").onclick = () => {
       store("theme", store("theme") === "light" ? "night" : "light");
@@ -2310,9 +2313,11 @@
   function laboratory(id) {
     if (!Object.hasOwn(experiments, id)) return title("01 — 05", tr("Лаборатория", "Laboratory")) + row("#stations", tr("Обсерватории", "Observatories"), "MPC") + Object.entries(experiments).map(([key, [a2, b2, c, d]]) => row("#lab/" + key, tr(a2, b2), tr(c, d))).join("");
     const [a, b] = experiments[id];
+    const table = { galaxy: "galaxy/encounters", mission: "mission/transfers", spin: "photometry/bannister", flyby: "flyby/events" };
+    const data = table[id] ? link("data/" + table[id] + ".csv", tr("Таблица CSV", "CSV table"), "secondary") : "";
     return `<div class="line"><h2>${tr(a, b)}</h2>${link(exp(id), tr("На весь экран", "Full screen") + icon("up"))}</div>
  <iframe id="experiment" title="${tr(a, b)}" src="${exp(id)}"></iframe>
- <div class="actions">${chapter(id, tr("Методика и данные", "Method and data"), "primary")}${link("#lab", tr("Все модели", "All models"), "secondary")}</div>`;
+ <div class="actions">${chapter(id === "galaxy" ? "backtrack" : id, tr("Методика и данные", "Method and data"), "primary")}${data}${link("#lab", tr("Все модели", "All models"), "secondary")}</div>`;
   }
   var meta = collection.meta;
   var names = (p) => (meta[p.id]?.authors || []).map((a) => a.literal || [a.given, a.family].filter(Boolean).join(" "));
@@ -2473,7 +2478,7 @@
   }
   function downloads() {
     const books = ["ru", "en"].map((code) => "<h2>" + (code === "ru" ? "Русский" : "English") + "</h2>" + row("output/pdf/oumuamua-" + code + ".pdf", tr("Для печати", "Print edition"), "PDF") + row("output/pdf/oumuamua-" + code + ".epub", tr("Для электронной книги", "Reflowable edition"), "EPUB")).join("");
-    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("34 главы и карточки в каждом издании. При первом посещении дождитесь сохранения файлов перед отключением сети.", "34 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
+    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("34 главы и карточки в каждом издании. При первом посещении дождитесь сохранения файлов перед отключением сети.", "34 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
   }
   var cached = false;
   function cacheStatus() {
@@ -2509,10 +2514,12 @@
     const c = $("track"), ctx = c.getContext("2d");
     const [iso, earth] = collection.positions;
     const day = $("day");
+    const extent = (j) => Math.max(...iso.concat(earth).map((v) => Math.abs(v[j])));
+    const scale = Math.min(372 / extent(0), 177 / extent(1));
+    const xy = ([x, y]) => [c.width / 2 + scale * x, c.height / 2 - scale * y];
     const draw = () => {
       const i = Number(day.value);
       ctx.clearRect(0, 0, c.width, c.height);
-      const xy = ([x, y]) => [420 + 151 * x, 220 - 151 * y];
       const point = (v, color, name) => {
         const [x, y] = xy(v);
         ctx.beginPath();
@@ -2520,7 +2527,8 @@
         ctx.fillStyle = color;
         ctx.fill();
         ctx.font = "23px system-ui";
-        ctx.fillText(name, x + 13, y - 12);
+        ctx.textAlign = x > 735 ? "right" : "left";
+        ctx.fillText(name, x + (x > 735 ? -13 : 13), y - 12);
       };
       for (const [n, set] of [iso, earth].entries()) {
         const col = n ? "#7abaff" : "#68e1ca";
@@ -2733,6 +2741,7 @@
     if (key === "timeline") timelineControls();
     if (key === "gallery") galleryControls();
     if ($("track")) animateOrbit();
+    main.dataset.route = route();
     main.focus({ preventScroll: true });
     scrollTo(0, 0);
   }
@@ -2746,7 +2755,11 @@
       e.preventDefault();
       search();
     }
-    if (e.key === "Escape") $("links").classList.remove("open");
+    if (e.key === "Escape" && $("links").classList.contains("open") && !dialog.open) {
+      $("links").classList.remove("open");
+      $("menu").setAttribute("aria-expanded", "false");
+      $("menu").focus();
+    }
   });
   dialog.addEventListener("click", (e) => {
     if (e.target.closest("a")) dialog.close();

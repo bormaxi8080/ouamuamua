@@ -6,7 +6,11 @@ import re
 
 ROOT=Path(__file__).resolve().parents[1]
 LAB=ROOT/'lab'
-LABELS="""Агрегат|Aggregate
+LABELS="""Скорости при разных сроках перелёта|Speeds by flight duration
+Проекция вращающегося тела|Projected spinning body
+Изменение блеска со временем|Brightness over time
+Траектории звезды и Солнца|Stellar and solar tracks
+Агрегат|Aggregate
 Азимут|Azimuth
 Библиотека|Library
 Блеск|Brightness
@@ -151,13 +155,12 @@ def localize(name):
             body=''.join('<p>'+parts[k]+'</p>' for k in [3,5,7])
             refs=match[2].split('Материалы · ')[-1].split('</a>')[0]
             return (f'<article id="m{num}" hidden><h2>{title[2:]}</h2>{body}'
-                    f'<a href="../docs/models/{num}.md">References · {refs}</a></article>')
+                    f'<a target="_top" href="../index.html#read/models/{num}">References · {refs}</a></article>')
         html=re.sub(r'<article id="m(\d+)" hidden>(.*?)</article>',card,html)
     paras=iter(PARAGRAPHS[name])
     html=re.sub(r'<p>(?=[А-Я])[^<]+',lambda m:'<p>'+next(paras)+' ',html)
     html=html.replace('Момент <input type="range" id="torque"','Torque <input type="range" id="torque"')
     html=html.replace(f'src="{name}.js"',f'src="{name}-en.js"')
-    html=html.replace('../docs/','../docs/en/').replace('README.ru.md','README.md')
     for key in sorted(labels,key=len,reverse=True):
         html=html.replace(key,labels[key])
         js=js.replace(key,labels[key])

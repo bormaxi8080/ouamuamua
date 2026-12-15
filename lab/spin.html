@@ -6,7 +6,7 @@
 </head><body><div class="tag">1I / ʻOumuamua · 03 · Фотометрия</div><h1>Форма и кривая блеска</h1>
 <div class="controls"><label>Модель <select id="shape"><option>Вытянутое тело</option><option>Диск</option><option>Неровный фрагмент</option><option>Агрегат</option><option>Тонкий лист</option></select></label>
 <label>Полоса <select id="band"></select></label><button id="go">Пуск</button></div>
-<canvas id="body" width="900" height="360"></canvas>
+<canvas id="body" aria-label="Проекция вращающегося тела" width="900" height="360"></canvas>
 <label>Момент <input type="range" id="clock" min="0" max="720" value="40"></label>
 <output id="read"></output>
 <div class="controls">
@@ -17,7 +17,7 @@
 <label>Начальная фаза <input type="range" id="start" min="0" max="360" value="10"></label>
 </div>
 <div class="controls"><label><input type="checkbox" id="advanced">Уравнения Эйлера</label><label>Момент <input type="range" id="torque" min="-10" max="10" value="0"></label><label>Блик <input type="range" id="shine" min="0" max="100" value="0"></label></div>
-<canvas id="light" width="1000" height="340"></canvas>
+<canvas id="light" aria-label="Изменение блеска со временем" width="1000" height="340"></canvas>
 <p>Бирюзовая линия — модель за 12 часов. Жёлтые точки — измерения Bannister и соавторов, одна комбинация прибора и фильтра. Начало отсчёта и единица потока соответствуют первой точке полосы. Красная черта — текущий момент. Нажмите на график для выбора времени.</p>
-<p>По умолчанию используется симметричный волчок и диффузное отражение. В режиме Эйлера задаются начальный наклон скорости вращения и постоянный момент вдоль оси тела. Это демонстрация неоднозначности формы. Углы и периоды условны. <a href="../docs/spin.md">Формулы и ограничения</a></p>
-<nav><a href="../README.ru.md">Содержание</a> · <a href="../research/bibliography.md">Библиотека</a></nav></body></html>
+<p>По умолчанию используется симметричный волчок и диффузное отражение. В режиме Эйлера задаются начальный наклон скорости вращения и постоянный момент вдоль оси тела. Это демонстрация неоднозначности формы. Углы и периоды условны. <a target="_top" href="../index.html#read/spin">Формулы и ограничения</a></p>
+<nav><a target="_top" href="../index.html#chapters">Содержание</a> · <a target="_top" href="../index.html#library">Библиотека</a></nav></body></html>

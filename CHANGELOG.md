@@ -1,6 +1,14 @@
 # Changelog
 
-Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
+Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
+
+## 2.0.0 — 2026-12-15
+
+- Published the bilingual research atlas on GitHub Pages. The new entry point is index.html. The original guide is available at explorer.html, with redirects for its named sections.
+- Released 34 chapters and model cards per language, five interactive labs, full-text search, citation browsing, downloads and offline access. Added SHA-256 hashes for PDF and EPUB editions.
+- Checked three NIRI stacks and 41 WHT/ACAM headers against the photometry table. Documented a late r-band sequence and unresolved timing offsets.
+- Fixed navigation from experiments, scaled the animated orbit to its full extent and added tabular alternatives and offline PDF byte ranges.
+- Extended browser tests to keyboard controls, mobile navigation, bilingual chapter layouts and network loss. See TODO.md for open scientific and accessibility checks.
 
 ## 2.0.0-beta.2 — 2026-12-15
 

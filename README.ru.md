@@ -1,10 +1,12 @@
 # 1I/ʻOumuamua · Исследования
 
+**[Открыть атлас](https://bormaxi8080.github.io/ouamuamua/) · [Главы](https://bormaxi8080.github.io/ouamuamua/#chapters) · [Лаборатория](https://bormaxi8080.github.io/ouamuamua/#lab) · [Библиотека](https://bormaxi8080.github.io/ouamuamua/#library) · [Граф цитирования](https://bormaxi8080.github.io/ouamuamua/#graph) · [Книги PDF и EPUB](https://bormaxi8080.github.io/ouamuamua/#downloads)**
+
 [English](README.md) · [Словарь](docs/glossary.md) · [Экспорт и цитирование](research/README.md) · [Библиотека](research/bibliography.md) · [Таблица источников](research/sources.csv) · [История версий](CHANGELOG.md) · [TODO](TODO.md)
 
-**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v1.9.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v1.9.0.zip)
+**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.0.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.0.0.zip)
 
-[Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
+[Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 
 **Что можно узнать по одной движущейся точке?** В 2017 году астрономы обнаружили первый подтверждённый межзвёздный объект в Солнечной системе. Здесь можно проследить, как по снимкам восстановили его путь, какие свойства удалось измерить и почему для остальных возможны разные объяснения.
 
@@ -51,7 +53,7 @@
 
 [Карта данных](data/README.md) · [Открытые вопросы](research/open-questions.md) · [Предложить материал](CONTRIBUTING.md) · [Как цитировать](CITATION.md)
 
-Для пересборки графиков, каталога и данных сайта достаточно Python 3.10+ без доступа к сети. Тесты проверяют хеши исходных файлов, локальные ссылки, версию и численные результаты.
+Эти команды пересобирают таблицы, графики и каталог на Python 3.10+ и проверяют готовую публикацию. Для [сборки портала и книг](portal/README.md) нужны также Node.js 22.12+ и Chromium. Тесты проверяют хеши исходных файлов, локальные ссылки, версию и численные результаты.
 
 ```sh
 python3 scripts/build.py
@@ -59,6 +61,10 @@ python3 scripts/check.py
 ```
 
 [Медиаархив](docs/media.md) · [Авторы иллюстраций](img/CREDITS.md) · [Поддержать проект](https://www.buymeacoffee.com/osintech)
+
+## Что посмотреть в атласе
+
+Нажмите `/` для поиска по обеим редакциям и 188 источникам. В [хронологии](https://bormaxi8080.github.io/ouamuamua/#timeline) сравните даты открытия и перигелия, в [галерее](https://bormaxi8080.github.io/ouamuamua/#gallery) — снимки и реконструкции. Из карточки статьи переходите к авторам и цитированиям. [Таблица обсерваторий](https://bormaxi8080.github.io/ouamuamua/#stations) показывает, как при исключении данных каждой станции меняется результат подгонки. [Объяснение метода](docs/robustness.md).
 
 ## Лаборатория
 

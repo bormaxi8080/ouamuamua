@@ -1,5 +1,5 @@
-const version="2.0.0-beta.2";
-const assets=["index.html","explorer.html","manifest.webmanifest","data/fit/sensitivity.csv","research/sources.csv","research/citations.dot","research/library.csl.json","research/library.ris","research/library.bib","data/mission/transfers.csv","data/mission/assists.csv","data/orbital/distances.csv","web/app.js","web/collection.js","web/data.js","web/icon-192.png","web/icon-512.png","web/orbit.svg","web/portal.css","web/portal.js","web/style.css","img/eso1737a.jpg","img/eso1737b.jpg","img/heic1918a.jpg","img/heic2509a.jpg","lab/assists.js","lab/flyby-en.html","lab/flyby-en.js","lab/flyby.html","lab/flyby.js","lab/galaxy-en.html","lab/galaxy-en.js","lab/galaxy.html","lab/galaxy.js","lab/lab.css","lab/matrix-en.html","lab/matrix-en.js","lab/matrix.html","lab/matrix.js","lab/mission-en.html","lab/mission-en.js","lab/mission.html","lab/mission.js","lab/paths.js","lab/photometry.js","lab/revision.js","lab/spin-en.html","lab/spin-en.js","lab/spin.html","lab/spin.js","lab/stellar.js","lab/transfers.js","figures/distance.svg","figures/orbit.svg","figures/photometry.svg","figures/residuals.svg","docs/plots/encounters.svg","docs/plots/fit.svg","docs/plots/gmos.svg","output/pdf/oumuamua-en.epub","output/pdf/oumuamua-en.pdf","output/pdf/oumuamua-ru.epub","output/pdf/oumuamua-ru.pdf"];
+const version="2.0.0";
+const assets=["index.html","explorer.html","manifest.webmanifest","output/pdf/SHA256SUMS","data/fit/sensitivity.csv","data/photometry/bannister.csv","data/flyby/events.csv","data/galaxy/encounters.csv","research/sources.csv","research/citations.dot","research/library.csl.json","research/library.ris","research/library.bib","data/mission/transfers.csv","data/mission/assists.csv","data/orbital/distances.csv","web/app.js","web/collection.js","web/data.js","web/icon-192.png","web/icon-512.png","web/orbit.svg","web/portal.css","web/portal.js","web/style.css","img/eso1737a.jpg","img/eso1737b.jpg","img/heic1918a.jpg","img/heic2509a.jpg","lab/assists.js","lab/flyby-en.html","lab/flyby-en.js","lab/flyby.html","lab/flyby.js","lab/galaxy-en.html","lab/galaxy-en.js","lab/galaxy.html","lab/galaxy.js","lab/lab.css","lab/matrix-en.html","lab/matrix-en.js","lab/matrix.html","lab/matrix.js","lab/mission-en.html","lab/mission-en.js","lab/mission.html","lab/mission.js","lab/paths.js","lab/photometry.js","lab/revision.js","lab/spin-en.html","lab/spin-en.js","lab/spin.html","lab/spin.js","lab/stellar.js","lab/transfers.js","figures/distance.svg","figures/orbit.svg","figures/photometry.svg","figures/residuals.svg","docs/plots/encounters.svg","docs/plots/fit.svg","docs/plots/gmos.svg","output/pdf/oumuamua-en.epub","output/pdf/oumuamua-en.pdf","output/pdf/oumuamua-ru.epub","output/pdf/oumuamua-ru.pdf"];
 // Limit this service worker to this repository, including when the origin hosts other projects.
 const base = new URL('./',self.location)
 const family = 'ouamuamua-atlas:'+base.pathname+':'
@@ -24,7 +24,7 @@ self.addEventListener('activate',event=>{
   })())
 })
 self.addEventListener('fetch',event=>{
-  if(event.request.method!=='GET'||event.request.headers.has('Range'))return
+  if(event.request.method!=='GET')return
   const url=new URL(event.request.url)
   if(url.origin!==base.origin || !url.pathname.startsWith(base.pathname))return
   url.hash='';url.search=''
@@ -32,6 +32,21 @@ self.addEventListener('fetch',event=>{
   if(!urls.has(url.href))return
   event.respondWith((async()=>{
     const cache=await caches.open(bucket)
-    return (await cache.match(url.href))||fetch(event.request)
+    const response=await cache.match(url.href)
+    if(!response)return fetch(event.request)
+    const range=event.request.headers.get('Range')
+    if(!range)return response
+    // A single byte range allows the built-in viewer to seek through a cached PDF.
+    const parts=/^bytes=(\d*)-(\d*)$/.exec(range)
+    if(!parts||(!parts[1]&&!parts[2]))return response
+    const body=await response.blob()
+    const size=body.size
+    const start=parts[1]?Number(parts[1]):Math.max(0,size-Number(parts[2]))
+    const end=parts[1]&&parts[2]?Math.min(Number(parts[2]),size-1):size-1
+    if(start>end||start>=size)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
+    return new Response(body.slice(start,end+1),{status:206,headers:{
+      'Content-Type':body.type,'Accept-Ranges':'bytes','Content-Length':String(end-start+1),
+      'Content-Range':`bytes ${start}-${end}/${size}`
+    }})
   })())
 })

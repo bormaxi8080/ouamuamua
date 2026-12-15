@@ -12,6 +12,18 @@ Start with the Col-OSSOS Interstellar README. For Gemini North GMOS inspect the 
 
 A reduction needs a sky model, masks, motion registration, aperture correction, a photometric zero point and uncertainties. Compare the observing times before assigning a calibrated magnitude to a stack.
 
+### Matching archive products to published points
+
+The [44-file inventory](../../data/photometry/manifest.csv) and [reader](../../analysis/archive_headers.py) distinguish NIRI MJD_OBS from WHT MJD-OBS. All three NIRI times match the paper to five decimal places. EXPTIME is 120.001 seconds in each header. Multiplying by the published counts of 7, 7 and 6 recovers 840, 840 and 720 seconds to the nearest second.
+
+| WHT band | Archive headers | Published frame count |
+|---|---:|---:|
+| g | 6 | 6 |
+| r | 25 | 19 |
+| i | 10 | 10 |
+
+The last six r images start at MJD 58055.9041319, about 37 minutes after the last published point. The first five runs match the counts by band. Membership remains uncertain. Adding half an exposure to the mean of the first six header times gives a value 76.7 seconds earlier than the first ACAM point. Check the stack log and timing convention before assigning frames. SHA-256 covers each entire compressed NIRI file and only the first 28,800 bytes of each ACAM file. No ACAM pixels were analysed.
+
 ## JWST and future visitors
 
 For 3I record dataset, date, instrument configuration, aperture and molecular bands for both the August and December products. Derive like-for-like ratios and track common denominators. With the next visitor, secure early multicolour and thermal data, tie spectroscopy to simultaneous imaging and keep measuring the orbit after the object fades. Early upper limits and unsuccessful attempts also constrain activity.

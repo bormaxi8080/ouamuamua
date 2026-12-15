@@ -39,6 +39,13 @@ try{
  const sizes=await p.evaluate(async()=>Promise.all([...document.querySelectorAll('a[href$=".epub"],a[href$=".pdf"]')].map(async a=>(await (await fetch(a.href)).blob()).size)))
  assert.equal(sizes.length,4)
  assert.ok(sizes.every(size=>size>100000))
+ const partial=await p.evaluate(async()=>{
+  const url=document.querySelector('a[href$=".pdf"]').href
+  const read=range=>fetch(url,{headers:{Range:'bytes='+range}})
+  const prefix=await read('0-4'),suffix=await read('-6'),past=await read('99999999-')
+  return [prefix.status,await prefix.text(),suffix.status,(await suffix.text()).trim(),past.status]
+ })
+ assert.deepEqual(partial,[206,'%PDF-',206,'%%EOF',416])
  assert.deepEqual(errors,[])
  console.log('Offline reload, deep link, experiment and downloads verified under /ouamuamua/')
 }finally{await b.close();server.close()}

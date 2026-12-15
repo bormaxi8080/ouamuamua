@@ -22,7 +22,7 @@ self.addEventListener('activate',event=>{
   })())
 })
 self.addEventListener('fetch',event=>{
-  if(event.request.method!=='GET'||event.request.headers.has('Range'))return
+  if(event.request.method!=='GET')return
   const url=new URL(event.request.url)
   if(url.origin!==base.origin || !url.pathname.startsWith(base.pathname))return
   url.hash='';url.search=''
@@ -30,6 +30,21 @@ self.addEventListener('fetch',event=>{
   if(!urls.has(url.href))return
   event.respondWith((async()=>{
     const cache=await caches.open(bucket)
-    return (await cache.match(url.href))||fetch(event.request)
+    const response=await cache.match(url.href)
+    if(!response)return fetch(event.request)
+    const range=event.request.headers.get('Range')
+    if(!range)return response
+    // A single byte range allows the built-in viewer to seek through a cached PDF.
+    const parts=/^bytes=(\d*)-(\d*)$/.exec(range)
+    if(!parts||(!parts[1]&&!parts[2]))return response
+    const body=await response.blob()
+    const size=body.size
+    const start=parts[1]?Number(parts[1]):Math.max(0,size-Number(parts[2]))
+    const end=parts[1]&&parts[2]?Math.min(Number(parts[2]),size-1):size-1
+    if(start>end||start>=size)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
+    return new Response(body.slice(start,end+1),{status:206,headers:{
+      'Content-Type':body.type,'Accept-Ranges':'bytes','Content-Length':String(end-start+1),
+      'Content-Range':`bytes ${start}-${end}/${size}`
+    }})
   })())
 })

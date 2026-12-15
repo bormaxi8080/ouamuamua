@@ -31,3 +31,9 @@
 | [GMOS](gmos/inputs.csv) | [Обработка десяти кадров](../docs/gmos.md) | [Апертура и фон](gmos/apertures.csv) |
 | [Gaia DR2](galaxy/gaia-dr2.csv) | [Два галактических поля](../docs/backtrack.md) | [Распределения по звёздам](galaxy/encounters.csv) |
 | [Граничные состояния](mission/endpoints.csv) | [Прямые перелёты](../docs/mission.md) | [Сетка Ламберта](mission/transfers.csv) |
+| [28 исключений станций](fit/sensitivity.csv) | [Зависимость от допущений](../docs/robustness.md) | [256 повторных подгонок](fit/nonlinear.csv) |
+| [Заголовки GMOS](gmos/headers.csv) | [Искусственные комы](../docs/gmos.md) | [Частота восстановления](gmos/injection.csv) |
+| [NIRI и WHT](photometry/manifest.csv) | [Архивный практикум](../docs/archives.md) | [Время и число экспозиций](photometry/bannister.csv) |
+| [Сближения по Horizons](flyby/events.csv) | [Интерполяция вокруг минимума](../docs/flyby.md) | 6 эпох по шкале TDB |
+| [Gaia DR3](galaxy/gaia-dr3.csv) | [Запрос сопоставления](galaxy/gaia-dr3-query.txt) | [Сравнение с DR2](galaxy/dr3-test.csv) |
+| [Сценарии через Юпитер](mission/assists.csv) | [Метод и допущения](../docs/mission.md) | 1 986 решений геометрической задачи |

@@ -6,7 +6,7 @@
 </head><body><div class="tag">1I / ʻOumuamua · 03 · Photometry</div><h1>Shape and light curve</h1>
 <div class="controls"><label>Model <select id="shape"><option>Prolate</option><option>Disc</option><option>Irregular</option><option>Aggregate</option><option>Thin sheet</option></select></label>
 <label>Passband <select id="band"></select></label><button id="go">Play</button></div>
-<canvas id="body" width="900" height="360"></canvas>
+<canvas id="body" aria-label="Projected spinning body" width="900" height="360"></canvas>
 <label>Time <input type="range" id="clock" min="0" max="720" value="40"></label>
 <output id="read"></output>
 <div class="controls">
@@ -17,7 +17,7 @@
 <label>Initial phase <input type="range" id="start" min="0" max="360" value="10"></label>
 </div>
 <div class="controls"><label><input type="checkbox" id="advanced">Euler equations</label><label>Torque <input type="range" id="torque" min="-10" max="10" value="0"></label><label>Glint <input type="range" id="shine" min="0" max="100" value="0"></label></div>
-<canvas id="light" width="1000" height="340"></canvas>
+<canvas id="light" aria-label="Brightness over time" width="1000" height="340"></canvas>
 <p>Teal shows twelve model hours. Gold markers are measurements from Bannister and colleagues in one passband, relative to its first point. Red indicates the current time. Click to select a minute. </p>
-<p>Default rotation uses a symmetric top and diffuse scattering. Euler mode takes the initial rate tilt and constant body-axis torque. Angles and periods are illustrative. <a href="../docs/en/spin.md">Method and limits</a></p>
-<nav><a href="../README.md">Contents</a> · <a href="../research/bibliography.md">Library</a></nav></body></html>
+<p>Default rotation uses a symmetric top and diffuse scattering. Euler mode takes the initial rate tilt and constant body-axis torque. Angles and periods are illustrative. <a target="_top" href="../index.html#read/spin">Method and limits</a></p>
+<nav><a target="_top" href="../index.html#chapters">Contents</a> · <a target="_top" href="../index.html#library">Library</a></nav></body></html>

@@ -137,7 +137,34 @@ class Publication(unittest.TestCase):
         self.assertTrue(all(1.2<=float(r['rp_Rj'])<=100 for r in routes))
         self.assertEqual(routes[0]['jupiter'],'2032-06-03')
 
+    def test_archive_manifest(self):
+        files = read('photometry/manifest.csv')
+        self.assertEqual(len(files),44)
+        self.assertEqual(len({r['url'] for r in files}),44)
+        self.assertEqual(len({r['sha256'] for r in files}),44)
+        for row in files:
+            self.assertTrue(row['url'].startswith('https://www.canfar.net/storage/vault/file/ColOSSOS/Interstellar/'))
+            self.assertRegex(row['sha256'], r'^[0-9a-f]{64}$')
+        niri = [r for r in read('photometry/bannister.csv') if r['instrument']=='NIRI']
+        self.assertEqual(len(niri),3)
+        for file, point in zip(files[:3],niri):
+            self.assertEqual((file['instrument'],file['time_keyword'],file['hash_scope']),('NIRI','MJD_OBS','file'))
+            self.assertAlmostEqual(float(file['mjd_header']),float(point['mjd']),places=5)
+            self.assertLess(abs(float(file['exptime_s'])*int(point['stack_n'])-float(point['exposure_s'])),.01)
+        acam=files[3:]
+        self.assertTrue(all(r['hash_scope']=='first_28800_bytes' and r['time_keyword']=='MJD-OBS' for r in acam))
+        for seq,(n,band) in enumerate(zip([6,6,7,10,6,6],'RGRIRR'),1):
+            group=[r for r in acam if r['sequence']==str(seq)]
+            self.assertEqual([r['filter_header'] for r in group],['+Sln'+band]*n)
+        last=max(float(r['mjd']) for r in read('photometry/bannister.csv'))
+        self.assertGreater((float(acam[-6]['mjd_header'])-last)*1440,37)
+
     def test_books(self):
+        sums = text('output/pdf/SHA256SUMS').splitlines()
+        expected = [f'oumuamua-{lang}.{ext}' for lang in ('en','ru') for ext in ('epub','pdf')]
+        self.assertEqual([line.split()[1] for line in sums],expected)
+        for name,line in zip(expected,sums):
+            self.assertEqual(hashlib.sha256((ROOT/'output/pdf'/name).read_bytes()).hexdigest(),line.split()[0])
         import zipfile
         for lang in ('ru','en'):
             base = ROOT/'output/pdf'/('oumuamua-'+lang)
@@ -228,7 +255,7 @@ class Publication(unittest.TestCase):
 
     def test_links(self):
         docs = list(ROOT.glob('*.md')) + list(ROOT.glob('docs/**/*.md')) + list(ROOT.glob('research/*.md'))
-        docs += list(ROOT.glob('analysis/*.md'))
+        docs += list(ROOT.glob('analysis/*.md')) + list(ROOT.glob('portal/*.md'))
         docs += list(ROOT.glob('data/**/*.md')) + list(ROOT.glob('img/*.md'))
         for file in docs + list(ROOT.glob('notebooks/*.ipynb')):
             for url in re.findall(r'\]\(<?([^)>]+)>?\)', text(file)):
