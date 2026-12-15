@@ -117,11 +117,16 @@ class Publication(unittest.TestCase):
 
     def test_release(self):
         version = text('VERSION').strip()
-        self.assertRegex(version, r'^\d+\.\d+\.\d+$')
-        releases = re.findall(r'^## (\d+\.\d+\.\d+) — \d{4}-\d\d-\d\d$', text('CHANGELOG.md'), re.M)
+        pattern = r'(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta)\.(\d+))?'
+        def order(tag):
+            groups = re.fullmatch(pattern,tag)
+            self.assertIsNotNone(groups,tag)
+            a,b,c,stage,n = groups.groups()
+            return (int(a),int(b),int(c),{'alpha':0,'beta':1,None:2}[stage],int(n or 0))
+        releases = re.findall(r'^## (\S+) — \d{4}-\d\d-\d\d$', text('CHANGELOG.md'), re.M)
         self.assertEqual(version, releases[0])
         self.assertEqual(len(releases), len(set(releases)))
-        self.assertEqual(releases, sorted(releases, key=lambda s: tuple(map(int,s.split('.'))), reverse=True))
+        self.assertEqual(releases, sorted(releases, key=order, reverse=True))
 
     def test_catalogue(self):
         with (ROOT / 'research/sources.csv').open(encoding='utf-8') as stream:
@@ -181,10 +186,19 @@ class Publication(unittest.TestCase):
         if p.fragment and path.name == 'bibliography.md':
             self.assertIn('### '+p.fragment.upper()+'\n', text(path))
 
-    def test_page(self):
-        self.assertEqual(text("index.html"), versioned_index())
+    def test_portal(self):
         page = Page()
         page.feed(text('index.html'))
+        self.assertEqual(len(page.ids),len(set(page.ids)))
+        for url in page.links:
+            if not url.startswith('#'):
+                self.link(ROOT/'index.html',url)
+        self.assertIn('web/collection.js?v='+text('VERSION').strip(),text('index.html'))
+
+    def test_page(self):
+        self.assertEqual(text("explorer.html"), versioned_index())
+        page = Page()
+        page.feed(text('explorer.html'))
         self.assertEqual(len(page.ids),len(set(page.ids)))
         self.assertEqual(sorted(page.controls), sorted(p.stem for p in (ROOT/'figures').glob('*.svg')))
         for target in page.controls:
@@ -193,7 +207,7 @@ class Publication(unittest.TestCase):
             if url.startswith('#'):
                 self.assertIn(url[1:], page.ids)
             else:
-                self.link(ROOT / 'index.html', url)
+                self.link(ROOT / 'explorer.html', url)
         for ref in re.findall(r"\$\('([\w-]+)'\)", text('web/app.js')):
             self.assertIn(ref, page.ids)
         for path in list((ROOT/'figures').glob('*.svg')) + list((ROOT/'docs/plots').glob('*.svg')):

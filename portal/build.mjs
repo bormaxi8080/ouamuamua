@@ -1,0 +1,54 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { marked } from 'marked'
+import { build } from 'esbuild'
+
+const read = file => fs.readFileSync('../'+file,'utf8')
+const write = (file,s) => fs.writeFileSync('../'+file,s)
+const root = 'https://github.com/bormaxi8080/ouamuamua/blob/main/'
+const articles = {}
+const groups = {
+  observe: 'discovery orbit physical-properties archives gmos acceleration',
+  theory: 'hypotheses matrix technosignatures origins refit robustness',
+  objects: 'comparison borisov atlas meteors',
+  labs: 'flyby spin backtrack mission',
+  reference: 'glossary media'
+}
+const filenames = new Map()
+for (const [section,list] of Object.entries(groups)) {
+  for(const id of list.split(' ')) filenames.set(id,section)
+}
+for(let i=1;i<=12;i++) filenames.set('models/'+String(i).padStart(2,'0'),'models')
+
+function rewrite(href,src) {
+  if (href.startsWith("https://") || href.startsWith("#")) return href
+  if (/^[a-z]+:/i.test(href)) throw new Error('Unexpected protocol in '+src)
+  const [file,fragment] = href.split('#')
+  const target = path.posix.normalize(path.posix.join(path.posix.dirname(src), file))
+  if(target.startsWith('../') || !fs.existsSync('../'+target)) throw Error(src+' → '+target)
+  const chapter = target.replace(/^docs\/(en\/)?/,'').replace(/\.md$/,'')
+  if(filenames.has(chapter)) return '#read/'+chapter
+  if(target==='research/bibliography.md') return fragment ? '#paper/'+fragment.toUpperCase() : '#library'
+  if(['README.ru.md','README.md'].includes(target)) return '#home'
+  if(['docs/en/index.md','docs/en/guide.md'].includes(target)) return '#chapters'
+  if(target.endsWith('.md')||target.endsWith('.py')||target.endsWith('.ipynb')) return root+target+(fragment?'#'+fragment:'')
+  return target+(fragment?'#'+fragment:'')
+}
+for (const [id,group] of filenames) {
+  const chapter = {group,id}
+  for(const lang of ['ru','en']){
+    const src = 'docs/'+(lang==='ru'?'':'en/')+id+'.md'
+    const [heading,...rest]=read(src).split('\n')
+    const title=heading.slice(2).trim()
+    const html=marked.parse(rest.join('\n').replace(/^\[English contents\].+$/m,''))
+      .replace(/(href|src)="([^"]+)"/g,(_,attr,link)=>attr+'="'+rewrite(link,src)+'"')
+      .replaceAll('<table>','<div class="scroll" tabindex="0"><table>').replaceAll('</table>','</table></div>')
+    chapter[lang]={title,html}
+  }
+  articles[id]=chapter
+}
+const collection={articles,meta:JSON.parse(read('research/metadata.json'))}
+write('web/collection.js','const collection = '+JSON.stringify(collection)+';\n')
+await build({entryPoints:['src/app.ts'],bundle:true,format:'iife',outfile:'../web/portal.js',
+  legalComments:'eof',charset:'utf8',target:'es2022'})
+write('index.html',fs.readFileSync('dist/index.html','utf8'))

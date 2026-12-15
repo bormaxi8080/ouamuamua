@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.0.0-alpha.1 — 2026-12-15
+
+- Introduced a bilingual Astro and TypeScript portal with 34 chapters, accessible themes, object pages and standalone experiments.
+- Preserved legacy routes and the file-based explorer. Added reproducible builds, type checks and mobile and desktop browser tests.
+
 ## 1.15.0 — 2026-12-15
 
 - Documented the separate terms for original writing, software and third-party assets.

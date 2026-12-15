@@ -21,9 +21,9 @@ def payload():
 
 
 def versioned_index():
-    data = (ROOT / 'index.html').read_text(encoding="utf-8")
+    data = (ROOT / 'explorer.html').read_text(encoding="utf-8")
     version = (ROOT / 'VERSION').read_text().strip()
-    return re.sub(r'(web/(?:style[.]css|(?:app|data)[.]js))(?:[?]v=[0-9.]+)?',
+    return re.sub(r'(web/(?:style[.]css|(?:app|data)[.]js))(?:[?]v=[0-9A-Za-z.-]+)?',
                   lambda match: match[1] + '?v=' + version, data)
 
 
@@ -34,5 +34,5 @@ if __name__ == '__main__':
     date = latest.split()[-1]
     content = re.sub('^version: .*$',f'version: "{version}"',cff.read_text(),flags=re.M)
     cff.write_text(re.sub('^date-released: .*$',f'date-released: "{date}"',content,flags=re.M))
-    (ROOT / 'index.html').write_text(versioned_index(), encoding='utf-8')
+    (ROOT / 'explorer.html').write_text(versioned_index(), encoding='utf-8')
     (ROOT / 'web/data.js').write_text(payload(), encoding='utf-8')
