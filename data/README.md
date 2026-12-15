@@ -37,3 +37,5 @@
 | [Сближения по Horizons](flyby/events.csv) | [Интерполяция вокруг минимума](../docs/flyby.md) | 6 эпох по шкале TDB |
 | [Gaia DR3](galaxy/gaia-dr3.csv) | [Запрос сопоставления](galaxy/gaia-dr3-query.txt) | [Сравнение с DR2](galaxy/dr3-test.csv) |
 | [Сценарии через Юпитер](mission/assists.csv) | [Метод и допущения](../docs/mission.md) | 1 986 решений геометрической задачи |
+
+[Проверка импульса CO и CO₂](physics/README.md) · [180 сценариев](physics/recoil.csv) · [Проверка отбора астрометрии](astrometry/README.md) · [Фотометрия NIRI и время ACAM](photometry/README.md)

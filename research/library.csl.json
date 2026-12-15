@@ -9042,5 +9042,240 @@
     "family": "Kim"
    }
   ]
+ },
+ {
+  "id": "C104",
+  "type": "article-journal",
+  "title": "Isotopic evidence for a cold and distant origin of 3I/ATLAS",
+  "URL": "https://doi.org/10.1038/s41586-026-10771-6",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41586-026-10771-6",
+  "container-title": "Nature",
+  "author": [
+   {
+    "given": "Martin",
+    "family": "Cordiner"
+   },
+   {
+    "given": "Nathan X.",
+    "family": "Roth"
+   },
+   {
+    "given": "Marco",
+    "family": "Micheli"
+   },
+   {
+    "given": "Geronimo",
+    "family": "Villanueva"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Steven",
+    "family": "Charnley"
+   },
+   {
+    "given": "Nicolas",
+    "family": "Biver"
+   },
+   {
+    "given": "Dominique",
+    "family": "Bockelée-Morvan"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Colin Orion",
+    "family": "Chandler"
+   },
+   {
+    "given": "Jacques",
+    "family": "Crovisier"
+   },
+   {
+    "given": "Maria N.",
+    "family": "Drozdovskaya"
+   },
+   {
+    "given": "Kenji",
+    "family": "Furuya"
+   },
+   {
+    "given": "Michael S. P.",
+    "family": "Kelley"
+   },
+   {
+    "given": "Stefanie",
+    "family": "Milam"
+   },
+   {
+    "given": "John W.",
+    "family": "Noonan"
+   },
+   {
+    "given": "Cyrielle",
+    "family": "Opitom"
+   },
+   {
+    "given": "Megan E.",
+    "family": "Schwamb"
+   },
+   {
+    "given": "Cristina A.",
+    "family": "Thomas"
+   }
+  ]
+ },
+ {
+  "id": "C105",
+  "type": "article-journal",
+  "title": "Water D/H in 3I/ATLAS as a probe of formation conditions in another planetary system",
+  "URL": "https://doi.org/10.1038/s41550-026-02850-5",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41550-026-02850-5",
+  "container-title": "Nature Astronomy",
+  "author": [
+   {
+    "given": "Luis E.",
+    "family": "Salazar Manzano"
+   },
+   {
+    "given": "Teresa",
+    "family": "Paneque-Carreño"
+   },
+   {
+    "given": "Martin A.",
+    "family": "Cordiner"
+   },
+   {
+    "given": "Edwin A.",
+    "family": "Bergin"
+   },
+   {
+    "given": "Hsing Wen",
+    "family": "Lin"
+   },
+   {
+    "given": "Dariusz C.",
+    "family": "Lis"
+   },
+   {
+    "given": "David W.",
+    "family": "Gerdes"
+   },
+   {
+    "given": "Jennifer B.",
+    "family": "Bergner"
+   },
+   {
+    "given": "Nicolas",
+    "family": "Biver"
+   },
+   {
+    "given": "Dominique",
+    "family": "Bockelée-Morvan"
+   },
+   {
+    "given": "Dennis",
+    "family": "Bodewits"
+   },
+   {
+    "given": "Steven B.",
+    "family": "Charnley"
+   },
+   {
+    "given": "Jacques",
+    "family": "Crovisier"
+   },
+   {
+    "given": "Davide",
+    "family": "Farnocchia"
+   },
+   {
+    "given": "Viviana V.",
+    "family": "Guzmán"
+   },
+   {
+    "given": "Stefanie N.",
+    "family": "Milam"
+   },
+   {
+    "given": "John W.",
+    "family": "Noonan"
+   },
+   {
+    "given": "Anthony J.",
+    "family": "Remijan"
+   },
+   {
+    "given": "Nathan X.",
+    "family": "Roth"
+   },
+   {
+    "given": "John J.",
+    "family": "Tobin"
+   }
+  ]
+ },
+ {
+  "id": "C106",
+  "type": "article-journal",
+  "title": "The Volatile Inventory of 3I/ATLAS as Seen with JWST/MIRI",
+  "URL": "https://doi.org/10.3847/2041-8213/ae5700",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3847/2041-8213/ae5700",
+  "container-title": "The Astrophysical Journal Letters",
+  "author": [
+   {
+    "given": "Matthew",
+    "family": "Belyakov"
+   },
+   {
+    "given": "Ian",
+    "family": "Wong"
+   },
+   {
+    "given": "Bryce T.",
+    "family": "Bolin"
+   },
+   {
+    "given": "M. Ryleigh",
+    "family": "Davis"
+   },
+   {
+    "given": "Steven J.",
+    "family": "Bromley"
+   },
+   {
+    "given": "Carey M.",
+    "family": "Lisse"
+   },
+   {
+    "given": "Michael E.",
+    "family": "Brown"
+   }
+  ]
  }
 ]

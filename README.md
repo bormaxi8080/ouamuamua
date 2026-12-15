@@ -52,7 +52,7 @@ In the publisher’s workbook, 209 rows per fit have the acceptance flag set. Th
 | [1I, 2I/Borisov and 3I/ATLAS](docs/en/comparison.md) | Why did the most abundant gas in the observed coma of 3I change between epochs? |
 | [Archival field guide](docs/en/archives.md) | Which HST programmes, Gemini images and JWST datasets should you start with? |
 
-The atlas opens in Russian by default. Select EN for a concise English edition. Press `/` to search both editions and the 188 catalogue records. From an article, follow its author links or explore its citation graph.
+The atlas opens in Russian by default. Select EN for a concise English edition. Press `/` to search both editions and the 191 catalogue records. From an article, follow its author links or explore its citation graph.
 
 ## Verify and contribute
 

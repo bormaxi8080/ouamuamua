@@ -35,3 +35,16 @@ python3 scripts/links.py O05 H01 C03
 4. Запустите сборку и тесты. Проверьте изменения в экспортах и графе. Отметьте содержательную правку в CHANGELOG. Не помещайте ключи доступа в файлы проекта.
 
 **English.** The monthly read-only workflow collects candidates and a separate link report. Download results from the Actions run, inspect partial failures and verify each candidate against the paper before updating the catalogue. All queries have a finite result cap.
+
+## Проверка каталога целиком
+
+Из корня создайте новые снимки под свободными именами. Эти команды читают открытые метаданные. Они не перезаписывают имеющиеся снимки.
+
+```sh
+python3 scripts/audit_doi.py ../openalex-new.csv
+python3 scripts/audit_crossref.py ../crossref-new.csv
+git diff --no-index research/doi-status.csv ../openalex-new.csv
+git diff --no-index research/crossref-status.csv ../crossref-new.csv
+```
+
+Просмотрите новые флаги, непривязанные записи, даты и исходящие ссылки. После проверки для обновления графа запустите `python3 scripts/audit_crossref.py ../crossref-approved.csv --refresh-citations`. Обновите оба среза в research вместе с каталогом, затем пересоберите сайт. Проверка согласованности снимков с каталогом входит в CI. Механическое подтверждение прежних аннотаций по совпадению DOI недопустимо. Описание полей — [OpenAlex](https://developers.openalex.org/api-reference/works) и [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/).

@@ -4022,9 +4022,9 @@ const archive = {
    "doi": "10.3847/1538-3881/aae88f",
    "url": "https://doi.org/10.3847/1538-3881/aae88f",
    "additional_url": "https://arxiv.org/abs/1811.08072",
-   "use_ru": "Предел потока на 4,5 мкм ограничивает CO и CO₂. Верхний предел эффективного диаметра зависит от тепловой модели.",
+   "use_ru": "Измерен предел потока 0,3 мкЯн при 4,5 мкм. Исходный пересчёт для CO пересмотрен в H18.",
    "reviewed": "2026-12-15",
-   "note_en": "The infrared non-detection constrains CO, CO₂ and the effective diameter under different thermal assumptions.",
+   "note_en": "The 4.5 μm flux limit is 0.3 μJy. Use H18 for the revised CO conversion.",
    "label_en": "Spitzer Observations of Interstellar Object 1I/‘Oumuamua"
   },
   {
@@ -4406,9 +4406,9 @@ const archive = {
    "doi": "10.3847/1538-4357/ac1594",
    "url": "https://doi.org/10.3847/1538-4357/ac1594",
    "additional_url": "https://arxiv.org/abs/2107.06834",
-   "use_ru": "CO способен обеспечить тягу в отдельных моделях, но требуемый расход расходится с ограничением Spitzer.",
+   "use_ru": "При пересчёте флуоресценции оценка верхнего предела CO выросла с 9 × 10²¹ до порядка 9 × 10²³ молекул/с. В рассмотренных моделях расход всё ещё превышает этот предел.",
    "reviewed": "2026-12-15",
-   "note_en": "Tests plausible CO recoil against the much tighter Spitzer constraint.",
+   "note_en": "Revises the CO production limit to about 9 × 10²³ molecules/s. Their modelled requirements remain higher.",
    "label_en": "On the Spin Dynamics of Elongated Minor Bodies with Applications to a Possible Solar System Analogue Composition for ‘Oumuamua"
   },
   {
@@ -5750,9 +5750,9 @@ const archive = {
    "doi": "10.1038/s41550-021-01336-w",
    "url": "https://doi.org/10.1038/s41550-021-01336-w",
    "additional_url": "https://arxiv.org/abs/2104.13545",
-   "use_ru": "Модель указывает на плотные частицы радиусом более миллиметра. Состав газа и свойства пыли дают разные сведения об эволюции.",
+   "use_ru": "Модель указывает на плотные частицы радиусом более миллиметра. Поправка DOI 10.1038/s41550-021-01367-3 касается аффилиации Эрика Виллара.",
    "reviewed": "2026-12-15",
-   "note_en": "Compact grains with radii above a millimetre are inferred. Gas abundances and grain structure probe complementary aspects of evolution.",
+   "note_en": "Compact grains with radii above a millimetre are inferred. DOI 10.1038/s41550-021-01367-3 corrects an author affiliation.",
    "label_en": "Compact pebbles and the evolution of volatiles in the interstellar comet 2I/Borisov"
   },
   {
@@ -6438,9 +6438,9 @@ const archive = {
    "doi": "10.1038/s41550-026-03002-5",
    "url": "https://doi.org/10.1038/s41550-026-03002-5",
    "additional_url": "https://arxiv.org/abs/2603.20445",
-   "use_ru": "Изотопное отношение D/H в метане ограничивает историю образования летучих. Сравнение с водой требует отдельной модели химии.",
+   "use_ru": "D/H метана в журнале (3,18 ± 0,30)%, в arXiv v3 (3,33 ± 0,31)%. Это версии одной работы. Для воды см. C104 и C105.",
    "reviewed": "2026-12-15",
-   "note_en": "Methane D/H probes volatile formation conditions. Extrapolation to water requires a chemical model.",
+   "note_en": "Methane D/H in the journal is (3.18 ± 0.30)%, versus (3.33 ± 0.31)% in arXiv v3. Compare water separately in C104 and C105.",
    "label_en": "An enriched methane D/H ratio in the interstellar object 3I/ATLAS"
   },
   {
@@ -6714,6 +6714,54 @@ const archive = {
    "reviewed": "2026-12-15",
    "note_en": "Accounting for a cold interior increases the active area needed to sustain the same observed water production.",
    "label_en": "Sublimation of H₂O Molecules from Interstellar and Dynamically New Comets: Case Study of 3I/ATLAS"
+  },
+  {
+   "id": "C104",
+   "year": "2026",
+   "kind_ru": "ИК-спектроскопия",
+   "topic_ru": "3I · химия",
+   "label_ru": "Cordiner и др. · Изотопы в воде, CO и CO₂",
+   "title_crossref": "Isotopic evidence for a cold and distant origin of 3I/ATLAS",
+   "venue_crossref": "Nature",
+   "doi": "10.1038/s41586-026-10771-6",
+   "url": "https://doi.org/10.1038/s41586-026-10771-6",
+   "additional_url": "https://arxiv.org/abs/2603.06911",
+   "use_ru": "В воде D/H = (0,98 ± 0,06)%. Диапазоны изотопных отношений углерода зависят от выбора базовой линии спектра.",
+   "reviewed": "2026-12-15",
+   "note_en": "Water D/H is (0.98 ± 0.06)%. Plausible carbon isotope ratios depend on the spectral baseline.",
+   "label_en": "Isotopic evidence for a cold and distant origin of 3I/ATLAS"
+  },
+  {
+   "id": "C105",
+   "year": "2026",
+   "kind_ru": "Субмиллиметровая спектроскопия",
+   "topic_ru": "3I · химия",
+   "label_ru": "Salazar Manzano и др. · Что ограничивает ALMA",
+   "title_crossref": "Water D/H in 3I/ATLAS as a probe of formation conditions in another planetary system",
+   "venue_crossref": "Nature Astronomy",
+   "doi": "10.1038/s41550-026-02850-5",
+   "url": "https://doi.org/10.1038/s41550-026-02850-5",
+   "additional_url": "https://arxiv.org/abs/2603.07026",
+   "use_ru": "ALMA ограничивает D/H воды снизу. Сравнивайте одинаковые варианты оценки выхода H₂O и способ учёта метанола.",
+   "reviewed": "2026-12-15",
+   "note_en": "ALMA sets a lower bound on water D/H. Check the assumed water production rate and treatment of methanol for each bound.",
+   "label_en": "Water D/H in 3I/ATLAS as a probe of formation conditions in another planetary system"
+  },
+  {
+   "id": "C106",
+   "year": "2026",
+   "kind_ru": "ИК-спектроскопия",
+   "topic_ru": "3I · химия",
+   "label_ru": "Belyakov и др. · Средний ИК-диапазон и апертура",
+   "title_crossref": "The Volatile Inventory of 3I/ATLAS as Seen with JWST/MIRI",
+   "venue_crossref": "The Astrophysical Journal Letters",
+   "doi": "10.3847/2041-8213/ae5700",
+   "url": "https://doi.org/10.3847/2041-8213/ae5700",
+   "additional_url": "https://arxiv.org/abs/2601.22034",
+   "use_ru": "Две декабрьские эпохи MIRI позволяют сравнить газовую активность после перигелия. Размер апертуры влияет на долю воды от ледяных частиц.",
+   "reviewed": "2026-12-15",
+   "note_en": "Two December MIRI epochs probe post-perihelion gas activity. Aperture size affects the contribution of water from icy grains.",
+   "label_en": "The Volatile Inventory of 3I/ATLAS as Seen with JWST/MIRI"
   }
  ]
 };

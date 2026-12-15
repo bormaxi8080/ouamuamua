@@ -10,6 +10,17 @@ from bibliography import ROOT
 from discover import doi_key, query
 
 
+def updates(record):
+    flags=[]
+    for field in ['update-to','updated-by']:
+        for entry in record.get(field) or []:
+            flags.append(field+':'+str(entry.get('type',''))+':'+str(entry.get('DOI','')))
+    for name,links in (record.get('relation') or {}).items():
+        if any(t in name.lower() for t in ('correct','retract','errat','concern','update')):
+            flags.extend(name+':'+str(link.get('id','')) for link in links)
+    return sorted(flags)
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--write', action='store_true',help='Update metadata.json after verification')
@@ -30,8 +41,8 @@ def main():
         record=json.loads(query('https://api.crossref.org/works/'+quote(doi,safe='/'),{}))['message']
         if doi_key(record['DOI'])!=doi:
             raise ValueError('Unexpected DOI')
-        if record.get('update-to') or record.get('updated-by'):
-            print('Review publisher updates:', key, record.get('update-to'), record.get('updated-by'))
+        if flags:=updates(record):
+            print('Review publisher updates:', key, flags)
         authors=[]
         for a in record.get('author',[]):
             if a.get('family'):

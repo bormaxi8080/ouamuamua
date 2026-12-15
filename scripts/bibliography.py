@@ -18,7 +18,7 @@ def render():
            '[English](../README.md) · [Русский](../README.ru.md) · [CSV](sources.csv) · [Exports and selection / Экспорт и отбор](README.md) · [Link audit / Проверка адресов](link-review.md)', '',
            f"{len(records)} records · {sum(bool(r['doi']) for r in records)} article DOI records · "
            f"Last review {max(r['reviewed'] for r in records)}", '',
-           'Begin with D03 and D06, then read O03, O05 and O06. For the hydrogen debate read H01–H05 together.', '',
+           'Begin with D03 and D06, then read O03, O05, O06 and the CO revision in H18. For the hydrogen debate read H01–H05 together.', '',
            'Код обозначает одну работу или один ресурс. Открытая версия и журнальная статья объединены. '
            'Для обновляемых сервисов год может отсутствовать. Дата проверки не означает доступ к полному тексту. '
            'Названия журнальных статей и DOI сверены с Crossref. Для материалов arXiv указан год выбранной версии.', '']

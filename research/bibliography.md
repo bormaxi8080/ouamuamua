@@ -2,9 +2,9 @@
 
 [English](../README.md) · [Русский](../README.ru.md) · [CSV](sources.csv) · [Exports and selection / Экспорт и отбор](README.md) · [Link audit / Проверка адресов](link-review.md)
 
-188 records · 161 article DOI records · Last review 2026-12-15
+191 records · 164 article DOI records · Last review 2026-12-15
 
-Begin with D03 and D06, then read O03, O05 and O06. For the hydrogen debate read H01–H05 together.
+Begin with D03 and D06, then read O03, O05, O06 and the CO revision in H18. For the hydrogen debate read H01–H05 together.
 
 Код обозначает одну работу или один ресурс. Открытая версия и журнальная статья объединены. Для обновляемых сервисов год может отсутствовать. Дата проверки не означает доступ к полному тексту. Названия журнальных статей и DOI сверены с Crossref. Для материалов arXiv указан год выбранной версии.
 
@@ -232,9 +232,9 @@ MOESM2 contains both sets of residuals. The paper describes observations, weight
 
 **Trilling et al. · Ненаблюдение в Spitzer/IRAC** · DOI `10.3847/1538-3881/aae88f`
 
-Предел потока на 4,5 мкм ограничивает CO и CO₂. Верхний предел эффективного диаметра зависит от тепловой модели.
+Измерен предел потока 0,3 мкЯн при 4,5 мкм. Исходный пересчёт для CO пересмотрен в H18.
 
-The infrared non-detection constrains CO, CO₂ and the effective diameter under different thermal assumptions.
+The 4.5 μm flux limit is 0.3 μJy. Use H18 for the revised CO conversion.
 
 [Open version / Открытая версия](https://arxiv.org/abs/1811.08072)
 
@@ -660,9 +660,9 @@ A migrating active region can change the sign of the torque on a rotating body.
 
 **Seligman et al. · CO и вращение** · DOI `10.3847/1538-4357/ac1594`
 
-CO способен обеспечить тягу в отдельных моделях, но требуемый расход расходится с ограничением Spitzer.
+При пересчёте флуоресценции оценка верхнего предела CO выросла с 9 × 10²¹ до порядка 9 × 10²³ молекул/с. В рассмотренных моделях расход всё ещё превышает этот предел.
 
-Tests plausible CO recoil against the much tighter Spitzer constraint.
+Revises the CO production limit to about 9 × 10²³ molecules/s. Their modelled requirements remain higher.
 
 [Open version / Открытая версия](https://arxiv.org/abs/2107.06834)
 
@@ -1694,9 +1694,9 @@ Morphological similarity to C/2014 B1 motivates a test of shared activation mech
 
 **Yang и др. · Compact pebbles and the evolution of volatiles in the interstellar comet 2I/Borisov** · DOI `10.1038/s41550-021-01336-w`
 
-Модель указывает на плотные частицы радиусом более миллиметра. Состав газа и свойства пыли дают разные сведения об эволюции.
+Модель указывает на плотные частицы радиусом более миллиметра. Поправка DOI 10.1038/s41550-021-01367-3 касается аффилиации Эрика Виллара.
 
-Compact grains with radii above a millimetre are inferred. Gas abundances and grain structure probe complementary aspects of evolution.
+Compact grains with radii above a millimetre are inferred. DOI 10.1038/s41550-021-01367-3 corrects an author affiliation.
 
 [Open version / Открытая версия](https://arxiv.org/abs/2104.13545)
 
@@ -2288,9 +2288,9 @@ GMOS and SpeX spectra nine days apart probe water ice and short-term stability o
 
 **Roth и др. · An enriched methane D/H ratio in the interstellar object 3I/ATLAS** · DOI `10.1038/s41550-026-03002-5`
 
-Изотопное отношение D/H в метане ограничивает историю образования летучих. Сравнение с водой требует отдельной модели химии.
+D/H метана в журнале (3,18 ± 0,30)%, в arXiv v3 (3,33 ± 0,31)%. Это версии одной работы. Для воды см. C104 и C105.
 
-Methane D/H probes volatile formation conditions. Extrapolation to water requires a chemical model.
+Methane D/H in the journal is (3.18 ± 0.30)%, versus (3.33 ± 0.31)% in arXiv v3. Compare water separately in C104 and C105.
 
 [Open version / Открытая версия](https://arxiv.org/abs/2603.20445)
 
@@ -2511,3 +2511,45 @@ Infrared spectra place the grains toward the refractory-rich end of a continuum 
 При учёте холодных недр модель требует большей активной площади для того же наблюдаемого расхода воды.
 
 Accounting for a cold interior increases the active area needed to sustain the same observed water production.
+
+### C104
+
+[Isotopic evidence for a cold and distant origin of 3I/ATLAS](https://doi.org/10.1038/s41586-026-10771-6)
+
+ИК-спектроскопия · 2026 · Nature · 3I · химия
+
+**Cordiner и др. · Изотопы в воде, CO и CO₂** · DOI `10.1038/s41586-026-10771-6`
+
+В воде D/H = (0,98 ± 0,06)%. Диапазоны изотопных отношений углерода зависят от выбора базовой линии спектра.
+
+Water D/H is (0.98 ± 0.06)%. Plausible carbon isotope ratios depend on the spectral baseline.
+
+[Open version / Открытая версия](https://arxiv.org/abs/2603.06911)
+
+### C105
+
+[Water D/H in 3I/ATLAS as a probe of formation conditions in another planetary system](https://doi.org/10.1038/s41550-026-02850-5)
+
+Субмиллиметровая спектроскопия · 2026 · Nature Astronomy · 3I · химия
+
+**Salazar Manzano и др. · Что ограничивает ALMA** · DOI `10.1038/s41550-026-02850-5`
+
+ALMA ограничивает D/H воды снизу. Сравнивайте одинаковые варианты оценки выхода H₂O и способ учёта метанола.
+
+ALMA sets a lower bound on water D/H. Check the assumed water production rate and treatment of methanol for each bound.
+
+[Open version / Открытая версия](https://arxiv.org/abs/2603.07026)
+
+### C106
+
+[The Volatile Inventory of 3I/ATLAS as Seen with JWST/MIRI](https://doi.org/10.3847/2041-8213/ae5700)
+
+ИК-спектроскопия · 2026 · The Astrophysical Journal Letters · 3I · химия
+
+**Belyakov и др. · Средний ИК-диапазон и апертура** · DOI `10.3847/2041-8213/ae5700`
+
+Две декабрьские эпохи MIRI позволяют сравнить газовую активность после перигелия. Размер апертуры влияет на долю воды от ледяных частиц.
+
+Two December MIRI epochs probe post-perihelion gas activity. Aperture size affects the contribution of water from icy grains.
+
+[Open version / Открытая версия](https://arxiv.org/abs/2601.22034)

@@ -16,6 +16,7 @@ from links import verdict
 from events import closest
 from assist import patch, GM, R
 from measurements import read
+from index_doi import updates
 from webdata import payload, versioned_index
 
 
@@ -136,6 +137,50 @@ class Publication(unittest.TestCase):
         self.assertEqual(len(routes),1986)
         self.assertTrue(all(1.2<=float(r['rp_Rj'])<=100 for r in routes))
         self.assertEqual(routes[0]['jupiter'],'2032-06-03')
+
+    def test_gas_budget(self):
+        rows = read('physics/recoil.csv')
+        self.assertEqual(len(rows),180)
+        self.assertEqual(len({tuple(r.values())[:7] for r in rows}),len(rows))
+        for r in rows:
+            ratio = float(r['ratio'])
+            threshold = float(r['critical_D_m'])
+            self.assertTrue(math.isclose(ratio,(float(r['D_m'])/threshold)**3,rel_tol=1e-7))
+            self.assertTrue(math.isclose(ratio,float(r['required_per_s'])/float(r['limit_per_s']),rel_tol=1e-7))
+        example = [r for r in rows if r['D_m']=='100' and r['rho_kg_m3']=='500'
+                   and r['v_m_s']=='500' and r['f']=='1']
+        old,new,co2 = [float(r['ratio']) for r in example]
+        self.assertAlmostEqual(old/new,100,places=4)
+        self.assertAlmostEqual(new,15.39054,places=4)
+        self.assertAlmostEqual(co2,97.9398,places=3)
+
+    def test_publisher_updates(self):
+        snapshot=list(csv.DictReader(text('research/crossref-status.csv').splitlines()))
+        meta=json.loads(text('research/metadata.json'))
+        self.assertEqual({r['id'] for r in snapshot},set(meta))
+        for row in snapshot:
+            article=meta[row['id']]
+            self.assertEqual(row['doi'],article['doi'].lower())
+            self.assertEqual(int(row['citations_in_sample']),len(article['cites']))
+        actual=next(r['updates'] for r in snapshot if r['id']=='C43')
+        record={'relation':{'correction':[{'id':'10.1038/s41550-021-01367-3'}],
+                            'has-part':[{'id':'unrelated'}]}}
+        self.assertEqual(updates(record),[actual])
+        self.assertEqual(updates({'update-to':[{'type':'retraction','DOI':'example'}]}),
+                         ['update-to:retraction:example'])
+
+    def test_doi_screen(self):
+        rows = list(csv.DictReader(text('research/doi-status.csv').splitlines()))
+        source = list(csv.DictReader(text('research/sources.csv').splitlines()))
+        self.assertEqual([(r['id'],r['doi']) for r in rows],[(r['id'],r['doi'].lower()) for r in source])
+        for r in rows:
+            if r['state']=='matched':
+                self.assertRegex(r['openalex'],r'^https://openalex.org/W[0-9]+$')
+                self.assertIn(r['retracted'],('True','False'))
+                self.assertTrue(r['doi'] and r['year'] and r['type'])
+            else:
+                self.assertEqual(r['state'],'missing' if r['doi'] else 'no_catalogue_doi')
+                self.assertFalse(r['retracted'] or r['openalex'])
 
     def test_two_ground_rows(self):
         from collections import Counter
