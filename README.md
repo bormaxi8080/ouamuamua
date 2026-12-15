@@ -2,6 +2,8 @@
 
 [Русская версия](README.ru.md) · [Research library](research/bibliography.md) · [Source catalogue](research/sources.csv) · [Releases](CHANGELOG.md)
 
+[Interactive guide](index.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline to explore all 617 epochs and search the sources.
+
 **How much can we learn from a point of light?** In 2017, astronomers identified the first confirmed interstellar visitor to the Solar System. Here we follow the observations, what they constrain and where explanations diverge.
 
 ![A blue circle marks a point surrounded by star trails](img/eso1737b.jpg)

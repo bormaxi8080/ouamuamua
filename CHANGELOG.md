@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 0.5.0 — 2026-12-15
+
+- Added a bilingual offline explorer with a date slider, a responsive distance chart and a searchable library.
+- Added a Jupyter notebook with three executed calculations and a static payload builder.
+
 ## 0.4.0 — 2026-12-15
 
 - Published the hypothesis review, origin and population studies, radio search limits and a comparison of 1I, 2I and 3I.

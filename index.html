@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как восстановили пролёт 1I/ʻOumuamua. Наблюдения, интерактивная эфемерида JPL и библиотека исследований.">
+<title>1I/ʻOumuamua · Investigations</title>
+<link rel="stylesheet" href="web/style.css">
+<script defer src="web/data.js"></script>
+<script defer src="web/app.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top">1I <span>/</span> ʻOumuamua</a>
+<a href="#pass" data-en="Flyby">Пролёт</a><a href="#guide" data-en="Chapters">Главы</a>
+<a href="#library" data-en="Library">Библиотека</a>
+<button type="button" id="lang">English</button></nav></header>
+<main id="top" class="wrap">
+<section class="hero">
+<div><p class="kicker" data-en="01   /   Interstellar visitor">01   /   Межзвёздный объект</p>
+<h1 data-en="ʻOumuamua">ʻOumuamua</h1>
+<p class="lede" data-en="What can a single point of light reveal?">Что можно узнать по одной точке света?</p>
+<p data-en="The orbits before and after its passage place its origin outside the Solar System. Its shape and the source of its extra acceleration are harder to pin down.">Орбита до и после пролёта указывает на межзвёздное происхождение. Форму тела и причину дополнительного ускорения установить сложнее.</p>
+<a class="action" href="#pass" data-en="Explore the trajectory ↓">Исследовать траекторию ↓</a></div>
+<figure><img src="img/eso1737b.jpg" alt="ʻOumuamua, VLT + Gemini South">
+<figcaption><span data-en="Inside the circle · VLT and Gemini South">Внутри круга · VLT и Gemini South</span><br><a href="https://www.eso.org/public/images/eso1737b/">ESO/K. Meech et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+</section>
+<section id="pass">
+<p class="kicker">02   /   NASA JPL Horizons · № 16</p>
+<h2 data-en="The flyby, six hours at a time">Пролёт с шагом в шесть часов</h2>
+<p data-en="Follow the geometry reconstructed from the orbit model. The closest approach to Earth preceded discovery by about five days.">Проследите, как менялись расстояния в модели орбиты. Объект прошёл ближе всего к Земле примерно за пять дней до открытия.</p>
+<div class="panel">
+<div class="datebar"><output for="epoch" id="date"></output><span>01.08.2017 — 02.01.2018</span></div>
+<input id="epoch" type="range" min="0" max="616" value="312" aria-label="Дата / Date">
+<div id="moments"><button data-index="158" data-en="Perihelion">Перигелий</button><button data-index="299" data-en="Near Earth">У Земли</button><button data-index="316" data-en="Discovery day">День открытия</button><button data-index="616" data-en="End of arc">Конец дуги</button></div>
+<div class="metrics">
+<div><span data-en="Earth · million km">Земля · млн км</span><b id="km"></b></div>
+<div><span data-en="Earth · au">Земля · а.е.</span><b id="au"></b></div>
+<div><span data-en="Sun · au">Солнце · а.е.</span><b id="sun"></b></div>
+</div>
+<svg id="plot" role="img" aria-label="Расстояние до Земли и Солнца / Earth and Sun distances"></svg>
+<div class="key"><span data-en="Earth">Земля</span><span data-en="Sun">Солнце</span><span data-en="Distance in au · TDB">Расстояние в а.е. · TDB</span></div>
+</div>
+<p class="small" data-en="Markers select samples on a 6 h grid. Positions before 14 October are a backward reconstruction. The orbital fit already includes non-gravitational terms.">Метки выбирают узлы шестичасовой сетки. Путь до 14 октября восстановлен расчётом назад. В решение уже включены негравитационные параметры.</p>
+<a href="data/orbital/distances.csv" download data-en="Download CSV ↓">Скачать CSV ↓</a> · <a data-file="docs/orbit.md" href="docs/orbit.md" data-en="Method and reference frame ↗">Методика и система координат ↗</a>
+</section>
+<section id="guide">
+<p class="kicker" data-en="03   /   Field guide">03   /   Путеводитель</p><h2 data-en="From observation to explanation">От наблюдений к объяснениям</h2>
+<p data-en="Detailed chapters in Russian with English summaries and links to the original papers.">Исследовательские главы со ссылками на оригинальные работы.</p>
+<div class="chapters">
+<a data-file="docs/discovery.md" href="docs/discovery.md" data-en="Three dates of discovery">Три даты открытия</a>
+<a data-file="docs/physical-properties.md" href="docs/physical-properties.md" data-en="Shape, light curves & Spitzer">Форма, блеск и Spitzer</a>
+<a data-file="docs/acceleration.md" href="docs/acceleration.md" data-en="Two orbital models">Две модели движения</a>
+<a data-file="docs/hypotheses.md" href="docs/hypotheses.md" data-en="Gas, ices & photon pressure">Газ, льды и давление света</a>
+<a data-file="docs/origins.md" href="docs/origins.md" data-en="Origins & stellar encounters">Происхождение и звёзды</a>
+<a data-file="docs/technosignatures.md" href="docs/technosignatures.md" data-en="Radio searches">Поиски радиосигналов</a>
+<a data-file="docs/comparison.md" href="docs/comparison.md" data-en="Borisov & ATLAS">Борисов и ATLAS</a>
+<a data-file="docs/archives.md" href="docs/archives.md" data-en="Observing archives">Работа с архивами</a>
+</div></section>
+<section id="library">
+<p class="kicker" data-en="04   /   Papers and data">04   /   Работы и данные</p><h2 data-en="Research library">Библиотека исследований</h2>
+<div class="filters"><label><span data-en="Title, author, topic or DOI">Название, автор, тема или DOI</span>
+<input type="search" id="query" placeholder="Micheli, H₂, 3I, Gaia…"></label>
+<label><span data-en="Section">Раздел</span><select id="section">
+<option value="" data-en="All sources">Все источники</option><option value="D" data-en="Discovery and archives">Документы и архивы</option>
+<option value="O" data-en="Observations">Наблюдения</option><option value="H" data-en="Hypotheses">Гипотезы</option>
+<option value="C" data-en="Context">Сравнения</option></select></label></div>
+<p id="count" aria-live="polite" class="small"></p><div id="results"></div>
+<button id="more" data-en="Show more">Показать ещё</button></section>
+<noscript>Для графика включите JavaScript. <a href="research/sources.csv">CSV</a></noscript>
+</main>
+<footer class="wrap"><a href="https://github.com/bormaxi8080/ouamuamua">GitHub ↗</a> · <a data-file="CHANGELOG.md" href="CHANGELOG.md" id="version">Changelog</a> · <a data-file="img/CREDITS.md" href="img/CREDITS.md" data-en="Credits">Авторы изображений</a></footer>
+</body></html>
