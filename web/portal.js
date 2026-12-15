@@ -2234,7 +2234,7 @@
       chapters: tr("Исследования", "Research"),
       lab: tr("Лаборатория", "Lab"),
       library: tr("Библиотека", "Library"),
-      about: tr("О проекте", "About")
+      explore: tr("Ещё", "Explore")
     };
     const active = route().split("/")[0];
     $("header").innerHTML = `<div class="wrap bar">
@@ -2257,7 +2257,7 @@
       render();
     };
     $("search").onclick = search;
-    $("footer").innerHTML = `<span>ʻOumuamua · v${archive.version}</span>${link("#about", tr("О проекте", "About"))}${link(repo + "/blob/main/RIGHTS.md", "CC BY 4.0 · MIT")}${link(repo + "/blob/main/CHANGELOG.md", "Changelog")}${link(repo, "GitHub " + icon("up"))}`;
+    $("footer").innerHTML = `<span>ʻOumuamua · v${archive.version}</span>${link("#explore", tr("Разделы", "Explore"))}${link("#about", tr("О проекте", "About"))}${link(repo + "/blob/main/RIGHTS.md", "CC BY 4.0 · MIT")}${link(repo + "/blob/main/CHANGELOG.md", "Changelog")}${link(repo, "GitHub " + icon("up"))}`;
     document.querySelector(".skip").textContent = tr("К содержанию", "Skip to content");
   }
   function home() {
@@ -2277,6 +2277,8 @@
  ${metric(tr("1,201", "1.201"), "", tr("Эксцентриситет", "Eccentricity"))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr("Межзвёздные гости", "Interstellar visitors")}</h2>${chapter("comparison", tr("Сравнить объекты", "Compare objects") + icon("next"))}</div>
  ${objects()}
+ <div class="actions shortcuts">${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}</div>
+ ${motionPanel()}
  <div class="line"><h2>${tr("С чего начать", "Where to start")}</h2>${link("#chapters", tr("Все главы", "All chapters") + icon("next"))}</div>
  ${["acceleration", "hypotheses", "origins", "mission"].map((id) => row("#read/" + id, escape(docs[id][lang].title))).join("")}</div>`;
   }
@@ -2287,8 +2289,14 @@
       ["atlas", "3I", "ATLAS", "2025", "heic2509a", "NASA, ESA, D. Jewitt, J. DePasquale"]
     ].map(([id, num, name, year, img, credit]) => chapter(id, `<img src="img/${img}.jpg" alt="${name} · ${credit}"><div><small>${num} / ${year}</small><h3>${name} ${icon("next")}</h3><span>${credit}</span></div>`, "card")).join("") + "</div>";
   }
+  function readingMode() {
+    const advanced = store("depth") === "advanced";
+    const ids = advanced ? ["refit", "robustness", "gmos", "backtrack", "mission"] : ["discovery", "orbit", "physical-properties", "hypotheses", "comparison"];
+    return `<div class="actions"><button id="startMode" aria-pressed="${!advanced}">${tr("Для знакомства", "Getting started")}</button><button id="deepMode" aria-pressed="${advanced}">${tr("Методы и расчёты", "Methods and analysis")}</button></div>
+ <div class="path">${ids.map((id, i) => row("#read/" + id, i + 1 + " · " + escape(docs[id][lang].title))).join("")}</div>`;
+  }
   function index() {
-    return title("01 — 34", tr("Исследования", "Research")) + Object.entries(groups).map(([g, labels]) => `<h2>${tr(...labels)}</h2>${all.filter((d) => d.group === g).map((d) => row("#read/" + d.id, escape(d[lang].title))).join("")}`).join("");
+    return title("01 — 34", tr("Исследования", "Research")) + readingMode() + Object.entries(groups).map(([g, labels]) => `<h2>${tr(...labels)}</h2>${all.filter((d) => d.group === g).map((d) => row("#read/" + d.id, escape(d[lang].title))).join("")}`).join("");
   }
   function read(c) {
     if (!c?.[lang]) return missing();
@@ -2300,7 +2308,7 @@
  <div class="actions">${chapter(siblings[(n + 1) % siblings.length].id, void 0, "secondary")}</div></article>`;
   }
   function laboratory(id) {
-    if (!Object.hasOwn(experiments, id)) return title("01 — 05", tr("Лаборатория", "Laboratory")) + Object.entries(experiments).map(([key, [a2, b2, c, d]]) => row("#lab/" + key, tr(a2, b2), tr(c, d))).join("");
+    if (!Object.hasOwn(experiments, id)) return title("01 — 05", tr("Лаборатория", "Laboratory")) + row("#stations", tr("Обсерватории", "Observatories"), "MPC") + Object.entries(experiments).map(([key, [a2, b2, c, d]]) => row("#lab/" + key, tr(a2, b2), tr(c, d))).join("");
     const [a, b] = experiments[id];
     return `<div class="line"><h2>${tr(a, b)}</h2>${link(exp(id), tr("На весь экран", "Full screen") + icon("up"))}</div>
  <iframe id="experiment" title="${tr(a, b)}" src="${exp(id)}"></iframe>
@@ -2375,7 +2383,7 @@
  <div class="actions">${link(r.url, tr("Источник", "Source") + icon("up"), "primary")}${r.additional_url ? link(r.additional_url, tr("Открытая версия", "Open version"), "secondary") : ""}${saveButton("paper/" + id)}</div>
  ${meta[id] ? `<h2>${tr("Связи в каталоге", "Within this catalogue")}</h2><p>${tr("Ссылается на", "References")} · ${cites.length}</p>${refs(cites)}
  <p>${tr("Цитируют", "Cited by")} · ${citedBy.length}</p>${refs(citedBy.map((p) => p.id))}
- <p class="muted">${tr("Только связи DOI из Crossref внутри этой подборки.", "Only Crossref DOI matches within this collection.")}</p>` : ""}</article>`;
+ <p>${link("#graph/" + id, tr("Открыть граф", "Show graph"))}</p><p class="muted">${tr("Только связи DOI из Crossref внутри этой подборки.", "Only Crossref DOI matches within this collection.")}</p>` : ""}</article>`;
   }
   var selectors = ["year", "topic_ru", "object", "author"];
   var state = { year: "", object: "", author: "", topic_ru: "", filter: "" };
@@ -2385,7 +2393,7 @@
   function library() {
     const distinct = (values) => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, lang));
     return title(papers.length + " · " + tr("Источников", "Records"), tr("Библиотека", "Library")) + `
- <div class="actions">${link("#bookmarks", icon("bookmark") + tr("Закладки", "Saved"), "secondary")}
+ <div class="actions">${link("#graph", "↗ " + tr("Граф цитирования", "Citation graph"))} ${link("#authors", tr("Авторы", "Authors"))} ${link("#bookmarks", icon("bookmark") + tr("Закладки", "Saved"), "secondary")}
  ${link("research/library.bib", "BibTeX")} ${link("research/library.ris", "RIS")} ${link("research/library.csl.json", "CSL JSON")}</div>
  <div class="filters"><input id="filter" type="search" aria-label="${tr("Поиск работ", "Find works")}" placeholder="${tr("Название, аннотация, DOI, автор…", "Title, annotation, DOI, author…")}">
  ${filterField("object", tr("Объект", "Visitor"), ["1I", "2I", "3I"])}
@@ -2466,6 +2474,192 @@
   function about() {
     return title("v" + archive.version, tr("О проекте", "About the project"), tr("Открытый атлас наблюдений, гипотез и воспроизводимых расчётов.", "An open atlas of observations, competing explanations and reproducible calculations.")) + row("explorer.html", tr("Путеводитель и эфемериды", "Guide and ephemeris")) + row(repo + "/blob/main/analysis/README.md", tr("Воспроизведение расчётов", "Reproduction guide")) + row(repo + "/blob/main/img/CREDITS.md", tr("Авторы изображений", "Image credits")) + row(repo + "/blob/main/RIGHTS.md", tr("Лицензии", "Licences")) + row(repo + "/blob/main/TODO.md", "TODO") + row(repo, "GitHub");
   }
+  function explore() {
+    return title("ʻOumuamua", tr("Все разделы", "Explore the archive")) + [
+      ["timeline", "Хронология наблюдений", "Timeline"],
+      ["gallery", "Снимки и реконструкции", "Image gallery"],
+      ["graph", "Граф цитирования", "Citation graph"],
+      ["authors", "Каталог исследователей", "Researcher index"],
+      ["stations", "Обсерватории и измерения", "Observatories and measurements"],
+      ["read/glossary", "Словарь", "Glossary"],
+      ["faq", "Вопросы и заблуждения", "Questions and misconceptions"],
+      ["bookmarks", "Закладки", "Bookmarks"],
+      ["about", "О проекте", "About"]
+    ].map(([id, a, b]) => row("#" + id, tr(a, b))).join("");
+  }
+  function motionPanel() {
+    return `<div class="line"><h2>${tr("Пролёт 2017 года", "The 2017 flyby")}</h2>${link("#timeline", tr("Хронология", "Timeline") + icon("next"))}</div>
+ <section class="motion"><canvas id="track" width="840" height="440" aria-label="${tr("Проекция на эклиптику", "Ecliptic projection")}"></canvas><div>
+ <small>JPL Horizons · TDB</small><h3 id="stamp"></h3><p id="distance"></p>
+ <input id="day" type="range" aria-label="${tr("Дата", "Date")}" min="0" max="360" value="216">
+ <div class="actions"><button id="move">${tr("Пуск", "Play")}</button>${link("#lab/flyby", tr("3D-модель", "3D model") + icon("up"))}</div>
+ </div></section>`;
+  }
+  function animateOrbit() {
+    const c = $("track"), ctx = c.getContext("2d");
+    const [iso, earth] = collection.positions;
+    const day = $("day");
+    const draw = () => {
+      const i = Number(day.value);
+      ctx.clearRect(0, 0, c.width, c.height);
+      const xy = ([x, y]) => [420 + 151 * x, 220 - 151 * y];
+      const point = (v, color, name) => {
+        const [x, y] = xy(v);
+        ctx.beginPath();
+        ctx.arc(x, y, 9, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.font = "23px system-ui";
+        ctx.fillText(name, x + 13, y - 12);
+      };
+      for (const [n, set] of [iso, earth].entries()) {
+        const col = n ? "#7abaff" : "#68e1ca";
+        ctx.beginPath();
+        set.forEach((v) => {
+          const [x, y] = xy(v);
+          ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = col + "90";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        point(set[i], col, n ? tr("Земля", "Earth") : "1I");
+      }
+      point([0, 0], "#f4c176", tr("Солнце", "Sun"));
+      $("stamp").textContent = new Date(Date.UTC(2017, 8, 9 + i - 180)).toLocaleDateString(lang, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+      $("distance").textContent = tr("От Земли", "From Earth") + " · " + Math.hypot(...iso[i].map((v, j) => v - earth[i][j])).toFixed(3) + tr(" а.е.", " au");
+    };
+    let running = false, then = 0;
+    const tick = (t) => {
+      if (!running || !c.isConnected) return;
+      if (t - then > 85) {
+        then = t;
+        day.value = String((+day.value + 1) % 361);
+        draw();
+      }
+      requestAnimationFrame(tick);
+    };
+    $("move").onclick = () => {
+      running = !running;
+      $("move").textContent = running ? tr("Пауза", "Pause") : tr("Пуск", "Play");
+      if (running) requestAnimationFrame(tick);
+    };
+    day.oninput = draw;
+    draw();
+  }
+  var dates = [
+    ["2017-09-09", "1I", "Прохождение перигелия", "Perihelion", "orbit"],
+    ["2017-10-14", "1I", "Архивный кадр Catalina", "Catalina precovery", "discovery"],
+    ["2017-10-19", "1I", "Открытие Pan-STARRS1", "Pan-STARRS1 discovery", "discovery"],
+    ["2017-10-25", "1I", "Классификация меняется после кадров VLT", "VLT images change the classification", "discovery"],
+    ["2017-10-29", "1I", "Фотометрия Gemini North", "Gemini North photometry", "gmos"],
+    ["2017-11-06", "1I", "Введено межзвёздное обозначение", "Interstellar designation introduced", "discovery"],
+    ["2017-11-21", "1I", "Ограничение потока Spitzer", "Spitzer flux limit", "physical-properties"],
+    ["2017-11-28", "1I", "Радиопоиск MWA", "MWA radio search", "technosignatures"],
+    ["2019-08-30", "2I", "Геннадий Борисов открывает комету", "Gennady Borisov discovers a comet", "borisov"],
+    ["2019-10-12", "2I", "Hubble снимает кому", "Hubble images the coma", "comparison"],
+    ["2019-12-08", "2I", "Перигелий за орбитой Марса", "Perihelion beyond Mars", "borisov"],
+    ["2019-12-15", "2I", "ALMA наблюдает CO и HCN", "ALMA observes CO and HCN", "comparison"],
+    ["2019-12-28", "2I", "Минимальное расстояние до Земли", "Earth approach", "borisov"],
+    ["2025-07-01", "3I", "Первое сообщение ATLAS", "First report from ATLAS", "atlas"],
+    ["2025-07-21", "3I", "Наблюдения Hubble", "Hubble imaging", "atlas"],
+    ["2025-08-06", "3I", "Первые спектры JWST в сравнении", "First JWST epoch in our comparison", "comparison"],
+    ["2025-10-29", "3I", "Перигелий", "Perihelion", "atlas"],
+    ["2025-12-19", "3I", "Сближение с Землёй", "Earth approach", "atlas"],
+    ["2025-12-22", "3I", "Повторный спектр NIRSpec", "Second NIRSpec epoch", "comparison"]
+  ];
+  function timeline() {
+    return title("2017 — 2025", tr("Хронология", "Timeline")) + filterField("when", tr("Объект", "Visitor"), ["1I", "2I", "3I"]) + '<div id="events"></div>';
+  }
+  function timelineControls() {
+    const select = $("when");
+    const draw = () => {
+      $("events").innerHTML = dates.filter((r) => !select.value || r[1] === select.value).map(([date, obj, a, b, id]) => row("#read/" + id, `<small>${obj} · ${date}</small>${tr(a, b)}`)).join("");
+    };
+    select.onchange = draw;
+    draw();
+  }
+  var pictures = [
+    ["img/eso1737b.jpg", "1I · VLT + Gemini South", "ESO/K. Meech et al.", "https://www.eso.org/public/images/eso1737b/"],
+    ["img/heic1918a.jpg", "2I · Hubble", "NASA, ESA, D. Jewitt (UCLA)", "https://esahubble.org/images/heic1918a/"],
+    ["img/heic2509a.jpg", "3I · Hubble", "NASA, ESA, D. Jewitt (UCLA), J. DePasquale (STScI)", "https://esahubble.org/images/heic2509a/"],
+    ["img/eso1737a.jpg", "1I · ESO", "ESO/M. Kornmesser", "https://www.eso.org/public/images/eso1737a/"],
+    ["docs/plots/gmos.svg", "Gemini North · GMOS", "Col-OSSOS · 2017", "#read/gmos"],
+    ["docs/plots/fit.svg", "1I · A₁", "Micheli et al. · 2018", "#read/refit"],
+    ["figures/orbit.svg", "1I · JPL Horizons", "JPL · 2017", "#read/orbit"],
+    ["figures/photometry.svg", "1I · Gemini / WHT", "Bannister et al. · 2017", "#read/physical-properties"],
+    ["docs/plots/encounters.svg", "Gaia · DR2", "ESA / DPAC", "#read/backtrack"]
+  ];
+  var kind = (i) => i < 3 ? tr("Наблюдение", "Observation") : i === 3 ? tr("Реконструкция", "Artist’s impression") : tr("Расчёт", "Analysis");
+  function gallery() {
+    return title("01 — 09", tr("Галерея", "Gallery"), tr("Выберите изображение для просмотра целиком и перехода к источнику.", "Select an image for the full view and source.")) + '<div class="grid">' + pictures.map(([file, name, credit], i) => `<button class="card" data-image="${i}"><img src="${file}" alt="${name}"><div><small>${kind(i)}</small><h3>${name}</h3><span>${credit}</span></div></button>`).join("") + "</div>";
+  }
+  function galleryControls() {
+    for (const button of document.querySelectorAll("[data-image]")) button.onclick = () => {
+      const i = Number(button.dataset.image);
+      const [file, name, credit, url] = pictures[i];
+      dialog.className = "wide";
+      dialog.innerHTML = `<div class="line"><h2 id="dialogTitle">${name}</h2>${tool("close", tr("Закрыть", "Close"))}</div>
+  <img src="${file}" alt="${name}"><p>${kind(i)} · ${credit} ${i < 4 ? link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0") : ""}</p>
+  <div class="actions">${link(url, tr("Источник и описание", "Source and context"), "primary")}${link(file, tr("Оригинал", "Full size"))}</div>`;
+      $("close").onclick = () => dialog.close();
+      dialog.addEventListener("close", () => dialog.className = "", { once: true });
+      dialog.showModal();
+    };
+  }
+  function authors() {
+    return title("Crossref · ORCID", tr("Исследователи", "Researchers"), tr("Авторы по написанию имени в каталоге. Тёзки и варианты написания требуют сверки.", "Names follow the metadata. Check spelling variants and homonyms before attributing work.")) + `<input id="authorq" type="search" aria-label="${tr("Имя", "Name")}" placeholder="Micheli, Jewitt…"><div id="people"></div>`;
+  }
+  function authorsList() {
+    const index2 = /* @__PURE__ */ new Map();
+    for (const p of papers) for (const s of new Set(names(p))) index2.set(s, (index2.get(s) || 0) + 1);
+    const people = [...index2].sort(([a, n], [b, m]) => m - n || a.localeCompare(b));
+    const q = $("authorq");
+    const draw = () => {
+      $("people").innerHTML = people.filter(([a]) => match(fold(a), q.value)).map(([a, n]) => row("#library/author/" + encodeURIComponent(a), escape(a), String(n))).join("");
+    };
+    q.oninput = draw;
+    draw();
+  }
+  function stations() {
+    return title("MPC · 209", tr("Обсерватории", "Observatories"), tr("Принятые измерения и амплитуда ускорения при исключении каждой станции.", "Accepted observations and acceleration fitted after omitting each station.")) + `<div class="scroll"><table><thead><tr><th>MPC</th><th>${tr("Площадка", "Site")}</th><th>N</th><th>A₁ ± σ (μm/s²)</th></tr></thead><tbody>${collection.stations.map((r) => `<tr><td>${r.code}</td><td>${escape(r.name)}</td><td>${r.count}</td><td>${(+r.a).toFixed(3)} ± ${(+r.error).toFixed(3)}</td></tr>`).join("")}</tbody></table></div>
+ <div class="actions">${chapter("robustness", tr("Как считали", "Methods"))}${link("https://minorplanetcenter.net/iau/lists/ObsCodes.html", "MPC")}${link("data/fit/sensitivity.csv", "CSV")}</div>`;
+  }
+  function graph(id) {
+    const root = Object.hasOwn(meta, id) ? id : "O05";
+    const input = papers.filter((p) => meta[p.id]);
+    return title("Crossref · " + input.length + " DOI", tr("Граф цитирования", "Citation graph"), tr("Бирюзовые линии ведут к источникам выбранной работы. Золотые показывают, кто на неё ссылается. На схеме до 12 узлов с каждой стороны. Полные списки доступны в карточке.", "Teal links lead to references. Gold links show papers citing the selection. The graph shows up to 12 on each side. Open the record for all links.")) + `<select aria-label="DOI" id="focus">${input.map((p) => `<option ${p.id === root ? "selected" : ""} value="${p.id}">${p.id} · ${escape(p.label_en)}</option>`).join("")}</select><div id="network"></div>`;
+  }
+  function graphControls(id) {
+    const field = $("focus");
+    field.onchange = () => location.hash = "graph/" + field.value;
+    const root = field.value;
+    const inbound = papers.filter((p) => meta[p.id]?.cites.includes(root)).map((p) => p.id);
+    const outbound = meta[root].cites;
+    let svg2 = "", cards = "";
+    for (const [i, set] of [inbound, outbound].entries()) {
+      const x = i ? 615 : 85, c = i ? "var(--mint)" : "var(--gold)";
+      const list = set.slice(0, 12);
+      for (const [j, k] of list.entries()) {
+        const y = 270 + (j - (list.length - 1) / 2) * 43;
+        svg2 += `<path d="M350 270 Q${i ? 521 : 179} 270 ${x} ${y}" stroke="${c}" fill="none" opacity=".72" stroke-width="2"/>`;
+        cards += `<a href="#graph/${k}"><title>${escape(papers.find((p) => p.id === k).label_en)}</title><rect x="${x - 49}" y="${y - 17}" rx="8" width="98" height="34" stroke="${c}" fill="var(--panel)"/><text x="${x}" y="${y + 7}">${k}</text></a>`;
+      }
+    }
+    $("network").innerHTML = `<div class="line"><span>${tr("Цитируют", "Cited by")} · ${inbound.length}</span><span>${tr("Источники", "References")} · ${outbound.length}</span></div>
+ <svg role="group" aria-label="${root}" viewBox="0 0 700 540" text-anchor="middle">${svg2}${cards}<a href="#paper/${root}"><circle cx="350" cy="270" r="55" fill="var(--panel)" stroke="var(--ink)"/><text x="350" y="277">${root}</text></a></svg>
+ ${row("#paper/" + root, escape(papers.find((r) => r.id === root).label_en))}
+ <p class="muted">${tr("Учитываются только совпадения DOI в этой библиотеке. Число рёбер зависит от полноты метаданных.", "Only DOI matches within this library are counted. Counts depend on metadata coverage.")}</p>${link("research/citations.dot", "Graphviz · DOT")}`;
+  }
+  function faq() {
+    const qa = [
+      ["Есть ли фотография поверхности?", "Has the surface been photographed?", "Телескопы зарегистрировали точку. Рельеф и очертания на популярных иллюстрациях придуманы художниками.", "The source was unresolved. Surface detail and outline in popular artwork are illustrative.", "physical-properties"],
+      ["Гипербола доказывает искусственное происхождение?", "Does a hyperbola prove artificial origin?", "Она помогает восстановить путь из межзвёздного пространства. Происхождение и устройство тела — отдельные вопросы.", "It supports an interstellar path. Origin and construction are separate questions.", "orbit"],
+      ["Ускорение означает работающий двигатель?", "Does extra acceleration mean propulsion?", "Наблюдаются отклонения положений от прогноза. Газ и свет тоже переносят импульс.", "The positions depart from a gravity prediction. Gas and light can also carry momentum.", "hypotheses"],
+      ["Почему встречаются разные размеры?", "Why are sizes different?", "Один и тот же блеск возможен у меньшей светлой и большей тёмной поверхности. Измерения в ИК дают дополнительные ограничения.", "A small bright surface can resemble a large dark one. Thermal limits narrow the possibilities.", "physical-properties"],
+      ["Какая звезда была родительской?", "Which star was the parent?", "Надёжно установить её не удалось. Результат зависит от лучевых скоростей и модели Галактики.", "No host is securely identified. Radial velocities and the Galactic field affect the reconstruction.", "backtrack"]
+    ];
+    return title("FAQ", tr("Вопросы и заблуждения", "Questions and misconceptions")) + qa.map(([q, e, a, b, id]) => `<details class="qa"><summary>${tr(q, e)}</summary><p>${tr(a, b)}</p>${chapter(id)}</details>`).join("");
+  }
   function missing() {
     return title("404", tr("Раздел не найден", "Section not found")) + link("#home", tr("На главную", "Home"), "primary");
   }
@@ -2494,6 +2688,13 @@
     }
     const views = {
       bookmarks,
+      explore,
+      gallery,
+      authors,
+      timeline,
+      stations,
+      faq,
+      graph: () => graph(id),
       home,
       top: home,
       objects: () => title("1I / 2I / 3I", tr("Межзвёздные гости", "Interstellar visitors")) + objects() + row("#read/comparison", tr("Сравнение", "Comparison")) + row("#read/meteors", tr("Метеоры-кандидаты", "Meteor candidates")),
@@ -2507,7 +2708,19 @@
     const content = Object.hasOwn(views, key) ? views[key]() : missing();
     main.innerHTML = ["home", "top"].includes(key) ? content : '<div class="wrap lower">' + content + "</div>";
     document.title = (main.querySelector("h1,h2")?.textContent || "1I") + " · ʻOumuamua";
+    if (key === "chapters") {
+      for (const id2 of ["startMode", "deepMode"]) $(id2).onclick = () => {
+        store("depth", id2 === "deepMode" ? "advanced" : "intro");
+        render();
+        $(id2).focus();
+      };
+    }
     if (key === "library") catalogue();
+    if (key === "authors") authorsList();
+    if (key === "graph") graphControls(id);
+    if (key === "timeline") timelineControls();
+    if (key === "gallery") galleryControls();
+    if ($("track")) animateOrbit();
     main.focus({ preventScroll: true });
     scrollTo(0, 0);
   }

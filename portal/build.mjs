@@ -47,7 +47,17 @@ for (const [id,group] of filenames) {
   }
   articles[id]=chapter
 }
-const collection={articles,meta:JSON.parse(read('research/metadata.json'))}
+// Numeric CSVs with fixed columns and no quoted delimiters.
+const records = name=>read('data/'+name+'.csv').trim().split('\n').slice(1).map(s=>s.split(','))
+const stationNames=JSON.parse(read('data/fit/stations.json'))
+const stats=records('astrometry/stations').slice(1)
+const stations=records('fit/sensitivity').slice(3).map(([key,,a,error])=>{
+  const code=key.slice(5)
+  return {code,name:stationNames[code],count:Number(stats.find(r=>r[0]===code)[1]),a,error}
+})
+const paths=records('flyby/vectors')
+const positions=['1i','1i-earth'].map(code=>paths.filter(r=>r[0]===code).map(r=>r.slice(2,5).map(Number)))
+const collection={articles,stations,positions,meta:JSON.parse(read('research/metadata.json'))}
 write('web/collection.js','const collection = '+JSON.stringify(collection)+';\n')
 await build({entryPoints:['src/app.ts'],bundle:true,format:'iife',outfile:'../web/portal.js',
   legalComments:'eof',charset:'utf8',target:'es2022'})

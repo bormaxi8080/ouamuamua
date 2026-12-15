@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.0.0-beta.1 — 2026-12-15
+
+- Added a citation neighbourhood, author and observatory directories, dated timeline, labelled gallery and FAQ.
+- Added guided reading paths and an animated JPL ecliptic projection with direct controls.
+
 ## 2.0.0-alpha.3 — 2026-12-15
 
 - Integrated all five labs in both languages. Added Euler spin and glints, observer light time, first-order aberration and interpolated event epochs.

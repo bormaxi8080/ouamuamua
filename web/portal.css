@@ -136,3 +136,22 @@ dialog h2{font-size:30px}
 #papers small{margin-bottom:6px}
 #hits small{padding:14px 0;color:var(--mint)}
 @media(max-width:700px){.filters{grid-template-columns:1fr 1fr}.filters input{min-width:0}.results button{padding:6px 9px}}
+
+button.card{padding:0;text-align:left}
+button.card img[src$='.svg']{object-fit:contain;background:#0a1722}
+.wide{width:min(1100px,95vw);max-height:95vh}
+.wide img{width:100%;max-height:55vh;object-fit:contain}
+#focus,#authorq{max-width:100%;width:100%}
+#network{max-width:850px;margin:auto}
+#network svg{max-height:65vh;display:block;margin:auto;width:100%;font-size:22px}
+#network svg text{fill:var(--ink)}#network svg a:hover text{fill:var(--mint)}
+#events small{color:var(--mint);margin-bottom:7px}
+.qa,.motion,.path{border-radius:14px;background:var(--panel);border:1px solid var(--rule);margin:18px 0;padding:22px}
+.qa summary{font-size:19px}.qa p{margin:12px 0}
+.motion{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;color:#f1f5f8;background:#0b1621;align-items:center}
+.motion canvas{width:100%}.motion h3{font-size:32px;margin:16px 0}.motion p{color:#bbcad7}
+.motion small,.motion a{color:#75dec9}
+.motion input{accent-color:#65cfba;width:90%;padding:0;margin:24px 0 4px}
+.shortcuts{justify-content:space-between;font-size:14px}
+.actions button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+@media(max-width:700px){.motion{grid-template-columns:1fr}.motion div{min-width:0}#network svg{font-size:24px}.path{padding:12px}.shortcuts{display:grid}.card h3{font-size:25px}}

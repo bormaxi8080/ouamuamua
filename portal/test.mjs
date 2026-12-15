@@ -19,3 +19,8 @@ for(const chapter of Object.values(data.articles)) for(const lang of ['ru','en']
 assert.ok(read('index.html').includes('web/portal.js?v='+archive.version))
 for (const entry of Object.values(data.meta)) for(const id of entry.cites) assert.ok(data.meta[id])
 console.log('Checked article paths and citation targets in both languages.')
+
+assert.equal(data.stations.length,28)
+assert.ok(data.stations.every(s=>s.name && s.count>0))
+assert.equal(data.stations.reduce((n,r)=>n+r.count,0),209)
+assert.ok(data.positions.every(p=>p.length===361 && p.every(x=>x.every(Number.isFinite))))
