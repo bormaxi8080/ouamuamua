@@ -17,6 +17,8 @@
   "scripts": {
     "build": "astro build && node build.mjs",
     "check": "tsc --noEmit && node test.mjs",
-    "test": "node browser.mjs"
+    "test": "node browser.mjs",
+    "books": "node book.mjs",
+    "offline": "node offline.mjs"
   }
 }

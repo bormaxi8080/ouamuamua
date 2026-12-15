@@ -137,6 +137,44 @@ class Publication(unittest.TestCase):
         self.assertTrue(all(1.2<=float(r['rp_Rj'])<=100 for r in routes))
         self.assertEqual(routes[0]['jupiter'],'2032-06-03')
 
+    def test_books(self):
+        import zipfile
+        for lang in ('ru','en'):
+            base = ROOT/'output/pdf'/('oumuamua-'+lang)
+            pdf = base.with_suffix('.pdf').read_bytes()
+            self.assertTrue(pdf.startswith(b'%PDF-') and pdf.rstrip().endswith(b'%%EOF'))
+            self.assertNotIn(b'/Users/',pdf)
+            with zipfile.ZipFile(base.with_suffix('.epub')) as book:
+                self.assertIsNone(book.testzip())
+                self.assertEqual(book.namelist()[0],'mimetype')
+                self.assertEqual(book.read('mimetype'),b'application/epub+zip')
+                for name in book.namelist():
+                    if name.endswith(('.xml','.opf','.xhtml','.svg')):
+                        ET.fromstring(book.read(name))
+                metadata = book.read('OPS/package.opf').decode()
+                self.assertIn(':'+lang+':'+text('VERSION').strip()+'<',metadata)
+                document = ET.fromstring(book.read('OPS/book.xhtml'))
+                self.assertEqual(len(document.findall('.//{*}section')),35)
+                ids = {el.get('id') for el in document.iter() if el.get('id')}
+                for el in document.iter():
+                    dest = el.get('src') or el.get('href')
+                    if not dest or dest.startswith('https://'):
+                        continue
+                    if dest.startswith('#'):
+                        self.assertIn(dest[1:],ids)
+                    else:
+                        self.assertIn('OPS/'+dest,book.namelist())
+
+    def test_offline_assets(self):
+        assets = json.loads(text('sw.js').splitlines()[1].split('=',1)[1][:-1])
+        self.assertEqual(len(assets),len(set(assets)))
+        for asset in assets:
+            self.assertTrue((ROOT/asset).is_file())
+            self.assertFalse(asset.startswith(('/', 'http')))
+        for file in (ROOT/'lab').glob('*.html'):
+            self.assertIn('lab/'+file.name,assets)
+        self.assertEqual(json.loads(text('manifest.webmanifest'))['scope'],'./')
+
     def test_release(self):
         version = text('VERSION').strip()
         pattern = r'(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta)\.(\d+))?'

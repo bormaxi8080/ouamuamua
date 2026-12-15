@@ -62,3 +62,14 @@ write('web/collection.js','const collection = '+JSON.stringify(collection)+';\n'
 await build({entryPoints:['src/app.ts'],bundle:true,format:'iife',outfile:'../web/portal.js',
   legalComments:'eof',charset:'utf8',target:'es2022'})
 write('index.html',fs.readFileSync('dist/index.html','utf8'))
+
+const version=read('VERSION').trim()
+const assets=['index.html','explorer.html','manifest.webmanifest','data/fit/sensitivity.csv',
+ 'research/sources.csv','research/citations.dot','research/library.csl.json','research/library.ris','research/library.bib',
+ 'data/mission/transfers.csv','data/mission/assists.csv','data/orbital/distances.csv']
+for(const folder of ['web','img','lab','figures','docs/plots','output/pdf']){
+ for(const f of fs.readdirSync('../'+folder).sort()){
+  if(/\.(?:css|svg|html|js|jpg|pdf|epub|png)$/.test(f)&&f!=='ouamuamua.png')assets.push(folder+'/'+f)
+ }
+}
+write('sw.js','const version='+JSON.stringify(version)+';\nconst assets='+JSON.stringify(assets)+';\n'+fs.readFileSync('src/sw.js','utf8'))

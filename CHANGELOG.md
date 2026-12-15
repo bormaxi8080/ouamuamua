@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.0.0-beta.2 — 2026-12-15
+
+- Added installable offline access with a scoped cache, Russian and English books in PDF and EPUB and navigation checks.
+- Added accessibility checks at phone widths, offline reloads and local links for every chapter.
+
 ## 2.0.0-beta.1 — 2026-12-15
 
 - Added a citation neighbourhood, author and observatory directories, dated timeline, labelled gallery and FAQ.

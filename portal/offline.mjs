@@ -1,0 +1,44 @@
+import fs from 'node:fs'
+import http from 'node:http'
+import path from 'node:path'
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+
+const mime={html:'text/html',js:'text/javascript',css:'text/css',webmanifest:'application/manifest+json',svg:'image/svg+xml',
+  jpg:'image/jpeg',png:'image/png',pdf:'application/pdf',epub:'application/epub+zip'}
+const root=path.resolve('..')
+const server=http.createServer((req,res)=>{
+  const pathname=new URL(req.url,'http://localhost').pathname
+  const file=path.resolve(root,pathname.slice('/ouamuamua/'.length)||'index.html')
+  if(!pathname.startsWith('/ouamuamua/')||!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){
+    res.writeHead(404);res.end();return
+  }
+  res.setHeader('Content-Type',mime[file.split('.').at(-1)]||'application/octet-stream')
+  fs.createReadStream(file).pipe(res)
+})
+server.listen(0,'127.0.0.1')
+await new Promise(r=>server.once('listening',r))
+const b=await chromium.launch({executablePath:process.env.CHROME})
+try{
+ const p=await b.newPage()
+ p.setDefaultTimeout(15000)
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ const base='http://127.0.0.1:'+server.address().port+'/ouamuamua/'
+ await p.goto(base)
+ await p.waitForFunction(()=>navigator.serviceWorker.controller)
+ assert.ok(await p.evaluate(async()=> (await navigator.serviceWorker.ready).scope.endsWith('/ouamuamua/')))
+ await p.context().setOffline(true)
+ await p.reload({waitUntil:'load'})
+ await p.click('.hero .secondary')
+ await p.waitForSelector('article h1')
+ await p.goto(base+'index.html#lab/spin')
+ await p.frameLocator('iframe').locator('#advanced').check()
+ await p.goto(base+'index.html#downloads')
+ await p.waitForSelector('a[href$=".epub"]')
+ const sizes=await p.evaluate(async()=>Promise.all([...document.querySelectorAll('a[href$=".epub"],a[href$=".pdf"]')].map(async a=>(await (await fetch(a.href)).blob()).size)))
+ assert.equal(sizes.length,4)
+ assert.ok(sizes.every(size=>size>100000))
+ assert.deepEqual(errors,[])
+ console.log('Offline reload, deep link, experiment and downloads verified under /ouamuamua/')
+}finally{await b.close();server.close()}

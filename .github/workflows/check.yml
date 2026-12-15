@@ -26,7 +26,9 @@ jobs:
           npm ci --no-audit --no-fund
           npm run build
           npm run check
-          CHROME="$(command -v google-chrome)" npm test
+          export CHROME="$(command -v google-chrome)"
+          npm test
+          npm run offline
       - name: Check data, internal links and reproducibility
         run: |
           python3 scripts/check.py

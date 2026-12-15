@@ -2277,7 +2277,7 @@
  ${metric(tr("1,201", "1.201"), "", tr("Эксцентриситет", "Eccentricity"))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr("Межзвёздные гости", "Interstellar visitors")}</h2>${chapter("comparison", tr("Сравнить объекты", "Compare objects") + icon("next"))}</div>
  ${objects()}
- <div class="actions shortcuts">${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}</div>
+ <div class="actions shortcuts">${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr("С чего начать", "Where to start")}</h2>${link("#chapters", tr("Все главы", "All chapters") + icon("next"))}</div>
  ${["acceleration", "hypotheses", "origins", "mission"].map((id) => row("#read/" + id, escape(docs[id][lang].title))).join("")}</div>`;
@@ -2471,6 +2471,15 @@
     q.dispatchEvent(new Event("input"));
     dialog.showModal();
   }
+  function downloads() {
+    const books = ["ru", "en"].map((code) => "<h2>" + (code === "ru" ? "Русский" : "English") + "</h2>" + row("output/pdf/oumuamua-" + code + ".pdf", tr("Для печати", "Print edition"), "PDF") + row("output/pdf/oumuamua-" + code + ".epub", tr("Для электронной книги", "Reflowable edition"), "EPUB")).join("");
+    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("34 главы и карточки в каждом издании. При первом посещении дождитесь сохранения файлов перед отключением сети.", "34 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
+  }
+  var cached = false;
+  function cacheStatus() {
+    if (!$("offline")) return;
+    $("offline").textContent = location.protocol === "file:" ? tr("Архив открыт локально.", "Reading the extracted archive.") : cached ? tr("Книги, главы и модели доступны без сети. Внешние источники требуют подключения.", "Books, chapters and models are available offline. External references require a connection.") : tr("Автономная копия ещё не подтверждена. Для ручной установки доступен ZIP.", "Offline storage is unconfirmed. A ZIP is available for manual use.");
+  }
   function about() {
     return title("v" + archive.version, tr("О проекте", "About the project"), tr("Открытый атлас наблюдений, гипотез и воспроизводимых расчётов.", "An open atlas of observations, competing explanations and reproducible calculations.")) + row("explorer.html", tr("Путеводитель и эфемериды", "Guide and ephemeris")) + row(repo + "/blob/main/analysis/README.md", tr("Воспроизведение расчётов", "Reproduction guide")) + row(repo + "/blob/main/img/CREDITS.md", tr("Авторы изображений", "Image credits")) + row(repo + "/blob/main/RIGHTS.md", tr("Лицензии", "Licences")) + row(repo + "/blob/main/TODO.md", "TODO") + row(repo, "GitHub");
   }
@@ -2483,6 +2492,7 @@
       ["stations", "Обсерватории и измерения", "Observatories and measurements"],
       ["read/glossary", "Словарь", "Glossary"],
       ["faq", "Вопросы и заблуждения", "Questions and misconceptions"],
+      ["downloads", "Скачать книги и данные", "Download books and data"],
       ["bookmarks", "Закладки", "Bookmarks"],
       ["about", "О проекте", "About"]
     ].map(([id, a, b]) => row("#" + id, tr(a, b))).join("");
@@ -2687,6 +2697,7 @@
       return;
     }
     const views = {
+      downloads,
       bookmarks,
       explore,
       gallery,
@@ -2715,6 +2726,7 @@
         $(id2).focus();
       };
     }
+    if (key === "downloads") cacheStatus();
     if (key === "library") catalogue();
     if (key === "authors") authorsList();
     if (key === "graph") graphControls(id);
@@ -2740,6 +2752,12 @@
     if (e.target.closest("a")) dialog.close();
   });
   render();
+  if (location.protocol !== "file:" && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+      cached = true;
+      cacheStatus();
+    }).catch(() => cacheStatus());
+  }
 })();
 /*! Bundled license information:
 
