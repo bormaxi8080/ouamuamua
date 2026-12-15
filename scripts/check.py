@@ -148,6 +148,16 @@ class Publication(unittest.TestCase):
             self.assertLessEqual(math.hypot(*(int(row[k])-int(row["pred_"+k]) for k in "xy")),9)
         self.assertAlmostEqual(float(data[-1]["counts"])/float(data[0]["counts"]),1.937,places=3)
 
+    def test_galaxy(self):
+        stars = read("galaxy/encounters.csv")
+        self.assertEqual(len(stars),29)
+        self.assertEqual(len(read("galaxy/tracks.csv")),31*321)
+        for s in stars:
+            self.assertLessEqual(float(s["distance_pc_p05"]),float(s["distance_pc_p50"]))
+            self.assertLessEqual(float(s["distance_pc_p50"]),float(s["distance_pc_p95"]))
+        hip = next(s for s in stars if s['name']=='HIP 3757')
+        self.assertAlmostEqual(float(hip['distance_pc_nominal']),.5822,places=4)
+
     def test_labs(self):
         for file in (ROOT/'lab').glob('*.html'):
             page = Page()

@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.7.0 — 2026-12-15
+
+- Queried the 29 Gaia DR2 candidate rows and integrated a conditional uncertainty ensemble in two Galactic potentials.
+- Added nominal trajectories, an offline viewer and an explicit discussion of the home-3 discrepancy.
+
 ## 1.6.0 — 2026-12-15
 
 - Registered calibrated GMOS frames with Gaia DR3 and JPL, computed aperture counts, two median stacks and a comparison with stellar profiles.

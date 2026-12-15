@@ -71,3 +71,5 @@ python3 scripts/check.py
 - [Подгонка орбиты и 10 000 реализаций ошибок](docs/refit.md)
 
 - [Десять кадров Gemini, собственная фотометрия и профили](docs/gmos.md)
+
+- [Траектории 29 звёзд Gaia](lab/galaxy.html) · [Неопределённость сближений](docs/backtrack.md)

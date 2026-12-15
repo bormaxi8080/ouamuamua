@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" role="img">
+<title>Past encounters   /   Sensitivity to the Galactic field</title><desc>Closest separation in parsecs   ·   Gaia DR2 subset   ·   Conditional 5th to 95th percentiles</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="36.00" y="44.00" fill="#102345" font-size="26" text-anchor="start" font-weight="700">Past encounters   /   Sensitivity to the Galactic field</text>
+<text x="37.00" y="76.00" fill="#425977" font-size="17" text-anchor="start" font-weight="400">Closest separation in parsecs   ·   Gaia DR2 subset   ·   Conditional 5th to 95th percentiles</text>
+<line x1="211.00" y1="109.00" x2="211.00" y2="405.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="211.00" y="430.00" fill="#425977" font-size="15" text-anchor="middle" font-weight="400">0</text>
+<line x1="356.00" y1="109.00" x2="356.00" y2="405.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="356.00" y="430.00" fill="#425977" font-size="15" text-anchor="middle" font-weight="400">1</text>
+<line x1="501.00" y1="109.00" x2="501.00" y2="405.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="501.00" y="430.00" fill="#425977" font-size="15" text-anchor="middle" font-weight="400">2</text>
+<line x1="646.00" y1="109.00" x2="646.00" y2="405.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="646.00" y="430.00" fill="#425977" font-size="15" text-anchor="middle" font-weight="400">3</text>
+<line x1="791.00" y1="109.00" x2="791.00" y2="405.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="791.00" y="430.00" fill="#425977" font-size="15" text-anchor="middle" font-weight="400">4</text>
+<line x1="936.00" y1="109.00" x2="936.00" y2="405.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="936.00" y="430.00" fill="#425977" font-size="15" text-anchor="middle" font-weight="400">5</text>
+<text x="35.00" y="154.00" fill="#102345" font-size="16" text-anchor="start" font-weight="700">HIP 3757</text>
+<line x1="286.09" y1="150.00" x2="306.02" y2="150.00" stroke="#007964" stroke-width="3"/>
+<circle cx="296.00" cy="150.00" r="6" fill="#007964"/>
+<rect x="292.38" y="159.00" width="10" height="10" fill="#cd8304"/>
+<text x="35.00" y="225.00" fill="#102345" font-size="16" text-anchor="start" font-weight="700">home-4</text>
+<line x1="311.61" y1="221.00" x2="379.03" y2="221.00" stroke="#007964" stroke-width="3"/>
+<circle cx="333.95" cy="221.00" r="6" fill="#007964"/>
+<rect x="331.81" y="230.00" width="10" height="10" fill="#cd8304"/>
+<text x="35.00" y="296.00" fill="#102345" font-size="16" text-anchor="start" font-weight="700">HD 292249</text>
+<line x1="418.00" y1="292.00" x2="485.99" y2="292.00" stroke="#007964" stroke-width="3"/>
+<circle cx="451.06" cy="292.00" r="6" fill="#007964"/>
+<rect x="443.39" y="301.00" width="10" height="10" fill="#cd8304"/>
+<text x="35.00" y="367.00" fill="#102345" font-size="16" text-anchor="start" font-weight="700">home-3</text>
+<line x1="391.28" y1="363.00" x2="583.14" y2="363.00" stroke="#007964" stroke-width="3"/>
+<circle cx="474.44" cy="363.00" r="6" fill="#007964"/>
+<rect x="871.59" y="372.00" width="10" height="10" fill="#cd8304"/>
+<text x="36.00" y="469.00" fill="#007964" font-size="16" text-anchor="start" font-weight="700">Local vertical oscillator</text>
+<text x="362.00" y="469.00" fill="#cd8304" font-size="16" text-anchor="start" font-weight="700">Flattened logarithmic potential</text>
+<text x="37.00" y="502.00" fill="#425977" font-size="14" text-anchor="start" font-weight="400">Bailer-Jones et al. (2018), Table 2 sample   ·   New integrations, fixed 1I velocity   ·   Candidate encounters only</text>
+</g>
+</svg>
