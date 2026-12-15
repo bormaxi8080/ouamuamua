@@ -1,0 +1,11 @@
+# Changelog
+
+Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
+
+## 0.1.0 — 2026-12-15
+
+- Introduced English and Russian entry points, the discovery timeline and the history of the designations.
+- Added 51 annotated records and a reproducible bibliography with 32 DOI links.
+- Separated observational images, illustrations and media coverage. Preserved the sponsorship link and the original image paths.
+
+[Previous state](https://github.com/bormaxi8080/ouamuamua/tree/96d3e4a43b3fd05ef66e382e68c550fa9153c73b)
