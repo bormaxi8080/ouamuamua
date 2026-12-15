@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite the tagged edition, the chapter or file path, and the underlying observations or paper. See CITATION.md for examples."
+type: software
+title: "1I/ʻOumuamua Investigations"
+authors:
+  - name: "bormaxi8080 and project contributors"
+repository-code: "https://github.com/bormaxi8080/ouamuamua"
+url: "https://bormaxi8080.github.io/ouamuamua/"
+version: "1.15.0"
+date-released: "2026-12-15"
+keywords:
+  - interstellar objects
+  - astrometry
+  - photometry
+  - orbital dynamics
+license: MIT

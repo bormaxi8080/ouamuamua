@@ -79,3 +79,5 @@ python3 scripts/check.py
 - [Калькулятор перелёта](lab/mission.html) · [Сценарии Project Lyra](docs/mission.md)
 
 [Английская редакция 34 глав и карточек](docs/en/index.md) · [Проверка доступа](research/access.csv)
+
+[CC BY 4.0 · MIT](RIGHTS.md) · [CITATION.cff](CITATION.cff)

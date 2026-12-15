@@ -84,3 +84,5 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 - [Direct trajectory calculator](lab/mission.html) · [Project Lyra comparison](docs/mission.md)
 
 [Read all 34 English chapters and hypothesis cards](docs/en/index.md) · [Access audit](research/access.csv)
+
+[CC BY 4.0 · MIT](RIGHTS.md) · [CITATION.cff](CITATION.cff)

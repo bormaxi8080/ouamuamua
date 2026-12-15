@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.15.0 — 2026-12-15
+
+- Documented the separate terms for original writing, software and third-party assets.
+- Added versioned software citation metadata and automated checks. No external DOI is asserted.
+
 ## 1.14.0 — 2026-12-15
 
 - Added English editions of all 22 chapters and 12 model cards, linked data and a language coverage test.

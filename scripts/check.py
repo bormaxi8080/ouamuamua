@@ -110,6 +110,11 @@ class Publication(unittest.TestCase):
             self.assertGreater(int(r['pages']),0)
             self.assertTrue(.65<=float(r['first_page_title_overlap'])<=1)
 
+    def test_rights(self):
+        self.assertIn('licenses/by/4.0/legalcode',text('RIGHTS.md'))
+        self.assertIn('MIT License',text('LICENSE'))
+        self.assertIn('version: "' + text('VERSION').strip() + '"',text('CITATION.cff'))
+
     def test_release(self):
         version = text('VERSION').strip()
         self.assertRegex(version, r'^\d+\.\d+\.\d+$')

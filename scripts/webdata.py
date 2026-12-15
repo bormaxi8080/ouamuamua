@@ -28,5 +28,11 @@ def versioned_index():
 
 
 if __name__ == '__main__':
+    cff = ROOT / 'CITATION.cff'
+    version = (ROOT / 'VERSION').read_text().strip()
+    latest = (ROOT / 'CHANGELOG.md').read_text().split('## ',1)[1].splitlines()[0]
+    date = latest.split()[-1]
+    content = re.sub('^version: .*$',f'version: "{version}"',cff.read_text(),flags=re.M)
+    cff.write_text(re.sub('^date-released: .*$',f'date-released: "{date}"',content,flags=re.M))
     (ROOT / 'index.html').write_text(versioned_index(), encoding='utf-8')
     (ROOT / 'web/data.js').write_text(payload(), encoding='utf-8')
