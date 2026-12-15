@@ -13,7 +13,7 @@ BASE = 'https://www.canfar.net/storage/vault/file/ColOSSOS/Interstellar/'
 NBYTES = 28800
 # Ranges identify contiguous runs of exposures. They do not establish stack membership.
 RUNS = [(98, 103, 'r'), (104, 109, 'g'), (110, 116, 'r'), (118, 127, 'i'),
-        (128, 133, 'r'), (146, 151, 'r')]
+        (128, 133, 'r'), (134, 145, 'z'), (146, 151, 'r')]
 
 
 def product(cache, relative, only_header, download):

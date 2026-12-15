@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="545" viewBox="0 0 980 545" role="img">
+<title>Gemini North   /   NIRI     ·     2017-10-29</title><desc>J     ·     F₂ / F₁   and   F₃ / F₁      /      Aperture radius in pixels</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="36.00" y="44.00" fill="#102345" font-size="26" text-anchor="start" font-weight="700">Gemini North   /   NIRI     ·     2017-10-29</text>
+<text x="37.00" y="76.00" fill="#425977" font-size="17" text-anchor="start" font-weight="400">J     ·     F₂ / F₁   and   F₃ / F₁      /      Aperture radius in pixels</text>
+<line x1="86.00" y1="410.00" x2="780.00" y2="410.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="70.00" y="415.00" fill="#425977" font-size="16" text-anchor="end" font-weight="400">0.7</text>
+<line x1="86.00" y1="365.00" x2="780.00" y2="365.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="70.00" y="370.00" fill="#425977" font-size="16" text-anchor="end" font-weight="400">0.8</text>
+<line x1="86.00" y1="320.00" x2="780.00" y2="320.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="70.00" y="325.00" fill="#425977" font-size="16" text-anchor="end" font-weight="400">0.9</text>
+<line x1="86.00" y1="275.00" x2="780.00" y2="275.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="70.00" y="280.00" fill="#425977" font-size="16" text-anchor="end" font-weight="400">1.0</text>
+<line x1="86.00" y1="230.00" x2="780.00" y2="230.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="70.00" y="235.00" fill="#425977" font-size="16" text-anchor="end" font-weight="400">1.1</text>
+<line x1="86.00" y1="185.00" x2="780.00" y2="185.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="70.00" y="190.00" fill="#425977" font-size="16" text-anchor="end" font-weight="400">1.2</text>
+<line x1="86.00" y1="140.00" x2="780.00" y2="140.00" stroke="#dae3ec" stroke-width="1"/>
+<text x="70.00" y="145.00" fill="#425977" font-size="16" text-anchor="end" font-weight="400">1.3</text>
+<text x="95.00" y="439.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">5</text>
+<text x="229.00" y="439.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">7</text>
+<text x="363.00" y="439.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">9</text>
+<text x="564.00" y="439.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">12</text>
+<text x="765.00" y="439.00" fill="#425977" font-size="16" text-anchor="middle" font-weight="400">15</text>
+<line x1="86.00" y1="314.60" x2="780.00" y2="314.60" stroke="#007964" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="796.00" y="319.60" fill="#007964" font-size="16" text-anchor="start" font-weight="400">J2 / J1   0.912</text>
+<circle cx="95.00" cy="276.72" r="6" fill="#007964"/>
+<line x1="95.00" y1="276.72" x2="229.00" y2="289.31" stroke="#007964" stroke-width="2"/>
+<circle cx="229.00" cy="289.31" r="6" fill="#007964"/>
+<line x1="229.00" y1="289.31" x2="363.00" y2="316.79" stroke="#007964" stroke-width="2"/>
+<circle cx="363.00" cy="316.79" r="6" fill="#007964"/>
+<line x1="363.00" y1="316.79" x2="564.00" y2="267.77" stroke="#007964" stroke-width="2"/>
+<circle cx="564.00" cy="267.77" r="6" fill="#007964"/>
+<line x1="564.00" y1="267.77" x2="765.00" y2="356.33" stroke="#007964" stroke-width="2"/>
+<circle cx="765.00" cy="356.33" r="6" fill="#007964"/>
+<line x1="86.00" y1="183.98" x2="780.00" y2="183.98" stroke="#cd8304" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="796.00" y="188.98" fill="#cd8304" font-size="16" text-anchor="start" font-weight="400">J3 / J1   1.202</text>
+<circle cx="95.00" cy="159.10" r="6" fill="#cd8304"/>
+<line x1="95.00" y1="159.10" x2="229.00" y2="154.23" stroke="#cd8304" stroke-width="2"/>
+<circle cx="229.00" cy="154.23" r="6" fill="#cd8304"/>
+<line x1="229.00" y1="154.23" x2="363.00" y2="186.25" stroke="#cd8304" stroke-width="2"/>
+<circle cx="363.00" cy="186.25" r="6" fill="#cd8304"/>
+<line x1="363.00" y1="186.25" x2="564.00" y2="236.06" stroke="#cd8304" stroke-width="2"/>
+<circle cx="564.00" cy="236.06" r="6" fill="#cd8304"/>
+<line x1="564.00" y1="236.06" x2="765.00" y2="391.95" stroke="#cd8304" stroke-width="2"/>
+<circle cx="765.00" cy="391.95" r="6" fill="#cd8304"/>
+<text x="36.00" y="479.00" fill="#425977" font-size="16" text-anchor="start" font-weight="400">Dashed   /   Bannister et al. (2017)     ·     Points   /   Instrumental aperture sums</text>
+<text x="37.00" y="527.00" fill="#425977" font-size="14" text-anchor="start" font-weight="400">Col-OSSOS   ·   Reduced stacks    /    Shared denominator    /    No absolute calibration</text>
+</g>
+</svg>

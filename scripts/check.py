@@ -169,9 +169,9 @@ class Publication(unittest.TestCase):
 
     def test_archive_manifest(self):
         files = read('photometry/manifest.csv')
-        self.assertEqual(len(files),44)
-        self.assertEqual(len({r['url'] for r in files}),44)
-        self.assertEqual(len({r['sha256'] for r in files}),44)
+        self.assertEqual(len(files),56)
+        self.assertEqual(len({r['url'] for r in files}),56)
+        self.assertEqual(len({r['sha256'] for r in files}),56)
         for row in files:
             self.assertTrue(row['url'].startswith('https://www.canfar.net/storage/vault/file/ColOSSOS/Interstellar/'))
             self.assertRegex(row['sha256'], r'^[0-9a-f]{64}$')
@@ -183,11 +183,42 @@ class Publication(unittest.TestCase):
             self.assertLess(abs(float(file['exptime_s'])*int(point['stack_n'])-float(point['exposure_s'])),.01)
         acam=files[3:]
         self.assertTrue(all(r['hash_scope']=='first_28800_bytes' and r['time_keyword']=='MJD-OBS' for r in acam))
-        for seq,(n,band) in enumerate(zip([6,6,7,10,6,6],'RGRIRR'),1):
+        for seq,(n,band) in enumerate(zip([6,6,7,10,6,12,6],'RGRIRZR'),1):
             group=[r for r in acam if r['sequence']==str(seq)]
             self.assertEqual([r['filter_header'] for r in group],['+Sln'+band]*n)
         last=max(float(r['mjd']) for r in read('photometry/bannister.csv'))
         self.assertGreater((float(acam[-6]['mjd_header'])-last)*1440,37)
+
+    def test_apertures_and_timing(self):
+        from statistics import mean, median
+        a = read('photometry/acam-timing.csv')
+        headers = read('photometry/manifest.csv')
+        self.assertEqual(''.join(r['band'] for r in a),'rgrirzr')
+        self.assertEqual(sum(int(r['n']) for r in a),53)
+        self.assertEqual(sum(int(r['n']) for r in a if r['published_mjd']),35)
+        for j,row in enumerate(a):
+            raw = [float(r['mjd_header']) for r in headers if r['instrument']=='ACAM' and r['sequence']==row['run']]
+            self.assertEqual(len(raw),int(row['n']))
+            if j>=5:
+                self.assertFalse(row['published_mjd'] or row['index_probe_s'])
+                continue
+            ref = float(row['published_mjd'])
+            self.assertAlmostEqual((mean(raw)-ref)*86400+50.005,float(row['mean_mid_s']),delta=.0006)
+            n = len(raw)
+            probe = median(raw) if n%2 else (raw[n//2]+raw[n//2+1])/2
+            self.assertAlmostEqual((probe-ref)*86400,float(row['index_probe_s']),delta=.0006)
+            self.assertLess(abs(float(row['index_probe_s'])),.45)
+        phot = read('photometry/niri-apertures.csv')
+        self.assertEqual(len(phot),15)
+        for radius in [5,7,9,12,15]:
+            subset = [r for r in phot if int(r['radius_px'])==radius]
+            self.assertEqual([r['stack'] for r in subset],list('123'))
+            for row in subset:
+                self.assertEqual(int(row['controls']),224)
+                ratio = float(row['counts'])/float(subset[0]['counts'])
+                self.assertAlmostEqual(ratio,float(row['ratio_to_first']),delta=.00001)
+                self.assertAlmostEqual(-2.5*math.log10(ratio),float(row['delta_mag']),delta=.00006)
+            self.assertEqual(float(subset[-1]['ratio_to_first'])>1,radius!=15)
 
     def test_books(self):
         sums = text('output/pdf/SHA256SUMS').splitlines()
