@@ -26,3 +26,5 @@ Each filter has its own time and brightness origin. For point i the relative flu
 - [bannister.csv](../../data/photometry/bannister.csv)
 - [O13](../../research/bibliography.md#o13)
 - [O15](../../research/bibliography.md#o15)
+
+Euler mode integrates I₁ dω₁/dt = (I₂ − I₃)ω₂ω₃ + τ₁ and cyclic permutations with a unit quaternion and fourth-order Runge–Kutta steps of 15 seconds. Reference ellipsoid moments omit the common mass factor. The aggregate uses axes 0.65, 0.60, 0.70. Period sets initial rate magnitude. The torque slider acts on the first body axis in units of 10⁻⁴ inertia units per hour squared. A glint mixes in a phenomenological lobe of 17 times the positive reflection cosine to power 32.

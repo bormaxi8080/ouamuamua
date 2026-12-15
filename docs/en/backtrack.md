@@ -36,3 +36,7 @@ A leapfrog integration runs backwards for 16 Myr in 10,000-year steps. Closest a
 - [inbound.csv](../../data/galaxy/inbound.csv)
 - [requests.csv](../../data/galaxy/requests.csv)
 - [requirements.txt](../../analysis/requirements.txt)
+
+## Cross-matching Gaia DR3
+
+The [ESA query](../../data/galaxy/gaia-dr3-query.txt) returned [31 neighbours](../../data/galaxy/gaia-dr3.csv) for 29 DR2 identifiers. Two identifiers have two possible matches each. Of the unique matches, [26 have the velocity and astrometry needed for integration](../../data/galaxy/dr3-test.csv). Use J2016.0 and the published DR3 parallaxes without the DR2 offset. The two fields now give 1.046 and 3.726 pc for home-3. For home-4 the main-field median is 2.167 pc using the DR3 radial velocity. Check the recorded RUWE values for suspect single-star fits. This is still a selected sample.

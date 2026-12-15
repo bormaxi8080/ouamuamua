@@ -17,7 +17,7 @@ SUN=np.array([-R0,0.,20.])
 SUN_V=K*np.array([11.,VC+12.,7.])
 
 
-def sample(rows):
+def sample(rows,parallax_offset=.029):
     rng=np.random.default_rng(20170909)
     draws=[]
     for r in rows:
@@ -26,7 +26,7 @@ def sample(rows):
             r.update(radial_velocity='7.5',radial_velocity_error='2.9')
         keys=['parallax','pmra','pmdec','radial_velocity']
         mean=np.array([float(r[k]) for k in keys])
-        mean[0]+=.029
+        mean[0]+=parallax_offset
         sd=np.array([float(r[k+'_error']) for k in keys])
         cor=np.eye(4)
         for a,b in [(0,1),(0,2),(1,2)]:
@@ -80,10 +80,17 @@ def integrate(x,v,steps=1600,field=disk):
     return best.reshape(-1,N+1,3),np.array(track)
 
 
-def main():
+def main(dr3=False):
     with (D/'gaia-dr2.csv').open() as f:
         rows=sorted(csv.DictReader(f),key=lambda r:r['source_id'])
-    positions,velocities=sample(rows)
+    if dr3:
+        from collections import Counter
+        with (D/'gaia-dr3.csv').open() as f:
+            crossmatch=list(csv.DictReader(f))
+        counts=Counter(r['dr2_source_id'] for r in crossmatch)
+        rows=sorted([r for r in crossmatch if counts[r['dr2_source_id']]==1 and r['radial_velocity']
+                     and r['pmra'] and r['parallax']], key=lambda r:r['dr2_source_id'])
+    positions,velocities=sample(rows,0 if dr3 else .029)
     inbound=np.loadtxt(D/'inbound.csv',skiprows=1,delimiter=',')
     p=inbound[1:4]
     v=inbound[4:]*AU/86400
@@ -95,6 +102,15 @@ def main():
     v=np.vstack((velocities,iso,np.zeros(3)))*K+SUN_V
     summary,track=integrate(x,v)
     alternative,_=integrate(x,v,field=acceleration)
+    if dr3:
+        with (D/'dr3-test.csv').open('w',newline='') as f:
+            w=csv.writer(f,lineterminator='\n')
+            w.writerow(['dr2','dr3','star','ruwe','p05_pc','p50_pc','p95_pc','alternate_pc','lookback_myr'])
+            for row,s,alt in zip(rows,summary,alternative,strict=True):
+                key=row['dr2_source_id']
+                vals=[*np.percentile(s[1:,1],[5,50,95]),np.median(alt[1:,1]),np.median(s[1:,0])]
+                w.writerow([key,row['source_id'],NAMES.get(key,''),row['ruwe'],*[f'{a:.5f}' for a in vals]])
+        return
     print('max difference in nominal distances at half step',
           np.max(abs(integrate(x,v,3200)[0][:,0,1]-summary[:,0,1])))
     with (D/'encounters.csv').open('w',newline='') as f:
@@ -117,3 +133,4 @@ def main():
 
 if __name__=='__main__':
     main()
+    main(dr3=True)

@@ -24,6 +24,8 @@ function draw(){
   const d=Math.hypot(...galaxy.tracks[r.source_id][i].map((x,j)=>x-origin[i][j]));
   $('time').textContent=(i/20).toFixed(2)+' млн лет назад · расстояние '+d.toFixed(3)+' пк';
   const f=k=>(+r[k]).toFixed(2);
+  const revised = revision[r.source_id];
+  $('revision').textContent = revised ? 'DR3 · '+revised.dr3+' · p50 '+revised.p50_pc+' pc · log '+revised.alternate_pc+' pc · RUWE '+revised.ruwe : 'DR3 · —';
   $('quantiles').textContent='Gaia DR2 '+r.source_id+' · медиана минимума '+f('distance_pc_p50')+
     ' пк (5–95%: '+f('distance_pc_p05')+'–'+f('distance_pc_p95')+') · '+f('lookback_myr_p50')+
     ' млн лет назад · '+f('speed_kms_p50')+' км/с. Альтернативная модель даёт '+f('log_p50_pc')+' пк.';

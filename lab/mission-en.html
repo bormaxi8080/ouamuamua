@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can we catch 1I? · 1I</title><link rel="stylesheet" href="lab.css">
+<script defer src="transfers.js"></script>
+<script defer src="assists.js"></script>
+<script defer src="mission-en.js"></script>
+</head><body><div class="tag">1I / ʻOumuamua · 05 · Lambert problem</div><h1>Can we catch 1I?</h1>
+<p>Choose a departure date, flight time and arc from Earth to the predicted position of 1I. Curves compare different arrival times for the same departure. </p>
+<div class="controls"><label>Departure <select id="start"></select></label><label>Arc <select id="arc"><option>Short</option><option>Long</option></select></label>
+<label>Flight years <input id="years" type="range" min="5" max="45" value="26"></label><button id="best">Lowest v∞ on grid</button></div>
+<output id="metrics"></output><p id="notice"></p>
+<canvas id="chart" width="1040" height="420"></canvas>
+<p>Teal shows Earth departure excess and gold the encounter speed in km/s. Red ticks denote solar crossings. Click the chart to select a duration in years. </p>
+<p>Dates are rounded to the ephemeris grid. Total propulsion and braking requirements are excluded. <a href="../docs/en/mission.md">Compare with Project Lyra</a> · <a href="../data/mission/transfers.csv">CSV</a></p>
+<h2>Jupiter impulse</h2>
+<div class="controls"><label>Route <select id="assist"></select></label>
+<label>Exhaust speed, km/s <input type="number" min="1" max="100" value="4.5" step=".1" id="exhaust"></label>
+<label>Zone radius, km <input type="number" min="1" max="100000000" value="10000" id="zone"></label></div>
+<output id="jovian"></output><p>Two-arc geometric estimate with an instantaneous burn. <a href="../data/mission/assists.csv">CSV</a></p>
+<nav><a href="../README.md">Contents</a> · <a href="../research/bibliography.md">Library</a></nav></body></html>

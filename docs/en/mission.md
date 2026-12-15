@@ -37,3 +37,7 @@ A nuclear thermal scenario starting in 2031 via Jupiter considers journeys of up
 - [arxiv.org · 1711.03155](https://arxiv.org/abs/1711.03155)
 - [arxiv.org · 2205.04693](https://arxiv.org/abs/2205.04693)
 - [esa.int · comet-interceptor-factsheet](https://www.esa.int/articles/about-us/directorates/science/comet-interceptor/comet-interceptor-factsheet)
+
+## Two arcs with a powered Jupiter flyby
+
+The [solver](../../scripts/assist.py) combines 41 departure epochs, six Jupiter dates, four durations and two branches per leg. For a common periapsis at 1.2–100 equatorial radii, the required deflection is the sum of two half-angles asin(1/(1 + rₚv∞²/GM)). The tangential impulse changes the speed at periapsis. We adopt 71,492 km and GM = 126,686,534 km³/s². Of 3,936 pairs, [1,986 pass the geometry filters](../../data/mission/assists.csv). Ranking by the sum of Earth excess and Jupiter impulse is heuristic. The first row requires 11.51 and 7.30 km/s respectively. For the first 100 cases the calculator displays an ideal retained mass fraction exp(−Δv/vₑ), a central straight-line observing time and a uniform blackbody equilibrium temperature at minimum solar distance. Thrust duration, staging and radiation exposure require further work.

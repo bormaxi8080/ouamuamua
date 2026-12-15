@@ -36,11 +36,43 @@ function mesh(){
     }
   }
 }
+// Body rates in rad/h. A unit quaternion rotates body vectors into the inertial frame.
+let attitudes=[];
+function integrateSpin(){
+  const [a,b,c]=[[.22,.22,1],[1,1,.16],[.67,.51,.93],[.65,.6,.7],[1,1,.008]][index];
+  const inertia=[b*b+c*c,a*a+c*c,a*a+b*b];
+  const omega=tau/Math.max(1,Math.min(val('period'),80)), beta=angle('tilt');
+  const torque=val('torque')*.0001;
+  function rhs([x,y,z,w,i,j,k]){
+    const [A,B,C]=inertia;
+    return [((B-C)*y*z+torque)/A,(C-A)*z*x/B,(A-B)*x*y/C,
+      -(i*x+j*y+k*z)/2,(w*x+j*z-k*y)/2,(w*y+k*x-i*z)/2,(w*z+i*y-j*x)/2];
+  }
+  let q=[omega*Math.sin(beta),0,omega*Math.cos(beta),1,0,0,0];
+  const step=1/240;
+  const advance=(deriv,f)=>q.map((x,j)=>x+deriv[j]*step*f);
+  attitudes=[];
+  for(let ii=0;ii<=720*4;ii++){
+    if(ii%4===0)attitudes.push(q.slice(3));
+    const k1=rhs(q),k2=rhs(advance(k1,.5)),k3=rhs(advance(k2,.5)),k4=rhs(advance(k3,1));
+    q=advance(k1.map((v,j)=>(v+2*k2[j]+2*k3[j]+k4[j])/6),1);
+    const len=Math.hypot(...q.slice(3));
+    for(let j=3;j<7;j++)q[j]/=len;
+  }
+}
+function rotateQuaternion([s,...u],v){
+  const a=cross(u,v),b=cross(u,a);
+  return v.map((x,i)=>x+2*(s*a[i]+b[i]));
+}
 function flux(minutes,display=false){
   const beta=angle('tilt'), incl=angle('aspect');
   const phi=minutes*tau/(60*Math.max(1,Math.min(val('period'),80)));
   const psi=phi*(ratio-1)*Math.cos(beta);
-  const transform=p=>ry(rz(ry(rz(p,psi),beta),phi+angle('start')),incl);
+  const advanced=$('advanced').checked, gloss=val('shine')/100;
+  const start=angle('start');
+  const q=attitudes[Math.round(minutes)];
+  const transform=advanced?p=>ry(rz(rotateQuaternion(q,p),start),incl):
+    p=>ry(rz(ry(rz(p,psi),beta),phi+start),incl);
   const sun=[Math.sin(angle('phase')),0,Math.cos(angle('phase'))];
   const stars=centers.map(transform);
   let sum=0;
@@ -62,6 +94,10 @@ function flux(minutes,display=false){
       if(blocked([0,0,1]))continue;
       if(blocked(sun))light=0;
     }
+    if(light>0 && gloss){
+      const reflect=Math.max(0,2*light*n[2]-sun[2]);
+      light*=1-gloss+gloss*17*reflect**32;
+    }
     sum+=light*n[2]*face.area;
     if(display)visible.push({depth:mid[2],light,pts:face.pts.map(transform)});
   }
@@ -71,7 +107,7 @@ function flux(minutes,display=false){
       body.beginPath();
       for(const [x,y] of f.pts)body.lineTo(450+156*x,180-156*y);
       body.closePath();
-      body.fillStyle=body.strokeStyle='hsl(189,28%,'+(12+f.light*68)+'%)';
+      body.fillStyle=body.strokeStyle='hsl(189,28%,'+(12+Math.min(1,f.light)*68)+'%)';
       body.fill();body.stroke();
     }
     body.fillStyle='#ffcd85';body.font='21px system-ui';body.fillText('☀  '+val('phase')+'°',756,45);
@@ -81,6 +117,8 @@ function flux(minutes,display=false){
 }
 function reset(){
   mesh();
+  if($('advanced').checked)integrateSpin();
+  $('torque').disabled=!$('advanced').checked;
   reference=flux(0);
   if(reference<1e-8){
     curve=[]; observations=[];

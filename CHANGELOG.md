@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.0.0-alpha.3 — 2026-12-15
+
+- Integrated all five labs in both languages. Added Euler spin and glints, observer light time, first-order aberration and interpolated event epochs.
+- Compared 26 matched DR3 encounters and screened 3,936 Earth–Jupiter–1I transfers with a powered flyby. Added an analytic equal-speed test and browser scenarios.
+
 ## 2.0.0-alpha.2 — 2026-12-15
 
 - Added bilingual full-text search, author and subject filters, local bookmarks, DOI links and export of filtered JSON and CSV.

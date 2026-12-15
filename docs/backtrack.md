@@ -25,3 +25,11 @@
 Выполните `python3 analysis/encounters.py` после установки [зависимостей](../analysis/requirements.txt), затем `python3 scripts/build.py`.
 
 **English.** The selected DR2 sample was integrated backward for 16 Myr under two simplified fields. Each star has 256 correlated draws. The home-3 separation is particularly sensitive to the vertical restoring force. No parent star can be identified from this calculation.
+
+## Сопоставление с Gaia DR3
+
+[Запрос ESA](../data/galaxy/gaia-dr3-query.txt) · [31 совпадение](../data/galaxy/gaia-dr3.csv) · [26 пересчётов](../data/galaxy/dr3-test.csv) · [Описание таблицы](https://gaia.aip.de/metadata/gaiadr3/dr2_neighbourhood/)
+
+По идентификаторам DR2 в dr2_neighbourhood нашлись 27 одиночных соответствий и две пары возможных вариантов. Оставляем только одиночные с параллаксом, собственным движением и лучевой скоростью. Для DR3 используем опубликованные параллаксы без постоянной поправки DR2. Время отсчитываем от эпохи J2016.0. Положение 1I относительно Солнца на этой шкале вновь считаем нулевым.
+
+Для home-3 медиана в основном поле меняется с 1,817 до 1,046 пк, в другом поле с 4,590 до 3,726 пк. Для home-4 теперь есть отдельная лучевая скорость из DR3, медиана в основном поле стала 2,167 пк. На качество одиночного астрометрического решения указывает RUWE. Большое значение требует отдельной проверки, в частности на двойственность. Обновление не позволяет назвать родительскую звезду.

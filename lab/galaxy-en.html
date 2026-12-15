@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracing the interstellar visitor · 1I</title><link rel="stylesheet" href="lab.css">
+<script defer src="stellar.js"></script>
+<script defer src="revision.js"></script>
+<script defer src="galaxy-en.js"></script>
+</head><body><div class="tag">1I / ʻOumuamua · 04 · Gaia DR2</div><h1>Tracing the interstellar visitor</h1>
+<div class="controls"><select id="star" aria-label="Star Gaia"></select><select id="plane" aria-label="Plane"><option>Plane XY</option><option>View XZ</option><option>View YZ</option></select><label><input id="fixed" type="checkbox" checked>Relative to 1I</label><button id="jump">Closest approach</button></div>
+<canvas width="1000" height="540" id="sky"></canvas>
+<input aria-label="Myr ago" id="epoch" type="range" min="0" max="320" style="width:100%">
+<output id="time"></output><p id="quantiles"></p><output id="revision"></output>
+<p>Teal shows 1I, gold the chosen star and grey the Sun. The nominal projection uses 50,000-year samples and may miss the closest point. The readouts give conditional encounter statistics. <a href="../docs/en/backtrack.md">Models and references</a></p>
+<nav><a href="../README.md">Contents</a> · <a href="../research/bibliography.md">Library</a></nav></body></html>

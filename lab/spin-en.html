@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape and light curve · 1I</title><link rel="stylesheet" href="lab.css">
+<script defer src="photometry.js"></script>
+<script defer src="spin-en.js"></script>
+</head><body><div class="tag">1I / ʻOumuamua · 03 · Photometry</div><h1>Shape and light curve</h1>
+<div class="controls"><label>Model <select id="shape"><option>Prolate</option><option>Disc</option><option>Irregular</option><option>Aggregate</option><option>Thin sheet</option></select></label>
+<label>Passband <select id="band"></select></label><button id="go">Play</button></div>
+<canvas id="body" width="900" height="360"></canvas>
+<label>Time <input type="range" id="clock" min="0" max="720" value="40"></label>
+<output id="read"></output>
+<div class="controls">
+<label>Precession, h <input type="number" id="period" min="1" max="80" step="0.5" value="8"></label>
+<label>Nutation angle <input type="range" id="tilt" min="0" max="85" value="55"></label>
+<label>Pole → equator <input type="range" id="aspect" min="0" max="90" value="70"></label>
+<label>Phase angle <input type="range" id="phase" min="0" max="110" value="20"></label>
+<label>Initial phase <input type="range" id="start" min="0" max="360" value="10"></label>
+</div>
+<div class="controls"><label><input type="checkbox" id="advanced">Euler equations</label><label>Torque <input type="range" id="torque" min="-10" max="10" value="0"></label><label>Glint <input type="range" id="shine" min="0" max="100" value="0"></label></div>
+<canvas id="light" width="1000" height="340"></canvas>
+<p>Teal shows twelve model hours. Gold markers are measurements from Bannister and colleagues in one passband, relative to its first point. Red indicates the current time. Click to select a minute. </p>
+<p>Default rotation uses a symmetric top and diffuse scattering. Euler mode takes the initial rate tilt and constant body-axis torque. Angles and periods are illustrative. <a href="../docs/en/spin.md">Method and limits</a></p>
+<nav><a href="../README.md">Contents</a> · <a href="../research/bibliography.md">Library</a></nav></body></html>

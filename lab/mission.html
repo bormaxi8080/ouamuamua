@@ -2,6 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Можно ли догнать 1I? · 1I</title><link rel="stylesheet" href="lab.css">
 <script defer src="transfers.js"></script>
+<script defer src="assists.js"></script>
 <script defer src="mission.js"></script>
 </head><body><div class="tag">1I / ʻOumuamua · 05 · Задача Ламберта</div><h1>Можно ли догнать 1I?</h1>
 <p>Прямой перелёт из окрестности Земли к положению 1I в заданный день. Выберите старт, время в пути и дугу. Кривые показывают, как меняются требования при одном и том же старте.</p>
@@ -11,4 +12,9 @@
 <canvas id="chart" width="1040" height="420"></canvas>
 <p>Бирюзовый — избыток скорости у Земли v∞, жёлтый — относительная скорость встречи, км/с. Столбцы с красной отметкой внизу пересекают Солнце. Горизонтальная шкала — годы полёта. Нажмите на график для выбора срока.</p>
 <p>Время округлено к ближайшему шагу эфемериды. Суммарный расход скорости и торможение для выхода на орбиту объекта не рассчитаны. <a href="../docs/mission.md">Сравнить с Project Lyra</a> · <a href="../data/mission/transfers.csv">CSV</a></p>
+<h2>Манёвр у Юпитера</h2>
+<div class="controls"><label>Маршрут <select id="assist"></select></label>
+<label>Скорость истечения, км/с <input type="number" min="1" max="100" value="4.5" step=".1" id="exhaust"></label>
+<label>Радиус зоны, км <input type="number" min="1" max="100000000" value="10000" id="zone"></label></div>
+<output id="jovian"></output><p>Геометрическая оценка для двух дуг и мгновенного импульса. <a href="../data/mission/assists.csv">CSV</a></p>
 <nav><a href="../README.ru.md">Содержание</a> · <a href="../research/bibliography.md">Библиотека</a></nav></body></html>

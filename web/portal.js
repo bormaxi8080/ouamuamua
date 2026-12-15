@@ -2222,7 +2222,7 @@
   var tool = (id, label, pic = id) => `<button id="${id}" aria-label="${label}" title="${label}" class="tool">${icon(pic)}</button>`;
   var link = (url, label, style = "") => `<a href="${escape(url)}" class="${style}">${label}</a>`;
   var chapter = (id, label, style = "") => link("#read/" + id, label || escape(docs[id][lang].title), style);
-  var exp = (id) => `lab/${id}.html?lang=${lang}`;
+  var exp = (id) => `lab/${id}${lang === "en" ? "-en" : ""}.html`;
   var title = (key, label, lead = "") => `<div class="heading"><small>${key}</small><h1>${label}</h1>${lead ? "<p>" + lead + "</p>" : ""}</div>`;
   var row = (url, name, extra = "") => link(url, `<span>${name}</span><span>${extra} ${icon("next")}</span>`, "row");
   var route = () => location.hash.slice(1) || "home";

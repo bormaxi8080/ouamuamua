@@ -24,3 +24,5 @@ Take a cubic Hermite interpolant in each coordinate. For geocentric distance fir
 - [flyby.py](../../scripts/flyby.py)
 - [events.csv](../../data/flyby/events.csv)
 - [events.py](../../scripts/events.py)
+
+The separate topocentric readout assumes a spherical Earth of radius 6378.137 km and UT1 approximately 69.184 seconds behind TDB. Longitude is positive east. Four iterations update light time using linearly interpolated daily positions. We add first-order aberration from orbital and rotational velocity transverse to the line of sight. The initial sample lacks a previous day. Precession, nutation, polar motion, atmospheric refraction and gravitational deflection are omitted.

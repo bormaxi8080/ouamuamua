@@ -14,6 +14,7 @@ from discover import page_params, parse, screen, identifiers, queries
 from bibliography import ROOT, SECTIONS, render
 from links import verdict
 from events import closest
+from assist import patch, GM, R
 from measurements import read
 from webdata import payload, versioned_index
 
@@ -114,6 +115,27 @@ class Publication(unittest.TestCase):
         self.assertIn('licenses/by/4.0/legalcode',text('RIGHTS.md'))
         self.assertIn('MIT License',text('LICENSE'))
         self.assertIn('version: "' + text('VERSION').strip() + '"',text('CITATION.cff'))
+
+    def test_dr3(self):
+        dr3 = read('galaxy/gaia-dr3.csv')
+        labels = [r['dr2_source_id'] for r in dr3]
+        expected = {r['source_id'] for r in dr3 if labels.count(r['dr2_source_id'])==1 and r['radial_velocity']}
+        result = read('galaxy/dr3-test.csv')
+        self.assertEqual(expected,{r['dr3'] for r in result})
+        self.assertEqual(len(result),26)
+        home = next(r for r in result if r['star']=='home-3')
+        self.assertAlmostEqual(float(home['p50_pc']),1.04560)
+
+    def test_jupiter(self):
+        angle=2*math.asin(1/(1+2*R*100/GM))
+        rp,dv=patch([10,0,0],[10*math.cos(angle),10*math.sin(angle),0])
+        self.assertAlmostEqual(rp,2)
+        self.assertAlmostEqual(dv,0)
+        self.assertIsNone(patch([10,0,0],[10,0,0]))
+        routes = read('mission/assists.csv')
+        self.assertEqual(len(routes),1986)
+        self.assertTrue(all(1.2<=float(r['rp_Rj'])<=100 for r in routes))
+        self.assertEqual(routes[0]['jupiter'],'2032-06-03')
 
     def test_release(self):
         version = text('VERSION').strip()

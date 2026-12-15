@@ -13,9 +13,32 @@ function minimum(geo) {
   const d=body.iso.map((p,i)=>norm(geo?sub(p,body.earth[i]):p));
   return d.indexOf(Math.min(...d));
 }
+// A separate readout at the reception epoch. The displayed sky map stays geometric.
+function apparent(body,i){
+  const lat=+$('latitude').value, lon=+$('longitude').value;
+  if(i===0||Math.abs(lat)>90||Math.abs(lon)>180)return '—';
+  const phi=lat*rad, lambda=(280.46061837+360.98564736629*(body.jd+i-69.184/86400-2451545)+lon)*rad;
+  const e=23.4392911*rad, tilt=([x,y,z])=>[x,y*Math.cos(e)+z*Math.sin(e),z*Math.cos(e)-y*Math.sin(e)];
+  const R=6378.137/149597870.7, xy=R*Math.cos(phi);
+  const site=[xy*Math.cos(lambda),xy*Math.sin(lambda),R*Math.sin(phi)];
+  const vel=tilt([-site[1]*tau*1.0027379,site[0]*tau*1.0027379,0]);
+  const obs=body.earth[i].map((v,j)=>v+tilt(site)[j]);
+  const before=body.earth[i-1],after=body.earth[Math.min(i+1,360)];
+  const u=after.map((x,j)=>((x-before[j])/(i===360?1:2)+vel[j])/173.1446327);
+  let dt=0,d;
+  for(let k=0;k<4;k++){
+    d=sub(body.iso[i].map((x,j)=>x*(1-dt)+body.iso[i-1][j]*dt),obs);
+    dt=norm(d)/173.1446327;
+  }
+  const n=d.map(x=>x/norm(d)), proj=n.reduce((s,x,j)=>s+x*u[j],0);
+  const [l,b]=sky(n.map((x,j)=>x+u[j]-x*proj));
+  return 'λ ≈ '+l.toFixed(3)+'° · β ≈ '+b.toFixed(3)+'° · Δt ≈ '+(dt*86400).toFixed(0)+' s';
+}
 function draw() {
   const i=+$('time').value, body=selected(), camera=$('camera').selectedIndex;
   const n=$('visitor').selectedIndex, earth=body.earth[i], target=body.iso[i];
+  $('topo').textContent=apparent(body,i);
+  $('exact').textContent=events1I.slice(2*n,2*n+2).map(r=>r.centre+' · '+r.tdb+' TDB · '+r.au+' au').join(' / ');
   const a=$('yaw').value*rad, b=$('pitch').value*rad, zoom=Math.exp(+$('zoom').value);
   const origin=camera===1?target:[0,0,0];
   const w=canvas.width, h=canvas.height, size=Math.min(w,h);

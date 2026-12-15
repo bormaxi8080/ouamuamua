@@ -43,7 +43,7 @@ const icon=(id:string)=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24
 const tool=(id:string,label:string,pic=id)=>`<button id="${id}" aria-label="${label}" title="${label}" class="tool">${icon(pic)}</button>`
 const link=(url:string,label:string,style='')=>`<a href="${escape(url)}" class="${style}">${label}</a>`
 const chapter=(id:string,label?:string,style='')=>link('#read/'+id,label||escape(docs[id][lang].title),style)
-const exp=(id:string)=>`lab/${id}.html?lang=${lang}`
+const exp=(id:string)=>`lab/${id}${lang==='en'?'-en':''}.html`
 const title=(key:string,label:string,lead='')=>`<div class="heading"><small>${key}</small><h1>${label}</h1>${lead?'<p>'+lead+'</p>':''}</div>`
 const row=(url:string,name:string,extra='')=>link(url,`<span>${name}</span><span>${extra} ${icon('next')}</span>`,'row')
 const route=()=>location.hash.slice(1)||'home'

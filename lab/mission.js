@@ -42,3 +42,13 @@ $('best').onclick=()=>{
 $('chart').onclick=e=>{$('years').value=5+Math.round((1040*e.offsetX/$('chart').clientWidth-75)/23);show();};
 for(const input of document.querySelectorAll('input,select'))input.oninput=show;
 show();
+
+for(const [i,r] of assists.entries())$('assist').add(new Option((i+1)+' · '+r[0]+' → '+r[1]+' → '+r[2],i))
+function jupiter(){
+  const r=assists[$('assist').selectedIndex], ve=+$('exhaust').value, d=+$('zone').value;
+  if(!(ve>=1&&ve<=100&&d>=1&&d<=1e8)){$('jovian').textContent='—';return;}
+  $('jovian').textContent='v∞ '+r[5]+' km/s · rₚ '+r[6]+' R♃ · Δv '+r[7]+' km/s · m₂/m₁ '+
+    Math.exp(-r[7]/ve).toFixed(3)+' · 1I '+r[8]+' km/s · 2R/v '+(2*d/r[8]).toFixed(1)+' s · T ≈ '+Math.round(278/Math.sqrt(r[9]))+' K';
+}
+for(const key of ['assist','exhaust','zone'])$(key).oninput=jupiter;
+jupiter();
