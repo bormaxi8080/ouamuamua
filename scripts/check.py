@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from discover import page_params, parse, screen, identifiers, queries
 from bibliography import ROOT, SECTIONS, render
 from links import verdict
+from events import closest
 from measurements import read
 from webdata import payload, versioned_index
 
@@ -82,6 +83,16 @@ class Publication(unittest.TestCase):
             newer,_ = page_params(provider,opt,1)
             self.assertEqual(newer[param],expected)
             self.assertNotIn(param,opt)
+
+    def test_approaches(self):
+        states = [[x-1.25,2,0,1,0,0] for x in range(3)]
+        t,d = closest(states)
+        self.assertAlmostEqual(t,1.25,places=6)
+        self.assertAlmostEqual(d,2)
+        data = read('flyby/events.csv')
+        self.assertEqual(len(data),6)
+        for row, expected in zip(data,[.256049,.161754,2.006523,1.936902,1.356449,1.797715]):
+            self.assertAlmostEqual(float(row['au']),expected,places=5)
 
     def test_release(self):
         version = text('VERSION').strip()

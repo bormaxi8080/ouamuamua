@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.13.0 — 2026-12-15
+
+- Added object dossiers and an evidence review of CNEOS 2014-01-08.
+- Located six geometric minima between daily JPL states with interpolation and a synthetic trajectory test.
+
 ## 1.12.0 — 2026-12-15
 
 - Added 113 bilingual reading notes, 108 open-version pointers and ten journal papers from a recorded 32-candidate review.
