@@ -138,6 +138,16 @@ class Publication(unittest.TestCase):
         self.assertEqual(len(draws),10000)
         self.assertTrue(4.60 < draws[250] < 4.62 and 5.17 < draws[9750] < 5.20)
 
+    def test_gmos(self):
+        data = read("gmos/apertures.csv")
+        self.assertEqual(len(data),6)
+        self.assertEqual(len(read("gmos/inputs.csv")),10)
+        self.assertEqual(len(read("gmos/psf.csv")),4)
+        for row in data:
+            self.assertGreaterEqual(int(row["matched"]),5)
+            self.assertLessEqual(math.hypot(*(int(row[k])-int(row["pred_"+k]) for k in "xy")),9)
+        self.assertAlmostEqual(float(data[-1]["counts"])/float(data[0]["counts"]),1.937,places=3)
+
     def test_labs(self):
         for file in (ROOT/'lab').glob('*.html'):
             page = Page()

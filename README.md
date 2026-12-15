@@ -74,3 +74,5 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 - [Rotating shapes and light curves](lab/spin.html) · [Assumptions](docs/spin.md)
 
 - [Independent orbit fit and uncertainty experiment](docs/refit.md)
+
+- [Ten Gemini frames, aperture photometry and radial profiles](docs/gmos.md)

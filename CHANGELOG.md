@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.6.0 — 2026-12-15
+
+- Registered calibrated GMOS frames with Gaia DR3 and JPL, computed aperture counts, two median stacks and a comparison with stellar profiles.
+- Published FITS links, SHA-256 manifest, reproducible photometry script and statistical limitations.
+
 ## 1.5.0 — 2026-12-15
 
 - Extracted measured coordinates, computed observer positions and fitted six gravity and radial variants with DOP853.
