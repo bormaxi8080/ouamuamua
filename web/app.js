@@ -81,10 +81,10 @@ function results() {
     const item = document.createElement('article');
     item.append(node('small',[s.id,s.year].filter(Boolean).join(' · ')));
     const text = document.createElement('div');
-    const link = node('a',s.title_crossref || s.label_ru);
+    const link = node('a',english ? s.label_en : s.label_ru);
     link.href = s.url;
     text.append(link);
-    const details = english ? [s.venue_crossref,s.doi] : [s.kind_ru,s.use_ru];
+    const details = english ? [s.venue_crossref,s.note_en] : [s.kind_ru,s.use_ru];
     if (details.some(Boolean)) text.append(node('p',details.filter(Boolean).join(' · ')));
     if (s.additional_url) {
       const extra = node('a',english?'Open version ↗':'Открытая версия ↗');

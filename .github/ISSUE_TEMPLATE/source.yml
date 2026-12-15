@@ -1,0 +1,29 @@
+name: Исследование или исправление
+description: Suggest a source, update, or reproducible correction
+title: "[Source] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: DOI / URL / archive ID
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Что меняется / What changes
+      description: Name the file, claim and relevant table, figure or observation.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Ограничения / Limitations
+      description: Include instrument, epoch, assumptions, publication status or conflicting evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: Воспроизведение и авторство / Reproduction and credits
+      description: For figures and datasets, provide the steps, origin and terms of reuse.

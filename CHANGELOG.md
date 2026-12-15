@@ -2,6 +2,12 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 0.6.0 — 2026-12-15
+
+- Published bilingual catalogue notes for all 65 sources, a data dictionary, open research questions and guidance on citation and contributions.
+- Added offline builds and regression checks for the data, graphics, website, release metadata and local links. Added an optional external URL review tool.
+- Linked the live GitHub Pages guide and included version identifiers on website assets.
+
 ## 0.5.0 — 2026-12-15
 
 - Added a bilingual offline explorer with a date slider, a responsive distance chart and a searchable library.

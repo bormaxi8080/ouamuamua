@@ -1,5 +1,5 @@
 const archive = {
- "version": "0.5.0",
+ "version": "0.6.0",
  "times": [
   "2017-08-01T00:00",
   "2017-08-01T06:00",
@@ -3718,8 +3718,10 @@ const archive = {
    "doi": "",
    "url": "https://www.minorplanetcenter.net/mpec/K17/K17UI1.html",
    "additional_url": "",
-   "use_ru": "Первое сообщение от 25 октября, 03:53 UT. См. строки с 18 октября и предварительный характер орбиты.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Циркуляр 25 октября, 03:53 UT. В перечне уже есть позиции 18 октября. Авторы запрашивают продолжение наблюдений.",
+   "reviewed": "2026-12-15",
+   "note_en": "The first circular includes 18 October positions and asks for more astrometry.",
+   "label_en": "C/2017 U1 (PANSTARRS) · MPEC 2017-U181"
   },
   {
    "id": "D02",
@@ -3732,8 +3734,10 @@ const archive = {
    "doi": "",
    "url": "https://www.minorplanetcenter.net/mpec/K17/K17UI3.html",
    "additional_url": "",
-   "use_ru": "В 22:22 UT того же дня сообщили о звёздном виде объекта на сумме кадров VLT. Объяснить смену префикса.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Глубокий суммарный кадр VLT показал точечный источник. В 22:22 UT 25 октября префикс сменили на A/.",
+   "reviewed": "2026-12-15",
+   "note_en": "A deep VLT stack motivated the switch from the comet prefix to A/ later that same day.",
+   "label_en": "A/2017 U1 · MPEC 2017-U183"
   },
   {
    "id": "D03",
@@ -3746,8 +3750,10 @@ const archive = {
    "doi": "",
    "url": "https://www.minorplanetcenter.net/mpec/K17/K17V17.html",
    "additional_url": "",
-   "use_ru": "6 ноября закреплены 1I и ʻOumuamua. Есть допустимые формы имени и аргумент о барицентрической орбите.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Новая серия межзвёздных обозначений, допустимые варианты имени и аргумент о входящей и выходящей барицентрических орбитах.",
+   "reviewed": "2026-12-15",
+   "note_en": "Official name, accepted designations and the barycentric argument for interstellar origin.",
+   "label_en": "MPEC 2017-V17 · New designation scheme for interstellar objects"
   },
   {
    "id": "D04",
@@ -3760,8 +3766,10 @@ const archive = {
    "doi": "",
    "url": "https://www.jpl.nasa.gov/news/small-asteroid-or-comet-visits-from-beyond-the-solar-system/",
    "additional_url": "",
-   "use_ru": "Роберт Уэрик опознал объект 19 октября и нашёл его на более ранних кадрах Pan-STARRS1. Сохранить как свидетельство времени открытия.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Роберт Уэрик сообщил о движущемся источнике 19 октября и нашёл его в архивных кадрах предыдущей ночи.",
+   "reviewed": "2026-12-15",
+   "note_en": "JPL describes how Robert Weryk identified the object and found earlier images.",
+   "label_en": "Small Asteroid or Comet ‘Visits’ from Beyond the Solar System"
   },
   {
    "id": "D05",
@@ -3774,8 +3782,10 @@ const archive = {
    "doi": "",
    "url": "https://science.nasa.gov/solar-system/what-we-knowand-dont-knowabout-oumuamua/",
    "additional_url": "",
-   "use_ru": "Справка для первого знакомства с объектом. Уточнения последних лет собраны в H01–H05.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Краткий обзор подтверждённых свойств и открытых вопросов. Новые результаты о водороде собраны в H01–H05.",
+   "reviewed": "2026-12-15",
+   "note_en": "NASA overview for a first reading. H01–H05 update the hydrogen discussion.",
+   "label_en": "What We Know and Don’t Know About ʻOumuamua"
   },
   {
    "id": "D06",
@@ -3788,8 +3798,10 @@ const archive = {
    "doi": "",
    "url": "https://www.eso.org/public/images/eso1737b/",
    "additional_url": "",
-   "use_ru": "Сумма кадров VLT и Gemini South. В синем круге точечный источник, полосы оставили звёзды.",
-   "reviewed": "2026-12-15"
+   "use_ru": "На сумме кадров VLT и Gemini South виден точечный источник в синем круге. Полосы оставили звёзды.",
+   "reviewed": "2026-12-15",
+   "note_en": "The blue circle marks the unresolved source. Background stars leave trails.",
+   "label_en": "ESO/K. Meech et al. · eso1737b"
   },
   {
    "id": "D07",
@@ -3802,8 +3814,10 @@ const archive = {
    "doi": "",
    "url": "https://www.eso.org/public/images/eso1737a/",
    "additional_url": "",
-   "use_ru": "Художественная реконструкция по ранним оценкам вытянутости. Сравните с D06.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Реконструкция ранней вытянутой модели. Детали поверхности придуманы художником.",
+   "reviewed": "2026-12-15",
+   "note_en": "An artist’s interpretation of early elongation estimates. Compare the observation in D06.",
+   "label_en": "ESO/M. Kornmesser · eso1737a"
   },
   {
    "id": "D08",
@@ -3816,8 +3830,10 @@ const archive = {
    "doi": "",
    "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1I&full-prec=true",
    "additional_url": "",
-   "use_ru": "В решении № 16 указаны эпоха, дуга и число использованных позиций. Поле first_obs относится к началу дуги.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Решение № 16 содержит оскулирующие элементы, их эпоху и принятые параметры негравитационных сил.",
+   "reviewed": "2026-12-15",
+   "note_en": "Solution 16 gives the orbital elements, epoch and fitted non-gravitational terms.",
+   "label_en": "JPL Small-Body Database · 1I"
   },
   {
    "id": "D09",
@@ -3830,8 +3846,10 @@ const archive = {
    "doi": "",
    "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb.html",
    "additional_url": "",
-   "use_ru": "Проверять семантику элементов и точность выдачи. Не подменять дату открытия полем first_obs.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Описание полей SBDB и их точности. Поле first_obs обозначает начало дуги, которое может предшествовать открытию.",
+   "reviewed": "2026-12-15",
+   "note_en": "SBDB parameter definitions. The first accepted observation may predate discovery.",
+   "label_en": "JPL SBDB API"
   },
   {
    "id": "D10",
@@ -3844,8 +3862,10 @@ const archive = {
    "doi": "",
    "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
    "additional_url": "",
-   "use_ru": "Сравниваем геометрические векторы Земли и 1I при общем центре и времени.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Описание геометрических векторов, центра координат, единиц и шкал времени в запросах Horizons.",
+   "reviewed": "2026-12-15",
+   "note_en": "Reference for geometric states, frames, units and time scales in Horizons.",
+   "label_en": "JPL Horizons API"
   },
   {
    "id": "D11",
@@ -3858,8 +3878,10 @@ const archive = {
    "doi": "",
    "url": "https://www.stsci.edu/hst/phase2-public/15405.pdf",
    "additional_url": "",
-   "use_ru": "Для поиска указаны A-2017-U1 и OUMUAMUA, WFC3/UVIS и F350LP. Сверять фактически выполненные экспозиции с архивом.",
-   "reviewed": "2026-12-15"
+   "use_ru": "План наблюдений HST с обозначениями A-2017-U1 и OUMUAMUA, камерой WFC3/UVIS и фильтром F350LP.",
+   "reviewed": "2026-12-15",
+   "note_en": "HST planning details and target aliases for searching WFC3/UVIS exposures.",
+   "label_en": "STScI · 15405 · Which way home?"
   },
   {
    "id": "D12",
@@ -3872,8 +3894,10 @@ const archive = {
    "doi": "",
    "url": "https://archive.stsci.edu/missions-and-data/hst",
    "additional_url": "",
-   "use_ru": "Начать с номера программы 15405 и дат ноября 2017. Программа наблюдений сама по себе не гарантирует полноту выгрузки.",
-   "reviewed": "2026-12-15"
+   "use_ru": "В архиве выполненные наблюдения можно искать по программам 15405 и 15447 и датам визитов HST.",
+   "reviewed": "2026-12-15",
+   "note_en": "Look up executed HST visits by programme and date, including the final January epoch.",
+   "label_en": "MAST · Hubble Space Telescope"
   },
   {
    "id": "D13",
@@ -3886,8 +3910,10 @@ const archive = {
    "doi": "",
    "url": "https://www.canfar.net/storage/list/ColOSSOS/Interstellar",
    "additional_url": "",
-   "use_ru": "Доступный каталог с README.txt и папками Gemini_North_GMOS, Gemini_North_NIRI и WHT_ACAM. Сопоставлять с O02.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Обработанные изображения Col-OSSOS разложены по приборам GMOS, NIRI и ACAM. С результатами фотометрии их связывает O02.",
+   "reviewed": "2026-12-15",
+   "note_en": "Reduced Gemini and WHT images used in the Col-OSSOS colour study.",
+   "label_en": "CANFAR · Col-OSSOS / Interstellar"
   },
   {
    "id": "D14",
@@ -3900,8 +3926,10 @@ const archive = {
    "doi": "",
    "url": "https://www.stsci.edu/hst/phase2-public/15447.pdf",
    "additional_url": "",
-   "use_ru": "Дополнительное время HST для завершающего этапа наблюдений. Читать совместно с D11 и O05.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Дополнительная программа HST для завершающей эпохи наблюдений. Дополняет D11.",
+   "reviewed": "2026-12-15",
+   "note_en": "Additional HST allocation to extend the observed arc.",
+   "label_en": "STScI · 15447 · Which way home? Part II"
   },
   {
    "id": "O01",
@@ -3914,8 +3942,10 @@ const archive = {
    "doi": "10.1038/nature25020",
    "url": "https://doi.org/10.1038/nature25020",
    "additional_url": "https://www.eso.org/public/archives/releases/sciencepapers/eso1737/eso1737a.pdf",
-   "use_ru": "Историческая оценка вытянутости по амплитуде блеска. Сопроводить допущениями и альтернативами O03 и O08.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Ранняя оценка вытянутости опирается на большой размах блеска. Альтернативные интерпретации представлены в O03 и O08.",
+   "reviewed": "2026-12-15",
+   "note_en": "Early elongation estimate from the large brightness range. See O03 and O08 for other interpretations.",
+   "label_en": "A brief visit from a red and extremely elongated interstellar asteroid"
   },
   {
    "id": "O02",
@@ -3928,8 +3958,10 @@ const archive = {
    "doi": "10.3847/2041-8213/aaa07c",
    "url": "https://doi.org/10.3847/2041-8213/aaa07c",
    "additional_url": "https://arxiv.org/pdf/1711.06214#page=5",
-   "use_ru": "Таблица 1 содержит 14 значений с ошибками. Выделить одинаковый фильтр и отделить Gemini от WHT.",
-   "reviewed": "2026-12-15"
+   "use_ru": "В таблице 1 приведены 14 измерений и их ошибки. Для сравнения важны конкретный фильтр, прибор и система калибровки.",
+   "reviewed": "2026-12-15",
+   "note_en": "Table 1 supplies 14 measurements and uncertainties in different filters and calibration systems.",
+   "label_en": "Col-OSSOS: Colors of the Interstellar Planetesimal 1I/‘Oumuamua"
   },
   {
    "id": "O03",
@@ -3942,8 +3974,10 @@ const archive = {
    "doi": "10.1038/s41550-018-0398-z",
    "url": "https://doi.org/10.1038/s41550-018-0398-z",
    "additional_url": "https://arxiv.org/abs/1711.11530",
-   "use_ru": "Почему один период и один эллипсоид плохо описывают данные. Подпись к каждому изображению предполагаемой формы.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Наблюдаемые частоты согласуются со сложным вращением. Один период не описывает всю фотометрию.",
+   "reviewed": "2026-12-15",
+   "note_en": "Multiple frequencies point to a tumbling state. A single rotation period is insufficient.",
+   "label_en": "The tumbling rotational state of 1I/‘Oumuamua"
   },
   {
    "id": "O04",
@@ -3956,8 +3990,10 @@ const archive = {
    "doi": "10.1038/s41550-017-0361-4",
    "url": "https://doi.org/10.1038/s41550-017-0361-4",
    "additional_url": "https://arxiv.org/abs/1712.06552",
-   "use_ru": "Дата онлайн-публикации. Отделить измеренный спектр от гипотезы об изолирующем слое и льде под ним.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Спектр характеризует поверхность. Тепловой расчёт допускает изолирующий слой над льдом. Указан год онлайн-публикации.",
+   "reviewed": "2026-12-15",
+   "note_en": "Surface spectra and the possibility of buried ice under an insulating layer. Year of online publication.",
+   "label_en": "Spectroscopy and thermal modelling of the first interstellar object 1I/2017 U1 ‘Oumuamua"
   },
   {
    "id": "O05",
@@ -3970,8 +4006,10 @@ const archive = {
    "doi": "10.1038/s41586-018-0254-4",
    "url": "https://doi.org/10.1038/s41586-018-0254-4",
    "additional_url": "https://www.eso.org/public/archives/releases/sciencepapers/eso1820/eso1820a.pdf",
-   "use_ru": "Для рис. 2 нужен файл MOESM2 со столбцами RES_RA и RES_DE. В Extended Data Tables 1–3 приведены наземные позиции, данные HST и модель ошибок.",
-   "reviewed": "2026-12-15"
+   "use_ru": "У издателя в файле MOESM2 содержатся остатки двух моделей. В приложениях к статье описаны наземная астрометрия, HST и принятые ошибки.",
+   "reviewed": "2026-12-15",
+   "note_en": "MOESM2 contains both sets of residuals. The paper describes observations, weights and the acceleration fit.",
+   "label_en": "Non-gravitational acceleration in the trajectory of 1I/2017 U1 (‘Oumuamua)"
   },
   {
    "id": "O06",
@@ -3984,8 +4022,10 @@ const archive = {
    "doi": "10.3847/1538-3881/aae88f",
    "url": "https://doi.org/10.3847/1538-3881/aae88f",
    "additional_url": "https://arxiv.org/abs/1811.08072",
-   "use_ru": "Ограничение потока в 4,5 мкм. Показать зависимость предела эффективного диаметра от тепловой модели и границы для CO и CO₂.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Предел потока на 4,5 мкм ограничивает CO и CO₂. Верхний предел эффективного диаметра зависит от тепловой модели.",
+   "reviewed": "2026-12-15",
+   "note_en": "The infrared non-detection constrains CO, CO₂ and the effective diameter under different thermal assumptions.",
+   "label_en": "Spitzer Observations of Interstellar Object 1I/‘Oumuamua"
   },
   {
    "id": "O07",
@@ -3998,8 +4038,10 @@ const archive = {
    "doi": "10.3847/1538-3881/ab50b8",
    "url": "https://doi.org/10.3847/1538-3881/ab50b8",
    "additional_url": "https://arxiv.org/abs/1910.10303",
-   "use_ru": "Ожидаемое положение до перигелия и предел яркости. Не включать проверенные пустые поля в список обнаружений.",
-   "reviewed": "2026-12-15"
+   "use_ru": "В архивах SOHO и STEREO перед перигелием объект не обнаружили. Так получен предел его яркости.",
+   "reviewed": "2026-12-15",
+   "note_en": "Pre-perihelion archival searches give a brightness limit even without a detection.",
+   "label_en": "New Insights into Interstellar Object 1I/2017 U1 (‘Oumuamua) from SOHO/STEREO Nondetections"
   },
   {
    "id": "O08",
@@ -4012,8 +4054,10 @@ const archive = {
    "doi": "10.1093/mnras/stz2380",
    "url": "https://doi.org/10.1093/mnras/stz2380",
    "additional_url": "https://arxiv.org/abs/1906.03696",
-   "use_ru": "Сравнить две геометрии на схожих данных и выписать предположения о рассеянии света. Уникальной формы из этой работы не следует.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Модель с крутящим моментом допускает сплюснутое тело. Геометрия зависит от закона рассеяния света.",
+   "reviewed": "2026-12-15",
+   "note_en": "A torque model permits a flattened body. Inferred geometry depends on scattering assumptions.",
+   "label_en": "Modelling the light curve of ‘Oumuamua: evidence for torque and disc-like shape"
   },
   {
    "id": "O09",
@@ -4026,8 +4070,10 @@ const archive = {
    "doi": "10.3847/2041-8213/aae977",
    "url": "https://doi.org/10.3847/2041-8213/aae977",
    "additional_url": "https://arxiv.org/abs/1809.06389",
-   "use_ru": "Проверить, какое изменение вращения можно было бы ожидать при приложении силы с ненулевым плечом. Читать с O10.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Струя с ненулевым плечом должна менять вращение. Масштаб эффекта зависит от расположения активных областей.",
+   "reviewed": "2026-12-15",
+   "note_en": "Tests the expected change in spin if a jet exerts a torque.",
+   "label_en": "Spin Evolution and Cometary Interpretation of the Interstellar Minor Object 1I/2017 ’Oumuamua"
   },
   {
    "id": "O10",
@@ -4040,8 +4086,10 @@ const archive = {
    "doi": "10.3847/PSJ/acf617",
    "url": "https://doi.org/10.3847/PSJ/acf617",
    "additional_url": "https://arxiv.org/abs/2309.01820",
-   "use_ru": "Согласуется ли фотометрия с длительным изменением углового момента. Отличать отсутствие уверенного тренда от исключения любой дегазации.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Долговременный тренд углового момента по фотометрии не обязателен. Это ограничивает геометрию дегазации.",
+   "reviewed": "2026-12-15",
+   "note_en": "Photometry allows little secular spin evolution, constraining the outgassing geometry.",
+   "label_en": "Fitting the Light Curve of 1I/‘Oumuamua with a Nonprincipal Axis Rotational Model and Outgassing Torques"
   },
   {
    "id": "O11",
@@ -4054,8 +4102,10 @@ const archive = {
    "doi": "10.1038/s41550-019-0816-x",
    "url": "https://doi.org/10.1038/s41550-019-0816-x",
    "additional_url": "",
-   "use_ru": "Ограничения наблюдений, согласованность с естественным происхождением, подборка изображений. Отправная точка среза на 2019 год.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Обзор ISSI о согласованности наблюдений с естественным происхождением и нерешённых вопросах на 2019 год.",
+   "reviewed": "2026-12-15",
+   "note_en": "The 2019 ISSI synthesis explains why the observations are consistent with natural origins.",
+   "label_en": "The natural history of ‘Oumuamua"
   },
   {
    "id": "O12",
@@ -4068,8 +4118,10 @@ const archive = {
    "doi": "10.1146/annurev-astro-071221-054221",
    "url": "https://doi.org/10.1146/annurev-astro-071221-054221",
    "additional_url": "",
-   "use_ru": "Сопоставить 1I и 2I и разобрать смещение отбора. Для 3I добавить более поздние работы.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Сравнение 1I и 2I и обзор смещений наблюдательного отбора до открытия 3I.",
+   "reviewed": "2026-12-15",
+   "note_en": "A review of 1I, 2I and discovery selection effects published before 3I.",
+   "label_en": "The Interstellar Interlopers"
   },
   {
    "id": "H01",
@@ -4082,8 +4134,10 @@ const archive = {
    "doi": "10.1038/s41586-022-05687-w",
    "url": "https://doi.org/10.1038/s41586-022-05687-w",
    "additional_url": "https://arxiv.org/abs/2303.13698",
-   "use_ru": "При прогреве из водяного льда может выходить ранее накопленный водород. Сопоставить выход газа с требуемым импульсом. Читать весь блок H01–H05.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Накопленный при радиолизе водород мог выходить из водяного льда при прогреве. Достаточность запаса обсуждается в H02–H05.",
+   "reviewed": "2026-12-15",
+   "note_en": "Proposes release of trapped radiolytic hydrogen as water ice warms.",
+   "label_en": "Acceleration of 1I/‘Oumuamua from radiolytically produced H2 in H2O ice"
   },
   {
    "id": "H02",
@@ -4096,8 +4150,10 @@ const archive = {
    "doi": "10.1038/s41586-023-06697-y",
    "url": "https://doi.org/10.1038/s41586-023-06697-y",
    "additional_url": "",
-   "use_ru": "Ограничения образования молекулярного водорода под воздействием космических лучей. Показать, какие предпосылки о составе оспариваются.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Критика оценки выхода H₂ в облучённом водяном льду. Существенны состав и длительность облучения.",
+   "reviewed": "2026-12-15",
+   "note_en": "Challenges whether enough H₂ could be produced over the available exposure time.",
+   "label_en": "Accelerating ‘Oumuamua with H2 is challenging"
   },
   {
    "id": "H03",
@@ -4110,8 +4166,10 @@ const archive = {
    "doi": "10.1038/s41586-023-06698-x",
    "url": "https://doi.org/10.1038/s41586-023-06698-x",
    "additional_url": "",
-   "use_ru": "Сопоставить допущения о составе льда с H02. Ответ авторов не является независимой экспериментальной проверкой.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Авторы уточняют роль возраста и экспериментальных оценок выхода H₂ в ответ на H02.",
+   "reviewed": "2026-12-15",
+   "note_en": "The authors reply to H02 and discuss age and yield uncertainties.",
+   "label_en": "Reply to: Accelerating ‘Oumuamua with H2 is challenging"
   },
   {
    "id": "H04",
@@ -4124,8 +4182,10 @@ const archive = {
    "doi": "10.3847/2041-8213/acdf57",
    "url": "https://doi.org/10.3847/2041-8213/acdf57",
    "additional_url": "https://arxiv.org/abs/2303.13861",
-   "use_ru": "Показать, как охлаждение влияет на объём прогретого материала и оценку запасов доступного газа.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Включение охлаждения в тепловую модель уменьшает объём прогретого материала и скорость истечения газа.",
+   "reviewed": "2026-12-15",
+   "note_en": "Evaporative cooling changes the amount of warm ice and the expected gas speed.",
+   "label_en": "Implications of Evaporative Cooling by H2 for 1I/‘Oumuamua"
   },
   {
    "id": "H05",
@@ -4138,8 +4198,10 @@ const archive = {
    "doi": "10.1021/acsearthspacechem.6c00205",
    "url": "https://doi.org/10.1021/acsearthspacechem.6c00205",
    "additional_url": "",
-   "use_ru": "Сравнить аморфный и кристаллический лёд, способы получения H₂ и температурные режимы его выхода. Состав 1I этим не измерен.",
-   "reviewed": "2026-12-15"
+   "use_ru": "В лаборатории аморфный и кристаллический лёд различаются по температурным режимам выделения H₂. Свойства 1I напрямую не измерялись.",
+   "reviewed": "2026-12-15",
+   "note_en": "Laboratory hydrogen desorption depends on ice structure and irradiation history.",
+   "label_en": "Radiolytic Production, Trapping, and Desorption of H2 at Elevated Temperatures in Amorphous and Crystalline Astrophysical and Planetary H2O Ice Analogs"
   },
   {
    "id": "H06",
@@ -4152,8 +4214,10 @@ const archive = {
    "doi": "10.3847/2041-8213/ab963f",
    "url": "https://doi.org/10.3847/2041-8213/ab963f",
    "additional_url": "https://arxiv.org/abs/2005.12932",
-   "use_ru": "Выделить в отдельную строку. Здесь основной материал тела — замёрзший H₂. У H01 он удерживается внутри водяного льда.",
-   "reviewed": "2026-12-15"
+   "use_ru": "В этой модели твёрдый H₂ составляет само тело. В H01 водород заключён в водяном льду.",
+   "reviewed": "2026-12-15",
+   "note_en": "A body composed of solid hydrogen. H01 instead considers hydrogen trapped in water ice.",
+   "label_en": "Evidence that 1I/2017 U1 (‘Oumuamua) was Composed of Molecular Hydrogen Ice"
   },
   {
    "id": "H07",
@@ -4166,8 +4230,10 @@ const archive = {
    "doi": "10.3847/2041-8213/abab0c",
    "url": "https://doi.org/10.3847/2041-8213/abab0c",
    "additional_url": "",
-   "use_ru": "Какие температуры и время межзвёздного перелёта допустимы для H06. Не переносить этот вывод автоматически на H01.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Оценка сохранности чистого водородного льда при нагреве в межзвёздной среде относится к сценарию H06.",
+   "reviewed": "2026-12-15",
+   "note_en": "Tests the survival of solid hydrogen during interstellar travel.",
+   "label_en": "Destruction of Molecular Hydrogen Ice and Implications for 1I/2017 U1 (‘Oumuamua)"
   },
   {
    "id": "H08",
@@ -4180,8 +4246,10 @@ const archive = {
    "doi": "10.1029/2020JE006706",
    "url": "https://doi.org/10.1029/2020JE006706",
    "additional_url": "https://arxiv.org/abs/2103.08788",
-   "use_ru": "Размер, альбедо и потеря массы при сублимации N₂. Совместимость оценок с моделью не означает регистрации N₂.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Сублимация азотного льда связывает размеры, альбедо и потерю массы. Прямого измерения N₂ у 1I нет.",
+   "reviewed": "2026-12-15",
+   "note_en": "Models the size, reflectivity and mass loss of a hypothetical nitrogen fragment.",
+   "label_en": "1I/‘Oumuamua as an N2 Ice Fragment of an exo‐Pluto Surface: I. Size and Compositional Constraints"
   },
   {
    "id": "H09",
@@ -4194,8 +4262,10 @@ const archive = {
    "doi": "10.1029/2020JE006807",
    "url": "https://doi.org/10.1029/2020JE006807",
    "additional_url": "https://arxiv.org/abs/2103.08812",
-   "use_ru": "Отдельно проверить, сколько фрагментов могло возникнуть и пережить перелёт.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Модель образования азотных фрагментов на аналогах Плутона и их последующего выброса.",
+   "reviewed": "2026-12-15",
+   "note_en": "Estimates production and ejection of nitrogen fragments from Pluto-like worlds.",
+   "label_en": "1I/‘Oumuamua as an N2 Ice Fragment of an Exo‐Pluto Surface II: Generation of N2 Ice Fragments and the Origin of ‘Oumuamua"
   },
   {
    "id": "H10",
@@ -4208,8 +4278,10 @@ const archive = {
    "doi": "10.1016/j.newast.2021.101730",
    "url": "https://doi.org/10.1016/j.newast.2021.101730",
    "additional_url": "https://arxiv.org/abs/2103.14032",
-   "use_ru": "Сравнить с H09 по допущениям о частоте тел, эффективности выброса и доступной массе. Год журнального выпуска.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Критика H09 по балансу массы, эффективности выброса и требуемому числу тел. Указан год журнального выпуска.",
+   "reviewed": "2026-12-15",
+   "note_en": "A population mass-budget critique of the nitrogen scenario. Year of journal issue.",
+   "label_en": "The mass budget necessary to explain ‘Oumuamua as a nitrogen iceberg"
   },
   {
    "id": "H11",
@@ -4222,8 +4294,10 @@ const archive = {
    "doi": "10.3847/2041-8213/aaeda8",
    "url": "https://doi.org/10.3847/2041-8213/aaeda8",
    "additional_url": "https://arxiv.org/abs/1810.11490",
-   "use_ru": "Отделить требование к отношению площади к массе от спекуляции о назначении объекта. Сопоставить с H12 и O11.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Давление света требует необычно большой площади на единицу массы. Инженерное происхождение из расчёта не следует.",
+   "reviewed": "2026-12-15",
+   "note_en": "Derives the mass-to-area requirement for photon pressure. This alone cannot establish manufacture.",
+   "label_en": "Could Solar Radiation Pressure Explain ‘Oumuamua’s Peculiar Acceleration?"
   },
   {
    "id": "H12",
@@ -4236,8 +4310,10 @@ const archive = {
    "doi": "",
    "url": "https://arxiv.org/abs/2208.13818",
    "additional_url": "",
-   "use_ru": "Тесты на боковое ускорение и колебания блеска. Выводы ограничены принятой геометрией и оптическими свойствами.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Проверки по боковому ускорению и глубине минимумов блеска зависят от принятой геометрии листа.",
+   "reviewed": "2026-12-15",
+   "note_en": "Observable consequences of a thin sail include lateral motion and deep light-curve minima.",
+   "label_en": "Zhou et al. · Observational tests of a light sail"
   },
   {
    "id": "H13",
@@ -4250,8 +4326,10 @@ const archive = {
    "doi": "10.3847/2515-5172/aaa6c9",
    "url": "https://doi.org/10.3847/2515-5172/aaa6c9",
    "additional_url": "https://arxiv.org/abs/1801.02814",
-   "use_ru": "Узкополосных сигналов в исследованных данных 1,1–11,6 ГГц не нашли. Указывать полосу, тип сигнала и охват во времени.",
-   "reviewed": "2026-12-15"
+   "use_ru": "В исследованных данных Green Bank в диапазоне 1,1–11,6 ГГц не обнаружено подходящих узкополосных сигналов.",
+   "reviewed": "2026-12-15",
+   "note_en": "No candidate narrowband signal in the surveyed Green Bank data between 1.1 and 11.6 GHz.",
+   "label_en": "Breakthrough Listen Observations of 1I/′Oumuamua with the GBT"
   },
   {
    "id": "H14",
@@ -4264,8 +4342,10 @@ const archive = {
    "doi": "10.1038/s41550-020-1065-8",
    "url": "https://doi.org/10.1038/s41550-020-1065-8",
    "additional_url": "https://arxiv.org/abs/2004.07218",
-   "use_ru": "Показать сценарий формирования формы и выброса при близком проходе у звезды. Отдельный вопрос о механизме ускорения у Солнца.",
-   "reviewed": "2026-12-15"
+   "use_ru": "При близком проходе у звезды приливные силы могли образовать вытянутые обломки и способствовать выбросу.",
+   "reviewed": "2026-12-15",
+   "note_en": "Models disruption during close stellar passages and production of elongated fragments.",
+   "label_en": "Tidal fragmentation as the origin of 1I/2017 U1 (‘Oumuamua)"
   },
   {
    "id": "H15",
@@ -4278,8 +4358,10 @@ const archive = {
    "doi": "10.1093/mnras/staf234",
    "url": "https://doi.org/10.1093/mnras/staf234",
    "additional_url": "https://arxiv.org/abs/2502.03336",
-   "use_ru": "Связать H14 с моделированием частоты выбросов в разных системах. Поправка издателя касается номера гранта.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Частота сближений зависит от орбиты планеты-гиганта. Издательская поправка касается номера гранта.",
+   "reviewed": "2026-12-15",
+   "note_en": "Tests how a giant planet could deliver material to a disrupting stellar encounter.",
+   "label_en": "Configuration of single giant planet systems generating ‘Oumuamua-like interstellar asteroids"
   },
   {
    "id": "H16",
@@ -4292,8 +4374,10 @@ const archive = {
    "doi": "10.3847/1538-3881/aae3eb",
    "url": "https://doi.org/10.3847/1538-3881/aae3eb",
    "additional_url": "https://arxiv.org/abs/1809.09009",
-   "use_ru": "Оценить влияние погрешностей скорости при интегрировании назад. Близкая встреча не устанавливает родительскую звезду.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Gaia DR2 позволяет искать прошлые встречи. Неполная выборка и ошибки скоростей ограничивают установление родительской звезды.",
+   "reviewed": "2026-12-15",
+   "note_en": "Gaia DR2 yields possible past encounters, subject to catalogue coverage and velocity errors.",
+   "label_en": "Plausible Home Stars of the Interstellar Object ‘Oumuamua Found in Gaia DR2"
   },
   {
    "id": "H17",
@@ -4306,8 +4390,10 @@ const archive = {
    "doi": "10.3847/2041-8213/ab0bb5",
    "url": "https://doi.org/10.3847/2041-8213/ab0bb5",
    "additional_url": "https://arxiv.org/abs/1903.04723",
-   "use_ru": "Реактивная сила меняет ориентацию вытянутого тела. Источник в модели следует за освещённой областью.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Активная зона следует за освещённым участком. Меняющийся момент силы влияет на ориентацию вытянутого тела.",
+   "reviewed": "2026-12-15",
+   "note_en": "A migrating active region can change the sign of the torque on a rotating body.",
+   "label_en": "On the Anomalous Acceleration of 1I/2017 U1 ‘Oumuamua"
   },
   {
    "id": "H18",
@@ -4320,8 +4406,10 @@ const archive = {
    "doi": "10.3847/1538-4357/ac1594",
    "url": "https://doi.org/10.3847/1538-4357/ac1594",
    "additional_url": "https://arxiv.org/abs/2107.06834",
-   "use_ru": "Проверка того, допускает ли решение одновременно нужную тягу и малый поток в полосе Spitzer.",
-   "reviewed": "2026-12-15"
+   "use_ru": "CO способен обеспечить тягу в отдельных моделях, но требуемый расход расходится с ограничением Spitzer.",
+   "reviewed": "2026-12-15",
+   "note_en": "Tests plausible CO recoil against the much tighter Spitzer constraint.",
+   "label_en": "On the Spin Dynamics of Elongated Minor Bodies with Applications to a Possible Solar System Analogue Composition for ‘Oumuamua"
   },
   {
    "id": "H19",
@@ -4334,8 +4422,10 @@ const archive = {
    "doi": "10.3847/2041-8213/ab05df",
    "url": "https://doi.org/10.3847/2041-8213/ab05df",
    "additional_url": "https://arxiv.org/abs/1902.04100",
-   "use_ru": "Рыхлая структура как способ получить большую площадь на единицу массы.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Пористый агрегат способен иметь большое сечение на единицу массы без формы тонкого листа.",
+   "reviewed": "2026-12-15",
+   "note_en": "High porosity can supply a large cross-section for a small mass.",
+   "label_en": "Could 1I/’Oumuamua be an Icy Fractal Aggregate?"
   },
   {
    "id": "H20",
@@ -4348,8 +4438,10 @@ const archive = {
    "doi": "10.3847/2041-8213/ab4f78",
    "url": "https://doi.org/10.3847/2041-8213/ab4f78",
    "additional_url": "https://arxiv.org/abs/1910.07135",
-   "use_ru": "Сценарий проверяется на устойчивость к вращению и на согласованность со сложной фотометрией.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Расчёт прочности и изменения вращения пылевого агрегата под действием излучения.",
+   "reviewed": "2026-12-15",
+   "note_en": "Examines the strength and radiation torque of a proposed fractal aggregate.",
+   "label_en": "The Interstellar Object ’Oumuamua as a Fractal Dust Aggregate"
   },
   {
    "id": "H21",
@@ -4362,8 +4454,10 @@ const archive = {
    "doi": "10.3847/2041-8213/abafa7",
    "url": "https://doi.org/10.3847/2041-8213/abafa7",
    "additional_url": "https://arxiv.org/abs/2008.10083",
-   "use_ru": "Один из возможных путей сборки лёгкого агрегата в коме распадающейся кометы.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Пыль могла накапливаться на фрагменте внутри комы разрушающейся кометы.",
+   "reviewed": "2026-12-15",
+   "note_en": "Proposes formation of a low-density aggregate inside a fragmenting comet’s coma.",
+   "label_en": "’Oumuamua as a Cometary Fractal Aggregate: The “Dust Bunny” Model"
   },
   {
    "id": "H22",
@@ -4376,8 +4470,10 @@ const archive = {
    "doi": "10.3847/1538-4357/aab359",
    "url": "https://doi.org/10.3847/1538-4357/aab359",
    "additional_url": "https://arxiv.org/abs/1802.09276",
-   "use_ru": "Независимое окно радиопоиска в диапазоне 72–102 МГц. Сопоставить с H13.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Низкочастотная проверка на 72–102 МГц дополняет наблюдения Green Bank в H13.",
+   "reviewed": "2026-12-15",
+   "note_en": "Low-frequency MWA observations complement the higher-frequency Green Bank search.",
+   "label_en": "A Serendipitous MWA Search for Narrowband Signals from ‘Oumuamua"
   },
   {
    "id": "C01",
@@ -4390,8 +4486,10 @@ const archive = {
    "doi": "10.1038/s41550-020-1087-2",
    "url": "https://doi.org/10.1038/s41550-020-1087-2",
    "additional_url": "",
-   "use_ru": "15–16 декабря 2019 зарегистрированы CO и HCN. Сравнивать с ограничениями для 1I с учётом методов и чувствительности.",
-   "reviewed": "2026-12-15"
+   "use_ru": "15–16 декабря 2019 года у 2I зарегистрированы CO и HCN. Оценки газовыделения относятся к этой эпохе.",
+   "reviewed": "2026-12-15",
+   "note_en": "ALMA detected CO and HCN in 2I during December 2019.",
+   "label_en": "Unusually high CO abundance of the first active interstellar comet"
   },
   {
    "id": "C02",
@@ -4404,8 +4502,10 @@ const archive = {
    "doi": "10.3847/2041-8213/ae0647",
    "url": "https://doi.org/10.3847/2041-8213/ae0647",
    "additional_url": "https://arxiv.org/abs/2508.18209",
-   "use_ru": "В августе 2025 года в спектрах обнаружили богатую CO₂ кому 3I/ATLAS. Сравните с более поздней эпохой C03.",
-   "reviewed": "2026-12-15"
+   "use_ru": "В августе 2025 года в спектрах 3I обнаружили богатую CO₂ кому. Декабрьская эпоха рассмотрена в C03.",
+   "reviewed": "2026-12-15",
+   "note_en": "JWST found a CO₂-rich coma around inbound 3I in August 2025.",
+   "label_en": "JWST Detection of a Carbon-dioxide-dominated Gas Coma Surrounding Interstellar Object 3I/ATLAS"
   },
   {
    "id": "C03",
@@ -4418,8 +4518,10 @@ const archive = {
    "doi": "10.3847/2041-8213/ae7443",
    "url": "https://doi.org/10.3847/2041-8213/ae7443",
    "additional_url": "https://arxiv.org/abs/2603.20460",
-   "use_ru": "Картирование комы 22–23 декабря 2025 года. Показать изменение условий внутри одной траектории и разницу между датой наблюдения и публикации.",
-   "reviewed": "2026-12-15"
+   "use_ru": "В декабре 2025 года наиболее обильным из измеренных газов стал CO. Пространственные карты показывают неоднородную кому.",
+   "reviewed": "2026-12-15",
+   "note_en": "CO dominated the measured gases in the December 2025 mapping of outbound 3I.",
+   "label_en": "Coma Physics of an Interstellar Object: JWST Spatial–Spectral Mapping of 3I/ATLAS"
   },
   {
    "id": "C04",
@@ -4432,8 +4534,10 @@ const archive = {
    "doi": "10.1051/0004-6361/202556405",
    "url": "https://doi.org/10.1051/0004-6361/202556405",
    "additional_url": "",
-   "use_ru": "Сопоставить статистические оценки возраста исходных популяций и широкие доверительные области. Не присваивать эти оценки возрасту фрагмента.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Возраст звёздных популяций получен статистически. Интервалы велики, время полёта отдельных тел остаётся неизвестным.",
+   "reviewed": "2026-12-15",
+   "note_en": "Galactic kinematics constrain population ages with broad intervals.",
+   "label_en": "Galactic trajectories of interstellar objects 1I/’Oumuamua, 2I/Borisov, and 3I/ATLAS"
   },
   {
    "id": "C05",
@@ -4446,8 +4550,10 @@ const archive = {
    "doi": "",
    "url": "https://arxiv.org/abs/2412.07603",
    "additional_url": "",
-   "use_ru": "Подобрать объекты Солнечной системы с ускорением без заметной пыли. Отдельно указать различия орбит и размеров.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Две популяции тёмных комет помогают исследовать случаи ускорения без заметной пыли в Солнечной системе.",
+   "reviewed": "2026-12-15",
+   "note_en": "Two populations of dark comets provide Solar System comparisons.",
+   "label_en": "Seligman et al. · Two dark comet populations"
   },
   {
    "id": "C06",
@@ -4460,8 +4566,10 @@ const archive = {
    "doi": "10.1038/s41550-026-02913-7",
    "url": "https://doi.org/10.1038/s41550-026-02913-7",
    "additional_url": "",
-   "use_ru": "У околоземного объекта слабый хвост выявили в более глубоких наблюдениях. Наглядный урок о чувствительности, без переноса результата на 1I.",
-   "reviewed": "2026-12-15"
+   "use_ru": "У околоземного объекта 1998 SH₂ более глубокие наблюдения выявили слабый хвост, ранее остававшийся незамеченным.",
+   "reviewed": "2026-12-15",
+   "note_en": "Deep observations revealed a previously elusive faint tail around 1998 SH₂.",
+   "label_en": "Non-gravitational acceleration indicative of cometary activity of near-Earth object"
   },
   {
    "id": "C07",
@@ -4474,8 +4582,10 @@ const archive = {
    "doi": "",
    "url": "https://arxiv.org/abs/2609.25488",
    "additional_url": "",
-   "use_ru": "Как предположение о распределении размеров меняет прогнозы для Rubin/LSST. Уточнять статус и версию перед публикацией.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Прогнозы числа обнаружений для Rubin/LSST чувствительны к распределению размеров в принятой модели.",
+   "reviewed": "2026-12-15",
+   "note_en": "Predicted detection rates depend strongly on the assumed size distribution.",
+   "label_en": "Albornoz-Montenegro & Fuentes · Size distribution and survey selection"
   },
   {
    "id": "C08",
@@ -4488,8 +4598,10 @@ const archive = {
    "doi": "",
    "url": "https://www.esa.int/articles/about-us/directorates/science/comet-interceptor/comet-interceptor-factsheet",
    "additional_url": "",
-   "use_ru": "Что нужно измерить в следующий раз. Межзвёздный объект возможен при подходящих условиях, цель 1I не заявлена.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Межзвёздный объект — возможная цель при подходящей геометрии встречи. Миссия не направляется к 1I.",
+   "reviewed": "2026-12-15",
+   "note_en": "Mission concept for a future suitable target. An interstellar encounter is contingent on geometry.",
+   "label_en": "ESA · Comet Interceptor"
   },
   {
    "id": "C09",
@@ -4502,8 +4614,10 @@ const archive = {
    "doi": "",
    "url": "https://nplus1.ru/news/2020/08/18/oumuamua-not-hydrogen-ice",
    "additional_url": "",
-   "use_ru": "Сопоставить с H06–H07, оставить как пример освещения в прессе.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Русскоязычное изложение критики сценария чистого водородного льда, H06–H07.",
+   "reviewed": "2026-12-15",
+   "note_en": "Russian coverage of the solid-hydrogen survival debate.",
+   "label_en": "N + 1 · The hydrogen iceberg critique (Russian)"
   },
   {
    "id": "C10",
@@ -4516,8 +4630,10 @@ const archive = {
    "doi": "",
    "url": "https://nplus1.ru/news/2023/03/23/oumuamua-acceleration",
    "additional_url": "",
-   "use_ru": "Материал для русскоязычного читателя. Сравните механизм образования H₂ при облучении и его выход при нагреве с H01–H05.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Публикация на русском языке о модели H01. Важны две стадии — облучение льда и последующий нагрев.",
+   "reviewed": "2026-12-15",
+   "note_en": "Russian account of the trapped-hydrogen model and its proposed release mechanism.",
+   "label_en": "N + 1 · Molecular hydrogen trapped in water ice (Russian)"
   },
   {
    "id": "C11",
@@ -4530,8 +4646,10 @@ const archive = {
    "doi": "",
    "url": "https://esahubble.org/images/heic1918a/",
    "additional_url": "",
-   "use_ru": "Кадр 12 октября. Сопоставить видимую кому с результатами радиоспектроскопии в декабре.",
-   "reviewed": "2026-12-15"
+   "use_ru": "На снимке 12 октября 2019 года видна кома 2I. Спектроскопия C01 выполнена позднее.",
+   "reviewed": "2026-12-15",
+   "note_en": "Hubble’s October view of the coma predates the ALMA measurements.",
+   "label_en": "Hubble · 2I/Borisov"
   },
   {
    "id": "C12",
@@ -4544,8 +4662,10 @@ const archive = {
    "doi": "",
    "url": "https://esahubble.org/images/heic2509a/",
    "additional_url": "",
-   "use_ru": "Кадр 21 июля предшествует августовским наблюдениям JWST.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Июльский снимок Hubble показывает пылевую оболочку 3I до августовской серии JWST.",
+   "reviewed": "2026-12-15",
+   "note_en": "Hubble imaged the dust surrounding 3I in July 2025.",
+   "label_en": "Hubble · 3I/ATLAS"
   },
   {
    "id": "C13",
@@ -4558,8 +4678,10 @@ const archive = {
    "doi": "",
    "url": "https://arxiv.org/abs/2201.04240",
    "additional_url": "",
-   "use_ru": "Предложение перелёта к 1I. Динамическая возможность отличается от принятой программы полёта.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Концепция перелёта к 1I с манёвром у Юпитера. Рассчитанная траектория не означает утверждённого запуска.",
+   "reviewed": "2026-12-15",
+   "note_en": "A proposed intercept trajectory using Jupiter. No launch commitment is implied.",
+   "label_en": "Hibberd et al. · Project Lyra"
   },
   {
    "id": "C14",
@@ -4572,8 +4694,10 @@ const archive = {
    "doi": "",
    "url": "https://doi.org/10.17909/1jvn-1z72",
    "additional_url": "",
-   "use_ru": "Набор в MAST, указанный в журнальной версии C02.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Набор MAST для августовской серии JWST из C02.",
+   "reviewed": "2026-12-15",
+   "note_en": "MAST observations for the August study in C02.",
+   "label_en": "JWST · 3I/ATLAS · 5094"
   },
   {
    "id": "C15",
@@ -4586,8 +4710,10 @@ const archive = {
    "doi": "",
    "url": "https://science.nasa.gov/solar-system/comets/2i-borisov/",
    "additional_url": "",
-   "use_ru": "Открытие и хронология первого активного межзвёздного кометного объекта.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Открытие и хронология наблюдений первой явно активной межзвёздной кометы.",
+   "reviewed": "2026-12-15",
+   "note_en": "NASA background on the discovery and observation of 2I/Borisov.",
+   "label_en": "2I/Borisov"
   },
   {
    "id": "C16",
@@ -4601,7 +4727,9 @@ const archive = {
    "url": "https://science.nasa.gov/solar-system/comets/3i-atlas/",
    "additional_url": "",
    "use_ru": "История открытия и наблюдательные кампании 3I.",
-   "reviewed": "2026-12-15"
+   "reviewed": "2026-12-15",
+   "note_en": "NASA account of the discovery and follow-up of 3I/ATLAS.",
+   "label_en": "3I/ATLAS"
   },
   {
    "id": "C17",
@@ -4614,8 +4742,10 @@ const archive = {
    "doi": "",
    "url": "https://doi.org/10.17909/0ek5-h758",
    "additional_url": "",
-   "use_ru": "Декабрьская серия из C03. Сопоставить с C14 при одинаковом определении отношений молекул.",
-   "reviewed": "2026-12-15"
+   "use_ru": "Декабрьская серия JWST из C03. Для сравнения с C14 нужны отношения молекул с общим знаменателем.",
+   "reviewed": "2026-12-15",
+   "note_en": "MAST data behind C03. Use the same denominator when comparing molecular ratios.",
+   "label_en": "JWST · 3I/ATLAS · December"
   }
  ]
 };

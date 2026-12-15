@@ -2,7 +2,7 @@
 
 [Русская версия](README.ru.md) · [Research library](research/bibliography.md) · [Source catalogue](research/sources.csv) · [Releases](CHANGELOG.md)
 
-[Interactive guide](index.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline to explore all 617 epochs and search the sources.
+[Interactive guide](https://bormaxi8080.github.io/ouamuamua/) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline to explore all 617 epochs and search the sources.
 
 **How much can we learn from a point of light?** In 2017, astronomers identified the first confirmed interstellar visitor to the Solar System. Here we follow the observations, what they constrain and where explanations diverge.
 
@@ -23,11 +23,13 @@
 On 19 October 2017 Robert Weryk identified a moving source in Pan-STARRS1 data. The [initial circular](https://www.minorplanetcenter.net/mpec/K17/K17UI1.html) includes positions from 18 October. The [later orbital solution](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1I&full-prec=true) includes Catalina data from 14 October. Searching earlier frames after a discovery extends the observed arc. [JPL account](https://www.jpl.nasa.gov/news/small-asteroid-or-comet-visits-from-beyond-the-solar-system/) · [Detailed chronology in Russian](docs/discovery.md)
 
 **Names for archive searches** · 1I/2017 U1 · ʻOumuamua · Oumuamua · A/2017 U1 · C/2017 U1 (PANSTARRS).
+
 ## Reconstruct the passage
 
 ![Earth and Sun distance minima a month apart](figures/distance.svg)
 
 [Projected orbit and distances](docs/orbit.md) · [617 computed epochs](data/orbital/distances.csv) · [JPL query parameters](data/orbital/README.md)
+
 ## From measurements to constraints
 
 [Photometry, spin and Spitzer limits](docs/physical-properties.md) · [Two orbit models](docs/acceleration.md) · [Source workbook audit](data/astrometry/README.md)
@@ -35,6 +37,7 @@ On 19 October 2017 Robert Weryk identified a moving source in Pan-STARRS1 data. 
 ![The residuals shrink with a radial acceleration term](figures/residuals.svg)
 
 In the publisher’s workbook, 209 rows per fit have the acceptance flag set. The paper reports 207 positions. The diagnostic uses the workbook flags and retains the discrepancy.
+
 ## Test the explanations
 
 | Chapter | Key question |
@@ -46,5 +49,16 @@ In the publisher’s workbook, 209 rows per fit have the acceptance flag set. Th
 | [Archival field guide](docs/archives.md) | Which HST programmes, Gemini images and JWST datasets should you start with? |
 
 The detailed chapters are in Russian with English summaries, original papers and open data.
+
+## Verify and contribute
+
+[Data guide](data/README.md) · [Open research questions](research/open-questions.md) · [Contributing](CONTRIBUTING.md) · [Citing and reusing materials](CITATION.md)
+
+Use Python 3.10+ to regenerate the figures, catalogue and website data offline. The checks verify the input hashes, local links, release metadata and numerical results.
+
+```sh
+python3 scripts/build.py
+python3 scripts/check.py
+```
 
 [Media archive](docs/media.md) · [Image credits](img/CREDITS.md) · [Support the project](https://www.buymeacoffee.com/osintech)

@@ -1,0 +1,21 @@
+# Карта данных · Data guide
+
+[Главная](../README.ru.md) · [English](../README.md) · [Контрольные суммы](SHA256SUMS) · [Блокнот с результатами](../notebooks/checks.ipynb)
+
+| Вопрос | Источник и уровень обработки | Что можно проверить |
+|---|---|---|
+| Как объект двигался относительно Земли и Солнца? | [Два ответа Horizons и параметры SBDB](orbital/README.md) · модель JPL № 16 | [617 пар расстояний](orbital/distances.csv), [проекция орбиты](../figures/orbit.svg), [временные ряды](../figures/distance.svg) |
+| Что измерили за одну ночь? | [14 измерений](photometry/bannister.csv), перенесённых из [Bannister et al., таблица 1](https://arxiv.org/pdf/1711.06214#page=5) | [Фотометрия по фильтрам](../figures/photometry.svg) и [пересчёт звёздных величин](../docs/physical-properties.md) |
+| Как две модели согласуются с положениями? | [Выгрузка и проверка исходной книги Micheli et al.](astrometry/README.md) · 216 строк, обе модели в одной записи | [Безразмерные остатки](astrometry/residuals.csv), [диаграмма](../figures/residuals.svg) и [разница между выборками](../docs/acceleration.md) |
+
+## Как читать таблицы
+
+**Эфемерида.** `time_tdb` — момент в шкале TDB. `sun_au` и `earth_au` — геометрические расстояния в а.е. `earth_million_km` — расстояние до центра Земли в миллионах километров. Это расчёт по трёхмерным векторам, в том числе для эпох до первой зарегистрированной позиции. [Запросы и формулы](orbital/README.md).
+
+**Фотометрия.** `mjd` — модифицированная юлианская дата из таблицы. `instrument` и `filter` задают комбинацию прибора и фильтра. `exposure_s` — экспозиция в секундах, `stack_n` — число кадров. `mag` и `sigma_mag` — звёздная величина и её опубликованная ошибка. Сравнивайте изменения блеска внутри одного фильтра и учитывайте экспозицию. Разные полосы измеряют разные участки спектра. Источник и методика — [O02](../research/bibliography.md#o02).
+
+**Астрометрия.** Время `jd_ut` и флаг `accept` скопированы из файла издателя. Сопоставление по `source_row` сохраняет повторяющиеся эпохи. Код обсерватории `mpc` следует читать как строку. [Определения компонент](astrometry/README.md). Здесь доступны остатки готовых решений. Для новой орбиты нужны исходные углы и модель движения наблюдателей.
+
+Все CSV записаны в UTF-8 с запятой между полями и точкой в десятичных дробях. Хеши пяти входных файлов проверяет [скрипт](../scripts/check.py). При повторной загрузке сверяйте дату, версию и метаданные. Для пересборки используйте [инструкцию](../CONTRIBUTING.md).
+
+**English.** The three groups contain computed geometric distances, published filter photometry and normalized residuals from two existing orbit fits. The time columns have different definitions. Do not join them on unconverted dates. The notebook checks a distance minimum, a flux ratio and residual counts. The repository does not contain raw FITS exposures. See the [archive guide](../docs/archives.md) for programme IDs.

@@ -1,6 +1,7 @@
 """Build a static payload so the guide also works from file:// without a server."""
 import csv
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,5 +20,13 @@ def payload():
     return 'const archive = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n'
 
 
+def versioned_index():
+    data = (ROOT / 'index.html').read_text(encoding="utf-8")
+    version = (ROOT / 'VERSION').read_text().strip()
+    return re.sub(r'(web/(?:style[.]css|(?:app|data)[.]js))(?:[?]v=[0-9.]+)?',
+                  lambda match: match[1] + '?v=' + version, data)
+
+
 if __name__ == '__main__':
+    (ROOT / 'index.html').write_text(versioned_index(), encoding='utf-8')
     (ROOT / 'web/data.js').write_text(payload(), encoding='utf-8')

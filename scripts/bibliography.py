@@ -27,13 +27,15 @@ def render():
         for r in records:
             if not r['id'].startswith(key):
                 continue
-            label = r['title_crossref'] or r['label_ru']
+            label = r['label_en']
             details = [r['kind_ru'], r['year'], r['venue_crossref'], r['topic_ru']]
             out += ['### ' + r['id'], '', f"[{label}]({r['url']})", '',
                     ' · '.join(filter(None, details)), '']
             if r['doi']:
                 out += [f"**{r['label_ru']}** · DOI `{r['doi']}`", '']
-            out += [r['use_ru'], '']
+            elif label != r['label_ru']:
+                out += [f"**{r['label_ru']}**", '']
+            out += [r['use_ru'], '', r['note_en'], '']
             if r['additional_url']:
                 out += [f"[Open version / Открытая версия]({r['additional_url']})", '']
     return '\n'.join(out).rstrip() + '\n'

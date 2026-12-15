@@ -1,0 +1,5 @@
+07c61a1ae6653539e2c0d33303bed1d6bccdb0eb5deca0f87453fe98eae0550b  data/orbital/horizons-1I.txt
+e287fc86ec1f286fcec28b1b82b8df9aece86753faaf2719fdb94084cb0e417e  data/orbital/horizons-earth.txt
+e400332e081e5b31d393bba5722e46e7f42ffe63b85d9b6754022313fa8cb2c9  data/orbital/sbdb-1I.json
+a462550cde524a810d8da9c80eda2b7cc9c606d414c191161585079eb5eae7f7  data/photometry/bannister.csv
+277a20cf29aaf0244d47c24576eb3895931ef3047d8cba92666799cc6fa11a19  data/astrometry/residuals.csv

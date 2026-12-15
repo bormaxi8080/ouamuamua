@@ -1,0 +1,148 @@
+"""Offline integrity checks for the publication, including its numerical reference points."""
+import csv
+import hashlib
+from html.parser import HTMLParser
+import json
+import math
+from pathlib import Path
+import re
+import unittest
+from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
+
+from bibliography import ROOT, SECTIONS, render
+from links import verdict
+from measurements import read
+from webdata import payload, versioned_index
+
+
+def text(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        for key, val in attrs:
+            if key == "id":
+                self.ids.append(val)
+            elif key in ("href", "src", "data-file"):
+                self.links.append(val)
+
+
+class Publication(unittest.TestCase):
+    def test_release(self):
+        version = text('VERSION').strip()
+        self.assertRegex(version, r'^\d+\.\d+\.\d+$')
+        releases = re.findall(r'^## (\d+\.\d+\.\d+) — \d{4}-\d\d-\d\d$', text('CHANGELOG.md'), re.M)
+        self.assertEqual(version, releases[0])
+        self.assertEqual(len(releases), len(set(releases)))
+        self.assertEqual(releases, sorted(releases, key=lambda s: tuple(map(int,s.split('.'))), reverse=True))
+
+    def test_catalogue(self):
+        with (ROOT / 'research/sources.csv').open(encoding='utf-8') as stream:
+            rows = list(csv.DictReader(stream))
+        for field in ('id', 'url', 'doi'):
+            values = [r[field].strip().lower() for r in rows if r[field]]
+            self.assertEqual(len(values), len(set(values)), field)
+        for r in rows:
+            self.assertNotIn(None, r)
+            self.assertNotIn(None, r.values())
+            self.assertIn(r['id'][0], SECTIONS)
+            self.assertRegex(r['id'], r'^[DOHC]\d{2,}$')
+            for key in ('label_ru','label_en','topic_ru','kind_ru','url','use_ru','note_en','reviewed'):
+                self.assertTrue(r[key].strip(), (key,r['id']))
+            for url in [r['url'],r['additional_url']]:
+                if url:
+                    self.assertEqual(urlsplit(url).scheme, 'https')
+                    self.assertTrue(urlsplit(url).hostname)
+                    self.assertNotRegex(url, r'\s')
+            if r['doi']:
+                self.assertEqual(r['url'], 'https://doi.org/'+r['doi'])
+                self.assertRegex(r['doi'], r'^10\.\d{4,9}/\S+$')
+                self.assertTrue(r['title_crossref'] and r['venue_crossref'])
+        self.assertEqual(text('research/bibliography.md'), render())
+        self.assertEqual(text('web/data.js'), payload())
+
+    def test_link_report(self):
+        self.assertEqual(verdict("404", "410"), "check target")
+        self.assertEqual(verdict("410", "200"), "reachable")
+        for status in ("403", "404", "429", "TimeoutError"):
+            self.assertEqual(verdict(status), "review manually")
+
+    def test_links(self):
+        docs = list(ROOT.glob('*.md')) + list(ROOT.glob('docs/*.md')) + list(ROOT.glob('research/*.md'))
+        docs += list(ROOT.glob('data/**/*.md')) + list(ROOT.glob('img/*.md'))
+        for file in docs + list(ROOT.glob('notebooks/*.ipynb')):
+            for url in re.findall(r'\]\(<?([^)>]+)>?\)', text(file)):
+                self.link(file, url)
+
+    def link(self, file, url):
+        p = urlsplit(url)
+        if p.scheme or p.netloc:
+            self.assertEqual(p.scheme, 'https', url)
+            self.assertTrue(p.hostname, url)
+            self.assertNotRegex(url, r'\s')
+            return
+        path = (file.parent / unquote(p.path)).resolve() if p.path else file
+        self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), (file,url))
+        if p.fragment and path.name == 'bibliography.md':
+            self.assertIn('### '+p.fragment.upper()+'\n', text(path))
+
+    def test_page(self):
+        self.assertEqual(text("index.html"), versioned_index())
+        page = Page()
+        page.feed(text('index.html'))
+        self.assertEqual(len(page.ids),len(set(page.ids)))
+        for url in page.links:
+            if url.startswith('#'):
+                self.assertIn(url[1:], page.ids)
+            else:
+                self.link(ROOT / 'index.html', url)
+        for ref in re.findall(r"\$\('([\w-]+)'\)", text('web/app.js')):
+            self.assertIn(ref, page.ids)
+        for path in (ROOT/'figures').glob('*.svg'):
+            svg = ET.parse(path).getroot()
+            self.assertTrue(svg.findtext('{*}title'))
+            self.assertNotRegex(text(path), r'\b(?:nan|inf)\b')
+
+    def test_snapshots(self):
+        for line in text('data/SHA256SUMS').splitlines():
+            digest, name = line.split('  ', 1)
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest, name)
+
+    def test_sampling(self):
+        rows = read('orbital/distances.csv')
+        self.assertEqual(len(rows), 617)
+        for col, when, expected in [
+            ('sun_au', '2017-09-09T12:00', 0.256050421),
+            ('earth_au', '2017-10-14T18:00', 0.161754269)]:
+            low = min(rows,key=lambda r: float(r[col]))
+            self.assertEqual(low['time_tdb'],when)
+            self.assertAlmostEqual(float(low[col]),expected,places=8)
+        self.assertEqual(rows[316]['time_tdb'], '2017-10-19T00:00')
+        self.assertAlmostEqual(float(rows[316]['earth_million_km']), 32.90799, places=4)
+        orbit = json.loads(text('data/orbital/sbdb-1I.json'))['orbit']
+        self.assertEqual((orbit['orbit_id'], orbit['n_obs_used']), ('16',207))
+
+    def test_measurements(self):
+        photo = read('photometry/bannister.csv')
+        self.assertEqual(len(photo),14)
+        r = [row for row in photo if row['filter']=='r_G0303']
+        ratio = 10**(0.4*(float(r[0]['mag'])-float(r[-1]['mag'])))
+        self.assertAlmostEqual(ratio,1.8365383,places=6)
+        data = read('astrometry/residuals.csv')
+        kept = [r for r in data if r['accept']=='1']
+        self.assertEqual((len(data),len(kept),sum(r['mpc']=='250' for r in kept)), (216,209,30))
+        for name, count, rms in [('ab',30,1.75119),('cd',0,0.50085)]:
+            pts = [(float(r[name+'_ra']),float(r[name+'_dec'])) for r in kept]
+            self.assertEqual(sum(max(abs(x),abs(y)) > 3 for x,y in pts), count)
+            self.assertAlmostEqual(math.sqrt(sum(x*x+y*y for x,y in pts)/(2*len(pts))),rms,places=5)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
