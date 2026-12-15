@@ -16,7 +16,7 @@ def render():
         records = list(csv.DictReader(f))
     out = ['# Research library · Библиотека исследований', '',
            '[English](../README.md) · [Русский](../README.ru.md) · [CSV](sources.csv)', '',
-           f"{len(records)} records · {sum(bool(r['doi']) for r in records)} DOI · "
+           f"{len(records)} records · {sum(bool(r['doi']) for r in records)} article DOI records · "
            f"Last review {max(r['reviewed'] for r in records)}", '',
            'Begin with D03 and D06, then read O03, O05 and O06. For the hydrogen debate read H01–H05 together.', '',
            'Код обозначает одну работу или один ресурс. Открытая версия и журнальная статья объединены. '

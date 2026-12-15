@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Русский](../README.ru.md) · [CSV](sources.csv)
 
-51 records · 32 DOI · Last review 2026-12-15
+65 records · 38 article DOI records · Last review 2026-12-15
 
 Begin with D03 and D06, then read O03, O05 and O06. For the hydrogen debate read H01–H05 together.
 
@@ -113,6 +113,14 @@ Begin with D03 and D06, then read O03, O05 and O06. For the hydrogen debate read
 Архив · Данные
 
 Доступный каталог с README.txt и папками Gemini_North_GMOS, Gemini_North_NIRI и WHT_ACAM. Сопоставлять с O02.
+
+### D14
+
+[STScI · 15447 · Which way home? Part II](https://www.stsci.edu/hst/phase2-public/15447.pdf)
+
+Программа HST · 2017 · Данные
+
+Дополнительное время HST для завершающего этапа наблюдений. Читать совместно с D11 и O05.
 
 ## Observations & interpretation · Наблюдения и их интерпретация
 
@@ -438,6 +446,78 @@ Begin with D03 and D06, then read O03, O05 and O06. For the hydrogen debate read
 
 [Open version / Открытая версия](https://arxiv.org/abs/1809.09009)
 
+### H17
+
+[On the Anomalous Acceleration of 1I/2017 U1 ‘Oumuamua](https://doi.org/10.3847/2041-8213/ab0bb5)
+
+Модель · 2019 · The Astrophysical Journal Letters · Ускорение
+
+**Seligman, Laughlin & Batygin · Движущаяся активная зона** · DOI `10.3847/2041-8213/ab0bb5`
+
+Реактивная сила меняет ориентацию вытянутого тела. Источник в модели следует за освещённой областью.
+
+[Open version / Открытая версия](https://arxiv.org/abs/1903.04723)
+
+### H18
+
+[On the Spin Dynamics of Elongated Minor Bodies with Applications to a Possible Solar System Analogue Composition for ‘Oumuamua](https://doi.org/10.3847/1538-4357/ac1594)
+
+Модель · 2021 · The Astrophysical Journal · Ускорение
+
+**Seligman et al. · CO и вращение** · DOI `10.3847/1538-4357/ac1594`
+
+Проверка того, допускает ли решение одновременно нужную тягу и малый поток в полосе Spitzer.
+
+[Open version / Открытая версия](https://arxiv.org/abs/2107.06834)
+
+### H19
+
+[Could 1I/’Oumuamua be an Icy Fractal Aggregate?](https://doi.org/10.3847/2041-8213/ab05df)
+
+Модель · 2019 · The Astrophysical Journal Letters · Ускорение
+
+**Moro-Martín · Ледяной агрегат** · DOI `10.3847/2041-8213/ab05df`
+
+Рыхлая структура как способ получить большую площадь на единицу массы.
+
+[Open version / Открытая версия](https://arxiv.org/abs/1902.04100)
+
+### H20
+
+[The Interstellar Object ’Oumuamua as a Fractal Dust Aggregate](https://doi.org/10.3847/2041-8213/ab4f78)
+
+Модель · 2019 · The Astrophysical Journal Letters · Ускорение
+
+**Flekkøy et al. · Прочность и момент сил** · DOI `10.3847/2041-8213/ab4f78`
+
+Сценарий проверяется на устойчивость к вращению и на согласованность со сложной фотометрией.
+
+[Open version / Открытая версия](https://arxiv.org/abs/1910.07135)
+
+### H21
+
+[’Oumuamua as a Cometary Fractal Aggregate: The “Dust Bunny” Model](https://doi.org/10.3847/2041-8213/abafa7)
+
+Модель · 2020 · The Astrophysical Journal Letters · Ускорение
+
+**Luu et al. · Агрегат из кометной пыли** · DOI `10.3847/2041-8213/abafa7`
+
+Один из возможных путей сборки лёгкого агрегата в коме распадающейся кометы.
+
+[Open version / Открытая версия](https://arxiv.org/abs/2008.10083)
+
+### H22
+
+[A Serendipitous MWA Search for Narrowband Signals from ‘Oumuamua](https://doi.org/10.3847/1538-4357/aab359)
+
+Радионаблюдения · 2018 · The Astrophysical Journal · Техносигнатуры
+
+**Tingay et al. · Поиск сигналов MWA** · DOI `10.3847/1538-4357/aab359`
+
+Независимое окно радиопоиска в диапазоне 72–102 МГц. Сопоставить с H13.
+
+[Open version / Открытая версия](https://arxiv.org/abs/1802.09276)
+
 ## Comparisons & context · Сравнение и контекст
 
 ### C01
@@ -533,3 +613,59 @@ Begin with D03 and D06, then read O03, O05 and O06. For the hydrogen debate read
 Научпоп RU · 2023 · Медиа
 
 Материал для русскоязычного читателя. Сравните механизм образования H₂ при облучении и его выход при нагреве с H01–H05.
+
+### C11
+
+[Hubble · 2I/Borisov](https://esahubble.org/images/heic1918a/)
+
+Наблюдение · 2019 · Контекст
+
+Кадр 12 октября. Сопоставить видимую кому с результатами радиоспектроскопии в декабре.
+
+### C12
+
+[Hubble · 3I/ATLAS](https://esahubble.org/images/heic2509a/)
+
+Наблюдение · 2025 · Контекст
+
+Кадр 21 июля предшествует августовским наблюдениям JWST.
+
+### C13
+
+[Hibberd et al. · Project Lyra](https://arxiv.org/abs/2201.04240)
+
+Концепция, версия arXiv · 2022 · Контекст
+
+Предложение перелёта к 1I. Динамическая возможность отличается от принятой программы полёта.
+
+### C14
+
+[JWST · 3I/ATLAS · 5094](https://doi.org/10.17909/1jvn-1z72)
+
+Архив · 2025 · Контекст
+
+Набор в MAST, указанный в журнальной версии C02.
+
+### C15
+
+[2I/Borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)
+
+Справка NASA · Контекст
+
+Открытие и хронология первого активного межзвёздного кометного объекта.
+
+### C16
+
+[3I/ATLAS](https://science.nasa.gov/solar-system/comets/3i-atlas/)
+
+Справка NASA · Контекст
+
+История открытия и наблюдательные кампании 3I.
+
+### C17
+
+[JWST · 3I/ATLAS · December](https://doi.org/10.17909/0ek5-h758)
+
+Архив · 2025 · Сравнение
+
+Декабрьская серия из C03. Сопоставить с C14 при одинаковом определении отношений молекул.

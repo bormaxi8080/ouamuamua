@@ -33,5 +33,16 @@ On 19 October 2017 Robert Weryk identified a moving source in Pan-STARRS1 data. 
 ![The residuals shrink with a radial acceleration term](figures/residuals.svg)
 
 In the publisher’s workbook, 209 rows per fit have the acceptance flag set. The paper reports 207 positions. The diagnostic uses the workbook flags and retains the discrepancy.
+## Test the explanations
+
+| Chapter | Key question |
+|---|---|
+| [Recoil, ice and radiation pressure](docs/hypotheses.md) | Can each model explain the dynamics without violating thermal limits or spin constraints? |
+| [Origin and stellar encounters](docs/origins.md) | How do tidal breakup, planetary scattering and uncertain stellar velocities affect origin claims? |
+| [Technosignatures](docs/technosignatures.md) | What did two radio searches actually exclude? |
+| [1I, 2I/Borisov and 3I/ATLAS](docs/comparison.md) | Why did the most abundant gas in the observed coma of 3I change between epochs? |
+| [Archival field guide](docs/archives.md) | Which HST programmes, Gemini images and JWST datasets should you start with? |
+
+The detailed chapters are in Russian with English summaries, original papers and open data.
 
 [Media archive](docs/media.md) · [Image credits](img/CREDITS.md) · [Support the project](https://www.buymeacoffee.com/osintech)

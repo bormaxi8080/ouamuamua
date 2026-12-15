@@ -2,6 +2,12 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 0.4.0 — 2026-12-15
+
+- Published the hypothesis review, origin and population studies, radio search limits and a comparison of 1I, 2I and 3I.
+- Added two credited Hubble observations, HST programmes 15405 and 15447, CANFAR directories and two JWST dataset identifiers.
+- Expanded the source catalogue to 65 entries, including 38 Crossref-verified publication DOIs.
+
 ## 0.3.0 — 2026-12-15
 
 - Added all 14 photometric measurements from Bannister et al. Table 1, filter-aware diagrams and a worked flux conversion.
