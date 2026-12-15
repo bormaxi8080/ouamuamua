@@ -26,5 +26,12 @@ On 19 October 2017 Robert Weryk identified a moving source in Pan-STARRS1 data. 
 ![Earth and Sun distance minima a month apart](figures/distance.svg)
 
 [Projected orbit and distances](docs/orbit.md) · [617 computed epochs](data/orbital/distances.csv) · [JPL query parameters](data/orbital/README.md)
+## From measurements to constraints
+
+[Photometry, spin and Spitzer limits](docs/physical-properties.md) · [Two orbit models](docs/acceleration.md) · [Source workbook audit](data/astrometry/README.md)
+
+![The residuals shrink with a radial acceleration term](figures/residuals.svg)
+
+In the publisher’s workbook, 209 rows per fit have the acceptance flag set. The paper reports 207 positions. The diagnostic uses the workbook flags and retains the discrepancy.
 
 [Media archive](docs/media.md) · [Image credits](img/CREDITS.md) · [Support the project](https://www.buymeacoffee.com/osintech)

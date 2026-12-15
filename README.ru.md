@@ -23,5 +23,12 @@
 ![Минимумы расстояния до Солнца и Земли разделяет больше месяца](figures/distance.svg)
 
 [Схема орбиты и разбор элементов](docs/orbit.md) · [617 расчётных эпох](data/orbital/distances.csv) · [Запросы к JPL](data/orbital/README.md)
+## Измерения и их ограничения
+
+[Форма, вращение и пределы Spitzer](docs/physical-properties.md) · [Дополнительное ускорение](docs/acceleration.md) · [Проверка таблиц Nature](data/astrometry/README.md)
+
+![Сравнение остатков двух моделей с одинаковыми шкалами](figures/residuals.svg)
+
+График построен по 209 строкам приложения с флагом принятия. Статья указывает 207 позиций. [Разбор расхождения](docs/acceleration.md).
 
 [Медиаархив](docs/media.md) · [Авторы иллюстраций](img/CREDITS.md) · [Поддержать проект](https://www.buymeacoffee.com/osintech)

@@ -2,6 +2,12 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 0.3.0 — 2026-12-15
+
+- Added all 14 photometric measurements from Bannister et al. Table 1, filter-aware diagrams and a worked flux conversion.
+- Published normalized residuals from both Micheli et al. fits, an XLSX extractor with checksum verification and a documented difference between the workbook and the paper.
+- Explained the roles of shape assumptions, surface spectra and Spitzer upper limits.
+
 ## 0.2.0 — 2026-12-15
 
 - Archived JPL solution 16 and two Horizons responses with the original queries.
