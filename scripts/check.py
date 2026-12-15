@@ -25,11 +25,14 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = []
         self.links = []
+        self.controls = []
 
     def handle_starttag(self, tag, attrs):
         for key, val in attrs:
             if key == "id":
                 self.ids.append(val)
+            elif key == "aria-controls":
+                self.controls.append(val)
             elif key in ("href", "src", "data-file"):
                 self.links.append(val)
 
@@ -98,6 +101,9 @@ class Publication(unittest.TestCase):
         page = Page()
         page.feed(text('index.html'))
         self.assertEqual(len(page.ids),len(set(page.ids)))
+        self.assertEqual(sorted(page.controls), sorted(p.stem for p in (ROOT/'figures').glob('*.svg')))
+        for target in page.controls:
+            self.assertIn(target, page.ids)
         for url in page.links:
             if url.startswith('#'):
                 self.assertIn(url[1:], page.ids)
@@ -109,6 +115,23 @@ class Publication(unittest.TestCase):
             svg = ET.parse(path).getroot()
             self.assertTrue(svg.findtext('{*}title'))
             self.assertNotRegex(text(path), r'\b(?:nan|inf)\b')
+
+    def test_station_sensitivity(self):
+        baseline, *omissions = read("astrometry/stations.csv")
+        source = [r for r in read("astrometry/residuals.csv") if r["accept"] == "1"]
+        codes = {r["mpc"] for r in source}
+        self.assertEqual((baseline["omitted_mpc"], len(omissions)), ("none", 28))
+        self.assertEqual({r["omitted_mpc"] for r in omissions}, codes)
+        for row in [baseline] + omissions:
+            keep = [r for r in source if r["mpc"] != row["omitted_mpc"]]
+            self.assertEqual(int(row["remaining_rows"]), len(keep))
+            self.assertEqual(int(row["omitted_rows"]), len(source) - len(keep))
+            for fit in ("ab", "cd"):
+                radii = [math.hypot(float(r[fit+"_ra"]), float(r[fit+"_dec"])) for r in keep]
+                rms = math.hypot(*radii) / math.sqrt(2*len(keep))
+                self.assertAlmostEqual(rms, float(row[fit+"_rms"]), places=6)
+                count = sum(any(abs(float(r[fit+c])) > 3 for c in ("_ra", "_dec")) for r in keep)
+                self.assertEqual(count, int(row[fit+"_above_3sigma"]))
 
     def test_snapshots(self):
         for line in text('data/SHA256SUMS').splitlines():

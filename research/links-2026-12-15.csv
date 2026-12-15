@@ -1,0 +1,100 @@
+id,url,first,second,result
+D01,https://www.minorplanetcenter.net/mpec/K17/K17UI1.html,200,,reachable
+D02,https://www.minorplanetcenter.net/mpec/K17/K17UI3.html,200,,reachable
+D03,https://www.minorplanetcenter.net/mpec/K17/K17V17.html,200,,reachable
+D04,https://www.jpl.nasa.gov/news/small-asteroid-or-comet-visits-from-beyond-the-solar-system/,403,,review manually
+D04,https://www.nasa.gov/solar-system/small-asteroid-or-comet-visits-from-beyond-the-solar-system/,200,,reachable
+D05,https://science.nasa.gov/solar-system/what-we-knowand-dont-knowabout-oumuamua/,200,,reachable
+D06,https://www.eso.org/public/images/eso1737b/,200,,reachable
+D07,https://www.eso.org/public/images/eso1737a/,200,,reachable
+D08,https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1I&full-prec=true,200,,reachable
+D09,https://ssd-api.jpl.nasa.gov/doc/sbdb.html,200,,reachable
+D10,https://ssd-api.jpl.nasa.gov/doc/horizons.html,200,,reachable
+D11,https://www.stsci.edu/hst/phase2-public/15405.pdf,200,,reachable
+D12,https://archive.stsci.edu/missions-and-data/hst,200,,reachable
+D13,https://www.canfar.net/storage/list/ColOSSOS/Interstellar,200,,reachable
+D14,https://www.stsci.edu/hst/phase2-public/15447.pdf,200,,reachable
+O01,https://doi.org/10.1038/nature25020,200,,reachable
+O01,https://www.eso.org/public/archives/releases/sciencepapers/eso1737/eso1737a.pdf,200,,reachable
+O02,https://doi.org/10.3847/2041-8213/aaa07c,200,,reachable
+O02,https://arxiv.org/pdf/1711.06214#page=5,200,,reachable
+O03,https://doi.org/10.1038/s41550-018-0398-z,200,,reachable
+O03,https://arxiv.org/abs/1711.11530,200,,reachable
+O04,https://doi.org/10.1038/s41550-017-0361-4,200,,reachable
+O04,https://arxiv.org/abs/1712.06552,200,,reachable
+O05,https://doi.org/10.1038/s41586-018-0254-4,200,,reachable
+O05,https://www.eso.org/public/archives/releases/sciencepapers/eso1820/eso1820a.pdf,200,,reachable
+O06,https://doi.org/10.3847/1538-3881/aae88f,200,,reachable
+O06,https://arxiv.org/abs/1811.08072,200,,reachable
+O07,https://doi.org/10.3847/1538-3881/ab50b8,200,,reachable
+O07,https://arxiv.org/abs/1910.10303,200,,reachable
+O08,https://doi.org/10.1093/mnras/stz2380,403,,review manually
+O08,https://arxiv.org/abs/1906.03696,200,,reachable
+O09,https://doi.org/10.3847/2041-8213/aae977,200,,reachable
+O09,https://arxiv.org/abs/1809.06389,200,,reachable
+O10,https://doi.org/10.3847/PSJ/acf617,200,,reachable
+O10,https://arxiv.org/abs/2309.01820,200,,reachable
+O11,https://doi.org/10.1038/s41550-019-0816-x,200,,reachable
+O11,https://arxiv.org/abs/1907.01910,200,,reachable
+O12,https://doi.org/10.1146/annurev-astro-071221-054221,403,,review manually
+O12,https://arxiv.org/abs/2209.08182,200,,reachable
+H01,https://doi.org/10.1038/s41586-022-05687-w,200,,reachable
+H01,https://arxiv.org/abs/2303.13698,200,,reachable
+H02,https://doi.org/10.1038/s41586-023-06697-y,200,,reachable
+H03,https://doi.org/10.1038/s41586-023-06698-x,200,,reachable
+H04,https://doi.org/10.3847/2041-8213/acdf57,200,,reachable
+H04,https://arxiv.org/abs/2303.13861,200,,reachable
+H05,https://doi.org/10.1021/acsearthspacechem.6c00205,403,,review manually
+H06,https://doi.org/10.3847/2041-8213/ab963f,200,,reachable
+H06,https://arxiv.org/abs/2005.12932,200,,reachable
+H07,https://doi.org/10.3847/2041-8213/abab0c,200,,reachable
+H07,https://arxiv.org/abs/2006.08088,200,,reachable
+H08,https://doi.org/10.1029/2020JE006706,403,,review manually
+H08,https://arxiv.org/abs/2103.08788,200,,reachable
+H09,https://doi.org/10.1029/2020JE006807,403,,review manually
+H09,https://arxiv.org/abs/2103.08812,200,,reachable
+H10,https://doi.org/10.1016/j.newast.2021.101730,200,,reachable
+H10,https://arxiv.org/abs/2103.14032,200,,reachable
+H11,https://doi.org/10.3847/2041-8213/aaeda8,200,,reachable
+H11,https://arxiv.org/abs/1810.11490,200,,reachable
+H12,https://arxiv.org/abs/2208.13818,200,,reachable
+H13,https://doi.org/10.3847/2515-5172/aaa6c9,200,,reachable
+H13,https://arxiv.org/abs/1801.02814,200,,reachable
+H14,https://doi.org/10.1038/s41550-020-1065-8,200,,reachable
+H14,https://arxiv.org/abs/2004.07218,200,,reachable
+H15,https://doi.org/10.1093/mnras/staf234,403,,review manually
+H15,https://arxiv.org/abs/2502.03336,200,,reachable
+H16,https://doi.org/10.3847/1538-3881/aae3eb,200,,reachable
+H16,https://arxiv.org/abs/1809.09009,200,,reachable
+H17,https://doi.org/10.3847/2041-8213/ab0bb5,200,,reachable
+H17,https://arxiv.org/abs/1903.04723,200,,reachable
+H18,https://doi.org/10.3847/1538-4357/ac1594,200,,reachable
+H18,https://arxiv.org/abs/2107.06834,200,,reachable
+H19,https://doi.org/10.3847/2041-8213/ab05df,200,,reachable
+H19,https://arxiv.org/abs/1902.04100,200,,reachable
+H20,https://doi.org/10.3847/2041-8213/ab4f78,200,,reachable
+H20,https://arxiv.org/abs/1910.07135,200,,reachable
+H21,https://doi.org/10.3847/2041-8213/abafa7,200,,reachable
+H21,https://arxiv.org/abs/2008.10083,200,,reachable
+H22,https://doi.org/10.3847/1538-4357/aab359,200,,reachable
+H22,https://arxiv.org/abs/1802.09276,200,,reachable
+C01,https://doi.org/10.1038/s41550-020-1087-2,200,,reachable
+C01,https://arxiv.org/abs/2004.09586,200,,reachable
+C02,https://doi.org/10.3847/2041-8213/ae0647,200,,reachable
+C02,https://arxiv.org/abs/2508.18209,200,,reachable
+C03,https://doi.org/10.3847/2041-8213/ae7443,200,,reachable
+C03,https://arxiv.org/abs/2603.20460,200,,reachable
+C04,https://doi.org/10.1051/0004-6361/202556405,403,,review manually
+C05,https://arxiv.org/abs/2412.07603,200,,reachable
+C06,https://doi.org/10.1038/s41550-026-02913-7,200,,reachable
+C07,https://arxiv.org/abs/2609.25488,200,,reachable
+C08,https://www.esa.int/articles/about-us/directorates/science/comet-interceptor/comet-interceptor-factsheet,200,,reachable
+C09,https://nplus1.ru/news/2020/08/18/oumuamua-not-hydrogen-ice,403,,review manually
+C10,https://nplus1.ru/news/2023/03/23/oumuamua-acceleration,403,,review manually
+C11,https://esahubble.org/images/heic1918a/,200,,reachable
+C12,https://esahubble.org/images/heic2509a/,200,,reachable
+C13,https://arxiv.org/abs/2201.04240,200,,reachable
+C14,https://doi.org/10.17909/1jvn-1z72,200,,reachable
+C15,https://science.nasa.gov/solar-system/comets/2i-borisov/,200,,reachable
+C16,https://science.nasa.gov/solar-system/comets/3i-atlas/,200,,reachable
+C17,https://doi.org/10.17909/0ek5-h758,200,,reachable

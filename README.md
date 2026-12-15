@@ -36,7 +36,7 @@ On 19 October 2017 Robert Weryk identified a moving source in Pan-STARRS1 data. 
 
 ![The residuals shrink with a radial acceleration term](figures/residuals.svg)
 
-In the publisher’s workbook, 209 rows per fit have the acceptance flag set. The paper reports 207 positions. The diagnostic uses the workbook flags and retains the discrepancy.
+In the publisher’s workbook, 209 rows per fit have the acceptance flag set. The paper reports 207 positions. The diagnostic uses the workbook flags and retains the discrepancy. [Omitting each of 28 observatory codes in turn](data/astrometry/stations.csv) preserves the difference between the two sets of fixed residuals.
 
 ## Test the explanations
 

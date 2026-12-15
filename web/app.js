@@ -70,6 +70,15 @@ $('epoch').addEventListener('input',update);
 for (const button of document.querySelectorAll('[data-index]')) {
   button.addEventListener('click',()=>{ $('epoch').value=button.dataset.index; update(); });
 }
+const figures = document.querySelectorAll('.plot-picker button');
+for (const button of figures) {
+  button.addEventListener('click', () => {
+    for (const choice of figures) {
+      choice.setAttribute('aria-pressed', String(choice === button));
+      $(choice.getAttribute('aria-controls')).hidden = choice !== button;
+    }
+  });
+}
 const normalized = s => s.normalize('NFKC').toLowerCase();
 function results() {
   const query = normalized($('query').value.trim());

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Как восстановили пролёт 1I/ʻOumuamua. Наблюдения, интерактивная эфемерида JPL и библиотека исследований.">
 <title>1I/ʻOumuamua · Investigations</title>
-<link rel="stylesheet" href="web/style.css?v=0.6.0">
-<script defer src="web/data.js?v=0.6.0"></script>
-<script defer src="web/app.js?v=0.6.0"></script>
+<link rel="stylesheet" href="web/style.css?v=1.0.0">
+<script defer src="web/data.js?v=1.0.0"></script>
+<script defer src="web/app.js?v=1.0.0"></script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#top">1I <span>/</span> ʻOumuamua</a>
-<a href="#pass" data-en="Flyby">Пролёт</a><a href="#guide" data-en="Chapters">Главы</a>
+<a href="#pass" data-en="Flyby">Пролёт</a><a href="#atlas" data-en="Figures">Графики</a><a href="#guide" data-en="Chapters">Главы</a>
 <a href="#library" data-en="Library">Библиотека</a>
 <button type="button" id="lang">English</button></nav></header>
 <main id="top" class="wrap">
@@ -43,8 +43,40 @@
 <p class="small" data-en="Markers select samples on a 6 h grid. Positions before 14 October are a backward reconstruction. The orbital fit already includes non-gravitational terms.">Метки выбирают узлы шестичасовой сетки. Путь до 14 октября восстановлен расчётом назад. В решение уже включены негравитационные параметры.</p>
 <a href="data/orbital/distances.csv" download data-en="Download CSV ↓">Скачать CSV ↓</a> · <a data-file="docs/orbit.md" href="docs/orbit.md" data-en="Method and reference frame ↗">Методика и система координат ↗</a>
 </section>
+<section id="atlas">
+<p class="kicker" data-en="03   /   Figures and data">03   /   Графики и данные</p>
+<h2 data-en="Four views of the evidence">Четыре графика о пролёте</h2>
+<div class="plot-picker" role="group" aria-label="Графики / Figures">
+<button type="button" aria-controls="orbit" aria-pressed="true" data-en="Orbit">Орбита</button>
+<button type="button" aria-controls="distance" aria-pressed="false" data-en="Distances">Расстояния</button>
+<button type="button" aria-controls="photometry" aria-pressed="false" data-en="Brightness">Блеск</button>
+<button type="button" aria-controls="residuals" aria-pressed="false" data-en="Astrometry">Астрометрия</button>
+</div>
+<div aria-live="polite">
+<figure id="orbit">
+<a href="figures/orbit.svg"><img src="figures/orbit.svg" alt="Орбита / Orbit · SVG"></a>
+<figcaption><span data-en="Earth and 1I projected onto the ecliptic. Crossing paths in this projection can correspond to separate positions in space.">Проекция движения Земли и 1I на плоскость эклиптики. Пересечение линий на схеме не означает сближения в пространстве.</span><br>
+<a href="figures/orbit.svg" data-en="Full size ↗">В полном размере ↗</a> · <a href="data/orbital/horizons-1I.txt" download data-en="Data ↓">Данные ↓</a> · <a href="data/orbital/horizons-earth.txt" download data-en="Earth vectors ↓">Векторы Земли ↓</a> · <a href="docs/orbit.md" data-file="docs/orbit.md" data-en="Method and source ↗">Методика и источник ↗</a></figcaption>
+</figure>
+<figure id="distance" hidden>
+<a href="figures/distance.svg"><img src="figures/distance.svg" alt="Расстояния / Distances · SVG"></a>
+<figcaption><span data-en="On the six-hour grid, the minimum solar distance falls on 9 September and the minimum Earth distance on 14 October. Times are TDB.">На шестичасовой сетке минимум расстояния до Солнца приходится на 9 сентября, до Земли — на 14 октября. Шкала времени TDB.</span><br>
+<a href="figures/distance.svg" data-en="Full size ↗">В полном размере ↗</a> · <a href="data/orbital/distances.csv" download data-en="Data ↓">Данные ↓</a> · <a href="docs/orbit.md" data-file="docs/orbit.md" data-en="Method and source ↗">Методика и источник ↗</a></figcaption>
+</figure>
+<figure id="photometry" hidden>
+<a href="figures/photometry.svg"><img src="figures/photometry.svg" alt="Блеск / Brightness · SVG"></a>
+<figcaption><span data-en="The Gemini r-band flux rose by a factor of 1.84 in 92 minutes. Each panel starts at a different time. Vertical bars show uncertainties.">За 92 минуты поток в фильтре r телескопа Gemini вырос в 1,84 раза. У панелей разное начало отсчёта. Вертикальные отрезки показывают погрешности.</span><br>
+<a href="figures/photometry.svg" data-en="Full size ↗">В полном размере ↗</a> · <a href="data/photometry/bannister.csv" download data-en="Data ↓">Данные ↓</a> · <a href="docs/physical-properties.md" data-file="docs/physical-properties.md" data-en="Method and source ↗">Методика и источник ↗</a></figcaption>
+</figure>
+<figure id="residuals" hidden>
+<a href="figures/residuals.svg"><img src="figures/residuals.svg" alt="Астрометрия / Astrometry · SVG"></a>
+<figcaption><span data-en="Both plots use the same scales and 209 positions marked as accepted in the workbook. Residuals shrink on the right. The paper reports 207 positions. The discrepancy remains unresolved.">Те же 209 позиций из приложения к статье на одинаковых шкалах. Справа отклонения меньше. В самой статье указано 207 позиций. Причина расхождения неизвестна.</span><br>
+<a href="figures/residuals.svg" data-en="Full size ↗">В полном размере ↗</a> · <a href="data/astrometry/residuals.csv" download data-en="Data ↓">Данные ↓</a> · <a href="docs/acceleration.md" data-file="docs/acceleration.md" data-en="Method and source ↗">Методика и источник ↗</a></figcaption>
+</figure>
+</div>
+</section>
 <section id="guide">
-<p class="kicker" data-en="03   /   Field guide">03   /   Путеводитель</p><h2 data-en="From observation to explanation">От наблюдений к объяснениям</h2>
+<p class="kicker" data-en="04   /   Field guide">04   /   Путеводитель</p><h2 data-en="From observation to explanation">От наблюдений к объяснениям</h2>
 <p data-en="Detailed chapters in Russian with English summaries and links to the original papers.">Исследовательские главы со ссылками на оригинальные работы.</p>
 <div class="chapters">
 <a data-file="docs/discovery.md" href="docs/discovery.md" data-en="Three dates of discovery">Три даты открытия</a>
@@ -61,7 +93,7 @@
 <a data-file="CONTRIBUTING.md" href="CONTRIBUTING.md" data-en="Suggest a source">Предложить материал</a>
 </div></section>
 <section id="library">
-<p class="kicker" data-en="04   /   Papers and data">04   /   Работы и данные</p><h2 data-en="Research library">Библиотека исследований</h2>
+<p class="kicker" data-en="05   /   Papers and data">05   /   Работы и данные</p><h2 data-en="Research library">Библиотека исследований</h2>
 <div class="filters"><label><span data-en="Title, author, topic or DOI">Название, автор, тема или DOI</span>
 <input type="search" id="query" placeholder="Micheli, H₂, 3I, Gaia…"></label>
 <label><span data-en="Section">Раздел</span><select id="section">

@@ -2,6 +2,13 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.0.0 — 2026-12-15
+
+- Published the first stable research edition with four figures and their underlying data in the bilingual guide.
+- Added a sensitivity analysis for 28 observatory codes without refitting either orbit. The 209 versus 207 discrepancy remains open.
+- Added five alternate sources, a dated review of all 99 catalogue URLs and a comparison of preprint and journal age estimates.
+- Established the baseline for versioned CSV fields and the offline build and test commands.
+
 ## 0.6.0 — 2026-12-15
 
 - Published bilingual catalogue notes for all 65 sources, a data dictionary, open research questions and guidance on citation and contributions.

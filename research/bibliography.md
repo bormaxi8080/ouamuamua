@@ -1,6 +1,6 @@
 # Research library · Библиотека исследований
 
-[English](../README.md) · [Русский](../README.ru.md) · [CSV](sources.csv)
+[English](../README.md) · [Русский](../README.ru.md) · [CSV](sources.csv) · [Link audit / Проверка адресов](link-review.md)
 
 65 records · 38 article DOI records · Last review 2026-12-15
 
@@ -49,6 +49,8 @@ Official name, accepted designations and the barycentric argument for interstell
 Роберт Уэрик сообщил о движущемся источнике 19 октября и нашёл его в архивных кадрах предыдущей ночи.
 
 JPL describes how Robert Weryk identified the object and found earlier images.
+
+[Open version / Открытая версия](https://www.nasa.gov/solar-system/small-asteroid-or-comet-visits-from-beyond-the-solar-system/)
 
 ### D05
 
@@ -304,6 +306,8 @@ Photometry allows little secular spin evolution, constraining the outgassing geo
 
 The 2019 ISSI synthesis explains why the observations are consistent with natural origins.
 
+[Open version / Открытая версия](https://arxiv.org/abs/1907.01910)
+
 ### O12
 
 [The Interstellar Interlopers](https://doi.org/10.1146/annurev-astro-071221-054221)
@@ -315,6 +319,8 @@ The 2019 ISSI synthesis explains why the observations are consistent with natura
 Сравнение 1I и 2I и обзор смещений наблюдательного отбора до открытия 3I.
 
 A review of 1I, 2I and discovery selection effects published before 3I.
+
+[Open version / Открытая версия](https://arxiv.org/abs/2209.08182)
 
 ## Hypotheses & tests · Гипотезы и ограничения
 
@@ -407,6 +413,8 @@ A body composed of solid hydrogen. H01 instead considers hydrogen trapped in wat
 Оценка сохранности чистого водородного льда при нагреве в межзвёздной среде относится к сценарию H06.
 
 Tests the survival of solid hydrogen during interstellar travel.
+
+[Open version / Открытая версия](https://arxiv.org/abs/2006.08088)
 
 ### H08
 
@@ -629,6 +637,8 @@ Low-frequency MWA observations complement the higher-frequency Green Bank search
 15–16 декабря 2019 года у 2I зарегистрированы CO и HCN. Оценки газовыделения относятся к этой эпохе.
 
 ALMA detected CO and HCN in 2I during December 2019.
+
+[Open version / Открытая версия](https://arxiv.org/abs/2004.09586)
 
 ### C02
 

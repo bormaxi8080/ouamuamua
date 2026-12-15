@@ -58,3 +58,9 @@ footer{padding:26px 0 56px}
  #moments{display:grid;grid-template-columns:1fr 1fr}button{padding:8px;font-size:14px}
  .key span:last-child{width:100%;text-align:center}.datebar span{font-size:12px}
 }
+.plot-picker{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 18px}
+#atlas figure{max-width:980px;margin:auto}
+#atlas figcaption{font-size:16px;max-width:80ch;line-height:1.7}
+#atlas figcaption span{display:block;margin-top:18px}
+#atlas figcaption br{display:none}
+@media(max-width:480px){.plot-picker{display:grid;grid-template-columns:1fr 1fr}}
