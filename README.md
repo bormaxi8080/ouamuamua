@@ -82,3 +82,5 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 - [Gaia DR2 encounter explorer](lab/galaxy.html) · [Backtracking assumptions](docs/backtrack.md)
 
 - [Direct trajectory calculator](lab/mission.html) · [Project Lyra comparison](docs/mission.md)
+
+[Read all 34 English chapters and hypothesis cards](docs/en/index.md) · [Access audit](research/access.csv)

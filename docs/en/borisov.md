@@ -1,0 +1,38 @@
+# 2I/Borisov and its hidden nucleus
+
+[English contents](index.md) · [Русский](../borisov.md)
+
+![Borisov on 12 October 2019](../../img/heic1918a.jpg)
+
+*Hubble, NASA, ESA, D. Jewitt (UCLA). CC BY 4.0. Dust scatters most of the light around the unresolved centre.*
+
+Gennady Borisov discovered the inbound comet on 30 August 2019. Spectra obtained on 24 and 26 September measured CN. The archived trajectory reaches 2.007 au from the Sun on 8 December. ALMA detected CO and HCN on 15–16 December. The closest approach to Earth came on 28 December at about 1.937 au. The outbound outburst motivated a search for fragments.
+
+## Several ways to constrain size
+
+Assigning all central light to the nucleus overestimates its area at fixed albedo. Removing coma light requires a radial profile and the instrumental point spread function. Converting the remainder into a radius still requires reflectance and a phase model.
+
+Recoil instead relates gas momentum to mass. For a density of 500 kg/m³ one dynamical study found a lower radius bound of 0.2 km. Water sublimation modelling gave a lower bound of 0.37 km with different assumptions. Both can hold simultaneously. Averaging two lower bounds as radius measurements would be misleading.
+
+## Gas and solids
+
+Dividing the simultaneous ALMA rates yields approximately 630 CO molecules per HCN molecule. Recovering subsurface inventory also requires a thermal and transport model. Millimetre grains, polarization and gaseous atomic nickel probe grain structure, scattering and low-temperature metal release respectively. Optical colour alone cannot recover these quantities for 1I.
+
+## Sources and further reading
+
+- [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)
+- [Three visitors, different instruments](comparison.md)
+- [flyby.html](../../lab/flyby.html)
+- [C29](../../research/bibliography.md#c29)
+- [esahubble.org · heic1918a](https://esahubble.org/images/heic1918a/)
+- [creativecommons.org · 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [C59](../../research/bibliography.md#c59)
+- [events.csv](../../data/flyby/events.csv)
+- [doi.org · 10.1038/s41550-020-1087-2](https://doi.org/10.1038/s41550-020-1087-2)
+- [Three passages through the Solar System](flyby.md)
+- [C32](../../research/bibliography.md#c32)
+- [C30](../../research/bibliography.md#c30)
+- [C49](../../research/bibliography.md#c49)
+- [C43](../../research/bibliography.md#c43)
+- [C33](../../research/bibliography.md#c33)
+- [C51](../../research/bibliography.md#c51)

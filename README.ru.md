@@ -77,3 +77,5 @@ python3 scripts/check.py
 - [Траектории 29 звёзд Gaia](lab/galaxy.html) · [Неопределённость сближений](docs/backtrack.md)
 
 - [Калькулятор перелёта](lab/mission.html) · [Сценарии Project Lyra](docs/mission.md)
+
+[Английская редакция 34 глав и карточек](docs/en/index.md) · [Проверка доступа](research/access.csv)

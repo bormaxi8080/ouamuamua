@@ -15,3 +15,9 @@
 На 15 декабря 2026 года [32 кандидата](runs/2026-12-15/candidates.json) сопоставлены с OpenAlex по DOI. В [таблице решений](selection.csv) десять выбранных журнальных записей C94–C103 проверены дополнительно через Crossref и снабжены аннотациями по резюме. Для остальных указаны задачи проверки. Запись типа article в индексе сама по себе не устанавливает наличие независимой рецензии. Флаг отзыва в OpenAlex не был установлен ни для одной из 145 проверенных записей. Отсутствие флага не исключает исправлений. Полные тексты не распространяются.
 
 The v1.12 selection adds ten journal records checked against Crossref. The 113 earlier entries now have individual reading notes based on author abstracts or selected paper passages. Full methodological review remains open. The [decision table](selection.csv) preserves all 32 candidates including software, datasets and preprints.
+
+## Проверка доступности полного текста · PDF access
+
+[Манифест 113 работ](access.csv) фиксирует открытые PDF на 15 декабря 2026 года. Получено 105 файлов, ещё восемь записей представлены резюме. Для каждого полученного документа проверены извлечение текста со страниц и пересечение слов заголовка длиной от четырёх латинских букв или цифр с первой страницей. Доля совпадений служит индикатором для сверки. Версия препринта может отличаться от журнальной. Столбец basis указывает основу аннотации. Открытые файлы могут меняться, поэтому для сверки указаны SHA-256. Автоматическая проверка пригодности файла не заменяет научного рецензирования работы.
+
+The manifest records 105 searchable PDF files and eight abstract-only records. The first-page overlap is the fraction of unique title tokens of four or more ASCII alphanumeric characters found on the first page. Checksums identify the versions fetched. The files are held outside the repository. Availability and text extraction do not imply an expert reading of every page.

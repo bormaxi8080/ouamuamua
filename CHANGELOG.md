@@ -2,6 +2,11 @@
 
 Each published version has a `vMAJOR.MINOR.PATCH` tag. Major versions mark breaking changes to data formats or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 1.14.0 — 2026-12-15
+
+- Added English editions of all 22 chapters and 12 model cards, linked data and a language coverage test.
+- Recorded checksums for 105 retrievable PDFs. Eight records use abstracts only. Shorter English chapters retain original evidence links.
+
 ## 1.13.0 — 2026-12-15
 
 - Added object dossiers and an evidence review of CNEOS 2014-01-08.

@@ -54,3 +54,5 @@ A past stellar encounter has to be both close and slow enough for a plausible ej
 [ALMA](https://doi.org/10.1038/s41550-020-1087-2) detected CO and HCN at 2I in December 2019. For 3I the [August JWST data](https://doi.org/10.17909/1jvn-1z72) give CO₂/H₂O of 7.6 ± 0.3 in the published analysis. In [December](https://doi.org/10.17909/0ek5-h758), CO₂/CO and H₂O/CO were 42.4% and 44.4% respectively. Dividing gives about 0.95 for CO₂/H₂O. A formal uncertainty requires the covariance. Apertures, excitation and time relative to perihelion all affect an inferred production ratio.
 
 For archive work start with HST programmes [15405](https://www.stsci.edu/hst/phase2-public/15405.pdf) and [15447](https://www.stsci.edu/hst/phase2-public/15447.pdf), or the [Col-OSSOS files](https://www.canfar.net/storage/list/ColOSSOS/Interstellar). Record the product identifier, exposure midpoint, tracking mode, calibration version, passband and uncertainty. A stack, a visit and a fitted position can each refer to different numbers of exposures.
+
+[All English chapters and model cards](index.md)

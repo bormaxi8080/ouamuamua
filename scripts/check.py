@@ -94,6 +94,22 @@ class Publication(unittest.TestCase):
         for row, expected in zip(data,[.256049,.161754,2.006523,1.936902,1.356449,1.797715]):
             self.assertAlmostEqual(float(row['au']),expected,places=5)
 
+    def test_languages(self):
+        for doc in [*(ROOT/'docs').glob('*.md'),*(ROOT/'docs/models').glob('*.md')]:
+            rel = doc.relative_to(ROOT/'docs')
+            english = text(ROOT/'docs/en'/rel)
+            self.assertIn(str(rel),text('docs/en/index.md'))
+            self.assertTrue(english.startswith('# '))
+            self.assertIn('Русский',english)
+        evidence = list(csv.DictReader(text('research/access.csv').splitlines()))
+        self.assertEqual(len(evidence),113)
+        verified = [r for r in evidence if r['sha256']]
+        self.assertEqual(len(verified),105)
+        for r in verified:
+            self.assertRegex(r['sha256'],r'^[a-f0-9]{64}$')
+            self.assertGreater(int(r['pages']),0)
+            self.assertTrue(.65<=float(r['first_page_title_overlap'])<=1)
+
     def test_release(self):
         version = text('VERSION').strip()
         self.assertRegex(version, r'^\d+\.\d+\.\d+$')

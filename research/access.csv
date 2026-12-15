@@ -1,0 +1,114 @@
+id,source,pages,sha256,first_page_title_overlap,basis
+H23,https://arxiv.org/pdf/1909.06387,8,223fdcb0d44c5d6988a772fae5cd374ed305941ebbc1c0d8fdd5cf82af889442,1.0,аннотации
+H24,https://arxiv.org/pdf/1810.02148,17,14ac201dce8317564b1f004380050d9ea9034020c461c57d4f5d210fd611a0c2,1.0,аннотации
+H25,https://arxiv.org/pdf/1711.03558,6,991f2b9cbf759f0740769a7b347e91354a480da3c6795091a823feaabf078ea9,1.0,аннотации
+H26,https://arxiv.org/pdf/1811.00023,13,14dd0314fe1c5893493cc23a44715e46556aa2a66038886b566f937ed996138e,1.0,аннотации
+H27,https://arxiv.org/pdf/1711.01344,10,f9be699911fae0f44c693ce83830e590a0075808d2ff5fbcb43d974d7ab456e1,1.0,аннотации
+H28,https://arxiv.org/pdf/1803.02840,5,e3007e8861012c6865939aae2fc963dd985b965e07fea091ca29f434f4717114,1.0,аннотации
+H29,https://arxiv.org/pdf/1712.01823,8,64b0077ae8b0c624c822d14e609a44f6cc818a06b82dbf377215d3e10f2c0fe6,1.0,аннотации
+H30,https://arxiv.org/pdf/1712.04435,6,241a4410c7d32b2330a355bc17f411a43c78ebb3020e9626496430c2615d684f,1.0,аннотации
+H31,https://arxiv.org/pdf/1901.02465,17,594e623b177935823b095cd2e3639179448b9c2b32d4f724c7968774fc0b65b9,1.0,аннотации
+H32,https://arxiv.org/pdf/1711.08800,7,f83a071b063b24070fc6a8d6cb83a91a7dcb03b4e151cd39b3b422159e233aca,1.0,аннотации
+H33,https://arxiv.org/pdf/1712.08059,7,91e58f68571040582826c6f410f14e29c30a3d1a0ef01f40e9ea7d761f9c7124,1.0,аннотации
+H34,https://arxiv.org/pdf/1808.03637,10,f9ac982b2dfd96dc360d58a8bce09d19d8f4a61a4d544dc9123450f6a9492aa6,1.0,аннотации
+H35,https://arxiv.org/pdf/1711.06618,13,00676c6d86c938452460653efce7a3c49f349ff7e7fdaf5c7754ae04c1e8ac35,0.833,аннотации
+H36,https://arxiv.org/pdf/2105.14670,12,79b7e2230831b867f764839ed0924f070b263d9f67fb2ab159042fbf22ebe9db,1.0,аннотации
+H37,https://arxiv.org/pdf/1711.09397,16,4deda7c86377b071ad3dbf436c1aae6a755368bd2c43036cf84c993f16cbc891,1.0,аннотации
+H38,https://arxiv.org/pdf/1911.02473,23,318e3ee88ea9fb7133a6306091a9ae29b4db30e3450c49b5b208894eb5494316,1.0,аннотации
+H39,https://ora.ox.ac.uk/objects/uuid:c80c9ccd-5cc4-4f2d-a92c-0319f01d7c4a/files/mbcd503e0d2b891b2f3d8177161d1ebf4,12,c9d25b8aaf519c894b219a4ebde1e1f2112ab984b5d8700f3871caf824d615c1,0.8,фрагментам статьи
+H40,https://arxiv.org/pdf/1903.06373,21,6646fa4ee442bf6b299c3ed2d8c4f23001bcc1546a52529439a51b9de7206f7b,1.0,фрагментам статьи
+H41,https://arxiv.org/pdf/1803.09864,8,98f132e7959b5dbcb4ae23a3ea35203efde9683736fb9f0dc06e96801e429b4c,1.0,аннотации
+H42,https://arxiv.org/pdf/2001.09283,7,6dea630a432bfd0b359dcf2449f4770ffaa9ac61922bbf312089c8236ed11b1b,1.0,аннотации
+H43,https://arxiv.org/pdf/2005.02747,46,0eb65ec3cc0594b744aeb48f12a8ccf0a5db624d178c496b81770b4aa891731d,1.0,аннотации
+H44,https://arxiv.org/pdf/1802.02273,4,2b1741092bf7f6451bf54a3743126215318316cc4c568e4842018dd13ed1032c,0.889,аннотации
+H45,https://arxiv.org/pdf/1812.11334,4,ed29d41e8005c12b9626c2849531859d359f90658a3adb199dfc15550a268f79,1.0,аннотации
+H46,https://arxiv.org/pdf/1712.06721,9,fbf54a9bdb35a93c64380cf56527648aa4698f2572aafe4a97e6a00336784862,1.0,аннотации
+H47,https://arxiv.org/pdf/1802.01335,8,9101e47d222db30c1ca79c3de397bb52e30b4fbdfc61ce62951e58f48be21e93,1.0,аннотации
+H48,https://arxiv.org/pdf/2209.15074,26,9d90b413f12355d5fd64921647f895b2116042e4318c4a106133fe273806d48d,1.0,аннотации
+H49,https://arxiv.org/pdf/2105.09435,4,6e93445c2d5f461dde0eb9196363efc159ccf8f20c6e1f859deb3628dbb00b0a,0.857,аннотации
+H50,https://arxiv.org/pdf/1904.02218,3,b1b9c9c06459c3743e48b71eece40607f53b4105a78d55ef3558029a0899985b,1.0,фрагментам статьи
+H51,https://arxiv.org/pdf/2201.10327,10,4b5c28bcc09131ec82585789c1a2da00dac9fbc67ae6808349877a3e6c183358,0.875,аннотации
+H52,https://arxiv.org/pdf/2103.05559,10,4bf8aece36c4d34dae0f42ce0bdd5be3f303ec4e5494dd98ac0271d2dac370f5,1.0,аннотации
+O13,https://arxiv.org/pdf/1804.03471,8,2c6b0bf59de2db20af3f7c895c24ef6e56c5abd6dc65f75ec64a0ecdf87661a1,1.0,аннотации
+O14,https://arxiv.org/pdf/1711.04927,13,ef5ed49999a817ea166a53852f6f3ba81af0a2fc85098970ca8d9d6eca2c887d,1.0,аннотации
+O15,https://arxiv.org/pdf/1712.00437,18,fce180fc8552d89e37455f310aa4bd05da0c097d7e9d4dae922b71088448cd72,0.857,фрагментам статьи
+O16,https://arxiv.org/pdf/1711.02320,8,010d36297cdd86ba636f123f12b28cf26aa26b2b96c477522ed778eef92b04cd,1.0,аннотации
+O17,https://arxiv.org/pdf/1711.01402,5,f62c6337b37e08ccb6cb800ab92df8feeabb27953a5b1fed4873a67ef4c73dfa,1.0,аннотации
+O18,https://arxiv.org/pdf/2009.08423,19,6fc2ceeccaee653f44d4dec8972b951ab5e3785aea398c7406440a75a8abf087,1.0,аннотации
+O19,https://arxiv.org/pdf/1808.09355,11,4394d6df2d8471889d6acb73a36d0b5fb2dc6458ab6db62014a2c0891dba21a5,1.0,фрагментам статьи
+C18,https://arxiv.org/pdf/2205.04693,5,cacf59ccb0d3600266005e2c7885fd408667b8ab413df79bbd9cb0b7071a8dbd,1.0,фрагментам статьи
+C19,https://arxiv.org/pdf/2008.05435,17,acd6f649e74dbdd7d97d543af5d76a5946cdb1c5ac8d627125e938d6812029cd,1.0,фрагментам статьи
+C20,https://arxiv.org/pdf/1902.04935,14,4c3d77703f8dc5402bafa5b19ae92a57b59d9cf779d4bc8366d6498de2f66aff,1.0,фрагментам статьи
+C21,https://arxiv.org/pdf/2211.02120,17,b23a6dade65a31ef444e4515d4d7e5c06cf9c9eabf00e493529304923484fd64,1.0,аннотации
+C22,https://arxiv.org/pdf/1803.07022,14,cffd104470d9be4044e27e9b1fd4609a3e976fbc5143cc0921b8f1114dcb09cc,1.0,аннотации
+C23,https://arxiv.org/pdf/1711.03155,20,d8b95afe54b72b5938c48718d0616e38072cf507645fae822972271e30f85ac6,1.0,фрагментам статьи
+C24,https://arxiv.org/pdf/1909.06348,27,a91e2e3c36244d3f1a9664bef6bc6cd37e1c230872e8eda78a1d66df3b156f3c,1.0,фрагментам статьи
+C25,https://arxiv.org/pdf/2008.07647,13,3b7281ef600e4665b9cc1eb6bf4715d036dab22b30b664aa768224fb033990e4,1.0,фрагментам статьи
+C26,https://arxiv.org/pdf/2108.11194,20,5925a686c6b647747a92b565d10bcbc7046f1b7ba2bcdc11d5f18e0f2e68a4de,1.0,аннотации
+C27,https://arxiv.org/pdf/1801.02821,5,ee989156227c6f1f55c0bedc9cc5dd8cfab5b4b6faf1779683c0958901096da2,1.0,аннотации
+C28,,,,,abstract
+C29,https://arxiv.org/pdf/1909.05851,17,0fa35ccffb67eb22e49d49e646b83b538d375c9bb6900859c2165478bc6f9fa4,1.0,фрагментам статьи
+C30,https://arxiv.org/pdf/1912.05422,23,8b67907069664a765401693e2e74c4218d1b28f9904ddbc3c51a95a3635189ab,1.0,аннотации
+C31,,,,,abstract
+C32,https://arxiv.org/pdf/2006.01242,34,3796c038ee67644d72c386f06e3c7b9437683cb1e7a2b800c28fd45c93139520,1.0,аннотации
+C33,,,,,abstract
+C34,https://arxiv.org/pdf/2210.16633,20,4b96e8552668abf766df31d0cb75fa5631c6188991aa17adc7f1843b785b1c28,1.0,аннотации
+C35,https://iopscience.iop.org/article/10.3847/2041-8213/ab8455/pdf,6,0c428aa1ff0e747394ea112f1cdfba3e90702b8c75339e1f6006bc7dcd773995,1.0,аннотации
+C36,https://arxiv.org/pdf/2402.12428,17,1fdba71ed48375400f53ac8f6411e616d506337de689d4a4ab3c1af08bf23dc6,1.0,аннотации
+C37,,,,,abstract
+C38,https://arxiv.org/pdf/2003.14064,16,3c0b7ab7ec8c150d42134851454eac089028b28131991bb67c5ea193fd5d421f,0.833,аннотации
+C39,https://iopscience.iop.org/article/10.3847/1538-3881/ac0fd8/pdf,10,21e44f4cfbbf7bd30c28cf37015d90dcb7c3abf795cbb23bdee9db9750007f04,1.0,аннотации
+C40,https://arxiv.org/pdf/2005.02468,8,d2906a0712ff68741b9f804fe40e8ffd497c292ef1086551d89ca5a95cc45913,1.0,аннотации
+C41,https://arxiv.org/pdf/1911.05902,13,2c6940f35b280270b2c201c90335664fa9a2c285a1a0c1322cf94a7ed1b9312e,1.0,аннотации
+C42,https://arxiv.org/pdf/2004.02033,5,1265488870a1bd853a7e85d17c36c0e411e60b19524a513f4d8767f90623d915,1.0,аннотации
+C43,https://arxiv.org/pdf/2104.13545,12,46abc2a5d2bb9640fa997a9818b21bae0e849df5c10fc0fc5cdf722a8f92d530,0.857,фрагментам статьи
+C44,https://arxiv.org/pdf/1912.07386,14,f8fe9c4ec86bde5d7112bda852d7e2c995cc107e655f8ec2129038174bc06e1b,1.0,аннотации
+C45,https://arxiv.org/pdf/1910.14004,22,ac3ca8d46002379eab4b9e625d49bd78da4f343eaaea7cb44ffd856997121db4,1.0,аннотации
+C46,https://arxiv.org/pdf/2004.08972,20,07ac78bcfafd3d1b6b852055040bfd238f8691d04cd92f5c9dab44452c894b35,1.0,фрагментам статьи
+C47,https://arxiv.org/pdf/1909.12144,9,a1dc8a7e479ee2b6e49340921132ea36f1a3a2a4e02bd648e195fa094fddbf3a,1.0,аннотации
+C48,https://arxiv.org/pdf/1910.12785,8,0aec78524802b593b805a130d63ca34dd839b920f649a21e240f33ff98f0dfeb,1.0,аннотации
+C49,https://arxiv.org/pdf/2001.04865,12,97f8a035da6cd5b2009071e6eec6953af9e6c614f858be39efd7231104c6b4fe,1.0,аннотации
+C50,https://arxiv.org/pdf/1910.09078,5,53fa8ffbbc0a243d6e5f65a0ecd6b4acb023f63acddaa035336550bccf8552c7,1.0,аннотации
+C51,https://arxiv.org/pdf/2105.09305,20,46e2abc6e0625b35075238aa24c17bd7932f7399a846df4bc2e54c638d00f7ea,1.0,фрагментам статьи
+C52,,,,,abstract
+C53,https://arxiv.org/pdf/1912.05318,5,d9164a0fa5cdfedac6fd05080a5cfd356c628c3dcaa86bd5f4819170e02a6d76,0.833,аннотации
+C54,https://iopscience.iop.org/article/10.3847/1538-4357/ac2a42/pdf,16,68f82434e89f26dfc97a6a8273e370e5677ab91ab33f59bbf9c4669e7f7c5350,1.0,аннотации
+C55,https://arxiv.org/pdf/1910.03222,11,14976b0cf824c587c68599f421e522b9575dd2867efbf630ab3d68f1334ae075,1.0,аннотации
+C56,https://iopscience.iop.org/article/10.3847/1538-3881/aba8f8/pdf,6,e195ed6fda4dabaf10f6adfb6b603684bcd425e31d563ee6921c7727f9ba12a8,1.0,аннотации
+C57,https://arxiv.org/pdf/2507.05051,28,45f62d36e7753a6cbb901d95c170c1827f56b055582c9d818216b83971e97448,1.0,аннотации
+C58,https://arxiv.org/pdf/1912.06161,8,349a74cae3d9d44f7d10530a03d2390b4fd599743b148ba33f09b71088ac9653,1.0,аннотации
+C59,https://arxiv.org/pdf/2005.00786,10,294704b4e894f5c355da88f8a2459e6f0fdb110943a2efb28f6d3d2827f1cc17,1.0,аннотации
+C60,https://arxiv.org/pdf/2509.05562,8,165e45d0a102b59911e66f54afe490df6c3b9ce159485168ef903d608f40d894,1.0,аннотации
+C61,https://arxiv.org/pdf/2510.18769,37,167934cff306cf9752d7fcb4bca22c8c6f02456946bf7f4dee1cf9e374ce35fd,0.8,аннотации
+C62,https://arxiv.org/pdf/2511.16247,11,7736fb22585154168afe1f2055c2d7dc27b763ae0cb9ac133ba779b2255cf3b7,1.0,аннотации
+C63,https://arxiv.org/pdf/2508.02499,13,bed9848cf249c3c73fde227eb9761123c4df93be5f6997374fe4c008934fed2d,0.833,аннотации
+C64,https://arxiv.org/pdf/2507.05252,8,d36671d10d558fedbaa3087ed116930b0aa259e09e8ed7f3a3e81b209e7743c5,1.0,аннотации
+C65,https://arxiv.org/pdf/2509.05181,12,65f384bb604c34da085ba97118b13a388f2eae01ac01c43d203e1eb466332a3a,0.833,аннотации
+C66,https://arxiv.org/pdf/2607.15355,19,51f4ec220b62809c25bea27d2355aa01031eb39d8d8a369f16aade61d01ad2cf,1.0,аннотации
+C67,,,,,abstract
+C68,https://arxiv.org/pdf/2508.02934,23,2f2ee4aa534a4509046ef82229211d93e2d0f13751caed312c425b88cc13c5e7,1.0,аннотации
+C69,https://arxiv.org/pdf/2510.25945,8,01602752f7d67e378d771a32da89dad9dcf464aa8ecb957ca455611eeb4b0ba4,1.0,аннотации
+C70,https://arxiv.org/pdf/2612.16048,9,636e279bab195e3fee3f5deb2f3cee06cf59e1ffc22130f1dc03254b81f9539a,1.0,аннотации
+C71,https://arxiv.org/pdf/2509.02813,9,5ac09cec8be4a6f915893aa0c7bb30bb7bd3e043ca7b8a707dad1a45021bbe47,1.0,аннотации
+C72,https://arxiv.org/pdf/2507.02757,15,1a7892b2d3e936cb084c22e1b3301cca83cc7122b79f05f315d2c6995b83a3b4,1.0,аннотации
+C73,https://arxiv.org/pdf/2602.21586,18,a46ea90c4f6652a6fc459f7bc668aa84673b089a8b18ec4d78d385ff303ec977,0.875,аннотации
+C74,https://arxiv.org/pdf/2603.10350,17,f1ce5188cd6b99db7e017a1afdee9aa9f75805e9b0d72e45ebcbb388d004877c,1.0,аннотации
+C75,,,,,abstract
+C76,https://arxiv.org/pdf/2603.01383,21,83bad20609f729b77331590eba3f8ca1deb442cf1d7ac2f37fe37bec9214040f,1.0,аннотации
+C77,https://arxiv.org/pdf/2507.13409,39,366414713fdf364506d2ff46df6dd268e437f55ff480cec559560491c85f4763,1.0,аннотации
+C78,https://arxiv.org/pdf/2508.04675,11,019b4ce11888f575eb1c82141ba841100578d6574d62b76335b7772a666d03d7,1.0,аннотации
+C79,https://iopscience.iop.org/article/10.3847/2041-8213/ae3dd7/pdf,6,fcbe6fba7a834421f1fa4729d1c8bc3322abc5805d63704ffb7073cdd25938b5,1.0,аннотации
+C80,,,,,abstract
+C81,https://arxiv.org/pdf/2510.26308,13,6f99a6443143c3c847c8968f0536c2e2a120d2ce70dd6da6d3a40fda86d9e2de,1.0,аннотации
+C82,https://arxiv.org/pdf/2601.16983,11,a2ba8c93e073f80ca0f0711fe10297eeafedb22cea1cf6f822d04ed260a53d8d,0.857,аннотации
+C83,https://iopscience.iop.org/article/10.3847/2041-8213/ae9290/pdf,11,e368c2189db034cb5943a5621da545d40a2a5764e06303a5f64ca8c7c6abba10,1.0,аннотации
+C84,https://arxiv.org/pdf/2606.27535,25,a83619f42dfa46363771dcf1c556e15418fa812ea3e0f5f2a4daeb30485176e7,1.0,аннотации
+C85,https://arxiv.org/pdf/2507.14916,9,40223fe68b8cd656ecd4128d922578e10762422f28de421a081811b175468125,1.0,аннотации
+C86,https://arxiv.org/pdf/2603.20445,30,958d5a811a2fbf1ed1c5a0b0fd9cc4a939018258c07a95cc48e52d40c35a43f5,1.0,фрагментам статьи
+C87,https://arxiv.org/pdf/2603.07187,20,99b674705ff1f373e06da769cbdb9917631c5c265565ebc63c6edaef3c123da3,1.0,аннотации
+C88,https://arxiv.org/pdf/2603.07718,20,3d2c316d558ed9aad360629c954b0e17752dd3019ec64f2553b9d8dd860da3bb,0.889,аннотации
+C89,https://arxiv.org/pdf/2601.15443,13,4893cfac2f493e756f324a90dfcab6fd5a108376a528eb8ea08c7e42cb34c00a,1.0,аннотации
+C90,https://arxiv.org/pdf/2507.07312,4,ad6cfae8e196fbcf819a107be376626a9e3566b6cdb33af2b1a1209486fcac17,1.0,аннотации
+C91,https://arxiv.org/pdf/2603.23240,9,d11a46da0e32b0531518c57d43df7db9b3e71a9785c2e3d027e8870bbef3c6ef,1.0,аннотации
+C92,https://arxiv.org/pdf/2512.22354,15,2229ac256840fdda7d57aaf07dca8e70eebd57dc5a459d5aad62556c50e5f465,1.0,аннотации
+C93,https://arxiv.org/pdf/2610.21206,28,d45d09aa413b5cc8b47878b52cadf752040513b31461be4a7633d73f39060309,1.0,аннотации
