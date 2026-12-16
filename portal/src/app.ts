@@ -1,4 +1,5 @@
 import DOMPurify from 'dompurify'
+import {supportLink, supportPanel} from './support'
 import type {Chapter, Lang, Paper} from './types'
 
 const $ = <T extends HTMLElement = HTMLElement>(id:string)=>document.getElementById(id) as T
@@ -68,7 +69,7 @@ function navigation(){
   $('theme').onclick=()=>{store('theme',store('theme')==='light'?'night':'light');navigation()}
   $('lang').onclick=()=>{lang=lang==='ru'?'en':'ru';store('lang',lang);render()}
   $('search').onclick=search
-  $('footer').innerHTML=`<span>ʻOumuamua · v${archive.version}</span>${link("#explore",tr("Разделы","Explore"))}${link('#about',tr('О проекте','About'))}${link(repo+'/blob/main/RIGHTS.md','CC BY 4.0 · MIT')}${link(repo+'/blob/main/CHANGELOG.md','Changelog')}${link(repo,'GitHub '+icon('up'))}`
+  $('footer').innerHTML=`<span>ʻOumuamua · v${archive.version}</span>${link("#explore",tr("Разделы","Explore"))}${link('#about',tr('О проекте','About'))}${link(repo+'/blob/main/RIGHTS.md','CC BY 4.0 · MIT')}${link(repo+'/blob/main/CHANGELOG.md','Changelog')}${link(repo,'GitHub '+icon('up'))}${supportLink(lang,true)}`
   document.querySelector('.skip')!.textContent=tr('К содержанию','Skip to content')
 }
 function home(){
@@ -257,7 +258,7 @@ function downloads(){
    row('output/pdf/oumuamua-'+code+'.pdf',tr('Для печати','Print edition'),'PDF')+
    row('output/pdf/oumuamua-'+code+'.epub',tr('Для электронной книги','Reflowable edition'),'EPUB')).join('')
  return title('v'+archive.version,tr('Книги и данные','Books and data'),tr('В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.','35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.'))+
- '<p role="status" id="offline"></p>'+books+'<h2>'+tr('Материалы','Resources')+'</h2>'+
+ '<p role="status" id="offline"></p>'+books+supportPanel(lang,'downloads')+'<h2>'+tr('Материалы','Resources')+'</h2>'+
  row(repo+'/archive/refs/tags/v'+archive.version+'.zip',tr('Полный репозиторий','Complete source archive'),'ZIP')+
  row('data/physics/recoil.csv',tr('Проверка отдачи газа','Gas recoil scenarios'),'CSV')+
  row('research/doi-status.csv','OpenAlex','CSV')+row('research/crossref-status.csv','Crossref','CSV')+
@@ -279,7 +280,7 @@ function about(){
  row(repo+'/blob/main/img/CREDITS.md',tr('Авторы изображений','Image credits'))+
  row(repo+'/blob/main/RIGHTS.md',tr('Лицензии','Licences'))+
  row(repo+'/blob/main/research/roadmap.md',tr('План развития','Research roadmap (Russian)'))+
- row(repo+'/blob/main/TODO.md','TODO')+row(repo,'GitHub')
+ row(repo+'/blob/main/TODO.md','TODO')+row(repo,'GitHub')+supportPanel(lang,'about')
 }
 function explore(){
  return title('ʻOumuamua',tr('Все разделы','Explore the archive'))+

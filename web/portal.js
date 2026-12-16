@@ -2172,6 +2172,39 @@
   }
   var purify_default = createDOMPurify();
 
+  // src/support.json
+  var support_default = {
+    url: "https://buymeacoffee.com/osintech",
+    ru: {
+      title: "Поддержать проект",
+      about: "Атлас открыт для всех. Ваша поддержка помогает нам проверять новые публикации, пополнять архив наблюдений и переводить главы на английский.",
+      downloads: "Книги на русском и английском можно скачать бесплатно. Если атлас вам пригодился, вы можете поддержать работу над следующим изданием.",
+      tab: "откроется в новой вкладке"
+    },
+    en: {
+      title: "Support the project",
+      about: "The atlas is free for everyone. Your support helps us review new papers, expand the observation archive and translate chapters into English.",
+      downloads: "Both editions are free. If you found the atlas useful, you can support work on the next edition.",
+      tab: "opens in a new tab"
+    }
+  };
+
+  // src/support.ts
+  function supportLink(lang2, compact = false) {
+    const { title: title2, tab } = support_default[lang2];
+    const label = compact ? title2 : "Buy Me a Coffee";
+    return `<a class="coffee" href="${support_default.url}" target="_blank" rel="noopener noreferrer"
+    aria-label="${compact ? title2 + " · Buy Me a Coffee" : "Buy Me a Coffee · " + title2} (${tab})">
+    <img src="web/cup.svg" width="21" height="21" alt="">${label}<span aria-hidden="true">↗</span></a>`;
+  }
+  function supportPanel(lang2, page) {
+    const copy = support_default[lang2];
+    return `<section class="support" aria-labelledby="support-title">
+    <div><h2 id="support-title">${copy.title}</h2><p>${copy[page]}</p></div>
+    ${supportLink(lang2)}
+  </section>`;
+  }
+
   // src/app.ts
   var $ = (id) => document.getElementById(id);
   var main = $("main");
@@ -2260,7 +2293,7 @@
       render();
     };
     $("search").onclick = search;
-    $("footer").innerHTML = `<span>ʻOumuamua · v${archive.version}</span>${link("#explore", tr("Разделы", "Explore"))}${link("#about", tr("О проекте", "About"))}${link(repo + "/blob/main/RIGHTS.md", "CC BY 4.0 · MIT")}${link(repo + "/blob/main/CHANGELOG.md", "Changelog")}${link(repo, "GitHub " + icon("up"))}`;
+    $("footer").innerHTML = `<span>ʻOumuamua · v${archive.version}</span>${link("#explore", tr("Разделы", "Explore"))}${link("#about", tr("О проекте", "About"))}${link(repo + "/blob/main/RIGHTS.md", "CC BY 4.0 · MIT")}${link(repo + "/blob/main/CHANGELOG.md", "Changelog")}${link(repo, "GitHub " + icon("up"))}${supportLink(lang, true)}`;
     document.querySelector(".skip").textContent = tr("К содержанию", "Skip to content");
   }
   function home() {
@@ -2482,7 +2515,7 @@
   }
   function downloads() {
     const books = ["ru", "en"].map((code) => "<h2>" + (code === "ru" ? "Русский" : "English") + "</h2>" + row("output/pdf/oumuamua-" + code + ".pdf", tr("Для печати", "Print edition"), "PDF") + row("output/pdf/oumuamua-" + code + ".epub", tr("Для электронной книги", "Reflowable edition"), "EPUB")).join("");
-    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
+    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
   }
   var cached = false;
   function cacheStatus() {
@@ -2490,7 +2523,7 @@
     $("offline").textContent = location.protocol === "file:" ? tr("Архив открыт локально.", "Reading the extracted archive.") : cached ? tr("Книги, главы и модели доступны без сети. Внешние источники требуют подключения.", "Books, chapters and models are available offline. External references require a connection.") : tr("Автономная копия ещё не подтверждена. Для ручной установки доступен ZIP.", "Offline storage is unconfirmed. A ZIP is available for manual use.");
   }
   function about() {
-    return title("v" + archive.version, tr("О проекте", "About the project"), tr("Открытый атлас наблюдений, гипотез и воспроизводимых расчётов.", "An open atlas of observations, competing explanations and reproducible calculations.")) + row("explorer.html", tr("Путеводитель и эфемериды", "Guide and ephemeris")) + row(repo + "/blob/main/analysis/README.md", tr("Воспроизведение расчётов", "Reproduction guide")) + row(repo + "/blob/main/img/CREDITS.md", tr("Авторы изображений", "Image credits")) + row(repo + "/blob/main/RIGHTS.md", tr("Лицензии", "Licences")) + row(repo + "/blob/main/research/roadmap.md", tr("План развития", "Research roadmap (Russian)")) + row(repo + "/blob/main/TODO.md", "TODO") + row(repo, "GitHub");
+    return title("v" + archive.version, tr("О проекте", "About the project"), tr("Открытый атлас наблюдений, гипотез и воспроизводимых расчётов.", "An open atlas of observations, competing explanations and reproducible calculations.")) + row("explorer.html", tr("Путеводитель и эфемериды", "Guide and ephemeris")) + row(repo + "/blob/main/analysis/README.md", tr("Воспроизведение расчётов", "Reproduction guide")) + row(repo + "/blob/main/img/CREDITS.md", tr("Авторы изображений", "Image credits")) + row(repo + "/blob/main/RIGHTS.md", tr("Лицензии", "Licences")) + row(repo + "/blob/main/research/roadmap.md", tr("План развития", "Research roadmap (Russian)")) + row(repo + "/blob/main/TODO.md", "TODO") + row(repo, "GitHub") + supportPanel(lang, "about");
   }
   function explore() {
     return title("ʻOumuamua", tr("Все разделы", "Explore the archive")) + [
