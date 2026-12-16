@@ -2,6 +2,12 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.2.1 — 2026-12-16
+
+- Made Buy Me a Coffee visible at the top of the home page on desktop and mobile, including the static HTML fallback. Kept the existing footer and book links.
+- Activate a new offline cache once all its files are stored. The next page load uses the update even if another atlas tab is still open.
+- Added checks for first-screen visibility, link destination and offline upgrades. Refreshed the version labels and checksums of both book formats.
+
 ## 2.2.0 — 2026-12-16
 
 - Added native Buy Me a Coffee funding, local README artwork and bilingual [support and correction guidance](SUPPORT.md).

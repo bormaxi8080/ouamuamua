@@ -56,12 +56,15 @@ function navigation(){
     library:tr('Библиотека','Library'),explore:tr('Ещё','Explore')
   }
   const active=route().split('/')[0]
+  const support=['home','top'].includes(active)
+    ? `<div class="give"><span>${tr('Поддержать проект','Support the project')}</span>${supportLink(lang)}</div>`
+    : ''
   $('header').innerHTML=`<div class="wrap bar">
     <a class="brand" href="#home"><img alt="" src="web/orbit.svg">ʻOumuamua</a>
     <nav id="links">${Object.entries(items).map(([id,name])=>link('#'+id,name,active===id?'on':'')).join('')}</nav>
     <div class="tools">${tool('search',tr('Поиск','Search')+' (/)')}
     ${tool('theme',tr('Сменить тему','Toggle theme'),store('theme')==='light'?'moon':'sun')}
-    <button id="lang">${tr('EN','RU')}</button>${tool('menu',tr('Меню','Menu'))}</div></div>`
+    <button id="lang">${tr('EN','RU')}</button>${tool('menu',tr('Меню','Menu'))}</div>${support}</div>`
   $('menu').setAttribute('aria-controls','links')
   $('menu').setAttribute('aria-expanded','false')
   $('menu').onclick=()=>{const state=$('links').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(state))

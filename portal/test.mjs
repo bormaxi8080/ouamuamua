@@ -17,6 +17,7 @@ for(const chapter of Object.values(data.articles)) for(const lang of ['ru','en']
   }
 }
 assert.ok(read('index.html').includes('web/portal.js?v='+archive.version))
+assert.match(read('index.html'),/<header[^>]*>.*?href="https:\/\/buymeacoffee\.com\/osintech".*?Buy Me a Coffee.*?<\/header>/s)
 for (const entry of Object.values(data.meta)) for(const id of entry.cites) assert.ok(data.meta[id])
 console.log('Checked article paths and citation targets in both languages.')
 

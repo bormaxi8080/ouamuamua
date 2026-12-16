@@ -37,6 +37,21 @@ try {
   for(const language of ['ru','en']){
    const label=language==='ru'?'Поддержать проект':'Support the project'
    if(await p.getAttribute('html','lang')!==language)await p.click('#lang')
+   await visit('home')
+   const top=p.locator('header .coffee')
+   assert.equal(await top.getAttribute('href'),url)
+   assert.match(await top.innerText(),/Buy Me a Coffee/)
+   assert.ok((await top.getAttribute('aria-label')).includes(label))
+   for(const w of width===390?[320,390,600,601]:[980,1150,1151,1360]){
+    await p.setViewportSize({width:w,height:568})
+    await checkSize()
+    assert.ok(await top.evaluate(el=>{
+     const r=el.getBoundingClientRect()
+     return scrollY===0 && r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth &&
+       r.height>=44 && el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+    }),language+' support link at '+w)
+   }
+   await p.setViewportSize({width,height:940})
    for(const id of ['about','downloads']){
     await visit(id)
     await checkSize()

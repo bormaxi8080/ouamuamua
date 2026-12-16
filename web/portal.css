@@ -97,8 +97,10 @@ footer>span{margin-right:auto}
 .coffee{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;max-width:100%;padding:10px 16px;border-radius:9px;font-size:15px;font-weight:650;line-height:1.4;color:#16212b;background:#ffdd00}
 .coffee:hover{background:#ffe961}
 .coffee span{font-size:1.1em}
-footer .coffee{padding:8px 12px;font-size:13px;gap:7px}
-footer .coffee img{width:18px;height:18px}
+.give{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.give>span{display:none;color:var(--dim);font-weight:550;font-size:13px;line-height:1.25}
+.give .coffee,footer .coffee{padding:8px 12px;font-size:13px;gap:7px}
+.give .coffee img,footer .coffee img{width:18px;height:18px}
 main:has(.support) + footer .coffee{background:transparent;color:var(--ink)}
 main:has(.support) + footer .coffee img{box-sizing:content-box;padding:5px;background:#ffdd00;border-radius:7px}
 @media(max-width:540px){.support .coffee{width:100%}}
@@ -114,9 +116,12 @@ dialog h2{font-size:30px}
  .primary,.secondary{font-size:14px;padding:13px}.grid{gap:12px}.card div{padding:16px}
  .metrics div{padding-inline:16px}.metrics small{font-size:10px}
 }
-@media(max-width:850px){
+@media(max-width:1150px){
  #menu{display:flex}nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:15px 5%;background:var(--bg);border-block:1px solid var(--rule);font-size:16px;gap:0}
  nav.open{display:grid}nav a{padding:12px 0}
+ .bar:has(.give) .tools{margin-left:auto}
+}
+@media(max-width:850px){
  .bar{height:66px}.copy{width:60%}
 }
 @media(max-width:700px){
@@ -133,6 +138,12 @@ dialog h2{font-size:30px}
  .lower{margin:32px auto 55px}.row{font-size:15px}.row span:last-child{font-size:12px}
  article{font-size:16px}article ul,article ol{padding-left:1.15em}
  .heading{margin:26px 0}.heading p{font-size:16px}dialog{padding:18px}
+}
+@media(max-width:600px){
+ .bar:has(.give){height:auto;flex-wrap:wrap;padding:12px 0;row-gap:12px}
+ .give{width:100%;border-top:1px solid var(--rule);padding-top:10px}
+ .give>span{display:block;text-wrap:balance}
+ .give .coffee{flex:none}
 }
 @media(max-width:375px){.hero .actions a{width:100%}.brand{font-size:18px}.tool{width:32px}.tools #lang{width:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

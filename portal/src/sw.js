@@ -12,6 +12,8 @@ self.addEventListener('install',event=>{
       const batch=paths.slice(i,i+6).map(url=>new Request(url,{cache:'reload'}))
       await cache.addAll(batch)
     }
+    // Keep the open document intact. The next navigation can use the complete new cache.
+    await self.skipWaiting()
   })())
 })
 self.addEventListener('activate',event=>{

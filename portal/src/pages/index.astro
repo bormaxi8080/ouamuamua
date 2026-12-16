@@ -1,5 +1,6 @@
 ---
 import { readFileSync } from 'node:fs'
+import { supportLink } from '../support'
 const version = readFileSync('../VERSION','utf8').trim()
 const file = (name: string) => name + '?v=' + version
 ---
@@ -22,7 +23,7 @@ const file = (name: string) => name + '?v=' + version
 </head>
 <body>
 <a class="skip" href="#main">К содержанию / Skip</a>
-<header id="header"></header>
+<header id="header"><div class="wrap" set:html={supportLink("ru")} /></header>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap"><h1>ʻOumuamua</h1>
 <p>Наблюдения, расчёты и гипотезы · Research atlas</p>

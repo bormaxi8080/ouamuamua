@@ -9,6 +9,13 @@ const mime={html:'text/html',js:'text/javascript',css:'text/css',webmanifest:'ap
 const root=path.resolve('..')
 const server=http.createServer((req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname
+  if(pathname==='/ouamuamua/previous.js'){
+    // Simulate a returning visitor whose older worker serves a cached home page.
+    res.setHeader('Content-Type','text/javascript')
+    res.end(`self.onactivate=e=>e.waitUntil(self.clients.claim())
+      self.onfetch=e=>{if(e.request.mode==='navigate')e.respondWith(new Response('Previous edition'))}`)
+    return
+  }
   const file=path.resolve(root,pathname.slice('/ouamuamua/'.length)||'index.html')
   if(!pathname.startsWith('/ouamuamua/')||!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){
     res.writeHead(404);res.end();return
@@ -20,16 +27,30 @@ server.listen(0,'127.0.0.1')
 await new Promise(r=>server.once('listening',r))
 const b=await chromium.launch({executablePath:process.env.CHROME})
 try{
- const p=await b.newPage()
+ const context=await b.newContext()
+ const p=await context.newPage()
  p.setDefaultTimeout(15000)
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  const base='http://127.0.0.1:'+server.address().port+'/ouamuamua/'
+ const fresh=await b.newPage()
+ await fresh.goto(base)
+ await fresh.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/sw.js'))
+ await fresh.close()
+ const previous=await context.newPage()
+ await previous.goto(base+'web/cup.svg')
+ await previous.evaluate(()=>navigator.serviceWorker.register('../previous.js'))
+ await previous.waitForFunction(()=>navigator.serviceWorker.controller)
  await p.goto(base)
- await p.waitForFunction(()=>navigator.serviceWorker.controller)
+ assert.match(await p.innerText('body'),/Previous edition/)
+ await p.evaluate(()=>navigator.serviceWorker.register('./sw.js'))
+ await p.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/sw.js'))
+ await previous.close()
  assert.ok(await p.evaluate(async()=> (await navigator.serviceWorker.ready).scope.endsWith('/ouamuamua/')))
  await p.context().setOffline(true)
  await p.reload({waitUntil:'load'})
+ await p.waitForSelector('#search')
+ assert.equal(await p.locator('header .coffee').getAttribute('href'),'https://buymeacoffee.com/osintech')
  await p.click('.hero .secondary')
  await p.waitForSelector('article h1')
  await p.goto(base+'index.html#read/evidence')
@@ -53,5 +74,5 @@ try{
  })
  assert.deepEqual(partial,[206,'%PDF-',206,'%%EOF',416])
  assert.deepEqual(errors,[])
- console.log('Offline reload, deep link, experiment and downloads verified under /ouamuamua/')
+ console.log('Offline upgrade with another tab open, reload, deep link, experiment and downloads verified under /ouamuamua/')
 }finally{await b.close();server.close()}
