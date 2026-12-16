@@ -265,7 +265,21 @@ class Publication(unittest.TestCase):
                 self.assertAlmostEqual(-2.5*math.log10(ratio),float(row['delta_mag']),delta=.00006)
             self.assertEqual(float(subset[-1]['ratio_to_first'])>1,radius!=15)
 
+    def test_support(self):
+        support = json.loads(text('portal/src/support.json'))
+        self.assertEqual(support['url'], 'https://buymeacoffee.com/osintech')
+        self.assertEqual(text('.github/FUNDING.yml').strip(), 'buy_me_a_coffee: osintech')
+        for name in ('README.md', 'README.ru.md'):
+            self.assertIn('](img/buy-me-a-coffee.svg)](' + support['url'] + ')', text(name))
+            self.assertIn('](SUPPORT.md)', text(name))
+        self.assertEqual(text('SUPPORT.md').count('](' + support['url'] + ')'), 2)
+        for art in ('img/buy-me-a-coffee.svg', 'web/cup.svg', 'img/support-qr.svg'):
+            svg = ET.fromstring(text(art))
+            self.assertFalse(svg.findall('.//{*}script'))
+            self.assertNotIn('https://', text(art))
+
     def test_books(self):
+        support = json.loads(text('portal/src/support.json'))
         sums = text('output/pdf/SHA256SUMS').splitlines()
         expected = [f'oumuamua-{lang}.{ext}' for lang in ('en','ru') for ext in ('epub','pdf')]
         self.assertEqual([line.split()[1] for line in sums],expected)
@@ -277,6 +291,8 @@ class Publication(unittest.TestCase):
             pdf = base.with_suffix('.pdf').read_bytes()
             self.assertTrue(pdf.startswith(b'%PDF-') and pdf.rstrip().endswith(b'%%EOF'))
             self.assertNotIn(b'/Users/',pdf)
+            # Chromium emits external PDF links as literal URI actions.
+            self.assertEqual(pdf.count(b'/URI (' + support['url'].encode() + b')'), 1)
             with zipfile.ZipFile(base.with_suffix('.epub')) as book:
                 self.assertIsNone(book.testzip())
                 self.assertEqual(book.namelist()[0],'mimetype')
@@ -289,7 +305,17 @@ class Publication(unittest.TestCase):
                 document = ET.fromstring(book.read('OPS/book.xhtml'))
                 sections = document.findall('.//{*}section')
                 self.assertEqual(len(sections),37)  # cover, 35 chapters and support
-                self.assertEqual(sections[-1].get('id'),'support')
+                end = sections[-1]
+                self.assertEqual(end.get('id'), 'support')
+                self.assertEqual(end.find('{*}h1').text, support[lang]['title'])
+                self.assertEqual([a.get('href') for a in end.iterfind('.//{*}a')
+                                  if a.text == support['url']], [support['url']])
+                self.assertEqual(end.find('.//{*}img').get('src'), 'img/support-qr.svg')
+                self.assertEqual(book.read('OPS/img/support-qr.svg'), (ROOT/'img/support-qr.svg').read_bytes())
+                nav = ET.fromstring(book.read('OPS/nav.xhtml'))
+                self.assertEqual([a.get('href') for a in nav.iterfind('.//{*}a')],
+                                 [f'book.xhtml#c{n:02d}' for n in range(1,36)] + ['book.xhtml#support'])
+                self.assertEqual(document.find('.//{*}nav').findall('{*}a')[-1].get('href'), '#support')
                 ids = {el.get('id') for el in document.iter() if el.get('id')}
                 for el in document.iter():
                     dest = el.get('src') or el.get('href')

@@ -40,6 +40,8 @@ try{
  await p.frameLocator('iframe').locator('#advanced').check()
  await p.goto(base+'index.html#downloads')
  await p.waitForSelector('a[href$=".epub"]')
+ await p.locator('.support .coffee img').evaluate(img=>img.decode())
+ assert.equal(await p.locator('footer .coffee').getAttribute('href'),'https://buymeacoffee.com/osintech')
  const sizes=await p.evaluate(async()=>Promise.all([...document.querySelectorAll('a[href$=".epub"],a[href$=".pdf"]')].map(async a=>(await (await fetch(a.href)).blob()).size)))
  assert.equal(sizes.length,4)
  assert.ok(sizes.every(size=>size>100000))

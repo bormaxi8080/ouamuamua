@@ -24,8 +24,50 @@ try {
    return frame
   }
   const checkSize=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.url())
+  // Never contact the payment service. Only keyboard activation should open its URL.
+  const requests=[]
+  const url='https://buymeacoffee.com/osintech'
+  await p.context().route('https://buymeacoffee.com/**',async route=>{
+   requests.push(route.request().url())
+   await route.fulfill({contentType:'text/html',body:'<title>External link test</title>'})
+  })
   await visit('home')
   await p.waitForSelector('#search')
+  assert.equal(await p.locator('footer .coffee').getAttribute('href'),url)
+  for(const language of ['ru','en']){
+   const label=language==='ru'?'Поддержать проект':'Support the project'
+   if(await p.getAttribute('html','lang')!==language)await p.click('#lang')
+   for(const id of ['about','downloads']){
+    await visit(id)
+    await checkSize()
+    assert.equal(await p.locator('.support h2').innerText(),label)
+    if(id==='downloads')assert.equal(await p.locator('main a[href$=".pdf"],main a[href$=".epub"]').count(),4)
+    for(const selector of ['footer .coffee','main .coffee']){
+     const link=p.locator(selector)
+     assert.equal(await link.getAttribute('href'),url)
+     assert.equal(await link.getAttribute('target'),'_blank')
+     assert.equal(await link.getAttribute('rel'),'noopener noreferrer')
+     assert.ok((await link.getAttribute('aria-label')).includes(label))
+     await link.locator('img').evaluate(img=>img.decode())
+     assert.ok((await link.boundingBox()).height>=44)
+    }
+    await p.click('#theme')
+   }
+  }
+  assert.deepEqual(requests,[])
+  await p.locator('main .coffee').focus()
+  await p.keyboard.press('Shift+Tab')
+  await p.keyboard.press('Tab')
+  assert.ok(await p.locator('main .coffee').evaluate(el=>el.matches(':focus-visible')))
+  const opened=p.context().waitForEvent('page')
+  await p.keyboard.press('Enter')
+  const tab=await opened
+  await tab.waitForLoadState()
+  assert.deepEqual(requests,[url])
+  assert.deepEqual(await tab.evaluate(()=>[window.opener===null,document.referrer]),[true,''])
+  await tab.close()
+  await p.click('#lang')
+  await visit('home')
   if(process.env.SCREEN) await p.screenshot({path:'../../front-'+width+'.png'})
   await checkSize()
   await p.keyboard.press('/')
