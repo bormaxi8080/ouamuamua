@@ -13,7 +13,7 @@ def pack(source,target):
     uid="urn:oumuamua:"+lang+":"+book['version']
     xhtml='http://www.w3.org/1999/xhtml'
     contents='Содержание' if lang=='ru' else 'Contents'
-    entries=''.join(f'<li><a href="book.xhtml#c{num}">{escape(label)}</a></li>' for num,label in book['toc'])
+    entries=''.join(f'<li><a href="book.xhtml#{section}">{escape(label)}</a></li>' for section,label in book['toc'])
     header=f'<html xmlns="{xhtml}" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{lang}" lang="{lang}"><head><title>{title}</title><link href="book.css" rel="stylesheet" type="text/css"/></head>'
     nav=header+f'<body><nav epub:type="toc"><h1>{contents}</h1><ol>{entries}</ol></nav></body></html>'
     root=ET.fromstring(book['body'])
@@ -25,7 +25,7 @@ def pack(source,target):
     page=header+ET.tostring(root,encoding='unicode')+'</html>'
     assets={'book.xhtml':('application/xhtml+xml',page.encode()),
             'nav.xhtml':('application/xhtml+xml',nav.encode()),
-            'book.css':('text/css',b'body{line-height:1.5} img{max-width:100%;height:auto} section,nav{break-before:page} nav a{display:block;margin-bottom:.5em} nav b{margin-right:1em} table{font-size:.8em;border-collapse:collapse} th,td{border:1px solid gray;padding:.4em} a,code{overflow-wrap:anywhere}pre{white-space:pre-wrap}')}
+            'book.css':('text/css',b'body{line-height:1.5} img{max-width:100%;height:auto} section,nav{break-before:page} nav a{display:block;margin-bottom:.5em} nav b{margin-right:1em} table{font-size:.8em;border-collapse:collapse} th,td{border:1px solid gray;padding:.4em} a,code{overflow-wrap:anywhere}pre{white-space:pre-wrap}.coffee img{width:9em}.coffee{break-inside:avoid}')}
     for name in book['images']:
         assert '..' not in name and name.startswith(('figures/','img/','docs/plots/'))
         assets[name]=('image/svg+xml' if name.endswith('svg') else 'image/jpeg',(Path('..')/name).read_bytes())

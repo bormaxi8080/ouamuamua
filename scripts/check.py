@@ -287,7 +287,9 @@ class Publication(unittest.TestCase):
                 metadata = book.read('OPS/package.opf').decode()
                 self.assertIn(':'+lang+':'+text('VERSION').strip()+'<',metadata)
                 document = ET.fromstring(book.read('OPS/book.xhtml'))
-                self.assertEqual(len(document.findall('.//{*}section')),36)
+                sections = document.findall('.//{*}section')
+                self.assertEqual(len(sections),37)  # cover, 35 chapters and support
+                self.assertEqual(sections[-1].get('id'),'support')
                 ids = {el.get('id') for el in document.iter() if el.get('id')}
                 for el in document.iter():
                     dest = el.get('src') or el.get('href')

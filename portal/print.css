@@ -32,3 +32,12 @@ nav b{display:inline-block;width:23pt;color:#607b8b}
 
 .refsList{columns:2;column-gap:25pt;margin:5pt auto;padding-left:12pt;break-inside:avoid}
 .refsList li{margin-bottom:2pt}
+
+#support h1{margin:36pt 0 18pt;font-size:34pt}
+#support h2{margin-top:24pt}
+#support p{font-size:12pt}
+#support a{ text-decoration:underline;text-underline-offset:2pt }
+.coffee{display:flex;align-items:center;gap:22pt;border:1pt solid #8bb6ae;padding:15pt;margin:22pt 0;break-inside:avoid}
+.coffee img{width:32mm;height:32mm;margin:0;flex:none;border-radius:0}
+#support .coffee h2{margin:0}
+.coffee a{font:bold 11pt Arial}

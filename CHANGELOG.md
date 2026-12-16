@@ -2,6 +2,12 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.2.0 — 2026-12-16
+
+- Added native Buy Me a Coffee funding, local README artwork and bilingual [support and correction guidance](SUPPORT.md).
+- Added optional support links to the atlas footer, About and book downloads in English and Russian. Links open the external profile only on request.
+- Rebuilt both PDF and EPUB editions with a linked closing page, a printable QR code, feedback options and updated SHA-256 checksums. The 35 research chapters and cards remain free.
+
 ## 2.1.0 — 2026-12-15
 
 - Added a bilingual source review, revised the CO conversion from Spitzer, and compared 180 conditional recoil scenarios. Updated the PDF and EPUB editions to 35 chapters and model cards.
