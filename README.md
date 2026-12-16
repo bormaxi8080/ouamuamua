@@ -2,6 +2,8 @@
 
 **[Open atlas](https://bormaxi8080.github.io/ouamuamua/) · [Chapters](https://bormaxi8080.github.io/ouamuamua/#chapters) · [Lab](https://bormaxi8080.github.io/ouamuamua/#lab) · [Library](https://bormaxi8080.github.io/ouamuamua/#library) · [Citation graph](https://bormaxi8080.github.io/ouamuamua/#graph) · [PDF and EPUB books](https://bormaxi8080.github.io/ouamuamua/#downloads)**
 
+[![Support the atlas on Buy Me a Coffee](img/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
+
 [English field guide](docs/en/guide.md) · [Exports](research/README.md) · [Glossary](docs/en/glossary.md) · [Русская версия](README.ru.md) · [Research library](research/bibliography.md) · [Source catalogue](research/sources.csv) · [Releases](CHANGELOG.md) · [TODO](TODO.md)
 
 [Source review](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [Research and website roadmap (Russian)](research/roadmap.md)

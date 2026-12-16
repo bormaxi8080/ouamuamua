@@ -89,7 +89,17 @@ th,td{padding:.65em .9em;border-bottom:1px solid var(--rule);min-width:6em;overf
 th{background:var(--panel);text-align:left}
 footer{padding:28px 0;border-top:1px solid var(--rule);font-size:13px;color:var(--dim);flex-wrap:wrap}
 footer a{color:inherit}
-footer span{margin-right:auto}
+footer>span{margin-right:auto}
+.support{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px;margin-top:36px;padding:clamp(18px,3vw,34px);border:1px solid var(--rule);background:var(--panel);border-radius:14px}
+.support div{flex:1 1 32rem}
+.support h2{font-size:clamp(26px,3vw,36px);margin:0 0 12px}
+.support p{max-width:68ch;color:var(--dim);text-wrap:pretty}
+.coffee{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;max-width:100%;padding:10px 16px;border-radius:9px;font-size:15px;font-weight:650;line-height:1.4;color:#16212b;background:#ffdd00}
+.coffee:hover{background:#ffe961}
+.coffee span{font-size:1.1em}
+footer .coffee{padding:8px 12px;font-size:13px;gap:7px}
+footer .coffee img{width:18px;height:18px}
+@media(max-width:540px){.support .coffee{width:100%}}
 iframe{width:100%;height:82vh;border-radius:12px;border:1px solid var(--rule);background:#091724}
 dialog{border-radius:16px;padding:28px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);width:min(740px,93vw);max-height:80dvh}
 dialog::backdrop{background:#000a;backdrop-filter:blur(6px)}

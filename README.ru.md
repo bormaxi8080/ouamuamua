@@ -2,6 +2,8 @@
 
 **[Открыть атлас](https://bormaxi8080.github.io/ouamuamua/) · [Главы](https://bormaxi8080.github.io/ouamuamua/#chapters) · [Лаборатория](https://bormaxi8080.github.io/ouamuamua/#lab) · [Библиотека](https://bormaxi8080.github.io/ouamuamua/#library) · [Граф цитирования](https://bormaxi8080.github.io/ouamuamua/#graph) · [Книги PDF и EPUB](https://bormaxi8080.github.io/ouamuamua/#downloads)**
 
+[![Поддержать атлас на Buy Me a Coffee](img/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
+
 [English](README.md) · [Словарь](docs/glossary.md) · [Экспорт и цитирование](research/README.md) · [Библиотека](research/bibliography.md) · [Таблица источников](research/sources.csv) · [История версий](CHANGELOG.md) · [TODO](TODO.md)
 
 [Что изменилось после проверки источников](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [План исследований и развития сайта](research/roadmap.md)

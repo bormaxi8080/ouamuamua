@@ -4,6 +4,7 @@
 
 | File | Type and source | Use |
 |---|---|---|
+| [buy-me-a-coffee.svg](buy-me-a-coffee.svg) · [cup.svg](../web/cup.svg) | Original project artwork | Support link in the two READMEs and the atlas. |
 | [eso1737b.jpg](eso1737b.jpg) | Observation · [ESO/K. Meech et al.](https://www.eso.org/public/images/eso1737b/) · 20 Nov 2017 | Annotated stack from VLT and Gemini South. Existing JPEG, credit confirmed in embedded metadata. |
 | [eso1737a.jpg](eso1737a.jpg) | Artist’s impression · [ESO/M. Kornmesser](https://www.eso.org/public/images/eso1737a/) · 20 Nov 2017 | [Screen image](https://cdn.eso.org/images/screen/eso1737a.jpg) reproduced unchanged. Surface details are illustrative. |
 | [ouamuamua.png](ouamuamua.png) | Legacy artwork, visually similar to eso1737a, different colour and framing | Exact derivative and editing history unverified. Kept for historic links. The guide uses the credited original. |

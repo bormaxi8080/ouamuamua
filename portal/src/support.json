@@ -1,0 +1,15 @@
+{
+  "url": "https://buymeacoffee.com/osintech",
+  "ru": {
+    "title": "Поддержать проект",
+    "about": "Атлас открыт для всех. Ваша поддержка помогает нам проверять новые публикации, пополнять архив наблюдений и переводить главы на английский.",
+    "downloads": "Книги на русском и английском можно скачать бесплатно. Если атлас вам пригодился, вы можете поддержать работу над следующим изданием.",
+    "tab": "откроется в новой вкладке"
+  },
+  "en": {
+    "title": "Support the project",
+    "about": "The atlas is free for everyone. Your support helps us review new papers, expand the observation archive and translate chapters into English.",
+    "downloads": "Both editions are free. If you found the atlas useful, you can support work on the next edition.",
+    "tab": "opens in a new tab"
+  }
+}
