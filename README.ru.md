@@ -62,7 +62,7 @@ python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-[Медиаархив](docs/media.md) · [Авторы иллюстраций](img/CREDITS.md) · [Поддержать проект](https://www.buymeacoffee.com/osintech)
+[Медиаархив](docs/media.md) · [Авторы иллюстраций](img/CREDITS.md)
 
 ## Что посмотреть в атласе
 
@@ -89,3 +89,9 @@ python3 scripts/check.py
 [Английская редакция 35 глав и карточек](docs/en/index.md) · [Проверка доступа](research/access.csv)
 
 [CC BY 4.0 · MIT](RIGHTS.md) · [CITATION.cff](CITATION.cff)
+
+## Поддержать атлас
+
+Все главы, книги и интерактивные модели доступны бесплатно. Если атлас оказался полезен, можно [поддержать проект на Buy Me a Coffee](https://buymeacoffee.com/osintech). Ваша помощь позволит следить за новыми исследованиями, пополнять архив наблюдений и развивать английскую редакцию.
+
+[Другие способы помочь и сообщить об ошибке](SUPPORT.md)

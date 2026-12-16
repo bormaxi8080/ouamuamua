@@ -67,7 +67,7 @@ python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-[Media archive](docs/en/media.md) · [Image credits](img/CREDITS.md) · [Support the project](https://www.buymeacoffee.com/osintech)
+[Media archive](docs/en/media.md) · [Image credits](img/CREDITS.md)
 
 [Observatory sensitivity](docs/en/robustness.md) · [Timeline](https://bormaxi8080.github.io/ouamuamua/#timeline) · [Gallery](https://bormaxi8080.github.io/ouamuamua/#gallery) · [FAQ](https://bormaxi8080.github.io/ouamuamua/#faq)
 
@@ -92,3 +92,9 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 [Read all 35 English chapters and hypothesis cards](docs/en/index.md) · [Access audit](research/access.csv)
 
 [CC BY 4.0 · MIT](RIGHTS.md) · [CITATION.cff](CITATION.cff)
+
+## Support the atlas
+
+All chapters, books and interactive models are free. If the atlas helped you, you can [support the project on Buy Me a Coffee](https://buymeacoffee.com/osintech). Contributions help us review new papers, maintain the archive and expand the English edition.
+
+[Other ways to help and how to report a problem](SUPPORT.md)
