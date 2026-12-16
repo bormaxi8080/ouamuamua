@@ -7,6 +7,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 - Added native Buy Me a Coffee funding, local README artwork and bilingual [support and correction guidance](SUPPORT.md).
 - Added optional support links to the atlas footer, About and book downloads in English and Russian. Links open the external profile only on request.
 - Rebuilt both PDF and EPUB editions with a linked closing page, a printable QR code, feedback options and updated SHA-256 checksums. The 35 research chapters and cards remain free.
+- Added tests for keyboard activation, privacy, the funding URL, offline artwork, book navigation and link consistency. The automated accessibility sample now includes About, covering 34 states.
 
 ## 2.1.0 — 2026-12-15
 

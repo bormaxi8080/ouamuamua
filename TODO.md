@@ -2,6 +2,12 @@
 
 [История выпусков](CHANGELOG.md) · [Научные вопросы](research/open-questions.md) · [Порядок обновления](research/monitoring.md)
 
+## Поддержка проекта в 2.2.0
+
+- [x] Добавить [способы помощи](SUPPORT.md), кнопку Sponsor на GitHub и локальные кнопки в обе версии README.
+- [x] Оформить [раздел о проекте](https://bormaxi8080.github.io/ouamuamua/#about), [загрузки](https://bormaxi8080.github.io/ouamuamua/#downloads) и подвал на двух языках. Проверить переход с клавиатуры и отсутствие запросов к Buy Me a Coffee до активации ссылки.
+- [x] Пересобрать оба PDF и EPUB с заключительным разделом. Считать QR-код из каждого PDF и проверить ссылки и контрольные суммы.
+
 ## Итоги 2.1.0 и порядок следующих работ
 
 [Результаты на сайте](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [План с приоритетами, источниками и критериями готовности](research/roadmap.md)

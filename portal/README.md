@@ -53,10 +53,29 @@ npm --prefix portal run offline
 
 **English.** Use the second command block after changing the version or book content. It prints and packages both editions, rebuilds the asset list and tests offline navigation with the network disabled. The Chrome path is an example for macOS. The repository ZIP includes the data tables and source code. External references require connectivity.
 
+## Поддержка проекта · Support links
+
+Адрес и тексты двух языковых версий находятся в [support.json](src/support.json). Их используют [сайт](src/support.ts) и [сборщик книг](book.mjs). В подвале видна компактная ссылка, на страницах [«О проекте»](https://bormaxi8080.github.io/ouamuamua/#about) и [«Книги и данные»](https://bormaxi8080.github.io/ouamuamua/#downloads) есть пояснения. Ссылки открываются в новой вкладке с `noopener noreferrer`. Значки загружаются из репозитория. Для перехода на страницу автора нужен интернет.
+
+Если меняется аккаунт, обновите [FUNDING.yml](../.github/FUNDING.yml), обе версии README, [SUPPORT.md](../SUPPORT.md), адрес в JSON и ожидаемый адрес в тестах. [GitHub использует поле buy_me_a_coffee](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository). Проверьте видимость Sponsor в публичном репозитории.
+
+QR-код хранится в [векторном файле](../img/support-qr.svg). Только для замены адреса потребуется ReportLab. В отдельном окружении Python выполните из корня проекта
+
+```sh
+python3 -m pip install reportlab==4.4.10
+python3 portal/support_qr.py
+```
+
+Затем пересоберите книги и сайт по инструкции выше. Убедитесь, что в обоих PDF код на последней странице открывает тот же адрес, что и текстовая ссылка. Для v2.2.0 адрес проверен декодированием с изображений обеих страниц при двух разрешениях. В EPUB проверьте последнюю ссылку в оглавлении. Каждый раз публикуйте четыре книги и SHA256SUMS вместе.
+
+**English.** The website and books share one profile URL and bilingual copy. The browser test intercepts the external navigation locally, checks keyboard activation, the new tab and the absence of a referrer. Python checks the README badge, GitHub funding entry, PDF link actions, EPUB links, navigation and embedded artwork. When changing the destination, regenerate the local QR artwork using the commands above, rebuild both editions and scan each rendered PDF before publication.
+
 ## Доступность
 
-Из корня после установки зависимостей выполните `npm --prefix portal run accessibility` с заданным CHROME. [Тест axe-core](accessibility.mjs) открывает главную страницу, список глав, архивы, физические свойства, библиотеку, статью O06, граф O05, обсерватории, загрузки, список моделей, окно поиска и пять отдельных инструментов. Это 16 состояний для каждого из двух профилей. Профили — русский в тёмной теме при ширине 1280 и английский в светлой теме при 320 пикселях CSS. Модели имеют собственную тему. Тест проверяет правила WCAG A и AA, поддерживаемые движком, горизонтальную прокрутку таблицы с клавиатуры и ширину страниц портала. Любое автоматическое нарушение прерывает CI.
+Из корня после установки зависимостей выполните `npm --prefix portal run accessibility` с заданным CHROME. [Тест axe-core](accessibility.mjs) открывает главную страницу, список глав, архивы, физические свойства, библиотеку, статью O06, граф O05, обсерватории, загрузки, раздел о проекте, список моделей, окно поиска и пять отдельных инструментов. Это 17 состояний для каждого из двух профилей. Профили — русский в тёмной теме при ширине 1280 и английский в светлой теме при 320 пикселях CSS. Модели имеют собственную тему. Тест проверяет правила WCAG A и AA, поддерживаемые движком, горизонтальную прокрутку таблицы с клавиатуры и ширину страниц портала. Любое автоматическое нарушение прерывает CI.
+
+В v2.2.0 тест охватывает 34 состояния. Контраст текста кнопки `#16212b` на фоне `#ffdd00` составляет 12,1 к 1. В двух темах высота ссылки составляет не менее 44 пикселей CSS. Браузерный тест проверяет возврат фокуса по Tab и активацию клавишей Enter. Ссылка на профиль перехватывается локально без подключения к платёжному сервису.
 
 До исправлений шесть сочетаний правила и страницы давали нарушения. Ссылки внутри текста получили подчёркивание, кнопка пуска на тёмном поле орбиты — отдельные цвета, прокручиваемая таблица — фокус клавиатуры. В повторном запуске axe-core 4.14.1 на Chrome 159 осталось семь сочетаний страницы и правила с неопределённым контрастом, включая текст на иллюстрации и подписи графа. Их нужно оценить вручную. Результаты incomplete выводятся отдельно. В автономный тест также входит переход по ссылкам на CSV из главы проверки источников. Один селектор в отчёте иллюстрирует правило, за которым могут стоять несколько элементов. Это выборочный тест, без сертификации соответствия [WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/). [Ограничения автоматизации](https://www.w3.org/WAI/test-evaluate/tools/selecting/).
 
-**English.** Run `npm --prefix portal run accessibility` after installation. Two viewport and language profiles cover 32 states. The test reports incomplete checks separately for manual review. Real screen readers, other browsers and every combination of themes and languages require further testing.
+**English.** Run `npm --prefix portal run accessibility` after installation. Two viewport and language profiles cover 34 states. The test reports incomplete checks separately for manual review. Real screen readers, other browsers and every combination of themes and languages require further testing.
