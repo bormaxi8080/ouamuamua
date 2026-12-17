@@ -795,6 +795,108 @@ class Publication(unittest.TestCase):
                 self.assertLessEqual(abs(float(r[k])/float(r['direct_'+k])-1),mae+1.e-9)
                 self.assertLess(mae,.0001)
 
+    def test_fors_spectrum(self):
+        from statistics import stdev
+        spectra=read('bands/intensity.csv')
+        self.assertEqual(len(spectra),23328)
+        self.assertEqual(len({tuple(r.values())[:8] for r in spectra}),len(spectra))
+        self.assertTrue(all(0<float(r[k])<math.inf for r in spectra for k in ('s','p','S','P','s128','p128')))
+        old=read('validation/scattering.csv')
+        ref=read('bands/reference.csv')
+        self.assertEqual((len(ref),len(old)),(448,448))
+        self.assertLess(max(float(r[k]) for r in ref for k in ('ds','dp','dS','dP')),1e-4)
+        models=read('bands/models.csv')
+        trials=read('bands/replicas.csv')
+        self.assertEqual((len(models),len(trials)),(792,360))
+        def model_key(r):
+            return tuple(r[k] for k in ('model','shape','carbon','slope','fraction'))
+        for r in models:
+            match=abs(float(r['V'])+1.05)<=.15 and abs(float(r['R'])+.82)<=.13
+            self.assertEqual(int(r['match']),int(match))
+            if r['model'] not in ('system','filter') or r['nodes']!='129' or r['radii']!='9':
+                continue
+            subset=[x for x in trials if model_key(r)==model_key(x)]
+            self.assertEqual([x['seed'] for x in subset],['2019','2027','3037','4079','all'])
+            for b in 'VR':
+                self.assertEqual(subset[-1][b],r[b])
+                self.assertAlmostEqual(stdev(float(x[b]) for x in subset[:-1]),float(r['sd'+b]),8)
+
+    def test_fors_native_integration(self):
+        # Independent scalar replay of one ensemble without projected weights.
+        from bisect import bisect_right
+        records=[r for r in read('bands/intensity.csv') if r['shape']=='chain' and
+                 r['carbon']=='0' and r['grid']=='grid' and r['order']=='10']
+        radii=sorted({float(r['a']) for r in records})
+        self.assertEqual(len(radii),9)
+        widths=[(b-a)/2 for a,b in zip([radii[0]]+radii[:-1],radii[1:]+[radii[-1]])]
+        area={a:w*a**(-.5) for a,w in zip(radii,widths)}
+        wave=sorted({1000*float(r['um']) for r in records})
+        self.assertEqual(len(wave),129)
+        row=next(r for r in read('bands/models.csv') if r['shape']=='chain' and
+                 r['carbon']=='0' and r['model']=='system' and r['slope']=='2.5' and
+                 r['fraction']=='0.2' and r['radii']=='9' and r['nodes']=='129')
+        for b in 'VR':
+            totals=[]
+            for k in 'sp':
+                channel=[0.]*len(wave)
+                for r in records:
+                    a=area[float(r['a'])]
+                    channel[int(r['i'])]+=a*(.2*float(r[k])+.8*float(r[k.upper()]))
+                total=0.
+                for r in read('bands/curves.csv'):
+                    if r['band']!=b:
+                        continue
+                    x=float(r['nm'])
+                    j=bisect_right(wave,x)
+                    t=(x-wave[j-1])/(wave[j]-wave[j-1])
+                    weight=math.prod(float(r[f]) for f in ('base','al','air','thor'))
+                    total+=weight*(channel[j-1]*(1-t)+channel[j]*t)
+                totals.append(total)
+            s,p=totals
+            self.assertAlmostEqual(100*(s-p)/(s+p),float(row[b]),8)
+
+    def test_fors_allowed_area(self):
+        allowed=read('bands/allowed.csv')
+        self.assertEqual(len(allowed),120)
+        for r in allowed:
+            def pol(b,f):
+                s,p=[f*float(r[b+k])+(1-f)*float(r[b+k.upper()]) for k in 'sp']
+                return 100*(s-p)/(s+p)
+            for b,target,err in [('v',-1.05,.15),('r',-.82,.13)]:
+                if r[b+'lo']=='':
+                    self.assertEqual(r[b+'hi'],'')
+                    a,c=sorted([pol(b,0.),pol(b,1.)])
+                    self.assertTrue(c<target-err or a>target+err)
+                    continue
+                lo,hi=[float(r[b+k]) for k in ('lo','hi')]
+                self.assertTrue(0<=lo<=hi<=1)
+                for f in (lo,hi):
+                    self.assertLessEqual(abs(pol(b,f)-target),err+1.e-7)
+                    if 0<f<1:
+                        self.assertAlmostEqual(abs(pol(b,f)-target),err,6)
+            common=False
+            if r['vlo'] and r['rlo']:
+                lower=max(float(r['vlo']),float(r['rlo']))
+                upper=min(float(r['vhi']),float(r['rhi']))
+                common=lower<=upper
+                if common:
+                    self.assertEqual((float(r['lo']),float(r['hi'])),(lower,upper))
+            if not common:
+                self.assertEqual((r['lo'],r['hi']),('',''))
+
+    def test_fors_exposures(self):
+        effects=read('bands/exposure_effects.csv')
+        self.assertEqual(len(effects),72)
+        def key(r):
+            return tuple(r[k] for k in ('shape','carbon','slope','fraction'))
+        pooled={key(r):r for r in read('bands/models.csv') if r['model']=='system'
+                and r['nodes']=='129' and r['radii']=='9'}
+        self.assertEqual(len(pooled),36)
+        for r in effects:
+            values=[float(r['p'+str(i)]) for i in range(1,9)]
+            self.assertAlmostEqual(max(values)-min(values),float(r['span']),8)
+            self.assertTrue(min(values)<=float(pooled[key(r)][r['band']])<=max(values))
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations
