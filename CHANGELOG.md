@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Retrieved water columns and spin ratios from 1,004 NIRSpec spaxels. Published a 95-spectrum NASA PSG grid, tests of the Haser conversion, 60 comparisons of the 23 December bands and nine joint methane fits with residual covariance estimates.
+
 ## 2.8.0 — 2026-12-17
 
 - Published [six interactive studies](https://bormaxi8080.github.io/ouamuamua/#compare/reduction), [reproduction instructions](data/reduction/README.md), six figures and updated Russian and English PDF and EPUB editions.

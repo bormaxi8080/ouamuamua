@@ -282,6 +282,62 @@ class Publication(unittest.TestCase):
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
 
+    def test_water_retrieval(self):
+        from statistics import mean
+        models=read('retrieval/models.csv')+read('retrieval/band_models.csv')
+        self.assertEqual(len(models),95)
+        for field in ['config_sha256','response_sha256']:
+            self.assertEqual(len({r[field] for r in models}),95)
+            for r in models:self.assertRegex(r[field],r'^[a-f0-9]{64}$')
+        self.assertEqual(len(read('retrieval/g235.csv')),480)
+        zones=read('retrieval/zones.csv')
+        pixels=read('retrieval/spaxels.csv')
+        self.assertEqual(len(zones),24)
+        self.assertEqual(len(pixels),1004)
+        self.assertEqual(len({(r['x'],r['y']) for r in pixels}),1004)
+        for r in zones+pixels:
+            a,b=float(r['No18']),float(r['Np18'])
+            self.assertAlmostEqual(3*a/b,float(r['opr']),places=7)
+            self.assertAlmostEqual(.75*a+.25*b,float(r['N18']),places=7)
+            self.assertTrue(6<=float(r['T_K'])<=50)
+        inner=[float(r['opr']) for r in pixels if math.hypot(int(r['x']),int(r['y']))<10]
+        self.assertEqual(len(inner),305)
+        self.assertAlmostEqual(mean(inner),2.69920,places=5)
+        outer,=[r for r in zones if r['inner_px']=='16' and r['degree']=='2' and
+                r['thin']=='0' and float(r['shift_nm'])>0]
+        self.assertAlmostEqual(float(outer['T_K']),13.00618,places=5)
+        # Independent midpoint quadrature over the projected parent shell.
+        a=1.6*math.pi/648000*1.8013*149597870700
+        b=a*18/16
+        tau=45390*2.37281**2
+        steps=50000
+        lengths=[310*tau*math.sqrt(1-((j+.5)/steps)**2) for j in range(steps)]
+        fraction=mean(math.exp(-a/s)-math.exp(-b/s) for s in lengths)
+        self.assertAlmostEqual(float(outer['N18'])*1e-9*math.pi*(b*b-a*a)/tau/fraction,
+                               float(outer['Q27']),delta=.00002)
+        results=read('retrieval/quotient.csv')
+        self.assertEqual(len(results),60)
+        for r in results:
+            self.assertAlmostEqual(float(r['QC27'])/float(r['QW27']),float(r['ratio']),places=7)
+            self.assertEqual((r['boundary'],r['nc'],r['nw']),('0','241','623'))
+
+    def test_methane_joint(self):
+        cov=read('retrieval/covariance.csv')
+        fits=read('retrieval/joint.csv')
+        self.assertEqual((len(fits),len(cov)),(9,36))
+        variables=['T_K','Q4_25','Q3D_25','DH_pct']
+        for r in fits:
+            self.assertEqual((r['channels'],r['draws'],r['boundary']),('92','600','0'))
+            self.assertAlmostEqual(25*float(r['Q3D_25'])/float(r['Q4_25']),float(r['DH_pct']),places=7)
+            data=[z for z in cov if (z['degree'],z['floor'])==(r['degree'],r['floor'])]
+            self.assertEqual([z['variable'] for z in data],variables)
+            for i,x in enumerate(variables):
+                self.assertGreater(float(data[i][x]),0)
+                for j,y in enumerate(variables):
+                    self.assertEqual(data[i][y],data[j][x])
+            corr=float(data[0]['DH_pct'])/math.sqrt(float(data[0]['T_K'])*float(data[3]['DH_pct']))
+            self.assertAlmostEqual(corr,float(r['corr_T_DH']),places=7)
+
     def test_recalibrated_annuli(self):
         from statistics import mean
         from itertools import product
