@@ -2364,7 +2364,8 @@ class Publication(unittest.TestCase):
                              'cube-errors','blend-offsets','swan-decade','expanding-water','nearby-lines','dust-weights',
                              'noise-transfer','water-gls','line-registration','swan-colour','miri-positions','vlt-bands',
                              'miri-shared','miri-predict','miri-quench',
-                             'dust-response','dust-resolution','dust-rotations','dust-fractions']:
+                             'dust-response','dust-resolution','dust-rotations','dust-fractions',
+                             'radii-steps','radii-runs','radii-axis','radii-bounds']:
                     self.assertIn('OPS/docs/plots/'+name+'.svg',book.namelist())
                 for view in ('retrieval','calibration','repeat','systematics','systematics/shifts',
                              'systematics/seasons','systematics/transport','systematics/neighbors','systematics/sampling',
@@ -2373,7 +2374,8 @@ class Publication(unittest.TestCase):
                              'validation/crossvisit','validation/masking','validation/precision23',
                              'validation/ethane','validation/dispersion','validation/methane17',
                              'validation/uvfield','validation/swanfit','validation/swanhistory','validation/lyalpha',
-                             'validation/fors2','validation/wavelengths','validation/orientations','validation/admixture'):
+                             'validation/fors2','validation/wavelengths','validation/orientations','validation/admixture',
+                             'validation/radii','validation/scrambles','validation/axis','validation/fractions'):
                     route='https://bormaxi8080.github.io/ouamuamua/#compare/'+view
                     self.assertIn(route.encode(),pdf)
                     self.assertTrue(any(el.get('href')==route for el in document.iter()))
@@ -2408,6 +2410,8 @@ class Publication(unittest.TestCase):
             self.assertFalse(asset.startswith(('/', 'http')))
         for file in (ROOT/'lab').glob('*.html'):
             self.assertIn('lab/'+file.name,assets)
+        for file in (ROOT/'data/radii').glob('*.csv'):
+            self.assertIn('data/radii/'+file.name,assets)
         for file in (ROOT/'data/bands').glob('*.csv'):
             self.assertIn('data/bands/'+file.name,assets)
         for file in (ROOT/'data/swan').glob('*.csv'):

@@ -2174,14 +2174,26 @@
 
   // src/dust-bands.ts
   function dustChoices(tr2, num2, select) {
-    const grain = select("shape", tr2("Форма", "Shape"), [["chain", tr2("Цепь", "Chain")], ["tetra", tr2("Тетраэдр", "Tetrahedron")]]) + select("carbon", tr2("Объём графита", "Graphite volume"), [["0", "0%"], ["0.25", "25%"]]) + select("slope", tr2("Показатель q", "Exponent q"), ["2.5", "3.5", "4.5"].map((x) => [x, num2(+x)]));
+    const shape = select("shape", tr2("Форма", "Shape"), [["chain", tr2("Цепь", "Chain")], ["tetra", tr2("Тетраэдр", "Tetrahedron")]]);
+    const composition = select("carbon", tr2("Объём графита", "Graphite volume"), [["0", "0%"], ["0.25", "25%"]]) + select("slope", tr2("Показатель q", "Exponent q"), ["2.5", "3.5", "4.5"].map((x) => [x, num2(+x)]));
+    const grain = shape + composition;
     const portion = select("fraction", tr2("Доля площади агрегатов", "Aggregate area fraction"), [["0.2", "20%"], ["0.05", "5%"], ["0.5", "50%"]]);
     const model = select("model", tr2("Отклик", "Response"), [["system", tr2("Вся система", "Full model")], ["filter", tr2("Только фильтр", "Filter only")]]);
-    return { fors2: grain + portion, wavelengths: grain + portion + model, orientations: grain + portion + model, admixture: grain + model };
+    return {
+      fors2: grain + portion,
+      wavelengths: grain + portion + model,
+      orientations: grain + portion + model,
+      admixture: grain + model,
+      radii: grain + portion + model,
+      scrambles: grain + portion + model,
+      axis: composition + portion + model,
+      fractions: grain + model
+    };
   }
   function dustStudy(study, options, { tr: tr2, num: num2, table, dots, plot, legend, report: report2 }) {
     const data2 = collection.comparison;
-    const rowsFor = (name) => data2["d19_" + name].filter((r) => Object.entries(options).every(([key, value2]) => r[key] === value2));
+    const recent = ["radii", "scrambles", "axis", "fractions"].includes(study);
+    const rowsFor = (name) => data2[(recent ? "r21_" : "d19_") + name].filter((r) => Object.entries(options).every(([key, value2]) => r[key] === value2));
     const next = (id, ru, en) => '<a href="#compare/validation/' + id + '">' + tr2(ru, en) + " →</a>";
     const paper2 = '<a href="https://www.nature.com/articles/s41467-021-22000-x#Tab1">Bagnulo et al. ↗</a>';
     const seed = (v) => v === "all" ? tr2("Вместе", "Pooled") : v;
@@ -2195,7 +2207,7 @@
     const values = (r, ...keys) => keys.map((k) => num2(+r[k], 5));
     const labels2 = [["dV", "V"], ["dR", "R"]];
     if (study === "fors2") {
-      const names2 = {
+      const names3 = {
         filter: tr2("Фильтр", "Filter"),
         air: tr2("Атмосфера", "Air"),
         mirrors: tr2("Зеркала", "Mirrors"),
@@ -2217,11 +2229,11 @@
         `
     <p>${tr2("Поляризация с фильтром и солнечным спектром", "Polarisation with filter and solar spectrum")} · ${pair(+ref.V, +ref.R)}.
     ${tr2("С атмосферой, зеркалами и матрицей", "With air, mirrors and detector")} · ${pair(+system.V, +system.R)}.</p>
-    ${dots(unit, rows2, rows2.map((r) => names2[r.model]), labels2, 0.01)}
+    ${dots(unit, rows2, rows2.map((r) => names3[r.model]), labels2, 0.01)}
     ${table(
           tr2("Отклик относительно фильтра", "Response relative to filter"),
           ["№", tr2("Вес", "Weight"), "λ̄ V · nm", "λ̄ R · nm", "V %", "R %", "ΔV", "ΔR"],
-          rows2.map((r, i) => [String(i + 1), names2[r.model], num2(+r.nmV, 2), num2(+r.nmR, 2), ...values(r, "V", "R", "dV", "dR")])
+          rows2.map((r, i) => [String(i + 1), names3[r.model], num2(+r.nmV, 2), num2(+r.nmR, 2), ...values(r, "V", "R", "dV", "dR")])
         )}
     <p>${tr2(
           "Строки 2–4 добавляют к фильтру по одному множителю. Строка 5 объединяет все три. В строках 6–8 меняется матрица или вводится наклон ±10% на 100 нм. Воздушная масса известна из 16 экспозиций. Два отражения от алюминия и средняя прозрачность Паранала приближённые.",
@@ -2284,10 +2296,100 @@
         paper2 + next("admixture", "Диапазон долей", "Allowed fractions")
       );
     }
-    const rows = rowsFor("allowed");
-    const all2 = rows.find((r) => r.seed === "all");
+    const scrollHint = '<p class="dust-scroll">' + tr2("Прокрутите таблицу вправо, чтобы увидеть все столбцы.", "Scroll the table to the right to see all columns.") + "</p>";
+    const names2 = {
+      first: tr2("Первые 4", "First 4"),
+      last: tr2("Новые 4", "New 4"),
+      all: tr2("Все 8", "All 8"),
+      old129: "2.19 · 129 λ",
+      old65: "2.19 · 65 λ",
+      axis21: tr2("Ось · 21", "Axis · 21"),
+      axis41: tr2("Ось · 41", "Axis · 41")
+    };
+    const run = (r) => names2[r.run] ?? r.run;
+    if (study === "radii") {
+      const sample = rowsFor("steps");
+      const fine = sample.at(-1);
+      const rows2 = sample.map((r) => diff(r, fine));
+      return report2(
+        tr2("Как влияет шаг по радиусу?", "Does radius spacing matter?"),
+        `
+   <p>${tr2(
+          "От 80 до 280 нм. Сравните пять сеток при одних и тех же 2048 поворотах и 65 длинах волн. Разности отсчитаны от шага 10 нм.",
+          "From 80 to 280 nm. Five grids share 2,048 rotations and 65 wavelengths. Differences are relative to 10 nm spacing."
+        )}</p>
+   ${dots(unit, rows2, rows2.map((r) => r.radii), labels2, 0.01)}
+   ${scrollHint}${table(
+          tr2("Поляризация и отклонение от 21 узла", "Polarisation and difference from 21 radii"),
+          ["№", tr2("Радиусы", "Radii"), "V %", "R %", "ΔV", "ΔR"],
+          rows2.map((r, i) => [String(i + 1), r.radii, ...values(r, "V", "R", "dV", "dR")])
+        )}
+   <p>${tr2(
+          "В исходной сетке из девяти радиусов последние интервалы вдвое шире остальных. В третьей строке добавлены 220 и 260 нм. В четвёртой пополам делится каждый старый интервал. При усреднении учитываем ширину интервала и площадь частицы.",
+          "The last two intervals in the nine-radius grid are twice as wide as the others. Row 3 adds 220 and 260 nm. Row 4 bisects each old interval. The average accounts for interval width and particle area."
+        )}</p>${observed}`,
+        rows2,
+        ["steps", "spectrum", "stability", "reference", "controls"],
+        paper2 + next("scrambles", "Восемь серий", "Eight runs")
+      );
+    }
+    if (study === "scrambles") {
+      const rows2 = rowsFor("series");
+      const fine = rowsFor("steps").at(-1);
+      return report2(
+        tr2("Насколько расходятся серии поворотов?", "How much do rotation runs vary?"),
+        `
+   <p>${tr2(
+          "У каждой серии своё начальное число. Первые 128 поворотов входят в 256. В последних трёх строках объединяем интенсивности четырёх исходных серий, четырёх новых и всех восьми. Во всех строках 21 радиус.",
+          "Each run has its own seed. The first 128 rotations form a subset of 256. The final three rows pool intensities for the original four runs, the four new ones and all eight. All rows use 21 radii."
+        )}</p>
+   ${dots(tr2("Поляризация при 256 поворотах на серию, %", "Polarisation with 256 rotations per run, %"), rows2, rows2.map(run), [["V", "V"], ["R", "R"]], 0.5)}
+   ${scrollHint}${table(
+          tr2("Серии и их объединения, %", "Individual and pooled runs, %"),
+          ["№", tr2("Серия", "Run"), "V 128", "V 256", "R 128", "R 256"],
+          rows2.map((r, i) => [String(i + 1), run(r), ...values(r, "V128", "V", "R128", "R")])
+        )}
+   <p>${tr2("Стандартное отклонение между восемью сериями, п. п.", "Standard deviation across eight runs, percentage points")} · V ${num2(+fine.sdV, 5)}, R ${num2(+fine.sdR, 5)}.
+   ${tr2("Этот разброс характеризует численный расчёт. Наблюдательная ошибка приведена отдельно.", "This spread measures numerical variation. Observational errors are given separately.")}</p>${observed}`,
+        rows2,
+        ["series", "steps", "spectrum", "singles", "stability"],
+        paper2 + next("axis", "Ось цепочки", "Chain axis")
+      );
+    }
+    if (study === "axis") {
+      const sample = rowsFor("angles");
+      const rows2 = sample.map((r) => diff(r, sample.at(-1)));
+      const method = (r) => r.method === "sobol" ? tr2("Соболь", "Sobol") : tr2("Ось", "Axis");
+      return report2(
+        tr2("Как усреднить направления цепочки?", "How should chain directions be averaged?"),
+        `
+   <p>${tr2(
+          "Цепочка из четырёх сфер при повороте вокруг оси не меняется. Поэтому можно задать направления оси по угловой сетке и обойтись без случайного выбора. Все разности отсчитаны от последней строки.",
+          "A chain of four spheres is invariant under rotation around its axis. An angular grid therefore suffices without random sampling. Differences are relative to the final row."
+        )}</p>
+   ${dots(unit, rows2, rows2.map((r) => r.radii + " × " + r.directions), labels2, 0.01)}
+   ${scrollHint}${table(
+          tr2("Радиусы и направления оси", "Radii and axis directions"),
+          ["№", tr2("Метод", "Method"), tr2("Радиусы", "Radii"), tr2("Направления", "Directions"), "V %", "R %", "ΔV", "ΔR"],
+          rows2.map((r, i) => [String(i + 1), method(r), r.radii, r.directions, ...values(r, "V", "R", "dV", "dR")])
+        )}
+   <p>${tr2(
+          "Строки 1 и 3 различаются способом усреднения. Строки 2, 3 и 6 меняют только шаг по радиусу. Последние три строки показывают, как меняется результат на 41 радиусе при увеличении числа направлений.",
+          "Rows 1 and 3 change the averaging method. Rows 2, 3 and 6 vary only radius spacing. The last three rows show the effect of more directions at 41 radii."
+        )}</p>${observed}`,
+        rows2,
+        ["angles", "axis", "axis_checks", "refinement", "stability", "spectrum"],
+        paper2 + next("fractions", "Доли в V и R", "Fractions in V and R")
+      );
+    }
+    const rows = rowsFor(recent ? "bounds" : "allowed");
+    const all2 = rows.at(-1);
     const range = (r, b) => r[b + "lo"] === "" ? tr2("нет", "none") : num2(+r[b + "lo"] * 100, 3) + "–" + num2(+r[b + "hi"] * 100, 3);
-    const common = all2.lo === "" ? tr2("Для объединённых серий общей доли нет.", "The pooled runs have no common fraction.") : tr2("Общая доля для объединённых серий", "Common fraction for the pooled runs") + " · " + range(all2, "") + "%";
+    const common = all2.lo === "" ? tr2("Общей доли нет.", "No common fraction.") : tr2("Общая доля", "Common fraction") + " · " + range(all2, "") + "%";
+    const context = recent ? "<p>" + tr2(
+      "В первых двух строках девять радиусов и четыре серии при разном числе длин волн. Далее используем 65 длин волн и 21 радиус. Для цепочки отдельно проверяем 21 и 41 радиус при 1600 направлениях оси.",
+      "The first two rows use nine radii and four runs with different wavelength counts. We then use 65 wavelengths and 21 radii. For chains we also test 21 and 41 radii with 1,600 axis directions."
+    ) + "</p>" : "";
     const lines = ["v", "r"].map((b) => ({ label: b.toUpperCase(), points: Array.from({ length: 101 }, (_, i) => {
       const mix = (k) => i * +all2[b + k] + (100 - i) * +all2[b + k.toUpperCase()];
       const s = mix("s"), p = mix("p");
@@ -2298,20 +2400,20 @@
     return report2(
       tr2("Есть ли общая доля для V и R?", "Can one fraction fit both V and R?"),
       `
-  ${observed}<p><strong>${common}</strong> ${tr2("Допустимая доля площади, %", "Allowed area fraction, %")} · V ${range(all2, "v")} · R ${range(all2, "r")}</p>
+  ${observed}${context}<p><strong>${recent ? run(all2) : seed(all2.seed)} · ${common}</strong> ${tr2("Допустимая доля площади, %", "Allowed area fraction, %")} · V ${range(all2, "v")} · R ${range(all2, "r")}</p>
   ${legend(["V", "R"])}${plot(tr2("Поляризация, %", "Polarisation, %"), tr2("Доля площади агрегатов, %", "Aggregate area fraction, %"), [0, 25, 50, 75, 100], limits, lines)}
-  ${table(
+  ${scrollHint}${table(
         tr2("Допустимая доля площади, %", "Allowed area fraction, %"),
         ["№", tr2("Серия", "Run"), "V", "R", "V ∩ R"],
-        rows.map((r, i) => [String(i + 1), seed(r.seed), range(r, "v"), range(r, "r"), range(r, "")])
+        rows.map((r, i) => [String(i + 1), recent ? run(r) : seed(r.seed), range(r, "v"), range(r, "r"), range(r, "")])
       )}
   <p>${tr2(
         "Границы получены решением неравенств для интенсивностей. Совпадение требует одной и той же доли в обеих полосах. Это проверка при заданных составе, форме и распределении размеров. Доля площади не равна доле массы.",
         "Bounds come from intensity inequalities. Both bands must admit the same fraction for the selected composition, shape and size law. Area fraction differs from mass fraction."
       )}</p>`,
       rows,
-      ["allowed", "replicas", "models", "intensity"],
-      paper2 + next("fors2", "Отклик FORS2", "FORS2 response")
+      recent ? ["bounds", "singles", "stability", "series", "angles"] : ["allowed", "replicas", "models", "intensity"],
+      paper2 + (recent ? next("fors2", "Отклик FORS2", "FORS2 response") : next("radii", "Радиусы пыли", "Dust radii"))
     );
   }
 
@@ -2614,6 +2716,10 @@
       lyalpha: tr2("Вода и шкала Lyα", "Water and the Lyα scale"),
       fors2: tr2("Отклик FORS2", "FORS2 response"),
       wavelengths: tr2("Сетка длин волн 2I", "2I wavelength grid"),
+      radii: tr2("Радиусы пыли 2I", "2I dust radii"),
+      scrambles: tr2("Восемь серий 2I", "Eight runs for 2I"),
+      axis: tr2("Ось цепочки 2I", "2I chain axis"),
+      fractions: tr2("Доли в двух полосах 2I", "2I fractions in both bands"),
       orientations: tr2("Ориентации частиц 2I", "2I particle orientations"),
       admixture: tr2("Доля агрегатов 2I", "2I aggregate fraction"),
       ethane: tr2("Этан в спектре CH₃D", "Ethane in the CH₃D spectrum"),
@@ -2730,7 +2836,7 @@
     }
     function audit() {
       const study = val("study");
-      const folder = ["fors2", "wavelengths", "orientations", "admixture"].includes(study) ? "bands" : ["uvfield", "swanfit", "swanhistory", "lyalpha"].includes(study) ? "swan" : ["ethane", "dispersion", "methane17"].includes(study) ? "methane" : ["crossvisit", "masking", "precision23"].includes(study) ? "transfer" : ["footprint", "response", "excitation"].includes(study) ? "miri" : analysisMode ? mode : "audit";
+      const folder = ["radii", "scrambles", "axis", "fractions"].includes(study) ? "radii" : ["fors2", "wavelengths", "orientations", "admixture"].includes(study) ? "bands" : ["uvfield", "swanfit", "swanhistory", "lyalpha"].includes(study) ? "swan" : ["ethane", "dispersion", "methane17"].includes(study) ? "methane" : ["crossvisit", "masking", "precision23"].includes(study) ? "transfer" : ["footprint", "response", "excitation"].includes(study) ? "miri" : analysisMode ? mode : "audit";
       const refs = "https://github.com/bormaxi8080/ouamuamua/blob/main/data/" + folder + "/README.md";
       const options = Object.fromEntries([...elem("settings").querySelectorAll("select")].map((el) => [el.id.slice(4), el.value]));
       const metric = (name, value2) => `<div><span>${name}</span><strong>${value2}</strong></div>`;
@@ -2777,18 +2883,25 @@
         const lo = Math.floor(Math.min(0, ...values) / step) * step;
         const hi = Math.max(step, Math.ceil(Math.max(0, ...values) / step) * step);
         const levels = [lo, (lo + hi) / 2, hi];
-        if (lo < 0 && hi > 0 && !levels.includes(0)) levels.splice(1, 1, 0);
+        if (lo < 0 && hi > 0) {
+          levels[1] = 0;
+          if (folder === "radii") {
+            const gap = Math.ceil((hi - lo) / 5 / step) * step;
+            levels[0] = Math.min(lo, -gap);
+            levels[2] = Math.max(hi, gap);
+          }
+        }
         const key = series.map(([, name], i) => `<strong style="color:${colours[i]}">${i ? "■" : "●"} ${name}</strong>`);
         const caption = labels2.length === 0 ? pointing : labels2.map((name, i) => String(i + 1) + " · " + name).join("   /   ");
         const curves = series.map(([field2, label], i) => ({
           label,
           scatter: true,
-          dx: folder === "bands" ? i ? 4 : -4 : 0,
+          dx: folder === "bands" || folder === "radii" ? i ? 4 : -4 : 0,
           points: rows.map((r, i2) => [i2 + 1, +r[field2], "", (labels2[i2] ?? pointing + " " + (i2 + 1)) + " · " + label + " " + num2(+r[field2], 4)]).filter((_, i2) => valid(rows[i2], field2))
         }));
         return '<div class="phys-key">' + key.join("") + "</div>" + plot(title2, caption, rows.map((_, i) => i + 1), levels, curves);
       };
-      if (folder === "bands") return dustStudy(study, options, { tr: tr2, num: num2, table, dots, plot, legend, report: report2 });
+      if (folder === "bands" || folder === "radii") return dustStudy(study, options, { tr: tr2, num: num2, table, dots, plot, legend, report: report2 });
       const swanLinks = '<a href="https://swan.projet.latmos.ipsl.fr/data/">SWAN ↗</a>';
       const uvLink = '<a href="#compare/validation/swanfit">' + tr2("Проверить модель", "Test the fit") + " →</a>";
       if (study === "uvfield") {
@@ -5300,7 +5413,7 @@
  ${metric(tr("1,201", "1.201"), "", tr("Эксцентриситет", "Eccentricity"))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr("Межзвёздные гости", "Interstellar visitors")}</h2>${link("#compare", tr("Сравнительный атлас", "Comparison atlas") + icon("next"))}</div>
  ${objects2()}
- <div class="actions shortcuts">${link("#compare/validation/fors2", tr("Пыль Борисова", "Borisov dust") + icon("next"))}${link("#compare/validation/uvfield", tr("Поля SWAN", "SWAN fields") + icon("next"))}${link("#compare/validation/ethane", tr("Метан и этан", "Methane and ethane") + icon("next"))}${link("#compare/validation/crossvisit", tr("Визиты NIRSpec", "NIRSpec visits") + icon("next"))}${link("#compare/validation/footprint", tr("Общее поле MIRI", "Shared MIRI field") + icon("next"))}${link("#compare/validation", tr("Проверка моделей", "Model validation") + icon("next"))}${link("#compare/systematics", tr("Систематические ошибки", "Systematic errors") + icon("next"))}${link("#compare/repeat", tr("Погрешности", "Uncertainties") + icon("next"))}${link("#compare/calibration", tr("Калибровка", "Calibration") + icon("next"))}${link("#compare/retrieval", tr("Физика комы", "Coma physics") + icon("next"))}${link("#compare/reduction", tr("Повторный анализ данных", "Reanalyse observations") + icon("next"))}${link("#physics", tr("Физические модели", "Physical models") + icon("next"))}${link("#observations", tr("Шкала наблюдений", "Observation timeline") + icon("next"))}${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
+ <div class="actions shortcuts">${link("#compare/validation/radii", tr("Пыль Борисова", "Borisov dust") + icon("next"))}${link("#compare/validation/uvfield", tr("Поля SWAN", "SWAN fields") + icon("next"))}${link("#compare/validation/ethane", tr("Метан и этан", "Methane and ethane") + icon("next"))}${link("#compare/validation/crossvisit", tr("Визиты NIRSpec", "NIRSpec visits") + icon("next"))}${link("#compare/validation/footprint", tr("Общее поле MIRI", "Shared MIRI field") + icon("next"))}${link("#compare/validation", tr("Проверка моделей", "Model validation") + icon("next"))}${link("#compare/systematics", tr("Систематические ошибки", "Systematic errors") + icon("next"))}${link("#compare/repeat", tr("Погрешности", "Uncertainties") + icon("next"))}${link("#compare/calibration", tr("Калибровка", "Calibration") + icon("next"))}${link("#compare/retrieval", tr("Физика комы", "Coma physics") + icon("next"))}${link("#compare/reduction", tr("Повторный анализ данных", "Reanalyse observations") + icon("next"))}${link("#physics", tr("Физические модели", "Physical models") + icon("next"))}${link("#observations", tr("Шкала наблюдений", "Observation timeline") + icon("next"))}${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr("С чего начать", "Where to start")}</h2>${link("#chapters", tr("Все главы", "All chapters") + icon("next"))}</div>
  ${["evidence", "acceleration", "hypotheses", "origins", "mission"].map((id) => row("#read/" + id, escape(docs[id][lang].title))).join("")}</div>`;
@@ -5520,7 +5633,7 @@
   }
   function downloads() {
     const books = ["ru", "en"].map((code) => "<h2>" + (code === "ru" ? "Русский" : "English") + "</h2>" + row("output/pdf/oumuamua-" + code + ".pdf", tr("Для печати", "Print edition"), "PDF") + row("output/pdf/oumuamua-" + code + ".epub", tr("Для электронной книги", "Reflowable edition"), "EPUB")).join("");
-    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo3 + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("#compare/validation/fors2", tr("Отклик FORS2", "FORS2 response"), "2I · VLT") + row("#compare/validation/wavelengths", tr("Сетка длин волн", "Wavelength grid"), "2I · VLT") + row("#compare/validation/orientations", tr("Ориентации частиц", "Particle orientations"), "2I · VLT") + row("#compare/validation/admixture", tr("Доля агрегатов", "Aggregate fraction"), "2I · VLT") + row("#compare/validation/lyalpha", tr("Вода и шкала Lyα", "Water and the Lyα scale"), "3I · SOHO/SWAN") + row("#compare/validation/methane17", tr("Метан и доля дейтерия", "Deuterium in methane"), "3I · CH₃D") + row("#compare/validation/crossvisit", tr("От визита к визиту", "Between visits"), "3I · JWST NIRSpec") + row("#compare/validation/footprint", tr("Общее поле MIRI", "Shared MIRI field"), "3I · 6.391 μm") + row("#compare/validation", tr("Проверка моделей", "Model validation"), "G235H · G395H · SWAN · MIRI · FORS2") + row("#compare/systematics", tr("Систематические ошибки", "Systematic errors"), "NIRSpec · SWAN · MIRI · VLT") + row("#compare/repeat", tr("Погрешности", "Uncertainties"), "JWST · TD-1 · LYRA · VLT") + row("#compare/calibration", tr("Калибровка", "Calibration"), "JWST · SWAN · VLT") + row("#compare/retrieval", tr("Физика комы", "Coma physics"), "3I / ATLAS · 2I / Borisov") + row("#compare/reduction", tr("Повторный анализ наблюдений", "Reanalyse observations"), "JWST · SWAN · ALMA · VLT") + row("#compare/chemistry", tr("Сравнительный атлас", "Comparison atlas"), "CSV · JSON") + row("#physics", tr("Сравнение физических моделей", "Compare physical models"), "CSV · JSON") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("#observations", tr("Архивная фотометрия", "Archive photometry"), "WHT · Gemini · HST") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
+    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo3 + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("#compare/validation/radii", tr("Радиусы пыли", "Dust radii"), "2I · VLT") + row("#compare/validation/scrambles", tr("Восемь серий", "Eight runs"), "2I · VLT") + row("#compare/validation/axis", tr("Ось цепочки", "Chain axis"), "2I · VLT") + row("#compare/validation/fractions", tr("Доли в V и R", "Fractions in V and R"), "2I · VLT") + row("#compare/validation/fors2", tr("Отклик FORS2", "FORS2 response"), "2I · VLT") + row("#compare/validation/wavelengths", tr("Сетка длин волн", "Wavelength grid"), "2I · VLT") + row("#compare/validation/orientations", tr("Ориентации частиц", "Particle orientations"), "2I · VLT") + row("#compare/validation/admixture", tr("Доля агрегатов", "Aggregate fraction"), "2I · VLT") + row("#compare/validation/lyalpha", tr("Вода и шкала Lyα", "Water and the Lyα scale"), "3I · SOHO/SWAN") + row("#compare/validation/methane17", tr("Метан и доля дейтерия", "Deuterium in methane"), "3I · CH₃D") + row("#compare/validation/crossvisit", tr("От визита к визиту", "Between visits"), "3I · JWST NIRSpec") + row("#compare/validation/footprint", tr("Общее поле MIRI", "Shared MIRI field"), "3I · 6.391 μm") + row("#compare/validation", tr("Проверка моделей", "Model validation"), "G235H · G395H · SWAN · MIRI · FORS2") + row("#compare/systematics", tr("Систематические ошибки", "Systematic errors"), "NIRSpec · SWAN · MIRI · VLT") + row("#compare/repeat", tr("Погрешности", "Uncertainties"), "JWST · TD-1 · LYRA · VLT") + row("#compare/calibration", tr("Калибровка", "Calibration"), "JWST · SWAN · VLT") + row("#compare/retrieval", tr("Физика комы", "Coma physics"), "3I / ATLAS · 2I / Borisov") + row("#compare/reduction", tr("Повторный анализ наблюдений", "Reanalyse observations"), "JWST · SWAN · ALMA · VLT") + row("#compare/chemistry", tr("Сравнительный атлас", "Comparison atlas"), "CSV · JSON") + row("#physics", tr("Сравнение физических моделей", "Compare physical models"), "CSV · JSON") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("#observations", tr("Архивная фотометрия", "Archive photometry"), "WHT · Gemini · HST") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
   }
   var cached = false;
   function cacheStatus() {

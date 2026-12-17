@@ -2,7 +2,9 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.21.0 — 2026-12-17
+
+- Published four bilingual interactive comparisons with data export and offline access, four figures, the updated books and portal checks across 990 validation settings per language.
 
 - Recomputed polarisation in V and R on 21 radii with eight scrambled Sobol runs and checked chains independently on 41 radii. Published the intensities, numerical comparisons with 2.19, continuous area-fraction intervals and offline tests.
 

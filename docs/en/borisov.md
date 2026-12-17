@@ -150,7 +150,53 @@ Pooling 1024 orientations gives −0.6344% in V and +1.1894% in R. Even the sign
 
 ![Predicted polarisation against the area fraction of chains. The V curve reaches its observed value at a lower fraction than the R curve.](../plots/dust-fractions.svg)
 
-We tested two shapes, two compositions and three size exponents. [None of the twelve combinations](../../data/bands/allowed.csv) admitted a common fraction for V and R in the pooled calculation. The same held in each individual run. This finding is conditional on the selected aggregates, a Fresnel model for large grains and a shared composition for the two components. A physical interpretation needs denser size sampling, other morphologies and calibration of both polarimeter beams. [Methods and limitations](../../data/bands/README.md).
+We tested two shapes, two compositions and three size exponents. [None of the twelve combinations](../../data/bands/allowed.csv) admitted a common fraction for V and R in the pooled calculation. The same held in each individual run. This finding is conditional on the selected aggregates, a Fresnel model for large grains and a shared composition for the two components. [Methods and limitations](../../data/bands/README.md).
+
+## What changes with radius spacing?
+
+Return to four silicate spheres in a chain, q = 2.5 and 20% of the area. The previous grid stepped by 20 nm from 80 to 200 nm, then jumped to 240 and 280 nm. If polarisation changes rapidly with size, missing two radii can shift the prediction for the whole mixture.
+
+[Compare five grids](https://bormaxi8080.github.io/ouamuamua/#compare/validation/radii) using the same 2,048 rotations, 65 wavelengths and response including air, mirrors and detector. To isolate the switch from 129 wavelengths to 65, we first kept the original nine radii and four rotation runs. Across 36 mixtures the [largest changes](../../data/radii/stability.csv) were 0.00147 percentage points in V and 0.00035 in R.
+
+![Differences in V and R polarisation for five size grids of silicate chains relative to the 21-radius grid. The final row is zero by definition.](../plots/radii-steps.svg)
+
+The nine-radius grid gives +1.1883% in R. Adding just 220 and 260 nm moves it to +1.3117%. A 10 nm spacing gives +1.3359%. The first shift nearly equals the quoted uncertainty in R. Across all 36 mixtures, the largest change from nine to 21 radii in R is 0.296 percentage points.
+
+### When two estimates agree
+
+[Eight runs](https://bormaxi8080.github.io/ouamuamua/#compare/validation/scrambles) use 256 rotations each. Each has a separately scrambled Sobol sequence, reused across wavelengths and radii. We pool perpendicular and parallel intensities separately so that brighter particles carry more weight.
+
+![Eight runs at 21 radii followed by the first four, the new four and all eight pooled. R remains positive throughout.](../plots/radii-runs.svg)
+
+The first four runs give −0.6878% in V. The new four give −0.6914%, only 0.0036 percentage points away. Individual runs range from −1.1092% to −0.0782%. Chain symmetry gives us a way to check the pooled prediction.
+
+### The direction of the chain is sufficient
+
+Rotating four spheres about the line through their centres changes nothing. We can [integrate over axis directions](https://bormaxi8080.github.io/ouamuamua/#compare/validation/axis) on a grid in the cosine of the angle to the incoming light and in azimuth. Each direction has a weight. We can then refine the angular and size grids separately.
+
+| Calculation at 20% area | V, % | R, % |
+|---|---:|---:|
+| 21 radii, 2,048 rotations | −0.6896 | +1.3359 |
+| 21 radii, 40 × 40 directions | −0.4524 | +1.5047 |
+| 41 radii, 24 × 24 directions | −0.4529 | +1.5103 |
+| 41 radii, 40 × 40 directions | −0.4532 | +1.5103 |
+| [VLT, 20 March 2020](https://www.nature.com/articles/s41467-021-22000-x#Tab1) | −1.05 ± 0.15 | −0.82 ± 0.13 |
+
+On the same 21-radius grid, changing how we average orientations shifts V by 0.237 percentage points, more than the measurement error. At 50% area even the sign in R changes, from −0.3150% to +0.0209%. Both predictions miss the observed range.
+
+![Maximum shifts across 18 chain mixtures on a logarithmic scale. The left pair refines the radius grid and the right pair refines axis directions. Going from 24 to 40 nodes per coordinate shifts both bands by less than 0.001 percentage points.](../plots/radii-axis.svg)
+
+At 40 × 40 directions, halving the radius step from 10 to 5 nm changes V by at most 0.0129 percentage points and R by 0.0115. Both shifts are below one tenth of the corresponding measurement errors in all 18 chain mixtures. A general rotation about a single axis changes a tetrahedron. This check therefore applies only to chains.
+
+### How do the allowed fractions change?
+
+[Test the entire range of area fractions](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fractions). Each label gives the number of radii and the number of rotations or axis directions. The first row reproduces the old 129-wavelength grid. The others use 65 wavelengths. Each band defines an interval of allowed projected areas.
+
+![Allowed fractions for silicate chains. Five averaging methods give disjoint intervals. The lower bound for R moves from 51.76% to 70.62%.](../plots/radii-bounds.svg)
+
+For chains with q = 2.5 and 41 radii we find **23.43–25.88% in V and 70.62–79.45% in R**. The bounds move substantially and remain disjoint. None of the twelve combinations of shape, composition and size exponent admits a common fraction in the [pooled calculations](../../data/radii/bounds.csv) or [individual runs](../../data/radii/singles.csv).
+
+This constrains the selected family of models at one phase angle. Other morphologies, distinct materials for fine and coarse components and the relative response of the two polarimeter beams require separate tests. [Methods, tables and code](../../data/radii/README.md).
 
 ## Sources and further reading
 

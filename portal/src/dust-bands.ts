@@ -14,17 +14,20 @@ interface UI{
 }
 
 export function dustChoices(tr:Translate,num:NumberText,select:(id:string,label:string,pairs:string[][])=>string){
- const grain=select('shape',tr('Форма','Shape'),[['chain',tr('Цепь','Chain')],['tetra',tr('Тетраэдр','Tetrahedron')]])+
-  select('carbon',tr('Объём графита','Graphite volume'),[['0','0%'],['0.25','25%']])+
+ const shape=select('shape',tr('Форма','Shape'),[['chain',tr('Цепь','Chain')],['tetra',tr('Тетраэдр','Tetrahedron')]])
+ const composition=select('carbon',tr('Объём графита','Graphite volume'),[['0','0%'],['0.25','25%']])+
   select('slope',tr('Показатель q','Exponent q'),['2.5','3.5','4.5'].map(x=>[x,num(+x)]))
+ const grain=shape+composition
  const portion=select('fraction',tr('Доля площади агрегатов','Aggregate area fraction'),[['0.2','20%'],['0.05','5%'],['0.5','50%']])
  const model=select('model',tr('Отклик','Response'),[['system',tr('Вся система','Full model')],['filter',tr('Только фильтр','Filter only')]])
- return {fors2:grain+portion,wavelengths:grain+portion+model,orientations:grain+portion+model,admixture:grain+model}
+ return {fors2:grain+portion,wavelengths:grain+portion+model,orientations:grain+portion+model,admixture:grain+model,
+  radii:grain+portion+model,scrambles:grain+portion+model,axis:composition+portion+model,fractions:grain+model}
 }
 
 export function dustStudy(study:string,options:Row,{tr,num,table,dots,plot,legend,report}:UI){
  const data=collection.comparison
- const rowsFor=(name:string)=>data['d19_'+name].filter(r=>Object.entries(options).every(([key,value])=>r[key]===value))
+ const recent=['radii','scrambles','axis','fractions'].includes(study)
+ const rowsFor=(name:string)=>data[(recent?'r21_':'d19_')+name].filter(r=>Object.entries(options).every(([key,value])=>r[key]===value))
  const next=(id:string,ru:string,en:string)=>'<a href="#compare/validation/'+id+'">'+tr(ru,en)+' →</a>'
  const paper='<a href="https://www.nature.com/articles/s41467-021-22000-x#Tab1">Bagnulo et al. ↗</a>'
  const seed=(v:string)=>v==='all'?tr('Вместе','Pooled'):v
@@ -86,11 +89,58 @@ export function dustStudy(study:string,options:Row,{tr,num,table,dots,plot,legen
    ${tr('Стандартное отклонение между сериями в процентных пунктах','Between-run standard deviation in percentage points')} · V ${num(+model.sdV,4)}, R ${num(+model.sdR,4)}.</p>${observed}`,
    rows,['replicas','models','intensity','control'],paper+next('admixture','Диапазон долей','Allowed fractions'))
  }
- const rows=rowsFor('allowed')
- const all=rows.find(r=>r.seed==='all')!
+ const scrollHint='<p class="dust-scroll">'+tr('Прокрутите таблицу вправо, чтобы увидеть все столбцы.','Scroll the table to the right to see all columns.')+'</p>'
+ const names:Row={first:tr('Первые 4','First 4'),last:tr('Новые 4','New 4'),all:tr('Все 8','All 8'),
+  old129:'2.19 · 129 λ',old65:'2.19 · 65 λ',axis21:tr('Ось · 21','Axis · 21'),axis41:tr('Ось · 41','Axis · 41')}
+ const run=(r:Row)=>names[r.run]??r.run
+ if(study==='radii'){
+  const sample=rowsFor('steps')
+  const fine=sample.at(-1)!
+  const rows=sample.map(r=>diff(r,fine))
+  return report(tr('Как влияет шаг по радиусу?','Does radius spacing matter?'),`
+   <p>${tr('От 80 до 280 нм. Сравните пять сеток при одних и тех же 2048 поворотах и 65 длинах волн. Разности отсчитаны от шага 10 нм.',
+    'From 80 to 280 nm. Five grids share 2,048 rotations and 65 wavelengths. Differences are relative to 10 nm spacing.')}</p>
+   ${dots(unit,rows,rows.map(r=>r.radii),labels,.01)}
+   ${scrollHint}${table(tr('Поляризация и отклонение от 21 узла','Polarisation and difference from 21 radii'),['№',tr('Радиусы','Radii'),'V %','R %','ΔV','ΔR'],
+    rows.map((r,i)=>[String(i+1),r.radii,...values(r,'V','R','dV','dR')]))}
+   <p>${tr('В исходной сетке из девяти радиусов последние интервалы вдвое шире остальных. В третьей строке добавлены 220 и 260 нм. В четвёртой пополам делится каждый старый интервал. При усреднении учитываем ширину интервала и площадь частицы.',
+    'The last two intervals in the nine-radius grid are twice as wide as the others. Row 3 adds 220 and 260 nm. Row 4 bisects each old interval. The average accounts for interval width and particle area.')}</p>${observed}`,
+   rows,['steps','spectrum','stability','reference','controls'],paper+next('scrambles','Восемь серий','Eight runs'))
+ }
+ if(study==='scrambles'){
+  const rows=rowsFor('series')
+  const fine=rowsFor('steps').at(-1)!
+  return report(tr('Насколько расходятся серии поворотов?','How much do rotation runs vary?'),`
+   <p>${tr('У каждой серии своё начальное число. Первые 128 поворотов входят в 256. В последних трёх строках объединяем интенсивности четырёх исходных серий, четырёх новых и всех восьми. Во всех строках 21 радиус.',
+    'Each run has its own seed. The first 128 rotations form a subset of 256. The final three rows pool intensities for the original four runs, the four new ones and all eight. All rows use 21 radii.')}</p>
+   ${dots(tr('Поляризация при 256 поворотах на серию, %','Polarisation with 256 rotations per run, %'),rows,rows.map(run),[['V','V'],['R','R']],.5)}
+   ${scrollHint}${table(tr('Серии и их объединения, %','Individual and pooled runs, %'),['№',tr('Серия','Run'),'V 128','V 256','R 128','R 256'],
+    rows.map((r,i)=>[String(i+1),run(r),...values(r,'V128','V','R128','R')]))}
+   <p>${tr('Стандартное отклонение между восемью сериями, п. п.','Standard deviation across eight runs, percentage points')} · V ${num(+fine.sdV,5)}, R ${num(+fine.sdR,5)}.
+   ${tr('Этот разброс характеризует численный расчёт. Наблюдательная ошибка приведена отдельно.','This spread measures numerical variation. Observational errors are given separately.')}</p>${observed}`,
+   rows,['series','steps','spectrum','singles','stability'],paper+next('axis','Ось цепочки','Chain axis'))
+ }
+ if(study==='axis'){
+  const sample=rowsFor('angles')
+  const rows=sample.map(r=>diff(r,sample.at(-1)!))
+  const method=(r:Row)=>r.method==='sobol'?tr('Соболь','Sobol'):tr('Ось','Axis')
+  return report(tr('Как усреднить направления цепочки?','How should chain directions be averaged?'),`
+   <p>${tr('Цепочка из четырёх сфер при повороте вокруг оси не меняется. Поэтому можно задать направления оси по угловой сетке и обойтись без случайного выбора. Все разности отсчитаны от последней строки.',
+    'A chain of four spheres is invariant under rotation around its axis. An angular grid therefore suffices without random sampling. Differences are relative to the final row.')}</p>
+   ${dots(unit,rows,rows.map(r=>r.radii+' × '+r.directions),labels,.01)}
+   ${scrollHint}${table(tr('Радиусы и направления оси','Radii and axis directions'),['№',tr('Метод','Method'),tr('Радиусы','Radii'),tr('Направления','Directions'),'V %','R %','ΔV','ΔR'],
+    rows.map((r,i)=>[String(i+1),method(r),r.radii,r.directions,...values(r,'V','R','dV','dR')]))}
+   <p>${tr('Строки 1 и 3 различаются способом усреднения. Строки 2, 3 и 6 меняют только шаг по радиусу. Последние три строки показывают, как меняется результат на 41 радиусе при увеличении числа направлений.',
+    'Rows 1 and 3 change the averaging method. Rows 2, 3 and 6 vary only radius spacing. The last three rows show the effect of more directions at 41 radii.')}</p>${observed}`,
+   rows,['angles','axis','axis_checks','refinement','stability','spectrum'],paper+next('fractions','Доли в V и R','Fractions in V and R'))
+ }
+ const rows=rowsFor(recent?'bounds':'allowed')
+ const all=rows.at(-1)!
  const range=(r:Row,b:string)=>r[b+'lo']===''?tr('нет','none'):num(+r[b+'lo']*100,3)+'–'+num(+r[b+'hi']*100,3)
- const common=all.lo===''?tr('Для объединённых серий общей доли нет.','The pooled runs have no common fraction.'):
-  tr('Общая доля для объединённых серий','Common fraction for the pooled runs')+' · '+range(all,'')+'%'
+ const common=all.lo===''?tr('Общей доли нет.','No common fraction.'):
+  tr('Общая доля','Common fraction')+' · '+range(all,'')+'%'
+ const context=recent?'<p>'+tr('В первых двух строках девять радиусов и четыре серии при разном числе длин волн. Далее используем 65 длин волн и 21 радиус. Для цепочки отдельно проверяем 21 и 41 радиус при 1600 направлениях оси.',
+  'The first two rows use nine radii and four runs with different wavelength counts. We then use 65 wavelengths and 21 radii. For chains we also test 21 and 41 radii with 1,600 axis directions.')+'</p>':''
  const lines=['v','r'].map(b=>({label:b.toUpperCase(),points:Array.from({length:101},(_,i):Point=>{
   const mix=(k:string)=>i*+all[b+k]+(100-i)*+all[b+k.toUpperCase()]
   const s=mix('s'),p=mix('p')
@@ -99,11 +149,12 @@ export function dustStudy(study:string,options:Row,{tr,num,table,dots,plot,legen
  const vals=lines.flatMap(l=>l.points.map(p=>p[1]))
  const limits=[Math.floor(Math.min(...vals,-1.2)),0,Math.ceil(Math.max(...vals,1))]
  return report(tr('Есть ли общая доля для V и R?','Can one fraction fit both V and R?'),`
-  ${observed}<p><strong>${common}</strong> ${tr('Допустимая доля площади, %','Allowed area fraction, %')} · V ${range(all,'v')} · R ${range(all,'r')}</p>
+  ${observed}${context}<p><strong>${recent?run(all):seed(all.seed)} · ${common}</strong> ${tr('Допустимая доля площади, %','Allowed area fraction, %')} · V ${range(all,'v')} · R ${range(all,'r')}</p>
   ${legend(['V','R'])}${plot(tr('Поляризация, %','Polarisation, %'),tr('Доля площади агрегатов, %','Aggregate area fraction, %'),[0,25,50,75,100],limits,lines)}
-  ${table(tr('Допустимая доля площади, %','Allowed area fraction, %'),['№',tr('Серия','Run'),'V','R','V ∩ R'],
-    rows.map((r,i)=>[String(i+1),seed(r.seed),range(r,'v'),range(r,'r'),range(r,'')]))}
+  ${scrollHint}${table(tr('Допустимая доля площади, %','Allowed area fraction, %'),['№',tr('Серия','Run'),'V','R','V ∩ R'],
+    rows.map((r,i)=>[String(i+1),recent?run(r):seed(r.seed),range(r,'v'),range(r,'r'),range(r,'')]))}
   <p>${tr('Границы получены решением неравенств для интенсивностей. Совпадение требует одной и той же доли в обеих полосах. Это проверка при заданных составе, форме и распределении размеров. Доля площади не равна доле массы.',
    'Bounds come from intensity inequalities. Both bands must admit the same fraction for the selected composition, shape and size law. Area fraction differs from mass fraction.')}</p>`,
-  rows,['allowed','replicas','models','intensity'],paper+next('fors2','Отклик FORS2','FORS2 response'))
+  rows,recent?['bounds','singles','stability','series','angles']:['allowed','replicas','models','intensity'],
+  paper+(recent?next('fors2','Отклик FORS2','FORS2 response'):next('radii','Радиусы пыли','Dust radii')))
 }

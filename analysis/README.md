@@ -12,7 +12,8 @@
 python analysis/test_dust_integral.py
 python analysis/test_radii_integral.py
 python analysis/radii_integral.py
-git diff --exit-code -- data/radii
+python scripts/radii_plots.py
+git diff --exit-code -- data/radii docs/plots
 ```
 
 Для полного пересчёта нужны только три файла оптических констант sil, pa, pe из раздела 2.19 и то же окружение. Выберите внешний каталог WORK. Проверьте контрольные суммы до расчёта. Для воспроизведения оставьте 65 длин волн. Внешний кэш позволяет продолжить с последней полностью записанной длины волны.
@@ -295,7 +296,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.20.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.21.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

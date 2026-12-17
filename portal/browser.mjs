@@ -580,7 +580,7 @@ try {
   assert.ok((await validate('noise',18)).every(r=>r.part==='test'))
   await p.selectOption('#cmp-sample','train')
   assert.ok((await validate('noise',18)).every(r=>r.calibrated==='1'))
-  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3],['ethane',10],['dispersion',13],['methane17',6],['uvfield',5],['swanfit',6],['swanhistory',6],['lyalpha',16],['fors2',8],['wavelengths',5],['orientations',5],['admixture',5]]){
+  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3],['ethane',10],['dispersion',13],['methane17',6],['uvfield',5],['swanfit',6],['swanhistory',6],['lyalpha',16],['fors2',8],['wavelengths',5],['orientations',5],['admixture',5],['radii',5],['scrambles',11],['axis',6],['fractions',7]]){
    await p.selectOption('#cmp-study',study)
    const rows=await validate(study,count)
    if(study==='crossvisit'){
@@ -630,6 +630,20 @@ try {
    if(study==='wavelengths'){
     assert.deepEqual(rows.map(r=>+r.nodes),[9,17,33,65,129])
     assert.equal(+rows[4].dR,0)
+   }
+   if(study==='radii'){
+    assert.deepEqual(rows.map(r=>+r.radii),[5,9,11,17,21])
+    assert.equal(+rows.at(-1).dV,0)
+   }
+   if(study==='scrambles')assert.deepEqual(rows.slice(-3).map(r=>r.run),['first','last','all'])
+   if(study==='axis'){
+    assert.equal(await p.locator('#cmp-shape').count(),0)
+    assert.deepEqual(rows.map(r=>+r.directions),[2048,1600,1600,144,576,1600])
+   }
+   if(study==='fractions'){
+    assert.equal(rows.at(-1).run,'axis41')
+    await p.selectOption('#cmp-shape','tetra')
+    assert.ok((await validate(study,5)).every(r=>r.shape==='tetra'&&!r.run.startsWith('axis')))
    }
    if(study==='orientations'||study==='admixture'){
     assert.deepEqual(rows.map(r=>r.seed),['2019','2027','3037','4079','all'])

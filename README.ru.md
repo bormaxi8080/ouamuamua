@@ -8,6 +8,8 @@
 
 [Что изменилось после проверки источников](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [План исследований и развития сайта](research/roadmap.md)
 
+2I · [Радиусы пыли](https://bormaxi8080.github.io/ouamuamua/#compare/validation/radii) · [Восемь серий](https://bormaxi8080.github.io/ouamuamua/#compare/validation/scrambles) · [Ось цепочки](https://bormaxi8080.github.io/ouamuamua/#compare/validation/axis) · [Допустимые доли](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fractions) · [Данные и методика](data/radii/README.md)
+
 2I/Борисов · [Отклик FORS2](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fors2) · [Сетка длин волн](https://bormaxi8080.github.io/ouamuamua/#compare/validation/wavelengths) · [Ориентации](https://bormaxi8080.github.io/ouamuamua/#compare/validation/orientations) · [Доля агрегатов](https://bormaxi8080.github.io/ouamuamua/#compare/validation/admixture) · [Методика](data/bands/README.md)
 
 [Поля SWAN](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield) · [Соседние звёзды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit) · [Отклик датчиков](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) · [Вода и Lyα](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha) · [Данные и методика](data/swan/README.md)
@@ -18,7 +20,7 @@
 
 [MIRI · общее поле](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint) · [Ширина линий](https://bormaxi8080.github.io/ouamuamua/#compare/validation/response) · [Возбуждение воды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/excitation) · [Данные и методика](data/miri/README.md)
 
-[Проверка моделей · двадцать три интерактивных сравнения](https://bormaxi8080.github.io/ouamuamua/#compare/validation) · [Данные и методика](data/validation/README.md) · [Отдельные экспозиции MIRI](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures)
+[Проверка моделей · двадцать семь интерактивных сравнений](https://bormaxi8080.github.io/ouamuamua/#compare/validation) · [Данные и методика](data/validation/README.md) · [Отдельные экспозиции MIRI](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures)
 
 [Систематические ошибки · JWST, SWAN, пыль и спектральные линии](https://bormaxi8080.github.io/ouamuamua/#compare/systematics) · [Методика и источники](data/systematics/README.md)
 
@@ -40,7 +42,7 @@
 
 [Проверка зависимостей портала](research/portal-dependencies.md) · [Состав сборки и контрольные суммы](web/dependencies.json)
 
-**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.20.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.20.0.zip)
+**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.21.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.21.0.zip)
 
 [Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 

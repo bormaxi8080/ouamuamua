@@ -8,6 +8,8 @@
 
 [Source review](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [Research and website roadmap (Russian)](research/roadmap.md)
 
+2I · [Dust radii](https://bormaxi8080.github.io/ouamuamua/#compare/validation/radii) · [Eight rotation runs](https://bormaxi8080.github.io/ouamuamua/#compare/validation/scrambles) · [Chain axis](https://bormaxi8080.github.io/ouamuamua/#compare/validation/axis) · [Allowed fractions](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fractions) · [Data and methods](data/radii/README.md)
+
 2I/Borisov · [FORS2 response](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fors2) · [Wavelength grid](https://bormaxi8080.github.io/ouamuamua/#compare/validation/wavelengths) · [Orientations](https://bormaxi8080.github.io/ouamuamua/#compare/validation/orientations) · [Aggregate fraction](https://bormaxi8080.github.io/ouamuamua/#compare/validation/admixture) · [Data](data/bands/README.md)
 
 [SWAN fields](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield) · [Stellar neighbours](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit) · [Sensor response](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) · [Water and Lyα](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha) · [Data and methods](data/swan/README.md)
@@ -18,7 +20,7 @@
 
 [MIRI · common sky coverage](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint) · [External width check](https://bormaxi8080.github.io/ouamuamua/#compare/validation/response) · [Water excitation](https://bormaxi8080.github.io/ouamuamua/#compare/validation/excitation) · [Methods and data](data/miri/README.md)
 
-[Model validation · twenty-three interactive comparisons](https://bormaxi8080.github.io/ouamuamua/#compare/validation) · [Data and methods](data/validation/README.md) · [Individual MIRI exposures](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures)
+[Model validation · twenty-seven interactive comparisons](https://bormaxi8080.github.io/ouamuamua/#compare/validation) · [Data and methods](data/validation/README.md) · [Individual MIRI exposures](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures)
 
 [Systematic errors · JWST, SWAN, dust and molecular lines](https://bormaxi8080.github.io/ouamuamua/#compare/systematics) · [Methods and source files](data/systematics/README.md)
 
@@ -40,7 +42,7 @@
 
 [Portal dependency audit](research/portal-dependencies.md) · [Browser bundle and checksums](web/dependencies.json)
 
-**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.20.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.20.0.zip)
+**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.21.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.21.0.zip)
 
 [Interactive guide](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline. The original `explorer.html` covers 617 epochs.
 

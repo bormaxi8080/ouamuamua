@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 382" width="900" height="382">
+<title>2I   ·   f   /   %     ·     q = 2.5</title>
+<rect width="900" height="382" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="34" y="40" >2I   ·   f   /   %     ·     q = 2.5</text>
+<text x="638" y="40" fill="#6edcc8">●   V</text>
+<text x="772" y="40" fill="#fec47f">■   R</text>
+<text x="186.0" y="319" text-anchor="middle">0</text>
+<path d="M186.0 62V292" stroke="#475863"/><text x="319.0" y="319" text-anchor="middle">20</text>
+<path d="M319.0 62V292" stroke="#475863"/><text x="452.0" y="319" text-anchor="middle">40</text>
+<path d="M452.0 62V292" stroke="#475863"/><text x="585.0" y="319" text-anchor="middle">60</text>
+<path d="M585.0 62V292" stroke="#475863"/><text x="718.0" y="319" text-anchor="middle">80</text>
+<path d="M718.0 62V292" stroke="#475863"/><text x="851.0" y="319" text-anchor="middle">100</text>
+<path d="M851.0 62V292" stroke="#475863"/><text x="159" y="91" text-anchor="end">9 × 1024</text>
+<path d="M331.70772580979997 78H346.69378259024995" stroke="#6edcc8" stroke-width="4"/><circle cx="331.708" cy="78.000" r="6" fill="#6edcc8"/><circle cx="346.694" cy="78.000" r="6" fill="#6edcc8"/><path d="M530.1985048656 93H568.3058801261" stroke="#fec47f" stroke-width="4"/><rect x="525.199" y="88.000" width="10" height="10" fill="#fec47f"/><rect x="563.306" y="88.000" width="10" height="10" fill="#fec47f"/><text x="159" y="137" text-anchor="end">21 × 1024</text>
+<path d="M328.96052762495003 124H343.5953556779" stroke="#6edcc8" stroke-width="4"/><circle cx="328.961" cy="124.000" r="6" fill="#6edcc8"/><circle cx="343.595" cy="124.000" r="6" fill="#6edcc8"/><path d="M573.6183254734001 139H618.53398072885" stroke="#fec47f" stroke-width="4"/><rect x="568.618" y="134.000" width="10" height="10" fill="#fec47f"/><rect x="613.534" y="134.000" width="10" height="10" fill="#fec47f"/><text x="159" y="183" text-anchor="end">21 × 2048</text>
+<path d="M328.8723363291 170H343.4980988427" stroke="#6edcc8" stroke-width="4"/><circle cx="328.872" cy="170.000" r="6" fill="#6edcc8"/><circle cx="343.498" cy="170.000" r="6" fill="#6edcc8"/><path d="M578.0611895224499 185H623.604136844" stroke="#fec47f" stroke-width="4"/><rect x="573.061" y="180.000" width="10" height="10" fill="#fec47f"/><rect x="618.604" y="180.000" width="10" height="10" fill="#fec47f"/><text x="159" y="229" text-anchor="end">21 × 40²</text>
+<path d="M341.86196667125 216H358.13331937865" stroke="#6edcc8" stroke-width="4"/><circle cx="341.862" cy="216.000" r="6" fill="#6edcc8"/><circle cx="358.133" cy="216.000" r="6" fill="#6edcc8"/><path d="M652.5268023405499 231H710.70904518305" stroke="#fec47f" stroke-width="4"/><rect x="647.527" y="226.000" width="10" height="10" fill="#fec47f"/><rect x="705.709" y="226.000" width="10" height="10" fill="#fec47f"/><text x="159" y="275" text-anchor="end">41 × 40²</text>
+<path d="M341.82100542435 262H358.09190792675" stroke="#6edcc8" stroke-width="4"/><circle cx="341.821" cy="262.000" r="6" fill="#6edcc8"/><circle cx="358.092" cy="262.000" r="6" fill="#6edcc8"/><path d="M655.60105624355 277H714.3482367821" stroke="#fec47f" stroke-width="4"/><rect x="650.601" y="272.000" width="10" height="10" fill="#fec47f"/><rect x="709.348" y="272.000" width="10" height="10" fill="#fec47f"/><text x="450" y="358" text-anchor="middle">N(a) × N(Ω)     /     f ∈ [0, 100] %</text>
+
+</g></svg>
