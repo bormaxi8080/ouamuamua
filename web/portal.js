@@ -2466,6 +2466,9 @@
       lines: tr2("Совмещение линий", "Line registration"),
       standards: tr2("Прогноз SWAN", "SWAN predictions"),
       exposures: tr2("Экспозиции MIRI", "MIRI exposures"),
+      footprint: tr2("Общее поле MIRI", "Shared MIRI field"),
+      response: tr2("Ширина линий MIRI", "MIRI line width"),
+      excitation: tr2("Тушение в коме", "Coma quenching"),
       filters: tr2("Полосы VLT", "VLT passbands")
     };
     const systematics = {
@@ -2490,7 +2493,11 @@
     function configureStudy() {
       const list = (key, label, values) => select(key, label, values.map((s) => [s, s]));
       const centering = select("centering", tr2("Центр", "Centre"), [["profile", tr2("По профилю", "Fitted profile")], ["integer", tr2("С округлением", "Rounded")], ["alternate", tr2("Другая полоса", "Alternate band")]]);
+      const anchor = select("anchor", tr2("Центр отсчёта", "Registration"), [["peak", tr2("По континууму", "Continuum")], ["track", tr2("По FITS", "FITS position")]]);
       const choices = {
+        footprint: anchor + list("feature", "λ · μm", ["6.391", "6.049", "6.117", "6.185", "6.345", "6.492"]) + select("blank", tr2("Фон", "Sky"), [["both", tr2("Средний", "Mean")], ["first", "1"], ["second", "2"], ["none", tr2("Без вычитания", "None")]]),
+        response: anchor + list("temp", "T · K", ["10", "15", "20", "30", "40"]) + select("lsf", tr2("Ширина", "Width"), [["nebula", "H I · 1.854 nm"], ["low", "H I · 1.751 nm"], ["high", "H I · 1.899 nm"], ["free", tr2("По комете", "Comet fit")]]) + select("region", tr2("Апертура", "Aperture"), [["ring", tr2("Кольцо", "Annulus")], ["core", tr2("Центр", "Core")]]),
+        excitation: select("rate", tr2("Тушение, см³/с", "Quenching, cm³/s"), [["1e-09", "10⁻⁹"], ["1e-10", "10⁻¹⁰"], ["0", "0"]]) + select("nodes", tr2("Узлы вдоль луча", "Line of sight nodes"), [["128", "128"], ["64", "64"]]),
         noise: select("sample", tr2("Участок спектра", "Spectral interval"), [["test", "2.525–2.560 μm"], ["train", "2.480–2.515 μm"]]),
         gls: select("weight", tr2("Модель шума", "Noise model"), [["joint", tr2("Совместная", "Joint")], ["separable", tr2("Разделимая", "Separable")], ["diagonal", tr2("Независимая", "Independent")]]),
         lines: list("excitation", "T · K", ["34", "27", "41"]) + list("fwhm", "FWHM · nm", ["1.32", "1.2", "1.44"]) + list("poly", tr2("Степень фона", "Baseline degree"), ["3", "2"]),
@@ -2537,7 +2544,7 @@
     }
     function audit() {
       const study = val("study");
-      const folder = analysisMode ? mode : "audit";
+      const folder = ["footprint", "response", "excitation"].includes(study) ? "miri" : analysisMode ? mode : "audit";
       const refs = "https://github.com/bormaxi8080/ouamuamua/blob/main/data/" + folder + "/README.md";
       const options = Object.fromEntries([...elem("settings").querySelectorAll("select")].map((el) => [el.id.slice(4), el.value]));
       const metric = (name, value2) => `<div><span>${name}</span><strong>${value2}</strong></div>`;
@@ -2545,7 +2552,7 @@
         const labels2 = [...elem("settings").querySelectorAll("select")].map((el) => (analysisMode ? el.labels?.[0]?.firstChild?.textContent + " — " : "") + el.selectedOptions[0].text);
         status([menu[study], ...labels2].join(" · "));
         return `<h2>${title2}</h2>${body}<div class="phys-links">${links}<a href="${refs}">${tr2("Методика", "Methods")} ↗</a>
-    ${json({ study, options, rows, sources, methods: refs, ...study === "maps" ? { field: data.fields.filter((r) => r.date === options["map-date"]) } : {} })}
+    ${json({ study, options, rows, sources, folder, methods: refs, ...study === "maps" ? { field: data.fields.filter((r) => r.date === options["map-date"]) } : {} })}
     ${sources.map((s) => `<a download href="data/${folder}/${s}.csv">${s}.csv ↓</a>`).join("")}</div>`;
       };
       function skyMap(row2, field2) {
@@ -2594,6 +2601,71 @@
         }));
         return '<div class="phys-key">' + key.join("") + "</div>" + plot(title2, caption, rows.map((_, i) => i + 1), levels, curves);
       };
+      if (study === "footprint") {
+        const rows = data.mrs_overlap.filter((r) => r.anchor === val("anchor") && r.line === val("feature") && r.sky === val("blank"));
+        const tiles = data.mrs_tiles.filter((r) => r.anchor === val("anchor"));
+        const own = tr2("Своя область", "Individual field"), common = tr2("Общая область", "Shared field");
+        const shared = rows.filter((r) => r.mask === "common");
+        const pairs = shared.map((r) => ({ ...r, individual: rows.find((x) => x.mask === "own" && x.position === r.position).difference }));
+        const pct = (x) => num2(100 * +x, 1) + "%";
+        const maps = shared.map((r) => {
+          const individual = rows.find((t) => t.mask === "own" && t.position === r.position);
+          const title2 = tr2("Положение ", "Position ") + r.position + tr2(" · покрытие кольца ", " · annulus coverage ") + pct(individual.f_ring);
+          const cells = tiles.map((t) => {
+            const x = (23 - +t.col) * 10, y = (23 - +t.row) * 10;
+            const a = 10 * +t.common / 256, b = 10 * +t["p" + r.position] / 256;
+            return `<rect x="${x}" y="${y}" width="9.6" height="9.6" fill="#283949"/>
+      <rect x="${x}" y="${y}" width="${b}" height="9.6" fill="#ffc47d"/>
+      <rect x="${x}" y="${y}" width="${a}" height="9.6" fill="#57cfbd"/>`;
+          }).join("");
+          return `<figure><svg role="img" aria-label="${title2}" viewBox="-4 -4 248 248">${cells}</svg>
+     <figcaption>№ ${r.position} · ${pct(individual.f_ring)}</figcaption></figure>`;
+        }).join("");
+        return report2(
+          tr2("Сохраняется ли избыток на общем участке неба?", "Does the excess persist on the same sky area?"),
+          `
+    <p>${tr2("Четыре карты совмещены относительно кометы. Север сверху, восток слева. Бирюзовым отмечены общие площадки, жёлтым — дополнительные площадки данного кадра. Под картами указана доступная доля кольца.", "Four fields registered to the comet, north up and east left. Teal marks the intersection. Gold adds the area unique to each exposure relative to the intersection. Each caption reports annulus coverage.")}</p>
+    <div class="mrs-maps">${maps}</div>
+    <p><strong>${common}</strong> · ${tr2("центр", "core")} ${pct(shared[0].f_core)} · ${tr2("кольцо", "annulus")} ${pct(shared[0].f_ring)}</p>
+    <p>${tr2("Каждый кадр сравнивается с пересечением всех четырёх полей. Требуем данные во всех шести окнах. Единый фон меняет яркость обеих областей поровну, поэтому их разность не меняется. Отрицательный остаток возможен после вычитания континуума.", "Compare each exposure with the four-way intersection. All six wavelength windows must be valid. A uniform sky shifts both measurements equally and cancels in their difference. Continuum subtraction can leave a negative residual.")}</p>
+    ${dots(tr2("Кольцо минус центр", "Annulus minus core") + " · MJy nm / sr", pairs, [], [["difference", common], ["individual", own]], 25)}
+    ${[own, common].map((title2, i) => table(title2 + " · MJy nm / sr", ["№", tr2("Центр", "Core"), tr2("Кольцо", "Annulus"), "Δ", tr2("Доля кольца", "Ring coverage")], rows.filter((r) => r.mask === (i ? "common" : "own")).map((r) => [r.position, ...numberCells(r, ["core", "ring", "difference"]), pct(r.f_ring)]))).join("")}`,
+          rows,
+          ["overlap", "tiles", "stability", "matched", "pixels", "blanks", "centres"],
+          atlasLink
+        );
+      }
+      if (study === "response") {
+        const rows = data.mrs_forecast.filter((r) => r.anchor === val("anchor") && r.region === val("region") && r.T === val("temp") && r.mode === val("lsf"));
+        const refs2 = data.mrs_widths.filter((r) => r.radius_nm === "7" && r.weighted === "0" && r.line === "H13-7");
+        return report2(
+          tr2("Какую яркость дают другие линии воды?", "What do the other water lines predict?"),
+          `
+    <p>${tr2("Ширина H I 13–7 измерена по туманности SMP LMC 058. На общем участке четырёх полей подбираем амплитуду и сдвиг по 6,117 и 6,185 мкм. Окно 6,391 мкм оставляем для контроля. Собственная ширина линии туманности входит в оценку.", "Widths come from H I 13–7 in SMP LMC 058. Fit the amplitude and shift at 6.117 and 6.185 μm on the common footprint. Reserve 6.391 μm for testing. The reference includes intrinsic nebular broadening.")}</p>
+    ${dots("6.391 μm · MJy nm / sr", rows, [], [["measured", tr2("Измерено", "Observed")], ["predicted", tr2("Прогноз", "Prediction")]], 10)}
+    ${table("6.391 μm · MJy nm / sr", ["№", "FWHM · nm", tr2("Измерено", "Observed"), tr2("Прогноз", "Prediction"), tr2("Остаток", "Residual")], rows.map((r) => [r.position, ...numberCells(r, ["width_nm", "measured", "predicted", "residual"])]))}
+    ${table("SMP LMC 058 · H I 13–7", ["№", "FWHM · nm", "FWHM · km/s", "δλ · nm"], refs2.map((r) => [r.visit, ...numberCells(r, ["width_nm", "kms", "delta_nm"])]))}`,
+          rows,
+          ["forecast", "matched", "widths", "features", "nebula"],
+          atlasLink
+        );
+      }
+      if (study === "excitation") {
+        const rows = data.mrs_excitation.filter((r) => r.rate === val("rate") && r.nodes === val("nodes"));
+        const names2 = { peak: tr2("По свету", "Peak"), track: "FITS", full: tr2("Поле", "Full") };
+        const series = ["full", "peak", "track"].map((key) => ({ label: names2[key], points: rows.filter((r) => r.frame === key).map((r) => [+r.km, +r.ratio]) }));
+        return report2(
+          tr2("Как влияют столкновения молекул воды?", "How much does collisional quenching matter?"),
+          `
+    <p>${tr2("Сравните полную апертуру и две общие маски с привязкой по континууму и координатам FITS. Расчёт для одного верхнего уровня учитывает солнечную накачку, движение газа и поглощение. Коэффициент тушения задан как сценарий. Влияние его выбора меньше максимальной разницы между двумя сетками.", "Compare the full aperture and the shared masks registered by continuum and FITS coordinates. This one-upper-level test includes solar pumping, expansion and absorption. The assumed quenching rates have less effect than the largest change between numerical grids.")}</p>
+    ${legend(series.map((r) => r.label))}
+    ${plot(tr2("Кольцо / центр", "Annulus / core"), tr2("Масштаб источника, км", "Source scale, km"), [0, 500, 1e3, 1500, 2e3], [0.2, 0.4, 0.6], series)}
+    ${table("6.391 μm · " + tr2("модель", "model"), [tr2("Маска", "Mask"), "km", tr2("Тонкий газ", "Thin limit"), tr2("Перенос", "Transfer")], rows.map((r) => [names2[r.frame], r.km, num2(+r.thin, 6), num2(+r.ratio, 6)]))}`,
+          rows,
+          ["excitation", "branches"],
+          atlasLink
+        );
+      }
       if (study === "noise") {
         const rows = data.val_differences.filter((r) => r.part === val("sample"));
         const types = [["diagonal", tr2("Без связей", "Independent")], ["separable", tr2("По осям", "Separable")], ["joint", tr2("Совместно", "Joint")]];
@@ -4800,7 +4872,7 @@
  ${metric(tr("1,201", "1.201"), "", tr("Эксцентриситет", "Eccentricity"))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr("Межзвёздные гости", "Interstellar visitors")}</h2>${link("#compare", tr("Сравнительный атлас", "Comparison atlas") + icon("next"))}</div>
  ${objects2()}
- <div class="actions shortcuts">${link("#compare/validation", tr("Проверка моделей", "Model validation") + icon("next"))}${link("#compare/systematics", tr("Систематические ошибки", "Systematic errors") + icon("next"))}${link("#compare/repeat", tr("Погрешности", "Uncertainties") + icon("next"))}${link("#compare/calibration", tr("Калибровка", "Calibration") + icon("next"))}${link("#compare/retrieval", tr("Физика комы", "Coma physics") + icon("next"))}${link("#compare/reduction", tr("Повторный анализ данных", "Reanalyse observations") + icon("next"))}${link("#physics", tr("Физические модели", "Physical models") + icon("next"))}${link("#observations", tr("Шкала наблюдений", "Observation timeline") + icon("next"))}${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
+ <div class="actions shortcuts">${link("#compare/validation/footprint", tr("Общее поле MIRI", "Shared MIRI field") + icon("next"))}${link("#compare/validation", tr("Проверка моделей", "Model validation") + icon("next"))}${link("#compare/systematics", tr("Систематические ошибки", "Systematic errors") + icon("next"))}${link("#compare/repeat", tr("Погрешности", "Uncertainties") + icon("next"))}${link("#compare/calibration", tr("Калибровка", "Calibration") + icon("next"))}${link("#compare/retrieval", tr("Физика комы", "Coma physics") + icon("next"))}${link("#compare/reduction", tr("Повторный анализ данных", "Reanalyse observations") + icon("next"))}${link("#physics", tr("Физические модели", "Physical models") + icon("next"))}${link("#observations", tr("Шкала наблюдений", "Observation timeline") + icon("next"))}${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr("С чего начать", "Where to start")}</h2>${link("#chapters", tr("Все главы", "All chapters") + icon("next"))}</div>
  ${["evidence", "acceleration", "hypotheses", "origins", "mission"].map((id) => row("#read/" + id, escape(docs[id][lang].title))).join("")}</div>`;
@@ -5020,7 +5092,7 @@
   }
   function downloads() {
     const books = ["ru", "en"].map((code) => "<h2>" + (code === "ru" ? "Русский" : "English") + "</h2>" + row("output/pdf/oumuamua-" + code + ".pdf", tr("Для печати", "Print edition"), "PDF") + row("output/pdf/oumuamua-" + code + ".epub", tr("Для электронной книги", "Reflowable edition"), "EPUB")).join("");
-    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo3 + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("#compare/validation", tr("Проверка моделей", "Model validation"), "G235H · G395H · SWAN · MIRI · FORS2") + row("#compare/systematics", tr("Систематические ошибки", "Systematic errors"), "NIRSpec · SWAN · MIRI · VLT") + row("#compare/repeat", tr("Погрешности", "Uncertainties"), "JWST · TD-1 · LYRA · VLT") + row("#compare/calibration", tr("Калибровка", "Calibration"), "JWST · SWAN · VLT") + row("#compare/retrieval", tr("Физика комы", "Coma physics"), "3I / ATLAS · 2I / Borisov") + row("#compare/reduction", tr("Повторный анализ наблюдений", "Reanalyse observations"), "JWST · SWAN · ALMA · VLT") + row("#compare/chemistry", tr("Сравнительный атлас", "Comparison atlas"), "CSV · JSON") + row("#physics", tr("Сравнение физических моделей", "Compare physical models"), "CSV · JSON") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("#observations", tr("Архивная фотометрия", "Archive photometry"), "WHT · Gemini · HST") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
+    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo3 + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("#compare/validation/footprint", tr("Общее поле MIRI", "Shared MIRI field"), "3I · 6.391 μm") + row("#compare/validation", tr("Проверка моделей", "Model validation"), "G235H · G395H · SWAN · MIRI · FORS2") + row("#compare/systematics", tr("Систематические ошибки", "Systematic errors"), "NIRSpec · SWAN · MIRI · VLT") + row("#compare/repeat", tr("Погрешности", "Uncertainties"), "JWST · TD-1 · LYRA · VLT") + row("#compare/calibration", tr("Калибровка", "Calibration"), "JWST · SWAN · VLT") + row("#compare/retrieval", tr("Физика комы", "Coma physics"), "3I / ATLAS · 2I / Borisov") + row("#compare/reduction", tr("Повторный анализ наблюдений", "Reanalyse observations"), "JWST · SWAN · ALMA · VLT") + row("#compare/chemistry", tr("Сравнительный атлас", "Comparison atlas"), "CSV · JSON") + row("#physics", tr("Сравнение физических моделей", "Compare physical models"), "CSV · JSON") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("#observations", tr("Архивная фотометрия", "Archive photometry"), "WHT · Gemini · HST") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
   }
   var cached = false;
   function cacheStatus() {

@@ -1718,11 +1718,13 @@ class Publication(unittest.TestCase):
                              'paired-blocks','channel-shifts','dust-orders','water-depth','scan-clock',
                              'dither-water','mask-edge','stellar-clock','fluor-rings','polar-grid',
                              'cube-errors','blend-offsets','swan-decade','expanding-water','nearby-lines','dust-weights',
-                             'noise-transfer','water-gls','line-registration','swan-colour','miri-positions','vlt-bands']:
+                             'noise-transfer','water-gls','line-registration','swan-colour','miri-positions','vlt-bands',
+                             'miri-shared','miri-predict','miri-quench']:
                     self.assertIn('OPS/docs/plots/'+name+'.svg',book.namelist())
                 for view in ('retrieval','calibration','repeat','systematics','systematics/shifts',
                              'systematics/seasons','systematics/transport','systematics/neighbors','systematics/sampling',
-                             'validation','validation/gls','validation/lines','validation/standards','validation/exposures','validation/filters'):
+                             'validation','validation/gls','validation/lines','validation/standards','validation/exposures','validation/filters',
+                             'validation/footprint','validation/response','validation/excitation'):
                     route='https://bormaxi8080.github.io/ouamuamua/#compare/'+view
                     self.assertIn(route.encode(),pdf)
                     self.assertTrue(any(el.get('href')==route for el in document.iter()))
@@ -1757,6 +1759,8 @@ class Publication(unittest.TestCase):
             self.assertFalse(asset.startswith(('/', 'http')))
         for file in (ROOT/'lab').glob('*.html'):
             self.assertIn('lab/'+file.name,assets)
+        for file in (ROOT/'data/miri').glob('*.csv'):
+            self.assertIn('data/miri/'+file.name,assets)
         for file in (ROOT/'data/validation').glob('*.csv'):
             self.assertIn('data/validation/'+file.name,assets)
         for file in (ROOT/'data/systematics').glob('*.csv'):

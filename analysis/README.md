@@ -2,6 +2,24 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Общее поле MIRI 2.15 · Shared sky footprint
+
+[Данные и допущения](../data/miri/README.md) · [Карта](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint)
+
+В научном окружении с Astropy, SciPy и NumPy воспроизведите расчёты из локальных таблиц.
+
+```sh
+python3 analysis/miri_response.py
+python3 analysis/miri_overlap.py
+python3 analysis/miri_excitation.py
+python3 scripts/miri_plots.py
+git diff -- data/miri docs/plots
+```
+
+Для полного повтора загрузите [три спектра](../data/miri/nebula.csv), [шесть кубов](../data/validation/miri_files.csv) и [список HITRAN под именем hit](../data/systematics/molecules.csv) в WORK. К первым трём командам добавьте `--work WORK`. Сначала проверьте изменения исходных данных и версий обработки.
+
+**English.** The three calculations run offline from the archived CSV files. With `--work WORK` they also extract the reference spectra, MIRI spaxels, matched spectra and radiative branches from verified local inputs.
+
 ## Проверка моделей 2.14 · Model validation
 
 [Границы проверок, входные файлы и версии](../data/validation/README.md) · [Сравнить результаты](https://bormaxi8080.github.io/ouamuamua/#compare/validation)
@@ -101,7 +119,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.14.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.15.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

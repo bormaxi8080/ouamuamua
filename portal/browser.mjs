@@ -576,13 +576,24 @@ try {
   assert.ok((await validate('noise',18)).every(r=>r.part==='test'))
   await p.selectOption('#cmp-sample','train')
   assert.ok((await validate('noise',18)).every(r=>r.calibrated==='1'))
-  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12]]){
+  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9]]){
    await p.selectOption('#cmp-study',study)
    const rows=await validate(study,count)
    if(study==='gls')assert.ok(rows.every(r=>r.method==='joint'))
    if(study==='lines')assert.equal(rows.filter(r=>r.gas==='CH3OH').length,1)
    if(study==='standards')assert.ok(rows.every(r=>r.training==='0'&&r.year==='2020'))
    if(study==='exposures')assert.ok(rows.some(r=>+r.ring<0&&+r.f_ring<.6))
+   if(study==='footprint'){
+    assert.equal(await p.locator('.mrs-maps svg').count(),4)
+    assert.ok(rows.every(r=>r.line==='6.391'&&r.anchor==='peak'))
+    assert.ok(rows.filter(r=>r.mask==='common').every(r=>+r.difference<0&&Math.abs(+r.f_ring-.5)<.001))
+    assert.ok(rows.some(r=>r.mask==='own'&&+r.difference>0))
+    await p.selectOption('#cmp-anchor','track')
+    const moved=await validate('footprint',8)
+    assert.ok(moved.filter(r=>r.mask==='common').every(r=>Math.abs(+r.f_ring-.4134)<.001))
+   }
+   if(study==='response')assert.ok(rows.every(r=>r.mode==='nebula'&&r.T==='10'&&r.region==='ring'))
+   if(study==='excitation')assert.ok(rows.every(r=>r.rate==='1e-09'&&+r.ratio>0))
    if(study==='filters')assert.ok(rows.every(r=>r.order==='10'&&r.radii==='9'))
   }
   await visit('compare/validation/constructor')

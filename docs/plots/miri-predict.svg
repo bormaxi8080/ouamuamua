@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 628" width="900" height="628">
+<title>Independent reference line and annular water predictions from two training bands</title>
+<rect width="900" height="628" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="36" >MIRI   ·   H I 13–7   ·   6.29761 μm</text>
+<text x="856" y="36" text-anchor="end">SMP LMC 058</text>
+<text x="32" y="78" >Fν (mJy)   /   Δλ (nm)</text>
+<text x="472" y="78" fill="#6edcc8">001</text>
+<text x="616" y="78" fill="#fec47f">002</text>
+<text x="760" y="78" fill="#99bbfe">003</text>
+<text x="72" y="267.0" text-anchor="end">28</text>
+<path stroke="#415665" d="M86 261.0H848"/><text x="72" y="228.0" text-anchor="end">31</text>
+<path stroke="#415665" d="M86 222.0H848"/><text x="72" y="189.0" text-anchor="end">34</text>
+<path stroke="#415665" d="M86 183.0H848"/><text x="72" y="150.0" text-anchor="end">37</text>
+<path stroke="#415665" d="M86 144.0H848"/><text x="72" y="111.0" text-anchor="end">40</text>
+<path stroke="#415665" d="M86 105.0H848"/><text x="86.0" y="291" text-anchor="middle">-7</text>
+<text x="276.5" y="291" text-anchor="middle">-3.5</text>
+<text x="467.0" y="291" text-anchor="middle">0</text>
+<text x="657.5" y="291" text-anchor="middle">3.5</text>
+<text x="848.0" y="291" text-anchor="middle">7</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="96.33,181.76 139.88,183.91 183.42,188.43 226.96,189.61 270.50,189.52 314.05,190.87 357.59,192.77 401.13,184.14 444.68,162.11 488.22,168.21 531.76,196.77 575.30,207.56 618.85,210.83 662.39,215.43 705.93,220.00 749.48,221.14 793.02,222.79 836.56,223.84"/><circle cx="96.33" cy="181.76" r="4" fill="#6edcc8"/><circle cx="139.88" cy="183.91" r="4" fill="#6edcc8"/><circle cx="183.42" cy="188.43" r="4" fill="#6edcc8"/><circle cx="226.96" cy="189.61" r="4" fill="#6edcc8"/><circle cx="270.50" cy="189.52" r="4" fill="#6edcc8"/><circle cx="314.05" cy="190.87" r="4" fill="#6edcc8"/><circle cx="357.59" cy="192.77" r="4" fill="#6edcc8"/><circle cx="401.13" cy="184.14" r="4" fill="#6edcc8"/><circle cx="444.68" cy="162.11" r="4" fill="#6edcc8"/><circle cx="488.22" cy="168.21" r="4" fill="#6edcc8"/><circle cx="531.76" cy="196.77" r="4" fill="#6edcc8"/><circle cx="575.30" cy="207.56" r="4" fill="#6edcc8"/><circle cx="618.85" cy="210.83" r="4" fill="#6edcc8"/><circle cx="662.39" cy="215.43" r="4" fill="#6edcc8"/><circle cx="705.93" cy="220.00" r="4" fill="#6edcc8"/><circle cx="749.48" cy="221.14" r="4" fill="#6edcc8"/><circle cx="793.02" cy="222.79" r="4" fill="#6edcc8"/><circle cx="836.56" cy="223.84" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="96.33,175.14 139.88,180.31 183.42,184.53 226.96,185.12 270.50,183.05 314.05,181.11 357.59,186.20 401.13,179.68 444.68,154.30 488.22,157.59 531.76,187.65 575.30,204.00 618.85,209.50 662.39,212.49 705.93,215.01 749.48,217.14 793.02,222.73 836.56,221.08"/><circle cx="96.33" cy="175.14" r="4" fill="#fec47f"/><circle cx="139.88" cy="180.31" r="4" fill="#fec47f"/><circle cx="183.42" cy="184.53" r="4" fill="#fec47f"/><circle cx="226.96" cy="185.12" r="4" fill="#fec47f"/><circle cx="270.50" cy="183.05" r="4" fill="#fec47f"/><circle cx="314.05" cy="181.11" r="4" fill="#fec47f"/><circle cx="357.59" cy="186.20" r="4" fill="#fec47f"/><circle cx="401.13" cy="179.68" r="4" fill="#fec47f"/><circle cx="444.68" cy="154.30" r="4" fill="#fec47f"/><circle cx="488.22" cy="157.59" r="4" fill="#fec47f"/><circle cx="531.76" cy="187.65" r="4" fill="#fec47f"/><circle cx="575.30" cy="204.00" r="4" fill="#fec47f"/><circle cx="618.85" cy="209.50" r="4" fill="#fec47f"/><circle cx="662.39" cy="212.49" r="4" fill="#fec47f"/><circle cx="705.93" cy="215.01" r="4" fill="#fec47f"/><circle cx="749.48" cy="217.14" r="4" fill="#fec47f"/><circle cx="793.02" cy="222.73" r="4" fill="#fec47f"/><circle cx="836.56" cy="221.08" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="96.33,175.38 139.88,178.83 183.42,179.74 226.96,182.89 270.50,183.03 314.05,186.08 357.59,184.93 401.13,178.69 444.68,156.11 488.22,159.62 531.76,190.69 575.30,199.83 618.85,206.12 662.39,210.15 705.93,210.14 749.48,215.35 793.02,222.92 836.56,221.67"/><circle cx="96.33" cy="175.38" r="4" fill="#99bbfe"/><circle cx="139.88" cy="178.83" r="4" fill="#99bbfe"/><circle cx="183.42" cy="179.74" r="4" fill="#99bbfe"/><circle cx="226.96" cy="182.89" r="4" fill="#99bbfe"/><circle cx="270.50" cy="183.03" r="4" fill="#99bbfe"/><circle cx="314.05" cy="186.08" r="4" fill="#99bbfe"/><circle cx="357.59" cy="184.93" r="4" fill="#99bbfe"/><circle cx="401.13" cy="178.69" r="4" fill="#99bbfe"/><circle cx="444.68" cy="156.11" r="4" fill="#99bbfe"/><circle cx="488.22" cy="159.62" r="4" fill="#99bbfe"/><circle cx="531.76" cy="190.69" r="4" fill="#99bbfe"/><circle cx="575.30" cy="199.83" r="4" fill="#99bbfe"/><circle cx="618.85" cy="206.12" r="4" fill="#99bbfe"/><circle cx="662.39" cy="210.15" r="4" fill="#99bbfe"/><circle cx="705.93" cy="210.14" r="4" fill="#99bbfe"/><circle cx="749.48" cy="215.35" r="4" fill="#99bbfe"/><circle cx="793.02" cy="222.92" r="4" fill="#99bbfe"/><circle cx="836.56" cy="221.67" r="4" fill="#99bbfe"/><text x="32" y="354" >6.391 μm   ·   MJy nm / sr</text>
+<text x="472" y="354" fill="#6edcc8">MIRI</text>
+<text x="616" y="354" fill="#fec47f">PSG</text>
+<text x="72" y="543.0" text-anchor="end">-20</text>
+<path stroke="#415665" d="M86 537.0H848"/><text x="72" y="511.8" text-anchor="end">-10</text>
+<path stroke="#415665" d="M86 505.8H848"/><text x="72" y="480.6" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 474.6H848"/><text x="72" y="449.4" text-anchor="end">10</text>
+<path stroke="#415665" d="M86 443.4H848"/><text x="72" y="418.2" text-anchor="end">20</text>
+<path stroke="#415665" d="M86 412.2H848"/><text x="72" y="387.0" text-anchor="end">30</text>
+<path stroke="#415665" d="M86 381.0H848"/><text x="86.0" y="567" text-anchor="middle">1</text>
+<text x="340.0" y="567" text-anchor="middle">2</text>
+<text x="594.0" y="567" text-anchor="middle">3</text>
+<text x="848.0" y="567" text-anchor="middle">4</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,517.73 340.00,382.66 594.00,459.91 848.00,531.45"/><circle cx="86.00" cy="517.73" r="4" fill="#6edcc8"/><circle cx="340.00" cy="382.66" r="4" fill="#6edcc8"/><circle cx="594.00" cy="459.91" r="4" fill="#6edcc8"/><circle cx="848.00" cy="531.45" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,453.41 340.00,447.24 594.00,456.09 848.00,450.16"/><circle cx="86.00" cy="453.41" r="4" fill="#fec47f"/><circle cx="340.00" cy="447.24" r="4" fill="#fec47f"/><circle cx="594.00" cy="456.09" r="4" fill="#fec47f"/><circle cx="848.00" cy="450.16" r="4" fill="#fec47f"/><text x="450" y="602" text-anchor="middle">1.0–1.5″   /   #   ·   FWHM = 1.854 nm</text>
+
+</g></svg>

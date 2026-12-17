@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 348" width="900" height="348">
+<title>Predicted annular to central ratios for three water production scales and three masks</title>
+<rect width="900" height="348" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="36" >3I / ATLAS   ·   H₂O   ·   6.391 μm</text>
+<text x="852" y="36" text-anchor="end">k = 10⁻⁹ cm³ s⁻¹</text>
+<text x="32" y="74" >I₂ / I₁</text>
+<text x="472" y="74" fill="#6edcc8">100%</text>
+<text x="616" y="74" fill="#fec47f">∩ Fν</text>
+<text x="760" y="74" fill="#99bbfe">∩ FITS</text>
+<text x="72" y="263.0" text-anchor="end">0.2</text>
+<path stroke="#415665" d="M86 257.0H848"/><text x="72" y="224.0" text-anchor="end">0.3</text>
+<path stroke="#415665" d="M86 218.0H848"/><text x="72" y="185.0" text-anchor="end">0.4</text>
+<path stroke="#415665" d="M86 179.0H848"/><text x="72" y="146.0" text-anchor="end">0.5</text>
+<path stroke="#415665" d="M86 140.0H848"/><text x="72" y="107.0" text-anchor="end">0.6</text>
+<path stroke="#415665" d="M86 101.0H848"/><text x="86.0" y="287" text-anchor="middle">0</text>
+<text x="276.5" y="287" text-anchor="middle">500</text>
+<text x="467.0" y="287" text-anchor="middle">1000</text>
+<text x="657.5" y="287" text-anchor="middle">1500</text>
+<text x="848.0" y="287" text-anchor="middle">2000</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,244.51 276.50,194.22 848.00,122.88"/><circle cx="86.00" cy="244.51" r="4" fill="#6edcc8"/><circle cx="276.50" cy="194.22" r="4" fill="#6edcc8"/><circle cx="848.00" cy="122.88" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,247.74 276.50,195.56 848.00,123.89"/><circle cx="86.00" cy="247.74" r="4" fill="#fec47f"/><circle cx="276.50" cy="195.56" r="4" fill="#fec47f"/><circle cx="848.00" cy="123.89" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,232.81 276.50,186.24 848.00,115.91"/><circle cx="86.00" cy="232.81" r="4" fill="#99bbfe"/><circle cx="276.50" cy="186.24" r="4" fill="#99bbfe"/><circle cx="848.00" cy="115.91" r="4" fill="#99bbfe"/><text x="450" y="324" text-anchor="middle">d (km)</text>
+
+</g></svg>

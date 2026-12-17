@@ -410,3 +410,9 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
  .cmp:is([data-view="retrieval"],[data-view="calibration"],[data-view="repeat"],[data-view="systematics"],[data-view="validation"]) .phys-metrics:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
  .cmp[data-view="retrieval"] .cmp-flight{grid-template-columns:1fr 1fr;align-items:center}
 }
+
+.mrs-maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,18px);margin:22px auto;max-width:930px}
+.cmp .mrs-maps figure{min-width:0;margin:0;padding:8px 6px 10px;border:1px solid var(--rule);border-radius:10px;background:#101c28;text-align:center}
+.cmp .mrs-maps svg{display:block;width:100%;height:auto;min-width:0;margin:auto}
+.cmp .mrs-maps figcaption{color:#ebf5fa;margin:4px 0 0;font-size:14px;line-height:1.4}
+@media(max-width:680px){.mrs-maps{grid-template-columns:repeat(2,minmax(0,1fr))}}

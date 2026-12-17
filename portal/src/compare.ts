@@ -218,7 +218,9 @@ function profiles(){
   scan:tr('SWAN · архив 2.10','SWAN · 2.10 archive'),precision:tr('Поляризация 2I','2I polarisation')}
  const validation:Row={noise:tr('Прогноз шума','Noise prediction'),gls:tr('Вода и корреляции','Water and correlations'),
   lines:tr('Совмещение линий','Line registration'),standards:tr('Прогноз SWAN','SWAN predictions'),
-  exposures:tr('Экспозиции MIRI','MIRI exposures'),filters:tr('Полосы VLT','VLT passbands')}
+  exposures:tr('Экспозиции MIRI','MIRI exposures'),
+  footprint:tr('Общее поле MIRI','Shared MIRI field'),response:tr('Ширина линий MIRI','MIRI line width'),
+  excitation:tr('Тушение в коме','Coma quenching'),filters:tr('Полосы VLT','VLT passbands')}
  const systematics:Row={kernels:tr('Построение кубов JWST','JWST cube construction'),shifts:tr('Сдвиг примесей','Contaminant shifts'),
   seasons:tr('Сезоны и датчики SWAN','SWAN seasons and detectors'),transport:tr('Скорость и поглощение','Velocity and absorption'),
   neighbors:tr('Соседние линии','Nearby transitions'),sampling:tr('Размеры и состав пыли','Dust sizes and composition')}
@@ -231,7 +233,15 @@ function profiles(){
  function configureStudy(){
   const list=(key:string,label:string,values:string[])=>select(key,label,values.map(s=>[s,s]))
   const centering=select('centering',tr('Центр','Centre'),[['profile',tr('По профилю','Fitted profile')],['integer',tr('С округлением','Rounded')],['alternate',tr('Другая полоса','Alternate band')]])
+  const anchor=select('anchor',tr('Центр отсчёта','Registration'),[['peak',tr('По континууму','Continuum')],['track',tr('По FITS','FITS position')]])
   const choices:Row={
+   footprint:anchor+list('feature','λ · μm',['6.391','6.049','6.117','6.185','6.345','6.492'])+
+    select('blank',tr('Фон','Sky'),[['both',tr('Средний','Mean')],['first','1'],['second','2'],['none',tr('Без вычитания','None')]]),
+   response:anchor+list('temp','T · K',['10','15','20','30','40'])+
+    select('lsf',tr('Ширина','Width'),[['nebula','H I · 1.854 nm'],['low','H I · 1.751 nm'],['high','H I · 1.899 nm'],['free',tr('По комете','Comet fit')]])+
+    select('region',tr('Апертура','Aperture'),[['ring',tr('Кольцо','Annulus')],['core',tr('Центр','Core')]]),
+   excitation:select('rate',tr('Тушение, см³/с','Quenching, cm³/s'),[['1e-09','10⁻⁹'],['1e-10','10⁻¹⁰'],['0','0']])+
+    select('nodes',tr('Узлы вдоль луча','Line of sight nodes'),[['128','128'],['64','64']]),
    noise:select('sample',tr('Участок спектра','Spectral interval'),[['test','2.525–2.560 μm'],['train','2.480–2.515 μm']]),
    gls:select('weight',tr('Модель шума','Noise model'),[['joint',tr('Совместная','Joint')],['separable',tr('Разделимая','Separable')],['diagonal',tr('Независимая','Independent')]]),
    lines:list('excitation','T · K',['34','27','41'])+list('fwhm','FWHM · nm',['1.32','1.2','1.44'])+
@@ -309,7 +319,7 @@ function profiles(){
  }
  function audit(){
   const study=val('study')
-  const folder=analysisMode?mode:'audit'
+  const folder=['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
   const refs='https://github.com/bormaxi8080/ouamuamua/blob/main/data/'+folder+'/README.md'
   const options=Object.fromEntries([...elem('settings').querySelectorAll('select')].map(el=>[el.id.slice(4),el.value]))
   const metric=(name:string,value:string)=>`<div><span>${name}</span><strong>${value}</strong></div>`
@@ -318,7 +328,7 @@ function profiles(){
     (analysisMode?el.labels?.[0]?.firstChild?.textContent+' — ':'')+el.selectedOptions[0].text)
    status([menu[study],...labels].join(' · '))
    return `<h2>${title}</h2>${body}<div class="phys-links">${links}<a href="${refs}">${tr('Методика','Methods')} ↗</a>
-    ${json({study,options,rows,sources,methods:refs,...(study==='maps'?{field:data.fields.filter(r=>r.date===options['map-date'])}:{})})}
+    ${json({study,options,rows,sources,folder,methods:refs,...(study==='maps'?{field:data.fields.filter(r=>r.date===options['map-date'])}:{})})}
     ${sources.map(s=>`<a download href="data/${folder}/${s}.csv">${s}.csv ↓</a>`).join('')}</div>`
   }
   function skyMap(row:Row,field:Row[]){
@@ -364,6 +374,57 @@ function profiles(){
    const curves=series.map(([field,label]):Series=>({label,scatter:true,
     points:rows.map((r,i):Point=>[i+1,+r[field],'',(labels[i]??pointing+' '+(i+1))+' · '+label+' '+num(+r[field],4)]).filter((_,i)=>valid(rows[i],field))}))
    return '<div class="phys-key">'+key.join('')+'</div>'+plot(title,caption,rows.map((_,i)=>i+1),levels,curves)
+  }
+  if(study==='footprint'){
+   const rows=data.mrs_overlap.filter(r=>r.anchor===val('anchor')&&r.line===val('feature')&&r.sky===val('blank'))
+   const tiles=data.mrs_tiles.filter(r=>r.anchor===val('anchor'))
+   const own=tr('Своя область','Individual field'),common=tr('Общая область','Shared field')
+   const shared=rows.filter(r=>r.mask==='common')
+   const pairs=shared.map(r=>({...r,individual:rows.find(x=>x.mask==='own'&&x.position===r.position)!.difference}))
+   const pct=(x:string)=>num(100*+x,1)+'%'
+   const maps=shared.map(r=>{
+    const individual=rows.find(t=>t.mask==='own'&&t.position===r.position)!
+    const title=tr('Положение ','Position ')+r.position+tr(' · покрытие кольца ',' · annulus coverage ')+pct(individual.f_ring)
+    // Fractional bars within each tile distinguish shared from additional usable area.
+    const cells=tiles.map(t=>{
+     const x=(23- +t.col)*10,y=(23- +t.row)*10
+     const a=10*+t.common/256,b=10*+t['p'+r.position]/256
+     return `<rect x="${x}" y="${y}" width="9.6" height="9.6" fill="#283949"/>
+      <rect x="${x}" y="${y}" width="${b}" height="9.6" fill="#ffc47d"/>
+      <rect x="${x}" y="${y}" width="${a}" height="9.6" fill="#57cfbd"/>`
+    }).join('')
+    return `<figure><svg role="img" aria-label="${title}" viewBox="-4 -4 248 248">${cells}</svg>
+     <figcaption>№ ${r.position} · ${pct(individual.f_ring)}</figcaption></figure>`
+   }).join('')
+   return report(tr('Сохраняется ли избыток на общем участке неба?','Does the excess persist on the same sky area?'),`
+    <p>${tr('Четыре карты совмещены относительно кометы. Север сверху, восток слева. Бирюзовым отмечены общие площадки, жёлтым — дополнительные площадки данного кадра. Под картами указана доступная доля кольца.','Four fields registered to the comet, north up and east left. Teal marks the intersection. Gold adds the area unique to each exposure relative to the intersection. Each caption reports annulus coverage.')}</p>
+    <div class="mrs-maps">${maps}</div>
+    <p><strong>${common}</strong> · ${tr('центр','core')} ${pct(shared[0].f_core)} · ${tr('кольцо','annulus')} ${pct(shared[0].f_ring)}</p>
+    <p>${tr('Каждый кадр сравнивается с пересечением всех четырёх полей. Требуем данные во всех шести окнах. Единый фон меняет яркость обеих областей поровну, поэтому их разность не меняется. Отрицательный остаток возможен после вычитания континуума.','Compare each exposure with the four-way intersection. All six wavelength windows must be valid. A uniform sky shifts both measurements equally and cancels in their difference. Continuum subtraction can leave a negative residual.')}</p>
+    ${dots(tr('Кольцо минус центр','Annulus minus core')+' · MJy nm / sr',pairs,[],[['difference',common],['individual',own]],25)}
+    ${[own,common].map((title,i)=>table(title+' · MJy nm / sr',['№',tr('Центр','Core'),tr('Кольцо','Annulus'),'Δ',tr('Доля кольца','Ring coverage')],rows.filter(r=>r.mask===(i?'common':'own')).map(r=>[r.position,...numberCells(r,['core','ring','difference']),pct(r.f_ring)]))).join('')}`,
+    rows,['overlap','tiles','stability','matched','pixels','blanks','centres'],atlasLink)
+  }
+  if(study==='response'){
+   const rows=data.mrs_forecast.filter(r=>r.anchor===val('anchor')&&r.region===val('region')&&r.T===val('temp')&&r.mode===val('lsf'))
+   const refs=data.mrs_widths.filter(r=>r.radius_nm==='7'&&r.weighted==='0'&&r.line==='H13-7')
+   return report(tr('Какую яркость дают другие линии воды?','What do the other water lines predict?'),`
+    <p>${tr('Ширина H I 13–7 измерена по туманности SMP LMC 058. На общем участке четырёх полей подбираем амплитуду и сдвиг по 6,117 и 6,185 мкм. Окно 6,391 мкм оставляем для контроля. Собственная ширина линии туманности входит в оценку.','Widths come from H I 13–7 in SMP LMC 058. Fit the amplitude and shift at 6.117 and 6.185 μm on the common footprint. Reserve 6.391 μm for testing. The reference includes intrinsic nebular broadening.')}</p>
+    ${dots('6.391 μm · MJy nm / sr',rows,[],[['measured',tr('Измерено','Observed')],['predicted',tr('Прогноз','Prediction')]],10)}
+    ${table('6.391 μm · MJy nm / sr',['№','FWHM · nm',tr('Измерено','Observed'),tr('Прогноз','Prediction'),tr('Остаток','Residual')],rows.map(r=>[r.position,...numberCells(r,['width_nm','measured','predicted','residual'])]))}
+    ${table('SMP LMC 058 · H I 13–7',['№','FWHM · nm','FWHM · km/s','δλ · nm'],refs.map(r=>[r.visit,...numberCells(r,['width_nm','kms','delta_nm'])]))}`,
+    rows,['forecast','matched','widths','features','nebula'],atlasLink)
+  }
+  if(study==='excitation'){
+   const rows=data.mrs_excitation.filter(r=>r.rate===val('rate')&&r.nodes===val('nodes'))
+   const names:Row={peak:tr('По свету','Peak'),track:'FITS',full:tr('Поле','Full')}
+   const series=['full','peak','track'].map((key):Series=>({label:names[key],points:rows.filter(r=>r.frame===key).map(r=>[+r.km,+r.ratio])}))
+   return report(tr('Как влияют столкновения молекул воды?','How much does collisional quenching matter?'),`
+    <p>${tr('Сравните полную апертуру и две общие маски с привязкой по континууму и координатам FITS. Расчёт для одного верхнего уровня учитывает солнечную накачку, движение газа и поглощение. Коэффициент тушения задан как сценарий. Влияние его выбора меньше максимальной разницы между двумя сетками.','Compare the full aperture and the shared masks registered by continuum and FITS coordinates. This one-upper-level test includes solar pumping, expansion and absorption. The assumed quenching rates have less effect than the largest change between numerical grids.')}</p>
+    ${legend(series.map(r=>r.label))}
+    ${plot(tr('Кольцо / центр','Annulus / core'),tr('Масштаб источника, км','Source scale, km'),[0,500,1000,1500,2000],[.2,.4,.6],series)}
+    ${table('6.391 μm · '+tr('модель','model'),[tr('Маска','Mask'),'km',tr('Тонкий газ','Thin limit'),tr('Перенос','Transfer')],rows.map(r=>[names[r.frame],r.km,num(+r.thin,6),num(+r.ratio,6)]))}`,
+    rows,['excitation','branches'],atlasLink)
   }
   if(study==='noise'){
    const rows=data.val_differences.filter(r=>r.part===val('sample'))

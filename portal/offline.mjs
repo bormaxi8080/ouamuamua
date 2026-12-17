@@ -86,7 +86,7 @@ try{
  for(const [view,first,studies] of [
   ['calibration','block',['blocks','visits','influence','depth','scan','precision']],
   ['repeat','solar',['timing','stars','pointings','edge','fluor','orders']],
-  ['validation','sample',['noise','gls','lines','standards','exposures','filters']],
+  ['validation','sample',['noise','gls','lines','standards','exposures','filters','footprint','response','excitation']],
   ['systematics','kernel',['kernels','shifts','seasons','transport','neighbors','sampling']]
  ]){
   await p.goto(base+'index.html#compare/'+view)

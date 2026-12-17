@@ -204,6 +204,39 @@ Only the first position has a brighter annulus. Shifting its centre by one pixel
 
 To predict this window separately, fit the amplitude, effective width and offset at 6.117 and 6.185 μm. The [PSG](https://psg.gsfc.nasa.gov/) fluorescence model includes solar pumping of water. At 10 K [inferred widths](../../data/validation/effective.csv) span 1.33–1.90 nm. Isolated calibration lines would help separate the instrumental response from the properties of the blends.
 
+### Keeping the same part of the sky
+
+The comet moves relative to the stars. [Register the four fields](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint) on the continuum centroid at 6.21–6.31 μm. First require valid pixels in all six windows within each exposure. Then intersect the four fields. North is up and east is left. Teal marks the intersection and gold the additional area available to an individual pointing. The percentages above the maps give annulus coverage.
+
+![The four footprints and annulus minus core brightness. On the intersection the first difference changes from positive to negative. The other three remain negative.](../plots/miri-shared.svg)
+
+A faint central signal makes a ratio unstable. Subtract the mean core brightness from the mean annular brightness instead. A spatially uniform sky cancels. These [6.391 μm integrals](../../data/miri/overlap.csv) use the mean sky and are in MJy nm/sr.
+
+| Position | Individual difference | Shared difference | Shared core | Shared annulus |
+|---|---:|---:|---:|---:|
+| 1 | +5.09 | −32.06 | 18.24 | −13.82 |
+| 2 | −50.77 | −27.08 | 56.55 | 29.47 |
+| 3 | −7.69 | −18.29 | 22.99 | 4.71 |
+| 4 | −93.04 | −81.90 | 63.68 | −18.22 |
+
+The only positive excess disappears. The shared annulus is fainter in all four pointings, even with FITS header registration or a [mask derived from 6.391 μm alone](../../data/miri/stability.csv). Continuum registration retains only 65.6% of the core and 50.0% of the annulus. We cannot exclude a bright feature in the missing sectors.
+
+### A width from an independent observation
+
+[Three spectra of SMP LMC 058](https://bormaxi8080.github.io/ouamuamua/#compare/validation/response) come from JWST programme 1049. We selected five lines in the same MIRI band using [Jones et al., table 1](https://arxiv.org/pdf/2301.13233#page=6). The closest hydrogen line, H I 13–7, gives a [median width](../../data/miri/widths.csv) of 1.854 nm. This includes some intrinsic broadening in the nebula.
+
+![Three nebular line profiles above and a test at 10 K below. The annular predictions are positive while the first and fourth observed residuals are negative.](../plots/miri-predict.svg)
+
+Fix that width and use two other water windows to [predict the signal](../../data/miri/forecast.csv) in the shared annulus. At 10 K the predictions range from 5.93 to 8.77 MJy nm/sr. Measured residuals span −18.22 to +29.47. The external width cannot explain the scatter across pointings.
+
+### Could collisions change the water profile?
+
+A water molecule excited by sunlight may lose energy to another molecule in a collision. Higher densities near the nucleus can therefore suppress central emission. [Vary the quenching rate](https://bormaxi8080.github.io/ouamuamua/#compare/validation/excitation) for one upper state and include absorption along each ray.
+
+![The predicted annulus to core ratio increases with water release scale from zero to 2000 km. The curves show a full aperture and two shared masks.](../plots/miri-quench.svg)
+
+For the highest rate tested and the continuum registration, the predicted ratio rises from 0.224 to 0.541 as the release scale increases from zero to 2000 km. Quenching itself changes the ratio by less than 0.0009. [Numerical refinement](../../data/miri/excitation.csv) changes it by up to 0.00161. We cannot resolve an effect this small here. A full calculation would need more molecular levels and electron collisions.
+
 ### From hydrogen light to water production
 
 ![Published production rates and two SWAN calibrations using simulated hydrogen trajectories](../plots/swan-scale.svg)
