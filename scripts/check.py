@@ -757,6 +757,11 @@ class Publication(unittest.TestCase):
     def test_fors_weights(self):
         obs=read('bands/exposures.csv')
         self.assertEqual(len({r[k] for r in obs for k in ('chip3','chip6')}),32)
+        headers=read('bands/settings.csv')
+        self.assertEqual([r['dp_id'] for r in headers],[r['chip3'] for r in obs])
+        self.assertEqual([float(r['angle']) for r in headers],[22.5*i for i in range(8)]*2)
+        self.assertEqual({r['filter'] for r in headers},{'v_HIGH','R_SPECIAL'})
+        self.assertTrue(all(r['collimator']=='COLL_SR' and r['wollaston']=='WOLL_34' for r in headers))
         curves=read('bands/curves.csv')
         for band,count in [('V',952),('R',1233)]:
             frames=[r for r in obs if r['band']==band]
@@ -773,11 +778,11 @@ class Publication(unittest.TestCase):
                         for e in frames)/sum(float(e['sec']) for e in frames)
                 self.assertAlmostEqual(air,float(r['air']),9)
                 self.assertTrue(all(0<float(r[f])<=1 for f in ['al','belenos','thor']))
-                w=float(r['base'])*air*float(r['al'])*float(r['belenos'])
+                w=float(r['base'])*air*float(r['al'])*float(r['thor'])
                 den+=w
                 num+=w*float(r['nm'])
             self.assertAlmostEqual(num/den,float(models['system']['nm']),6)
-            self.assertAlmostEqual(num/den,559.14926 if band=='V' else 654.89526,5)
+            self.assertAlmostEqual(num/den,559.29889 if band=='V' else 654.82334,5)
 
     def test_fors_translation(self):
         controls=read('bands/control.csv')

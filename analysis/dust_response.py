@@ -1,6 +1,7 @@
 """Photon weights for the two FORS2 sequences on 2020-03-20."""
 import argparse
 import csv
+from html import unescape
 import re
 from pathlib import Path
 import numpy as np
@@ -27,6 +28,25 @@ def exposures(work):
             fields = 'date_obs exposure tel_airm_start tel_airm_end'.split()
             assert all(a[f]==b[f] for f in fields)
             yield [band,i,*(a[f] for f in fields),a['dp_id'],b['dp_id']]
+
+
+def settings(work):
+    for r,src in zip(rows('bands/exposures.csv'),rows('bands/headers.csv'),strict=True):
+        text = unescape((work/src['file']).read_text())
+        def value(key):
+            hit = re.search('^'+re.escape(key)+r" *=\s*'?([^'\s]+)",text,re.M)
+            if not hit:
+                raise ValueError(key)
+            return hit[1]
+        assert value('ARCFILE')==r['chip3']+'.fits'
+        assert value('EXTNAME')=='CHIP1' and value('HIERARCH ESO DET CHIP1 ID')=='CCID20-14-5-3'
+        assert 0<float(value('CRPIX2'))<int(value('NAXIS2'))
+        config = [value('HIERARCH ESO INS '+k) for k in
+                  ('COLL NAME','WOLL NAME','FILT1 NAME','FILT1 ID','RETA2 ROT')]
+        assert config[:2]==['COLL_SR','WOLL_34']
+        assert config[2:4]=={'V':['v_HIGH','+114'],'R':['R_SPECIAL','+76']}[r['band']]
+        assert float(config[4])==22.5*(int(r['i'])-1)
+        yield [r['band'],r['i'],r['chip3'],value('CRPIX2'),*config]
 
 
 def response(work):
@@ -75,9 +95,9 @@ def weights(band):
                                  'nm base air al belenos thor'.split()] for r in curves]).T
     central = w@nm/w.sum()
     slope = (nm-central)/1000
-    for key,factor in [('filter',1.),('air',air),('mirrors',al),('detector',b),
-                       ('system',air*al*b),('thor',air*al*t),
-                       ('blue',air*al*b*(1-slope)),('red',air*al*b*(1+slope))]:
+    for key,factor in [('filter',1.),('air',air),('mirrors',al),('detector',t),
+                       ('system',air*al*t),('belenos',air*al*b),
+                       ('blue',air*al*t*(1-slope)),('red',air*al*t*(1+slope))]:
         raw = w*factor
         yield key,nm,raw/raw.sum()
 
@@ -93,9 +113,10 @@ if __name__=='__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--work',type=Path,required=True)
     work = cli.parse_args().work
-    for manifest in ('validation/filters.csv','bands/sources.csv'):
+    for manifest in ('validation/filters.csv','bands/sources.csv','bands/headers.csv'):
         for f in rows(manifest):
             check(work/f['file'],f['sha256'])
     save('exposures','band i utc sec start end chip3 chip6',exposures(work))
+    save('settings','band i dp_id crpix2 collimator wollaston filter id angle',settings(work))
     save('curves','band nm base mag air al belenos thor',response(work))
     save('weights','band model nm width below480 above750',summaries())

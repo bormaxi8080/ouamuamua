@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Matched both FORS2 chip serial numbers to the ESO detector list. Verified all 16 CHIP1 headers, the retarder angles and standard collimator. Set Thor as the reference detector and retained Belenos as a sensitivity test.
+
 - Added a wavelength-resolved coupled-sphere solver and eight direct T-matrix controls across two materials and four orientation sequences.
 
 - Reconstructed 16 FORS2 exposures of 2I from ESO metadata. Added eight photon-weight scenarios per filter with extinction, mirror and detector terms on 2,185 native samples.
