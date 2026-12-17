@@ -1,4 +1,5 @@
 import DOMPurify from 'dompurify'
+import {compare} from './compare'
 import {physics} from './physics'
 import {observations} from './observations'
 import {evidence} from './evidence'
@@ -95,7 +96,7 @@ function home(){
  ${metric(tr('0,256','0.256'),tr('а.е.','au'),tr('Перигелий','Perihelion'))}
  ${metric(tr('24,2','24.2'),tr('млн км','million km'),tr('Сближение с Землёй','Earth approach'))}
  ${metric(tr('1,201','1.201'),'',tr('Эксцентриситет','Eccentricity'))}</div>
- <div class="wrap lower"><div class="line"><h2>${tr('Межзвёздные гости','Interstellar visitors')}</h2>${chapter('comparison',tr('Сравнить объекты','Compare objects')+icon('next'))}</div>
+ <div class="wrap lower"><div class="line"><h2>${tr('Межзвёздные гости','Interstellar visitors')}</h2>${link('#compare',tr('Сравнительный атлас','Comparison atlas')+icon('next'))}</div>
  ${objects()}
  <div class="actions shortcuts">${link('#physics',tr('Физические модели','Physical models')+icon('next'))}${link('#observations',tr('Шкала наблюдений','Observation timeline')+icon('next'))}${link('#claims',tr('Проверка чисел','Evidence explorer')+icon('next'))}${link('#gallery',tr('Галерея','Gallery')+icon('next'))}${link('#graph',tr('Граф цитирования','Citation graph')+icon('next'))}${link('#faq',tr('Вопросы и заблуждения','Questions and misconceptions')+icon('next'))}${link('#downloads',tr('PDF и EPUB','PDF and EPUB')+icon('next'))}</div>
  ${motionPanel()}
@@ -273,6 +274,7 @@ function downloads(){
  return title('v'+archive.version,tr('Книги и данные','Books and data'),tr('В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.','35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.'))+
  '<p role="status" id="offline"></p>'+books+supportPanel(lang,'downloads')+'<h2>'+tr('Материалы','Resources')+'</h2>'+
  row(repo+'/archive/refs/tags/v'+archive.version+'.zip',tr('Полный репозиторий','Complete source archive'),'ZIP')+
+ row('#compare/chemistry',tr('Сравнительный атлас','Comparison atlas'),'CSV · JSON')+
  row('#physics',tr('Сравнение физических моделей','Compare physical models'),'CSV · JSON')+
  row('data/physics/recoil.csv',tr('Проверка отдачи газа','Gas recoil scenarios'),'CSV')+
  row('#observations',tr('Архивная фотометрия','Archive photometry'),'WHT · Gemini · HST')+
@@ -304,7 +306,7 @@ function about(){
 function explore(){
  return title('ʻOumuamua',tr('Все разделы','Explore the archive'))+
  [
- ['physics','Физические модели','Physical models'],['observations','Шкала наблюдений','Observation timeline'],['claims','Проверка чисел','Evidence explorer'],['read/evidence','Проверка источников','Source review'],['timeline','Хронология наблюдений','Timeline'],['gallery','Снимки и реконструкции','Image gallery'],['graph','Граф цитирования','Citation graph'],
+ ['compare','Сравнительный атлас','Comparison atlas'],['physics','Физические модели','Physical models'],['observations','Шкала наблюдений','Observation timeline'],['claims','Проверка чисел','Evidence explorer'],['read/evidence','Проверка источников','Source review'],['timeline','Хронология наблюдений','Timeline'],['gallery','Снимки и реконструкции','Image gallery'],['graph','Граф цитирования','Citation graph'],
  ['authors','Каталог исследователей','Researcher index'],['stations','Обсерватории и измерения','Observatories and measurements'],
  ['read/glossary','Словарь','Glossary'],['faq','Вопросы и заблуждения','Questions and misconceptions'],
  ['downloads','Скачать книги и данные','Download books and data'],['bookmarks','Закладки','Bookmarks'],['about','О проекте','About']
@@ -488,7 +490,8 @@ function render(){
  if(key==='main'){history.replaceState(null,'','#home');render();return}
  if(['pass','atlas','guide'].includes(key)){location.replace('explorer.html#'+key);return}
  const views:Record<string,()=>string>={downloads,bookmarks,explore,gallery,authors,timeline,stations,faq,graph:()=>graph(id),
-   home,top:home,objects:()=>title('1I / 2I / 3I',tr('Межзвёздные гости','Interstellar visitors'))+objects()+row('#read/comparison',tr('Сравнение','Comparison'))+row('#read/meteors',tr('Метеоры-кандидаты','Meteor candidates')),
+   home,top:home,objects:()=>title('1I / 2I / 3I',tr('Межзвёздные гости','Interstellar visitors'))+row('#compare',tr('Сравнительный атлас','Comparison atlas'),'1I · 2I · 3I')+objects()+row('#read/comparison',tr('Сравнение','Comparison'))+row('#read/meteors',tr('Метеоры-кандидаты','Meteor candidates')),
+   compare:()=>compare(id,lang,escape).panel(),
    physics:()=>physics(id,lang).panel(),
    observations:()=>observations(id,lang,escape).panel(),
    claims:()=>facts().list(id),claim:()=>facts().single(id)||missing(),
@@ -505,6 +508,7 @@ function render(){
  if(key==='authors')authorsList()
  if(key==='graph')graphControls(id)
  if(key==='timeline')timelineControls()
+ if(key==='compare')compare(id,lang,escape).controls()
  if(key==='physics')physics(id,lang).controls()
  if(key==='observations')observations(id,lang,escape).controls()
  if(key==='gallery')galleryControls()

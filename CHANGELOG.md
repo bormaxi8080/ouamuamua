@@ -8,6 +8,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 - Added the [observation atlas](data/comparison/README.md) with 82 rows and 72 digitised MIRI profile points. Kept the divergent numbers in Roth et al. Table 1 and §4.1 separate and checked ten values against the evidence cards.
 
+- Published five comparison views in Russian and English with synchronised plots, date and distance overlap filters, method and dependency warnings, JSON and CSV downloads. Extended offline checks and axe coverage to 68 states.
+
 ## 2.5.0 — 2026-12-17
 
 - Published [four bilingual experiments](https://bormaxi8080.github.io/ouamuamua/#physics) with plots, model controls, versioned JSON exports, offline CSV files and links to the methods. Rebuilt the PDF and EPUB editions with the [physical comparisons](data/physics/README.md) and [astrometric predictions](data/fit/README.md).

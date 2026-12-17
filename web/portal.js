@@ -1699,20 +1699,20 @@
       let previousText = null;
       let currentNode = walker.nextNode();
       while (currentNode) {
-        let data = currentNode.data;
-        if (regExpTest(NUL, data)) {
-          data = stringReplace(data, NUL, "");
-          currentNode.data = data;
+        let data2 = currentNode.data;
+        if (regExpTest(NUL, data2)) {
+          data2 = stringReplace(data2, NUL, "");
+          currentNode.data = data2;
         }
-        if (regExpTest(TMPL_MARKER, data)) {
-          data = _stripTemplateExpressions(data);
-          currentNode.data = data;
+        if (regExpTest(TMPL_MARKER, data2)) {
+          data2 = _stripTemplateExpressions(data2);
+          currentNode.data = data2;
         }
-        if (data && _readNodeType(currentNode) === NODE_TYPE.text) {
+        if (data2 && _readNodeType(currentNode) === NODE_TYPE.text) {
           if (previousText) {
             const tail = previousText.data;
-            const boundary = tail[tail.length - 1] + data[0];
-            if (regExpTest(TMPL_MARKER, boundary)) previousText.data = _stripTemplateExpressions(tail + data[0]);
+            const boundary = tail[tail.length - 1] + data2[0];
+            if (regExpTest(TMPL_MARKER, boundary)) previousText.data = _stripTemplateExpressions(tail + data2[0]);
           }
           previousText = currentNode;
         }
@@ -1740,10 +1740,10 @@
     const _isNode = function _isNode2(value2) {
       return _nodeTypeOf(value2) !== null;
     };
-    function _executeHooks(hooks2, currentNode, data) {
+    function _executeHooks(hooks2, currentNode, data2) {
       if (hooks2.length === 0) return;
       arrayForEach(hooks2, (hook) => {
-        hook.call(DOMPurify, currentNode, data, CONFIG);
+        hook.call(DOMPurify, currentNode, data2, CONFIG);
       });
     }
     const _isMalformedElement = function _isMalformedElement2(currentNode, tagName) {
@@ -2172,15 +2172,286 @@
   }
   var purify_default = createDOMPurify();
 
+  // src/compare.ts
+  var data = collection.comparison;
+  var objects = ["1I", "2I", "3I"];
+  var colours = ["var(--mint)", "var(--gold)", "var(--blue)"];
+  var elem = (id) => document.getElementById("cmp-" + id);
+  var val = (id) => elem(id).value;
+  var interval = (a, b) => a === b ? a : a + " – " + b;
+  var selected = (rows) => rows.filter((r) => r.role === "primary");
+  var repo = "https://github.com/bormaxi8080/ouamuamua/blob/main/data/comparison/README.md";
+  function compare(id, lang2, esc) {
+    const tr2 = (a, b) => lang2 === "ru" ? a : b;
+    const tabs = {
+      orbits: tr2("Пролёты", "Flybys"),
+      chemistry: tr2("Наблюдения", "Observations"),
+      dust: tr2("Пыль 2I", "2I dust"),
+      profiles: tr2("Кома 3I", "3I coma"),
+      questions: tr2("Открытые вопросы", "Open questions")
+    };
+    const mode = Object.hasOwn(tabs, id) ? id : "orbits";
+    const objNames = ["1I / ʻOumuamua", "2I / Borisov", "3I / ATLAS"];
+    const au = tr2("а.е.", "au");
+    const days = tr2("Сутки от перигелия", "Days from perihelion");
+    const num2 = (n2, d = 3) => n2.toLocaleString(lang2, { maximumFractionDigits: d, useGrouping: false });
+    const fmt = (s) => {
+      if (!s) return "";
+      if (Math.abs(+s) < 1e6) return num2(+s, 5);
+      const [m, e] = Number(s).toExponential().split("e");
+      return `${num2(+m)} × 10<sup>${Number(e)}</sup>`;
+    };
+    const species = (s) => s === "dust" ? tr2("пыль", "dust") : esc(s).replace(/[234]/g, (x) => "₀₁₂₃₄"[+x]);
+    const measure = (r) => r.quantity === "ratio" ? species(r.species) + "/" + species(r.denominator) : esc(r.quantity) + " · " + species(r.species);
+    const kinds2 = { missing: tr2("Нет данных", "No data"), estimate: tr2("Оценка", "Estimate"), upper: tr2("Предел сверху", "Upper bound"), lower: tr2("Предел снизу", "Lower bound") };
+    const amount = (r) => r.kind === "missing" ? kinds2.missing : (r.kind === "upper" ? "&lt; " : r.kind === "lower" ? "&gt; " : "") + fmt(r.value) + (r.sigma ? " ± " + fmt(r.sigma) : "") + (r.unit === "1" ? "" : " " + esc(r.unit));
+    const link2 = (r) => `<a href="${esc(r.url)}">${esc(r.source)} · ${esc(r.page)} ↗</a>`;
+    const table = (title2, cols, rows) => `<div class="scroll" role="region" aria-label="${title2}" tabindex="0"><table>
+  <caption>${title2}</caption><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead>
+  <tbody>${rows.map((row2) => `<tr>${row2.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const select = (name, label, choices) => `<label>${label}<select id="cmp-${name}">${choices.map(([value2, text2]) => `<option value="${esc(value2)}">${esc(text2)}</option>`).join("")}</select></label>`;
+    const slider = (name, label, min, max, v) => `<label class="cmp-slider">${label} <b id="cmp-readout"></b><input type="range" id="cmp-${name}" min="${min}" max="${max}" value="${v}"></label>`;
+    const download = (ext, body) => `<a download="atlas-${mode}-${archive.version}.${ext}" id="cmp-${ext}" href="data:${ext === "json" ? "application/json" : "text/csv"};charset=utf-8,${encodeURIComponent(body)}">${ext.toUpperCase()} ↓</a>`;
+    const json = (result) => download("json", JSON.stringify({ version: archive.version, mode, ...result }, null, 2));
+    const status = (s) => {
+      elem("status").textContent = s;
+    };
+    function plot(title2, xTitle, xs, ys, series, cursor, logY = false) {
+      const panelWidth = elem("result").clientWidth;
+      const width = Math.max(302, Math.min(850, mode !== "profiles" && innerWidth > 800 ? (panelWidth - 28) * 0.6 : panelWidth));
+      const x = (v) => 46 + (width - 72) * (v - xs[0]) / (xs.at(-1) - xs[0]);
+      const y = (v) => 155 - 140 * (v - ys[0]) / (ys.at(-1) - ys[0]);
+      const ticks = ys.map((v) => `<path d="M46 ${y(v)}H${width - 26}" stroke="var(--rule)"/><text text-anchor="end" x="39" y="${y(v) + 4}">${logY ? "1e" + v : num2(v)}</text>`);
+      const paths = series.map(({ scatter, points }, i) => {
+        const color = colours[i];
+        if (scatter) return points.map(([u, v, kind2, tip]) => `<g transform="translate(${x(u)} ${y(v)})" fill="${color}" stroke="${color}"><title>${esc(tip)}</title>${kind2 === "upper" ? '<path d="M-5 -4H5L0 5Z" fill="var(--bg)" stroke-width="2"/>' : i === 1 ? '<rect x="-3" y="-3" width="6" height="6"/>' : '<circle r="3.5"/>'}</g>`).join("");
+        return `<polyline points="${points.map(([u, v]) => x(u).toFixed(2) + "," + y(v).toFixed(2)).join(" ")}" fill="none" stroke="${color}" stroke-width="2.5" stroke-dasharray="${["none", "9 4", "3 3"][i]}"/>`;
+      });
+      return `<figure><figcaption>${title2}</figcaption><svg role="img" aria-label="${title2} · ${xTitle}" viewBox="0 0 ${width} 185">
+    ${ticks.join("")}${xs.map((v) => `<text x="${x(v)}" y="177" text-anchor="middle">${num2(v)}</text>`).join("")}
+    ${cursor === void 0 ? "" : `<path class="cmp-cursor" d="M${x(cursor)} 9V159" stroke="var(--ink)" stroke-dasharray="4 3"/>`}
+    ${paths.join("")}</svg><div class="cmp-axis">${xTitle}</div></figure>`;
+    }
+    const legend = (names2) => `<div class="phys-key">${names2.map((name, i) => `<strong style="color:${colours[i]}">${["━━", "┅┅", "····"][i]} ${name}</strong>`).join("")}</div>`;
+    const files = (...names2) => names2.map((n2) => `<a download href="data/comparison/${n2}.csv">${n2}.csv ↓</a>`).join("");
+    const flybyFields = () => slider("day", days, -179, 179, 0) + select("gas", tr2("Активность", "Activity"), ["H2O", "CO", "CO2"].map((s) => [s, species(s)]));
+    function flyby() {
+      const day2 = Number(val("day")), gas = val("gas");
+      elem("readout").textContent = String(day2);
+      const series = objects.map((o) => data.orbits.filter((r) => r.object === o));
+      const points = selected(data.atlas).filter((r) => r.quantity === "Q" && r.species === gas && r.kind !== "missing");
+      const atDay = series.map((rows) => rows.find((r) => +r.day === day2));
+      const chart = (field2) => series.map((rows, i) => ({ label: objects[i], points: rows.map((r) => [+r.day, +r[field2]]) }));
+      const activity = objects.map((o) => ({ label: o, scatter: true, points: points.filter((r) => r.object === o).map((r) => [+r.day, Math.log10(+r.value), r.kind, [o, r.start, r.instrument, r.kind, r.value].join(" · ")]) }));
+      const xs = [-179, -90, 0, 90, 179];
+      const title2 = tr2("Расстояние до Солнца", "Distance to Sun") + ", " + au;
+      const velocity = tr2("Скорость относительно Солнца, км/с", "Heliocentric speed, km/s");
+      const nearby = objects.map((o) => points.filter((r) => r.object === o && Math.abs(+r.day - day2) <= 3));
+      const earth = data.events.filter((r) => r.centre === "earth");
+      const comparison = atDay.map((r, i) => {
+        const close = earth.find((e) => e.object === r.object.toLowerCase());
+        return [objNames[i], r.tdb.slice(0, 10), num2(+r.sun_au, 4), num2(+r.speed_km_s, 2), num2(+close.au, 5) + " · " + close.tdb.slice(0, 10)];
+      });
+      status(days + " " + day2 + " · " + species(gas));
+      return legend(objNames) + `<div class="cmp-flight"><div>${plot(title2, days, xs, [0, 1, 2, 3, 4, 5, 6, 7], chart("sun_au"), day2)}
+   ${plot(velocity, days, xs, [0, 30, 60, 90], chart("speed_km_s"), day2)}
+   ${plot("Q(" + species(gas) + ") · s⁻¹ · log", days, xs, [22, 24, 26, 28, 30], activity, day2, true)}</div>
+   <div>${atDay.map((r, i) => `<section><h2 style="color:${colours[i]}">${objNames[i]}</h2>
+    <div>${r.tdb.slice(0, 10)} TDB</div><strong>${num2(+r.sun_au, 4)} ${au} · ${num2(+r.speed_km_s, 2)} ${tr2("км/с", "km/s")}</strong>
+    <p>Q(${species(gas)}) · ±3 ${tr2("суток", "days")}</p>
+    ${nearby[i].map((n2) => `<div>${n2.start} · ${esc(n2.instrument)}<br>${amount(n2)} · ${link2(n2)}</div>`).join("") || tr2("Нет точек в этом окне", "No points in this window")}</section>`).join("")}</div></div>
+   ${table(days + " · " + day2, [tr2("Объект", "Object"), "TDB", "r · " + au, tr2("Скорость · км/с", "Speed · km/s"), tr2("Минимум до Земли", "Earth minimum") + " · " + au + " · TDB"], comparison)}
+   <p>${tr2("У каждого объекта свой нулевой день. Точки и квадраты показывают оценки, треугольники — верхние пределы. Пропуски не заполнены. Показаны основные варианты обработки. Окно ±3 суток отсчитывается от середины интервала UT с округлением вниз до даты.", "Each object has its own day zero. Circles and squares show estimates, triangles upper bounds. Gaps are left blank. Only primary reductions are shown. The ±3 day window uses the midpoint UT date rounded down.")}</p>
+   <p>${tr2("Векторы JPL Horizons · интерполяция Эрмита", "JPL Horizons vectors · Hermite interpolation")} · <a href="#compare/chemistry">${tr2("Проверить измерения", "Inspect measurements")} →</a></p>
+   <div class="phys-links">${json({ day: day2, gas, method: "JPL Horizons · cubic Hermite · TDB", atDay, earthMinima: earth, windowDays: 3, nearby: nearby.flat(), activity: points })}${files("orbits", "atlas")}</div>`;
+    }
+    const filters = {
+      object: tr2("Объект", "Object"),
+      quantity: tr2("Величина", "Quantity"),
+      species: tr2("Компонент", "Component"),
+      denominator: tr2("Знаменатель", "Denominator"),
+      instrument: tr2("Прибор", "Instrument"),
+      aperture: tr2("Апертура / луч", "Aperture / beam"),
+      version: tr2("Версия работы", "Study version"),
+      kind: tr2("Результат", "Result")
+    };
+    const fields = [...Object.keys(filters), "role", "from", "to", "min", "max"];
+    const search2 = () => Object.entries(filters).map(([key, label]) => select(key, label, [
+      ["", tr2("Все", "All")],
+      ...[...new Set(data.atlas.map((r) => r[key]).filter(Boolean))].sort().map((v) => [v, key === "kind" ? kinds2[v] : key === "species" ? species(v) : v])
+    ])).join("") + select("role", tr2("Варианты", "Variants"), [["primary", tr2("Основные", "Primary")], ["", tr2("Все версии", "All versions")], ["alternative", tr2("Другие", "Alternatives")]]) + [["from", tr2("С даты", "From")], ["to", tr2("По дату", "To")], ["min", tr2("От", "Min") + ", " + au], ["max", tr2("До", "Max") + ", " + au]].map(([key, label], i) => `<label>${label}<input id="cmp-${key}" ${i < 2 ? 'type="date"' : 'type="number" step="any" min="0"'}></label>`).join("") + `<button type="reset">${tr2("Сбросить", "Reset")}</button>`;
+    function cautions([a, b]) {
+      const notes = [];
+      if (!b) return tr2("Отметьте две строки для проверки сопоставимости. При смене фильтра выбор сбрасывается.", "Select two rows to check comparability. Changing filters clears the pair.");
+      if (a.kind === "missing" || b.kind === "missing") notes.push(tr2("Измерение отсутствует. Подставлять ноль нельзя.", "An observation is missing. Do not fill with zero."));
+      if ([a, b].some((r) => ["upper", "lower"].includes(r.kind))) notes.push(tr2("Граница не даёт точного значения. Сохраните направление неравенства.", "A bound has no point estimate. Keep the inequality direction."));
+      if (a.quantity !== b.quantity || a.unit !== b.unit) notes.push(tr2("Согласуйте величины и единицы. Проценты делят на 100 для перехода к доле. Для пересчёта потока в Q нужна модель.", "Match quantities and units. Divide percent by 100 for a fraction. Converting flux to Q requires a model."));
+      if (a.species !== b.species) notes.push(tr2("Разные компоненты. Для сравнения одного вещества выберите одинаковый носитель. Переход между молекулами требует химической модели.", "Different components. Match the carrier to compare one substance. Converting between molecules needs a chemical model."));
+      if (a.denominator !== b.denominator) notes.push(tr2("Сначала выразите отношения через одну опорную молекулу при согласованных апертурах.", "First express both ratios relative to the same molecule at matched apertures."));
+      if (a.denominator && a.denominator === b.denominator && a.family === b.family) notes.push(tr2("Общий знаменатель. Для ошибки частного требуется ковариация.", "Shared denominator. Propagating errors requires covariance."));
+      if (a.family === b.family) notes.push(tr2("Данные связаны. Версии и обработки одного наблюдения нельзя усреднять как независимые.", "Shared data. Do not average versions and reductions of one observation as independent results."));
+      if (a.instrument !== b.instrument || a.aperture !== b.aperture || a.method !== b.method) notes.push(tr2("Сверьте охват комы, метод и отклик прибора.", "Match coma coverage, method and instrumental response."));
+      if (a.start !== b.start || a.end !== b.end || a.object !== b.object) notes.push(tr2("Проверьте эпоху, расстояние и фазовый угол для каждого объекта.", "Check the epoch, distance and phase angle of each object."));
+      return notes.join(" ") || tr2("Поля согласованы. Проверьте общие систематические ошибки в первоисточниках.", "Fields match. Check the papers for shared systematics.");
+    }
+    function exportRows(rows, pair) {
+      const filters2 = Object.fromEntries(fields.map((key) => [key, val(key)]));
+      const meta2 = { release: archive.version, filters: JSON.stringify(filters2), pair: pair.map((r) => r.id).join("|") };
+      const quote = (s) => '"' + s.replaceAll('"', '""') + '"';
+      const csv = [[...Object.keys(meta2), ...Object.keys(data.atlas[0])], ...rows.map((r) => [...Object.values(meta2), ...Object.values(r)])];
+      elem("exports").innerHTML = rows.length ? json({ filters: filters2, pair: pair.map((r) => r.id), rows }) + download("csv", csv.map((line) => line.map(quote).join(",")).join("\r\n") + "\r\n") : "";
+      elem("warning").innerHTML = pair.map((r) => `<b>${esc(r.id)} · ${measure(r)} · ${amount(r)}</b><br>`).join("") + cautions(pair);
+    }
+    function observations2() {
+      const invalid = val("from") && val("to") && val("from") > val("to") || val("min") && val("max") && +val("min") > +val("max") || !elem("min").validity.valid || !elem("max").validity.valid;
+      const rows = invalid ? [] : data.atlas.filter((r) => [...Object.keys(filters), "role"].every((k) => !val(k) || r[k] === val(k)) && (!val("from") || r.end >= val("from")) && (!val("to") || r.start <= val("to")) && (!val("min") || +r.r_max >= +val("min")) && (!val("max") || +r.r_min <= +val("max")));
+      status(invalid ? tr2("Проверьте границы диапазонов", "Check the range boundaries") : tr2("Строк в выборке", "Matching rows") + " · " + rows.length + " / " + data.atlas.length);
+      const result = elem("result");
+      result.innerHTML = `<div id="cmp-exports" class="phys-links"></div><div id="cmp-warning" role="status"></div>`;
+      if (!rows.length) {
+        result.innerHTML += tr2("Измените фильтры или сбросьте выбор.", "Change filters or reset the selection.");
+        return;
+      }
+      result.innerHTML += table(
+        tr2("Даты UT · совпадение по пересечению интервалов", "UT dates · intervals match on overlap"),
+        [
+          tr2("Пара", "Pair"),
+          tr2("Объект", "Object") + " · UT",
+          filters.quantity,
+          filters.kind,
+          filters.instrument + " · " + filters.aperture,
+          tr2("Метод · версия", "Method · version"),
+          tr2("Источник", "Source")
+        ],
+        rows.map((r) => [
+          `<input type="checkbox" value="${esc(r.id)}" aria-label="${tr2("Сравнить", "Compare")} ${esc(r.id)}">`,
+          `<b>${r.object}</b> · ${interval(r.r_min, r.r_max)} ${au}<br>${interval(r.start, r.end)}${r.ut ? " " + r.ut : ""}`,
+          measure(r),
+          amount(r),
+          `${esc(r.instrument)}<br>${esc(r.aperture)}`,
+          `${esc(r.method)} ${r.phase_deg ? r.phase_deg + "° " + r.flag : ""}<br>${esc(r.version)}${r.role === "alternative" ? " · " + tr2("вариант", "alternative") : ""}`,
+          link2(r)
+        ])
+      );
+      const boxes = Array.from(result.querySelectorAll("input"));
+      function check() {
+        const pair = rows.filter((_, i) => boxes[i].checked);
+        boxes.forEach((b) => b.disabled = pair.length === 2 && !b.checked);
+        exportRows(rows, pair);
+      }
+      boxes.forEach((b) => b.onchange = check);
+      check();
+    }
+    function dust() {
+      const byArea = val("weight") === "area", field2 = byArea ? "area_relative" : "count_relative";
+      const curves = ["100", "1000"].map((m) => ({ label: m, points: data.dust.filter((r) => r.mode_um === m).map((r) => [Math.log10(+r.radius_um), +r[field2]]) }));
+      return `<div class="cmp-flight"><div>${legend(["0.1 mm", "1 mm"])}
+   ${plot(byArea ? "a² dn/da · relative" : "dn/da · relative", "log₁₀(a / μm)", [1, 2, 3, 4], [0, 0.25, 0.5, 0.75, 1], curves)}
+   ${legend(["V", "R", "I"])}
+   ${plot(
+        tr2("Поляризация Pᵣ, %", "Polarisation Pᵣ, %"),
+        tr2("Фазовый угол, °", "Phase angle, °"),
+        [18, 21, 24, 27, 30],
+        [-2, 0, 2, 4, 5],
+        ["V", "R", "I"].map((label) => ({ label, points: data.polarimetry.filter((r) => r.band === label).map((r) => [+r.phase_deg, +r.Pr_pct]).sort((a, b) => a[0] - b[0]) })),
+        28.2
+      )}</div>
+   <div>${table(
+        tr2("Интерполяция при 28,2°", "Interpolation at 28.2°"),
+        [tr2("Фильтр", "Band"), "α (°)", "Pᵣ (%)"],
+        data.phase.map((r) => [r.band, interval(r.from_deg, r.to_deg), num2(+r.Pr_interpolated_pct, 2)])
+      )}
+   <p>${tr2("ALMA наблюдала 3 декабря 2019 года. Для этого угла интерполированы более поздние измерения VLT. Линии соединяют наблюдения одного фильтра. Для I одно наблюдение отмечено b.", "ALMA observed on 3 December 2019. Later VLT data are interpolated at that angle. Lines join observations in one filter. One endpoint in I has flag b.")}</p>
+   <p>${tr2("Мода 1 мм лучше описывает миллиметровый спектр. Взвешивание по площади сдвигает максимум к 2,332 мм. Для вывода о поляризации нужна модель рассеяния.", "The 1 mm mode fits the millimetre spectrum better. Area weighting shifts its peak to 2.332 mm. Predicting polarisation requires a scattering model.")}</p>
+   <a href="https://arxiv.org/pdf/2104.13545v1#page=12">Yang et al. · S1 ↗</a> · <a href="https://www.nature.com/articles/s41467-021-22000-x#Tab1">Bagnulo et al. ↗</a></div></div>
+   ${table("VLT/FORS2", ["UT", "α (°)", tr2("Фильтр", "Band"), "Pᵣ (%)", tr2("Пометка", "Flag")], data.polarimetry.map((r) => [r.date + " " + r.ut, r.phase_deg, r.band, r.Pr_pct + " ± " + r.error_pct, r.flag || "—"]))}
+   <p>${tr2("a — часть экспозиций отброшена из-за звезды. b — плохое качество изображения и плотное звёздное поле.", "a — exposures lost to a star. b — poor seeing in a crowded field.")}</p>
+   <div class="phys-links">${json({ field: field2, method: "Divine · linear radius", phase: data.phase, polarimetry: data.polarimetry, dust: data.dust })}${files("phase", "dust", "polarimetry")}</div>`;
+    }
+    function profiles() {
+      const j = +val("sector"), theta = -172.5 + 15 * j;
+      elem("sector").setAttribute("aria-valuetext", num2(theta) + "°");
+      elem("readout").textContent = num2(theta) + "°";
+      const curves = ["H2O", "CO2", "dust"].map((label) => ({ label, points: data.miri.filter((r) => r.species === label).map((r) => [+r.azimuth_deg, +r.relative]) }));
+      const water = ["miri-water1", "swan-15"].map((key) => data.atlas.find((r) => r.id === key));
+      return `${legend(curves.map((c) => species(c.label) + " · " + num2(c.points[j][1])))}
+   ${plot(tr2("Относительная яркость", "Relative brightness"), tr2("Азимут от севера к востоку, °", "Azimuth east of north, °"), [-180, -90, 0, 90, 180], [0.5, 0.6, 0.7, 0.8, 0.9, 1], curves, theta)}
+   <p>${tr2("Кольцо радиусом 0,8–1,5″. У каждой кривой свой максимум. Вода измерена 16 декабря 2025 года, CO₂ и пыль — 27 декабря. Максимумы секторов приходятся на −52,5° для воды и пыли и −82,5° для CO₂. Разницу нельзя однозначно приписать химии.", "Annulus at radii 0.8–1.5″. Each curve has its own peak. Water was observed on 16 December 2025, CO₂ and dust on 27 December. Water and dust peak at −52.5°, CO₂ at −82.5°. Chemistry alone cannot be inferred from this offset.")}
+   <a href="https://arxiv.org/pdf/2601.22034v2#page=14">MIRI · ${tr2("Рисунок", "Fig.")} 7 ↗</a></p>
+   ${table(tr2("Вода · 16 декабря 2025", "Water · 16 December 2025"), [filters.instrument, filters.aperture, "Q(H₂O)", tr2("Источник", "Source")], water.map((r) => [r.instrument, r.aperture, amount(r), link2(r)]))}
+   <p>${tr2("Оценка SWAN выше в 2,99 раза. MIRI выделяет кольцо радиусом около 1300–1960 км. SWAN регистрирует водород на масштабах миллионов километров с запаздыванием. Делением этих величин нельзя измерить долю воды от удалённых зёрен.", "SWAN gives a rate 2.99 times higher. MIRI samples a ring at about 1300–1960 km. SWAN detects hydrogen on scales of millions of kilometres with a time lag. Their quotient cannot measure the water fraction from distant grains.")}</p>
+   <div class="phys-links">${json({ method: "C106 Fig. 7 · 15° sectors · separate peak normalisation", theta, profile: data.miri, water })}${files("miri")}</div>`;
+    }
+    const questions = [
+      [
+        "1I",
+        tr2("Какой газ мог остаться незамеченным?", "Which gas could have escaped detection?"),
+        tr2("Spitzer ограничил поток в одном канале. Две конверсии в Q(CO) различаются в сто раз. Для оценки отдачи нужны время жизни молекул, скорость истечения и геометрия струи. Данных о D/H здесь нет.", "Spitzer constrained one band. Two conversions to Q(CO) differ by a factor of 100. Recoil depends on lifetimes, outflow speed and jet geometry. No D/H measurement is available here."),
+        "claim/co-revised"
+      ],
+      [
+        "2I",
+        tr2("Могут ли одни зёрна объяснить оба сигнала?", "Can the same grains explain both signals?"),
+        tr2("Поляризация чувствительна к структуре рассеивающих частиц, миллиметровое излучение — к крупным зёрнам. Нужна проверка одной модели пористости и показателя преломления на обеих сериях при согласованной геометрии.", "Polarisation probes scattering structure while millimetre emission traces large grains. Test one porosity and refractive index model on both series with matched geometry."),
+        "compare/dust"
+      ],
+      [
+        "3I",
+        tr2("Какая часть воды образуется вдали от ядра?", "How much water comes from extended sources?"),
+        tr2("Нужно согласовать временной отклик SWAN и спектральную апертуру MIRI. В ноябре ACA дала нижний предел D/H воды, в декабре JWST — оценку. Нижний предел нельзя подставить вместо измерения. Для метана D/H сравнивают отдельно.", "Match the time response of SWAN to the MIRI spectral aperture. ACA gave a November lower bound on water D/H and JWST a December estimate. A lower bound cannot stand in for a detection. Treat methane D/H separately."),
+        "compare/profiles"
+      ],
+      [
+        "3I",
+        tr2("Почему расходятся числа в одной статье?", "Why do figures in one paper disagree?"),
+        tr2("В таблице 1 Roth и соавторов для 23 декабря CO₂/H₂O = 1,03 ± 0,08. Частное из `4.1 равно 42,4/44,4 ≈ 0,955. До уточнения используем таблицу и сохраняем обе версии. Для второй оценки неизвестна ковариация.", "Roth et al. Table 1 gives CO₂/H₂O = 1.03 ± 0.08 on 23 December. Section 4.1 implies 42.4/44.4 ≈ 0.955. We use the table and retain both pending clarification. The second estimate lacks a covariance."),
+        "read/comparison"
+      ]
+    ];
+    function panel() {
+      const controls2 = {
+        orbits: flybyFields,
+        chemistry: search2,
+        dust: () => select("weight", tr2("Взвешивание по", "Weight by"), [["count", tr2("Числу частиц", "Particle count")], ["area", tr2("Площади", "Area")]]),
+        profiles: () => slider("sector", tr2("Центр сектора", "Sector centre"), 0, 23, 8),
+        questions: () => ""
+      };
+      return `<div class="phys cmp"><div class="heading"><small>1I / 2I / 3I</small><h1>${tr2("Сравнительный атлас", "Comparison atlas")}</h1></div>
+   <div class="phys-tabs">${Object.entries(tabs).map(([key, name]) => `<a href="#compare/${key}" ${mode === key ? 'aria-current="page"' : ""}>${name}</a>`).join("")}</div>
+   ${mode === "chemistry" ? `<p>${tr2("Q — молекул в секунду, ratio — отношение темпов, D/H — атомное отношение, Pr — поляризация, flux — плотность потока. Чтобы увидеть прежние редакции и другие обработки, выберите «Все версии».", "Q is molecules per second, ratio compares rates, D/H is atomic, Pr is polarisation and flux is flux density. Select “All versions” for previous editions and alternative reductions.")}</p>` : ""}
+   <form id="cmp-fields">${controls2[mode]()}</form><div role="status" id="cmp-status"></div><div id="cmp-result"></div>
+   <div class="phys-links"><a href="#read/comparison">${tr2("Читать главу", "Read chapter")} →</a>
+    <a href="${repo}">${tr2("Методика и данные", "Methods and data")} ↗</a></div></div>`;
+    }
+    function controls() {
+      const form = elem("fields");
+      function update() {
+        if (mode === "chemistry") {
+          observations2();
+          return;
+        }
+        elem("result").innerHTML = mode === "orbits" ? flyby() : mode === "dust" ? dust() : mode === "profiles" ? profiles() : questions.map(([o, title2, desc, route2]) => `<section><h2>${o} · ${title2}</h2><p>${desc}</p><a href="#${route2}">${tr2("Подробнее", "Read more")} · ${o} →</a></section>`).join("");
+      }
+      form.oninput = (e) => {
+        if (e.target === elem("version") && val("version") && val("role") === "primary") elem("role").value = "";
+        update();
+      };
+      form.onsubmit = (e) => e.preventDefault();
+      form.onreset = () => queueMicrotask(update);
+      update();
+    }
+    return { panel, controls };
+  }
+
   // src/physics.ts
   var tables = collection.physics;
   var modes = ["gas", "ice", "spin", "orbit"];
-  var repo = "https://github.com/bormaxi8080/ouamuamua/blob/main/";
+  var repo2 = "https://github.com/bormaxi8080/ouamuamua/blob/main/";
   var field = (key) => document.getElementById("phys-" + key);
   var value = (key) => field(key).value;
   var n = (key) => Number(value(key));
   var num = (v) => Number(v.toPrecision(9));
-  var exportLink = (name, data, label) => `<a download="${name}.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({ version: archive.version, experiment: name, data }, null, 2))}">${label} ↓</a>`;
+  var exportLink = (name, data2, label) => `<a download="${name}.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({ version: archive.version, experiment: name, data: data2 }, null, 2))}">${label} ↓</a>`;
   function physics(id, lang2) {
     const tr2 = (ru, en) => lang2 === "ru" ? ru : en;
     const key = modes.includes(id) ? id : "gas";
@@ -2209,7 +2480,7 @@
         const ratio = q / limit, torque = force * arm * D / 2, dcrit = D / Math.cbrt(ratio);
         const amount = fmt(ratio, ratio < 0.01 ? 7 : Math.abs(ratio - 1) < 0.01 ? 6 : 3);
         const state2 = ratio > 1 ? tr2("Требуемый расход превышает предел", "Required production exceeds the limit") : tr2("Совместимо только с проверкой импульса", "Passes the momentum test only");
-        const data = {
+        const data2 = {
           source,
           diameter_m: D,
           rho_kg_m3: rho,
@@ -2238,7 +2509,7 @@
     ${metric(tr2("Момент, Н·м", "Torque, N·m"), fmt(torque, 4))}
     ${metric(tr2("ΔL за сутки, Н·м·с", "Daily ΔL, N·m·s"), sci(torque * 86400))}</div>
     <p>${tr2("Логарифмическая шкала показывает отношение Q к пределу. Единица — граница. При 2 а.е. используем закон A₁/r². Постоянный знак момента принят на одни сутки.", "The logarithmic scale shows required Q divided by the limit. Equality is 1. We use A₁/r² at 2 au and a constant torque sign for one day.")}</p>
-    ${exportLink("gas", data, download)}`;
+    ${exportLink("gas", data2, download)}`;
       },
       note: tr2("При учёте времени в апертуре предел Q растёт пропорционально скорости. 500 м/с — выбранная точка нормировки. Оба предела CO опираются на один сигнал Spitzer. Энергия, геометрия струи и блеск здесь не проверяются.", "Residence scaling makes the limit proportional to speed. We choose 500 m/s as the reference. Both CO estimates share one Spitzer observation. Jet geometry, energy and brightness remain untested."),
       links: ["#claim/co-revised", "#read/models/01"],
@@ -2339,7 +2610,7 @@
     <div class="phys-grid"><div><div id="phys-fields">${scene.fields()}</div>
     <p class="phys-note">${scene.note}</p></div><div id="phys-result" aria-live="polite"></div></div>
     <div class="phys-links"><a href="${scene.links[1]}">${tr2("Читать главу", "Read chapter")} ↗</a><a href="${scene.links[0]}">${tr2("Источник", "Source")} ↗</a>
-    <a href="${repo}data/${folder}/README.md">${methods} ↗</a>
+    <a href="${repo2}data/${folder}/README.md">${methods} ↗</a>
     ${scene.files.map((file) => `<a download href="data/${folder}/${file}.csv">${file}.csv ↓</a>`).join("")}</div></div>`;
     }
     function controls() {
@@ -2383,9 +2654,9 @@
     const tr2 = (ru, en) => lang2 === "ru" ? ru : en;
     const label = (s) => tr2(...labels[s]);
     const fmt = (v, places = 2) => Number(v).toLocaleString(lang2, { maximumFractionDigits: places, useGrouping: false });
-    const options = (values, selected = "") => values.map((v) => `<option value="${esc(v)}" ${selected === v ? "selected" : ""}>${esc(v)}</option>`).join("");
+    const options = (values, selected2 = "") => values.map((v) => `<option value="${esc(v)}" ${selected2 === v ? "selected" : ""}>${esc(v)}</option>`).join("");
     const heading = tr2("Шкала наблюдений", "Observation timeline");
-    const data = input[key];
+    const data2 = input[key];
     const published = input.bannister.filter((r) => r.instrument === { acam: "ACAM", niri: "NIRI", gmos: "GMOS-N" }[key]);
     const sizes = key === "hst" ? 45 : key === "gmos" ? 6 : key === "niri" ? 3 : 7;
     const descriptions = {
@@ -2401,7 +2672,7 @@
       hst: ["hst", "hst-sky", "hst-archive"]
     };
     function entries2(radius) {
-      if (key === "hst") return data.map((r) => {
+      if (key === "hst") return data2.map((r) => {
         const sky = input["hst-sky"].find((s) => s.id === r.id && s.radius_px === radius);
         return {
           id: r.id,
@@ -2417,7 +2688,7 @@
           members: [r]
         };
       });
-      if (key === "gmos") return data.filter((r) => r.counts_e).map((r, i) => {
+      if (key === "gmos") return data2.filter((r) => r.counts_e).map((r, i) => {
         const start = 58055 + sec(r.ut) / 86400;
         return {
           id: r.frame,
@@ -2436,7 +2707,7 @@
       });
       return input[key + "-stacks"].filter((r) => r.radius_px === radius).map((s, i) => {
         const niri = key === "niri";
-        const members = data.filter((r) => niri ? r.group === s.stack && r.status === "used" : r.run === s.run);
+        const members = data2.filter((r) => niri ? r.group === s.stack && r.status === "used" : r.run === s.run);
         const midpoints = members.map((r) => +(niri ? r.mid_ut : r.mid_mjd));
         const half = (niri ? 120.001 : 100.01) / 172800;
         const pub = published[i];
@@ -3261,7 +3532,7 @@
         [tr2("Уровень", "Level"), c.confidence ?? tr2("Не указан для этой величины", "Not specified for this quantity")],
         [tr2("Дата сверки", "Checked"), c.checked]
       ];
-      const data = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(c, null, 2));
+      const data2 = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(c, null, 2));
       return `<section class="fact" data-claim="${c.id}">
     <div class="stamp"><small>${c.object} · ${c.source}</small><strong>${label(kinds[c.kind])}</strong></div>
     <h2><a href="#claim/${c.id}">${esc(c[lang2].title)}</a></h2>
@@ -3279,7 +3550,7 @@
      <code>python3 scripts/claims.py ${c.id}</code>
      <div class="fact-links"><a href="${esc(c.calculation)}" download>${tr2("Скачать код", "Download code")}</a>
        <a href="research/claims.json" download>${tr2("Все данные", "All data")}</a>
-       <a href="${data}" download="${c.id}.json">↓ JSON · ${c.id}</a></div>
+       <a href="${data2}" download="${c.id}.json">↓ JSON · ${c.id}</a></div>
      ${c.related.length ? `<h3>${tr2("Сопоставить", "Compare")}</h3>${c.related.map((k) => ref(claims_default.find((r) => r.id === k))).join("")}` : ""}
     </details>
    </section>`;
@@ -3359,7 +3630,7 @@
   var $ = (id) => document.getElementById(id);
   var main = $("main");
   var dialog = $("dialog");
-  var repo2 = "https://github.com/bormaxi8080/ouamuamua";
+  var repo3 = "https://github.com/bormaxi8080/ouamuamua";
   var escape = (value2) => String(value2 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   function store(key, value2) {
     try {
@@ -3445,7 +3716,7 @@
       render();
     };
     $("search").onclick = search;
-    $("footer").innerHTML = `<span>ʻOumuamua · v${archive.version}</span>${link("#explore", tr("Разделы", "Explore"))}${link("#about", tr("О проекте", "About"))}${link(repo2 + "/blob/main/RIGHTS.md", "CC BY 4.0 · MIT")}${link(repo2 + "/blob/main/CHANGELOG.md", "Changelog")}${link(repo2, "GitHub " + icon("up"))}${supportLink(lang, true)}`;
+    $("footer").innerHTML = `<span>ʻOumuamua · v${archive.version}</span>${link("#explore", tr("Разделы", "Explore"))}${link("#about", tr("О проекте", "About"))}${link(repo3 + "/blob/main/RIGHTS.md", "CC BY 4.0 · MIT")}${link(repo3 + "/blob/main/CHANGELOG.md", "Changelog")}${link(repo3, "GitHub " + icon("up"))}${supportLink(lang, true)}`;
     document.querySelector(".skip").textContent = tr("К содержанию", "Skip to content");
   }
   function home() {
@@ -3463,14 +3734,14 @@
  ${metric(tr("0,256", "0.256"), tr("а.е.", "au"), tr("Перигелий", "Perihelion"))}
  ${metric(tr("24,2", "24.2"), tr("млн км", "million km"), tr("Сближение с Землёй", "Earth approach"))}
  ${metric(tr("1,201", "1.201"), "", tr("Эксцентриситет", "Eccentricity"))}</div>
- <div class="wrap lower"><div class="line"><h2>${tr("Межзвёздные гости", "Interstellar visitors")}</h2>${chapter("comparison", tr("Сравнить объекты", "Compare objects") + icon("next"))}</div>
- ${objects()}
+ <div class="wrap lower"><div class="line"><h2>${tr("Межзвёздные гости", "Interstellar visitors")}</h2>${link("#compare", tr("Сравнительный атлас", "Comparison atlas") + icon("next"))}</div>
+ ${objects2()}
  <div class="actions shortcuts">${link("#physics", tr("Физические модели", "Physical models") + icon("next"))}${link("#observations", tr("Шкала наблюдений", "Observation timeline") + icon("next"))}${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr("С чего начать", "Where to start")}</h2>${link("#chapters", tr("Все главы", "All chapters") + icon("next"))}</div>
  ${["evidence", "acceleration", "hypotheses", "origins", "mission"].map((id) => row("#read/" + id, escape(docs[id][lang].title))).join("")}</div>`;
   }
-  function objects() {
+  function objects2() {
     return '<div class="grid">' + [
       ["discovery", "1I", "ʻOumuamua", "2017", "eso1737b", "ESO/K. Meech et al."],
       ["borisov", "2I", "Borisov", "2019", "heic1918a", "NASA, ESA, D. Jewitt (UCLA)"],
@@ -3499,10 +3770,10 @@
     if (!Object.hasOwn(experiments, id)) return title("1I", tr("Лаборатория", "Laboratory")) + row("#physics", tr("Сравнение физических моделей", "Compare physical models"), tr("Четыре опыта", "Four tests")) + row("#stations", tr("Обсерватории", "Observatories"), "MPC") + Object.entries(experiments).map(([key, [a2, b2, c, d]]) => row("#lab/" + key, tr(a2, b2), tr(c, d))).join("");
     const [a, b] = experiments[id];
     const table = { galaxy: "galaxy/encounters", mission: "mission/transfers", spin: "photometry/bannister", flyby: "flyby/events" };
-    const data = table[id] ? link("data/" + table[id] + ".csv", tr("Таблица CSV", "CSV table"), "secondary") : "";
+    const data2 = table[id] ? link("data/" + table[id] + ".csv", tr("Таблица CSV", "CSV table"), "secondary") : "";
     return `<div class="line"><h2>${tr(a, b)}</h2>${link(exp(id), tr("На весь экран", "Full screen") + icon("up"))}</div>
  <iframe id="experiment" title="${tr(a, b)}" src="${exp(id)}"></iframe>
- <div class="actions">${chapter(id === "galaxy" ? "backtrack" : id, tr("Методика и данные", "Method and data"), "primary")}${data}${link("#lab", tr("Все модели", "All models"), "secondary")}</div>`;
+ <div class="actions">${chapter(id === "galaxy" ? "backtrack" : id, tr("Методика и данные", "Method and data"), "primary")}${data2}${link("#lab", tr("Все модели", "All models"), "secondary")}</div>`;
   }
   var meta = collection.meta;
   var names = (p) => (meta[p.id]?.authors || []).map((a) => a.literal || [a.given, a.family].filter(Boolean).join(" "));
@@ -3640,9 +3911,9 @@
       init();
     };
     for (const type of ["csv", "json"]) $(type).onclick = () => {
-      const data = filtered.map((p) => ({ ...p, authors: names(p).join(" | ") }));
+      const data2 = filtered.map((p) => ({ ...p, authors: names(p).join(" | ") }));
       const csv = (s) => '"' + s.replace(/^(\s*[=+\-@])/, "'$1").replaceAll('"', '""') + '"';
-      const body = type === "json" ? JSON.stringify(data, null, 2) : "\uFEFF" + [Object.keys(data[0]), ...data.map((r) => Object.values(r))].map((row2) => row2.map(csv).join(",")).join("\r\n");
+      const body = type === "json" ? JSON.stringify(data2, null, 2) : "\uFEFF" + [Object.keys(data2[0]), ...data2.map((r) => Object.values(r))].map((row2) => row2.map(csv).join(",")).join("\r\n");
       const a = document.createElement("a");
       a.download = "oumuamua-" + archive.version + "." + type;
       a.href = URL.createObjectURL(new Blob([body], { type: type === "csv" ? "text/csv;charset=utf-8" : "application/json" }));
@@ -3685,7 +3956,7 @@
   }
   function downloads() {
     const books = ["ru", "en"].map((code) => "<h2>" + (code === "ru" ? "Русский" : "English") + "</h2>" + row("output/pdf/oumuamua-" + code + ".pdf", tr("Для печати", "Print edition"), "PDF") + row("output/pdf/oumuamua-" + code + ".epub", tr("Для электронной книги", "Reflowable edition"), "EPUB")).join("");
-    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo2 + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("#physics", tr("Сравнение физических моделей", "Compare physical models"), "CSV · JSON") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("#observations", tr("Архивная фотометрия", "Archive photometry"), "WHT · Gemini · HST") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
+    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo3 + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("#compare/chemistry", tr("Сравнительный атлас", "Comparison atlas"), "CSV · JSON") + row("#physics", tr("Сравнение физических моделей", "Compare physical models"), "CSV · JSON") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("#observations", tr("Архивная фотометрия", "Archive photometry"), "WHT · Gemini · HST") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
   }
   var cached = false;
   function cacheStatus() {
@@ -3693,10 +3964,11 @@
     $("offline").textContent = location.protocol === "file:" ? tr("Архив открыт локально.", "Reading the extracted archive.") : cached ? tr("Книги, главы и модели доступны без сети. Внешние источники требуют подключения.", "Books, chapters and models are available offline. External references require a connection.") : tr("Автономная копия ещё не подтверждена. Для ручной установки доступен ZIP.", "Offline storage is unconfirmed. A ZIP is available for manual use.");
   }
   function about() {
-    return title("v" + archive.version, tr("О проекте", "About the project"), tr("Открытый атлас наблюдений, гипотез и воспроизводимых расчётов.", "An open atlas of observations, competing explanations and reproducible calculations.")) + row("explorer.html", tr("Путеводитель и эфемериды", "Guide and ephemeris")) + row(repo2 + "/blob/main/analysis/README.md", tr("Воспроизведение расчётов", "Reproduction guide")) + row(repo2 + "/blob/main/img/CREDITS.md", tr("Авторы изображений", "Image credits")) + row(repo2 + "/blob/main/RIGHTS.md", tr("Лицензии", "Licences")) + row(repo2 + "/blob/main/research/roadmap.md", tr("План развития", "Research roadmap (Russian)")) + row(repo2 + "/blob/main/TODO.md", "TODO") + row(repo2, "GitHub") + supportPanel(lang, "about");
+    return title("v" + archive.version, tr("О проекте", "About the project"), tr("Открытый атлас наблюдений, гипотез и воспроизводимых расчётов.", "An open atlas of observations, competing explanations and reproducible calculations.")) + row("explorer.html", tr("Путеводитель и эфемериды", "Guide and ephemeris")) + row(repo3 + "/blob/main/analysis/README.md", tr("Воспроизведение расчётов", "Reproduction guide")) + row(repo3 + "/blob/main/img/CREDITS.md", tr("Авторы изображений", "Image credits")) + row(repo3 + "/blob/main/RIGHTS.md", tr("Лицензии", "Licences")) + row(repo3 + "/blob/main/research/roadmap.md", tr("План развития", "Research roadmap (Russian)")) + row(repo3 + "/blob/main/TODO.md", "TODO") + row(repo3, "GitHub") + supportPanel(lang, "about");
   }
   function explore() {
     return title("ʻOumuamua", tr("Все разделы", "Explore the archive")) + [
+      ["compare", "Сравнительный атлас", "Comparison atlas"],
       ["physics", "Физические модели", "Physical models"],
       ["observations", "Шкала наблюдений", "Observation timeline"],
       ["claims", "Проверка чисел", "Evidence explorer"],
@@ -3927,7 +4199,8 @@
       graph: () => graph(id),
       home,
       top: home,
-      objects: () => title("1I / 2I / 3I", tr("Межзвёздные гости", "Interstellar visitors")) + objects() + row("#read/comparison", tr("Сравнение", "Comparison")) + row("#read/meteors", tr("Метеоры-кандидаты", "Meteor candidates")),
+      objects: () => title("1I / 2I / 3I", tr("Межзвёздные гости", "Interstellar visitors")) + row("#compare", tr("Сравнительный атлас", "Comparison atlas"), "1I · 2I · 3I") + objects2() + row("#read/comparison", tr("Сравнение", "Comparison")) + row("#read/meteors", tr("Метеоры-кандидаты", "Meteor candidates")),
+      compare: () => compare(id, lang, escape).panel(),
       physics: () => physics(id, lang).panel(),
       observations: () => observations(id, lang, escape).panel(),
       claims: () => facts().list(id),
@@ -3954,6 +4227,7 @@
     if (key === "authors") authorsList();
     if (key === "graph") graphControls(id);
     if (key === "timeline") timelineControls();
+    if (key === "compare") compare(id, lang, escape).controls();
     if (key === "physics") physics(id, lang).controls();
     if (key === "observations") observations(id, lang, escape).controls();
     if (key === "gallery") galleryControls();
