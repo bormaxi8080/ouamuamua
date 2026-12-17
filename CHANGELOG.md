@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Corrected the SWAN orientation against 26 TD-1 stars, recomputed 16 crossing times using finite footprints and compared GOES-18 with 181 daily PROBA2/LYRA files. Absolute radiometry remains open.
+
 - Compared 24 individual JWST cubes, registered four water maps, propagated spectral errors with 512 refits and checked both sides of the methane mask in 20 exposures.
 
 ## 2.10.0 — 2026-12-17

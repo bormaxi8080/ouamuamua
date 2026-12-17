@@ -283,6 +283,65 @@ class Publication(unittest.TestCase):
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
 
+    def test_uv_registration(self):
+        from statistics import median
+        stars=read('repeat/standards.csv')
+        self.assertEqual(len(stars),26)
+        self.assertTrue(all(float(r['flux1565'])>3e-9 and abs(float(r['lat']))<70 for r in stars))
+        offsets=read('repeat/offsets.csv')
+        self.assertEqual(len(offsets),385)
+        for r in offsets:
+            self.assertAlmostEqual(math.hypot(float(r['dx_deg']),float(r['dy_deg'])),float(r['sep_deg']))
+            self.assertGreaterEqual(float(r['peak_R']),max(100,5*float(r['mad_R']))-1e-5)
+        trials=read('repeat/alignment.csv')
+        self.assertEqual(len(trials),64)
+        for frame,n in [('0',79),('1',2485)]:
+            self.assertEqual(sum(int(r['matches']) for r in trials if r['ecliptic']==frame),n)
+        self.assertAlmostEqual(median(float(r['sep_deg']) for r in offsets),.282271,places=6)
+        for night in [r for r in trials if r['ecliptic']=='1']:
+            group=[r for r in offsets if r['date']==night['date'] and r['side']==night['side']]
+            self.assertEqual(len(group),int(night['peaks']))
+
+    def test_scan_footprints(self):
+        from datetime import datetime,timedelta
+        schedule=read('repeat/schedule.csv')
+        beams=read('repeat/footprint.csv')
+        self.assertEqual((len(schedule),len(beams)),(16,566))
+        self.assertEqual(sum(int(r['center']) for r in beams),224)
+        for r in schedule:
+            points=[p for p in beams if p['date']==r['date']]
+            self.assertEqual(len(points),int(r['n']))
+            total=sum(float(p['area']) for p in points)
+            self.assertTrue(all(0<float(p['area'])<=1 for p in points))
+            def weighted(key):
+                return sum(float(p['area'])*float(p[key]) for p in points)/total
+            self.assertAlmostEqual(weighted('day'),float(r['day']),places=7)
+            self.assertAlmostEqual(weighted('edge'),float(r['edge']))
+            self.assertAlmostEqual((weighted('side')+1)/2,float(r['plus']))
+            stamp=datetime(2025,10,1)+timedelta(days=weighted('day'))
+            self.assertLess(abs((stamp-datetime.fromisoformat(r['utc'])).total_seconds()),1.01)
+            self.assertEqual(float(r['plus'])==1,r['date']<'2025-12')
+
+    def test_solar_crosscheck(self):
+        from statistics import median
+        rates=read('repeat/rates.csv')
+        data=read('repeat/lyra.csv')
+        self.assertEqual((len(data),len(rates)),(181,48))
+        use=[r for r in data if int(r['kept'])>=720]
+        self.assertEqual(len(use),176)
+        factor=median(float(r['goes_W_m2'])/float(r['W_m2']) for r in use)
+        for r in data:
+            self.assertEqual(int(r['use']),int(r['kept'])>=720)
+            self.assertRegex(r['sha256'],'^[0-9a-f]{64}$')
+        for t in read('repeat/schedule.csv'):
+            group=[r for r in rates if r['date']==t['date']]
+            self.assertEqual({r['source'] for r in group},{'EXIS','LYRA','scaled'})
+            for r in group:
+                self.assertAlmostEqual(float(r['scale']),factor if r['source']=='scaled' else 1.)
+                self.assertAlmostEqual(float(r['Q28']),float(r['adjusted'])*1.28)
+                self.assertAlmostEqual(float(r['response'])*float(r['Q28']),
+                                       float(group[0]['response'])*float(group[0]['Q28']),places=5)
+
     def test_repeat_water(self):
         from statistics import mean,median,stdev
         files=read('repeat/inputs.csv')

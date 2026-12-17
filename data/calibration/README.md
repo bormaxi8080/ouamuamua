@@ -39,6 +39,8 @@ python3 scripts/check.py Publication.test_methane_influence Publication.test_lin
 
 ## SWAN · Когда прибор смотрел на комету
 
+> **Поправка 2.11.0.** Ниже сохранён расчёт 2.10.0 для воспроизведения. Ориентацию сканера, распределение лучей по датчикам, моменты прохода и Q заменяет [проверка по звёздам TD-1](../repeat/README.md). The 2.10 pointing and rates below are superseded by the TD-1 check.
+
 [Пакеты L1](https://swan.projet.latmos.ipsl.fr/data/L1/fullsky/) · [Карты L2](https://swan.projet.latmos.ipsl.fr/data/L2/FSKMAPS/) · [Описание LATMOS](https://swan.projet.latmos.ipsl.fr/SWAN_l2.html) · [Программа SWAN](https://swan.projet.latmos.ipsl.fr/resources/SWAN_software.html) · [Геометрия swand.pro](https://swan.projet.latmos.ipsl.fr/resources/swand/swand.pro) · [SU+Z](https://swan.projet.latmos.ipsl.fr/resources/swand/idlsave/offset+Zidl.dat) · [SU−Z](https://swan.projet.latmos.ipsl.fr/resources/swand/idlsave/offset-Zidl.dat)
 
 В [расчёте направлений](../../analysis/swan_pointing.py) считаем два отражения каждого луча матрицы 5 × 5 с шагом 1,78 мм и фокусным расстоянием 108 мм. Применяем таблицы поправок приводов и дополнительную поправку ориентации SU−Z из старой программы. Ориентацию задаём по направлению на Солнце, солнечному северу и ROLL в радианах. Долгота SOHO меняется на 0,9856° за сутки. Учитываем признаки качества, допустимые углы и только 13-секундные экспозиции с уникальным временем sec_det. Время считаем от начала файла плюс разность с первым отсчётом часов и 6,5 с. В этих записях длина массива id отличается от sec_det. Индексировать один другим рискованно.

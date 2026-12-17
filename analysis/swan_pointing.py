@@ -38,7 +38,7 @@ def directions(out,inn,side,tables):
     return rays*np.array([1,side,side])
 
 
-def sky(rays,h,t):
+def sky(rays,h,t,*,ecliptic=False):
     # Linear longitude drift about the L2 pointing. Project solar north on the sky.
     mid=np.mean([days(datetime.fromisoformat(h[k])) for k in ('OBSSTART','OBSSTOP')])
     lon=np.radians(h['SOHOLON']+.9856*(t-mid))
@@ -46,6 +46,8 @@ def sky(rays,h,t):
     e=-np.stack([np.cos(lon)*np.cos(lat),np.sin(lon)*np.cos(lat),np.full_like(lon,np.sin(lat))],axis=1)
     a,b=1.31982,.126536
     pole=np.array([np.sin(a)*np.sin(b),-np.cos(a)*np.sin(b),np.cos(b)])
+    # Preserve the 2.10 experiment for reproducibility. The TD-1 check uses ecliptic north.
+    if ecliptic:pole=np.array([0.,0.,1.])
     y=np.cross(pole,e)
     y/=np.linalg.norm(y,axis=1)[:,None]
     y=y*np.cos(h['ROLL'])+np.cross(e,y)*np.sin(h['ROLL'])
@@ -53,7 +55,7 @@ def sky(rays,h,t):
     return np.degrees(np.arctan2(p[:,:,1],p[:,:,0]))%360,np.degrees(np.arcsin(np.clip(p[:,:,2],-1,1)))
 
 
-def project(folder,rec,side,position):
+def project(folder,rec,side,position,*,ecliptic=False):
     ix=int(side<0)
     v=ix*8
     tables=readsav(check(folder/['pos','neg'][ix],OFFSETS[ix]))
@@ -74,7 +76,7 @@ def project(folder,rec,side,position):
         good=np.flatnonzero(ok)[np.unique(clock[ok],return_index=True)[1]]
         t=days(datetime.fromisoformat(rec['start']))+(clock[good]-clock.min()+6.5)/86400
         rays=directions(*((angles[:,good]-6000)/40),side,tables)
-        lon,lat=sky(rays,h,t)
+        lon,lat=sky(rays,h,t,ecliptic=ecliptic)
         counts=counts[good]
     l,b,_,delta=position(t)
     radius=np.degrees(np.arctan(5e6/(delta*AU)))
