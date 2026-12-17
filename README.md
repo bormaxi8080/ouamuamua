@@ -99,6 +99,8 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 
 [CC BY 4.0 · MIT](RIGHTS.md) · [CITATION.cff](CITATION.cff)
 
+The atlas uses images from the public ESO and ESA/Hubble archives under their published terms. The [image credits](img/CREDITS.md) identify the authors, sources and two older files whose provenance remains uncertain.
+
 ## Support the atlas
 
 All chapters, books and interactive models are free. If the atlas helped you, you can [support the project on Buy Me a Coffee](https://buymeacoffee.com/osintech). Contributions help us review new papers, maintain the archive and expand the English edition.
