@@ -10,9 +10,29 @@ The images were made at different scales, exposures and phase angles. The extent
 | 2I | 30 August 2019 | CO and HCN lines observed by ALMA |
 | 3I | 1 July 2025 | Changing gas production measured by NIRSpec |
 
+## A common clock
+
+[Align the flybys](https://bormaxi8080.github.io/ouamuamua/#compare/orbits) · [Filter the observations](https://bormaxi8080.github.io/ouamuamua/#compare/chemistry) · [Open questions](https://bormaxi8080.github.io/ouamuamua/#compare/questions)
+
+![Heliocentric distance and speed around the three perihelia](../plots/flybys.svg)
+
+*Days from each visitor's perihelion. Solid teal shows 1I, dashed orange 2I, dotted blue 3I. [JPL vectors and interpolation](../../data/comparison/README.md).*
+
+| Visitor | Perihelion TDB | Distance, au | Speed, km/s | Earth minimum, au |
+|---|---|---:|---:|---:|
+| 1I | 2017-09-09 | 0.25605 | 87.29 | 0.16175 |
+| 2I | 2019-12-08 | 2.00652 | 43.89 | 1.93690 |
+| 3I | 2025-10-29 | 1.35645 | 68.33 | 1.79772 |
+
+1I came closest to the Sun and was fastest there. Discovery came on the outbound leg. Comparing its lack of a visible coma to activity at the other perihelia would mix different observing windows. On day +73, for example, [Spitzer](evidence.md) constrained CO and CO₂ at 1I. The same series lacks a water measurement.
+
+## Gas measurements
+
 For Borisov on 15–16 December 2019 the CO rate was (4.4 ± 0.7) × 10²⁶ molecules/s and HCN (7.0 ± 1.1) × 10²³. Combining CO with separate water measurements yields a broad 35–105% range. These are modelled production rates within the coma.
 
-For ATLAS on 6 August at 3.32 au the journal result for CO₂/H₂O is 7.6 ± 0.3. A first preprint gave 8.0 ± 1.0. On 22–23 December at 2.37–2.41 au, H₂O/CO was (44.4 ± 0.7)% and CO₂/CO (42.4 ± 0.9)%. Taking their ratio yields approximately 0.95. Uncertainty propagation needs the covariance of the common denominator. Illumination, active area and sublimation from grains vary along an orbit.
+For ATLAS on 6 August at 3.32 au the journal result for CO₂/H₂O is 7.6 ± 0.3. A first preprint gave 8.0 ± 1.0. On 23 December, at 2.40–2.41 au, [Roth et al. Table 1](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=5) reports CO₂/H₂O = 1.03 ± 0.08 for an annulus of radii 1.6–1.8″. Dividing the rates gives 15.9/15.5 ≈ 1.026. The water spectrum taken a day earlier used a different band.
+
+[Section 4.1](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=4) gives CO₂/CO = (42.4 ± 0.9)% and H₂O/CO = (44.4 ± 0.7)%, implying about 0.955. The table instead gives (41.6 ± 0.3)% and (40.6 ± 3.1)%. The reason is unresolved. We preserve both and use the direct tabulated ratio because it agrees with the rates. Propagating the prose values requires their covariance. Illumination, active area and sublimation from grains vary along an orbit.
 
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.
 

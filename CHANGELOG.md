@@ -2,12 +2,11 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.6.0 — 2026-12-17
 
+- Released the [three-visitor atlas](https://bormaxi8080.github.io/ouamuamua/#compare) and updated the Russian and English PDF and EPUB editions with three reproducible illustrations. Documented why Table 1 gives CO₂/H₂O = 1.03 ± 0.08 on 23 December and why the prose quotient is kept separately. Matched MIRI methane to the short settings in Fig. 2.
 - Aligned heliocentric distance and speed for all three visitors on a common perihelion clock. Matched the 2I polarimetry by phase and reproduced two dust distributions.
-
 - Added the [observation atlas](data/comparison/README.md) with 82 rows and 72 digitised MIRI profile points. Kept the divergent numbers in Roth et al. Table 1 and §4.1 separate and checked ten values against the evidence cards.
-
 - Published five comparison views in Russian and English with synchronised plots, date and distance overlap filters, method and dependency warnings, JSON and CSV downloads. Extended offline checks and axe coverage to 68 states.
 
 ## 2.5.0 — 2026-12-17

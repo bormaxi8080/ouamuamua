@@ -4,6 +4,7 @@
 
 | Вопрос | Источник и уровень обработки | Что можно проверить |
 |---|---|---|
+| Чем различаются три объекта? | [Сравнение эпох и методов](comparison/README.md) | [Пролёты](comparison/orbits.csv), [газ и поляризация](comparison/atlas.csv), [профили MIRI](comparison/miri.csv) |
 | Как предсказать положение на снимках Hubble? | [Сопоставление MPC и 16 решений](fit/README.md) | [Прогноз для 30 позиций и разбор порогов](fit/forecast-rows.csv) |
 | Хватает ли импульса газа и запаса H₂? | [Условия и код](physics/README.md) | [Отдача](physics/aperture.csv), [нагрев](physics/heating.csv), [запас](physics/inventory.csv) |
 | Как предсказать блеск на следующую дату? | [HST и CFHT, таблица O13](physics/belton.csv) | [Прогнозы и моменты](physics/predictions.csv), [ошибки](physics/skill.csv) |

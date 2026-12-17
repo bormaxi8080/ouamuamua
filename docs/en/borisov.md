@@ -20,6 +20,18 @@ Dividing the simultaneous ALMA rates yields approximately 630 CO molecules per H
 
 [VLT polarimetry](https://doi.org/10.1038/s41467-021-22000-x) found unusually high polarization and a spatially homogeneous polarization pattern. Compare phase angles and possible gas-line contamination before using Hale–Bopp as a reference. The [large-grain model](https://doi.org/10.1038/s41550-021-01336-w) favours compact grains larger than roughly 1 mm in radius. The [author correction](https://doi.org/10.1038/s41550-021-01367-3) adds an affiliation. It leaves that result intact. A joint dust model should reproduce both measurements with wavelength-dependent grain weighting.
 
+## Comparing at 28.2°
+
+[Choose number or area](https://bormaxi8080.github.io/ouamuamua/#compare/dust) · [VLT observations](https://www.nature.com/articles/s41467-021-22000-x#Tab1) · [3 December geometry, Table S1](https://arxiv.org/pdf/2104.13545v1#page=12)
+
+![Polarisation in three bands and the area contributed by different grain radii](../plots/borisov-dust.svg)
+
+*Top, measured Pᵣ in percent versus phase angle. The white line marks 28.2°. Bottom, relative area per unit radius in two models. The horizontal axis is log base ten of radius in μm. A value of 3 corresponds to 1 mm.*
+
+ALMA observed dust on 2 and 3 December 2019. Interpolation of later VLT data to the 3 December geometry gives 3.12% in V, 3.63% in R and 3.96% in I. The I endpoints span 4.34° and one comes from poor seeing. Matching angles leaves uncertainty from changes in the coma.
+
+In the [Divine distribution](https://arxiv.org/pdf/2104.13545v1#page=7) with a 1 mm mode, area per unit radius peaks at 2.332 mm. Different radii can dominate number and area. Testing the same mixture against polarisation requires scattering calculations for specific porosity and composition. [Equations and data](../../data/comparison/README.md).
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

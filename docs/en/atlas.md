@@ -12,7 +12,7 @@ ATLAS in Rio Hurtado, Chile, reported the object on 1 July 2025. Earlier TESS ob
 
 July SOAR and Hubble images constrain the dust contribution. NIRSpec measured volatiles on 6 August. The archived vectors place perihelion near 1.356 au on 29 October and the Earth minimum near 1.798 au on 19 December. Another spectral epoch followed on 22–23 December.
 
-CO₂/H₂O was 7.6 ± 0.3 in August. In December the two measurements were relative to CO. Dividing 42.4% by 44.4% gives about 0.95. Treating the two errors as independent can distort uncertainty because they share a denominator. Illumination, thermal delay, icy grains and aperture size all affect the inferred composition. Spatial profiles of CN and nickel, ice spectra and hydrogen imagery can help distinguish these effects.
+CO₂/H₂O was 7.6 ± 0.3 in August. On 23 December the tabulated value was 1.03 ± 0.08. See the [discrepancy between the table and text](comparison.md). Illumination, thermal delay, icy grains and aperture size all affect the inferred composition. Spatial profiles of CN and nickel, ice spectra and hydrogen imagery can help distinguish these effects.
 
 ## Which molecule carries the deuterium?
 
@@ -20,7 +20,24 @@ The [ALMA study](https://doi.org/10.1038/s41550-026-02850-5) reports a lower bou
 
 In methane the [v3 preprint](https://arxiv.org/abs/2603.20445v3) gives (3.33 ± 0.31)%, while the [journal version](https://doi.org/10.1038/s41550-026-03002-5) gives (3.18 ± 0.30)%. The 0.15 percentage point difference belongs to two versions of one study. Using the journal value, methane D/H is about 3.24 times water D/H. This describes molecule-dependent enrichment. It does not identify a unique birthplace.
 
-[MIRI spectroscopy on 15–16 and 27 December](https://doi.org/10.3847/2041-8213/ae5700) illustrates why the aperture and epoch matter. Large apertures can include water from sublimating grains far from the nucleus.
+## Water in the MIRI aperture
+
+[Explore the coma](https://bormaxi8080.github.io/ouamuamua/#compare/profiles) · [Choose a carrier and version](https://bormaxi8080.github.io/ouamuamua/#compare/chemistry)
+
+In August [NIRSpec](https://arxiv.org/pdf/2508.18209v3#page=5) yielded water production of (1.07 ± 0.08) × 10²⁶ s⁻¹ in a central 1.25″ diameter disk and (2.23 ± 0.08) × 10²⁶ s⁻¹ from the radial profile. Their factor of 2.08 illustrates sensitivity to extraction. Optical depth and sublimating grains can affect the result.
+
+| [MIRI](https://doi.org/10.3847/2041-8213/ae5700) spectra | Water Q, 10²⁷ s⁻¹ | Carbon dioxide Q, 10²⁷ s⁻¹ | CO₂/H₂O |
+|---|---:|---:|---:|
+| 15–16 December 2025 | 3.78 ± 0.03 | 8.70 ± 0.09 | 2.30 ± 0.03 |
+| 27 December 2025 | 1.05 ± 0.02 | 5.42 ± 0.06 | 5.16 ± 0.13 |
+
+Both rates fell. The ratio rose because water declined faster. The gases used an annulus of radii 1–1.5″. The first two spectra were taken about 13 hours apart. The intervening NIRSpec point needs matched apertures, optical depths and excitation models.
+
+At a JWST distance of 1.799 au on 16 December the annulus covered about 1300–1960 km. At mean epoch December 16.5 [SOHO/SWAN](https://arxiv.org/pdf/2601.15443v2#page=8) inferred (1.13 ± 0.48) × 10²⁸ s⁻¹ from hydrogen, a factor of 2.99 higher. The field spans millions of kilometres. Dissociation delays and temporal averaging preclude assigning this difference to distant grains. The overall trend led the [MIRI authors](https://arxiv.org/pdf/2601.22034v2#page=10) to find no evidence of substantial missing water.
+
+![Azimuthal brightness of water, carbon dioxide and dust around 3I](../plots/miri.svg)
+
+*From [Fig. 7](https://arxiv.org/pdf/2601.22034v2#page=14). Position angles increase east of north. At radii 0.8–1.5″, water and dust continuum peak in the sector centred on −52.5°, CO₂ at −82.5°. Water is from 16 December, the other profiles from 27 December. Individual peak normalisation preserves shape and removes absolute flux.*
 
 ## Motion
 

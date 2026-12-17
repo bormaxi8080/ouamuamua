@@ -55,3 +55,18 @@ assert.equal(data.stations.length,28)
 assert.ok(data.stations.every(s=>s.name && s.count>0))
 assert.equal(data.stations.reduce((n,r)=>n+r.count,0),209)
 assert.ok(data.positions.every(p=>p.length===361 && p.every(x=>x.every(Number.isFinite))))
+
+// Printed chapters and the two site languages must expose the same five views.
+for(const lang of ['ru','en']){
+ const text=['comparison','borisov','atlas'].map(key=>data.articles[key][lang].html).join('')
+ const views=new Set(Array.from(text.matchAll(/href="#compare\/([a-z]+)"/g),m=>m[1]))
+ assert.deepEqual([...views].sort(),['chemistry','dust','orbits','profiles','questions'])
+ for(const plot of ['flybys','borisov-dust','miri'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
+}
+for(const r of data.comparison.atlas){
+ assert.ok(archive.sources.some(source=>source.id===r.source),r.id)
+ assert.ok(r.url.startsWith('https://')&&r.version&&r.page&&r.method,r.id)
+}
+for(const table of ['orbits','atlas','miri','dust','phase','polarimetry']){
+ assert.ok(read('sw.js').includes('data/comparison/'+table+'.csv'))
+}
