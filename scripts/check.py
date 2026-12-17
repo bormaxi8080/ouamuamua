@@ -402,6 +402,17 @@ class Publication(unittest.TestCase):
             self.assertEqual(int(r['matches']),good)
             self.assertEqual(good,0)
 
+    def test_c03_precision(self):
+        rows = read('transfer/ratios.csv')
+        self.assertEqual([(r['source'], r['carbon'], r['water']) for r in rows],
+                         [('rates','15.9','15.5'), ('shares','41.6','40.6'), ('text','42.4','44.4')])
+        for r in rows:
+            x, y = float(r['carbon']), float(r['water'])
+            for field, delta in [('ratio',0), ('low',-.05), ('high',.05)]:
+                self.assertAlmostEqual(float(r[field]), (x+delta)/(y-delta), places=9)
+        self.assertLess(float(rows[2]['high']), min(float(r['low']) for r in rows[:2]))
+        self.assertLess(abs(1.03-float(rows[2]['ratio'])), .08)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations
