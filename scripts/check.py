@@ -261,6 +261,31 @@ class Publication(unittest.TestCase):
             self.assertEqual(newer[param],expected)
             self.assertNotIn(param,opt)
 
+    def test_visit_clock_and_methane_masks(self):
+        from datetime import time
+        clocks = read('reduction/clocks.csv')
+        self.assertEqual([int(r['visit']) for r in clocks],[7,71,72,73,74])
+        def seconds(s):
+            t=time.fromisoformat(s)
+            return 3600*t.hour+60*t.minute+t.second+t.microsecond/1e6
+        for r in clocks:
+            self.assertEqual(r['table_utc'],r['visit_utc'][:5])
+            self.assertAlmostEqual(seconds(r['science_utc'])-seconds(r['visit_utc']),float(r['lag_s']))
+            self.assertGreater(float(r['lag_s']),2300)
+        channels=read('reduction/channels.csv')
+        for gas,n,m,chi in [('CH4',98,5,17568.98),('CH3D',110,34,690.92)]:
+            rows=[r for r in channels if r['gas']==gas]
+            self.assertEqual(len(rows),n)
+            self.assertEqual(sum(int(r['masked']) for r in rows),m)
+            calc=sum(((float(r['flux_uJy'])-float(r['line_uJy'])-float(r['baseline_uJy']))/float(r['sigma_uJy']))**2 for r in rows)
+            self.assertAlmostEqual(calc,chi,delta=.05)
+        fits=read('reduction/weights.csv')
+        self.assertEqual(len(fits),18)
+        for r in fits:
+            self.assertAlmostEqual(25*2.36*float(r['scale3d'])/(18.56*float(r['scale4'])),float(r['dh_pct']),places=7)
+            if r['degree']=='2' and r['weights']=='archive':
+                self.assertAlmostEqual(float(r['dh_pct']),3.168 if r['grid']=='native' else 3.373,places=3)
+
     def test_audit_models(self):
         from audit import swan,annuli,dust_spectrum,polarization,envelope
         carbon=read('audit/carbon.csv')

@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Matched the five printed NIRSpec times to visit starts and measured the lag to science exposures. Tested 18 methane fits on the archived and shared spectral grids with explicit masks and weights.
+
 ## 2.7.0 — 2026-12-17
 
 - Published [five interactive checks](https://bormaxi8080.github.io/ouamuamua/#compare/audit) with [reproducible data](data/audit/README.md), three new figures and updated Russian and English PDF and EPUB editions.
