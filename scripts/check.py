@@ -545,6 +545,33 @@ class Publication(unittest.TestCase):
         self.assertLess(float(b['test_error']),1e-8)
         self.assertLess(float(b['flux_gap']),1e-7)
 
+    def test_methane_reference(self):
+        refs, samples, fits, slopes = [read('methane/'+f+'.csv') for f in
+                                       ('references','samples','centroids','slopes')]
+        self.assertEqual([len(r) for r in (refs,samples,fits,slopes)], [2,312,104,8])
+        for r in refs:
+            self.assertRegex(r['sha256'],'^[0-9a-f]{64}$')
+            self.assertIn('jw0'+r['pid']+'-',r['url'])
+        for r in samples:
+            self.assertFalse(int(r['dq']) & 1)
+            self.assertGreater(float(r['err_mJy']),0)
+        for s in slopes:
+            lines = {r['line']:r for r in fits if (s['pid'],s['mode'])==(r['pid'],r['mode'])}
+            self.assertEqual(len(lines),13)
+            for line, r in lines.items():
+                n,m = map(int,line.split('-'))
+                self.assertAlmostEqual(float(r['rest_um']),1e6/10967758.34/(m**-2-n**-2),places=7)
+                self.assertAlmostEqual(299792.458*(float(r['center_um'])/float(r['rest_um'])-1),
+                                       float(r['v_kms']),delta=.00002)
+            x,y = [{k:float(r[field]) for k,r in lines.items()} for field in ('rest_um','v_kms')]
+            slope = (y['8-5']-y['10-5'])/(x['8-5']-x['10-5'])
+            self.assertAlmostEqual(slope,float(s['local_kms_um']),places=6)
+            self.assertGreater(slope,0)
+            pred = y['10-5']+slope*(x['9-5']-x['10-5'])
+            self.assertAlmostEqual(pred,float(s['predicted_kms']),places=6)
+            self.assertAlmostEqual(y['9-5']-pred,float(s['delta_kms']),places=6)
+            self.assertLess(abs(y['9-5']-pred),1)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations

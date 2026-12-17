@@ -1,0 +1,3 @@
+pid,utc,target,pipeline,context,url,sha256
+1125,2022-06-16T03:40:50.775,IRAS 05248-7007,3.0.0,jwst_1584.pmap,https://stpubdata.s3.amazonaws.com/jwst/public/jw01125/L3/t/o006/jw01125-o006_t001_nirspec_g395h-f290lp_x1d.fits,81e9eedfc4b1ac2e76452ce4b31c1b1a4b1eebcfef573e79f5d1287fb47f82ed
+1492,2023-07-24T20:08:43.605,IRAS 05248-7007,3.0.0,jwst_1584.pmap,https://stpubdata.s3.amazonaws.com/jwst/public/jw01492/L3/t/o008/jw01492-o008_t001_nirspec_g395h-f290lp_x1d.fits,b814d7735abca6d65d54ac70d66657859112919c714e3daf1e069d8f06195ba8

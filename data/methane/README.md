@@ -42,3 +42,20 @@ f2a2a4ffc72ce2d81711a2437138fa9aced378ef946f4309fe9c5073fbe8e762  41550_2026_300
 В масках блокнот назначает σ по максимуму исходного спектра внутри интервала. Сохранённые значения σ совпадают с максимумом **остатка** в каждом интервале. Вписанные большие ошибки оставляют конечный вес. Столбцы notebook и code_sigma показывают результат формул в блокнотах. recovered и predicted используют дополнительное вычитание и восстановленные веса. flux и sigma читаются из конфигурации.
 
 **English.** The two archived masked spectra match the input configuration blocks. In the CH₃D notebook the residual expression omits ethane. Subtracting the supplied ethane template reproduces the archived flux at all 110 channels. A variance term inferred on 38 even unmasked channels predicts the other 38. Mask errors match the peak residual in each interval. The CH₃D input is already on the shifted wavelength scale. The exact v3 inputs and full publisher text remain unverified. The archive does not explain the publication history.
+
+## Независимая проверка наклона шкалы
+
+Два наблюдения планетарной туманности SMP LMC 58 (IRAS 05248-7007), программы [1125](https://www.stsci.edu/jwst/phase2-public/1125.pdf) и [1492](https://www.stsci.edu/jwst/phase2-public/1492.pdf#page=8). В [реестре](references.csv) приведены ссылки на оба файла x1d уровня 3 из публичного архива STScI, даты начала UTC, версии конвейера, контекст CRDS и SHA-256. Оба спектра извлечены как точечные источники NIRSpec IFU G395H/F290LP. [Состояние калибровки STScI](https://jwst-docs.stsci.edu/jwst-calibration-status/nirspec-calibration-status/nirspec-ifu-calibration-status) описывает зависимость от положения в поле и длины волны.
+
+1. Для 13 переходов H I берём приближение Ридберга в вакууме λ₀ = 10⁶ (1 + mₑ/mₚ) / [R∞ (1/m² − 1/n²)] в мкм для перехода n → m, с [константами CODATA 2022](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=45). Множитель 1,0009 задаёт только центр окна поиска. [312 отсчётов](samples.csv) в пределах ±4 нм содержат индекс от нуля, поток, его ошибку и флаги качества. Отсчётов с флагом DO_NOT_USE нет.
+2. [104 оценки центров](centroids.csv) получены подгонкой гауссианы, интегрированной по ширине канала 0,665 нм, и фона. Центр свободен в пределах ±0,9 нм, σ от 0,2 до 1,2 нм. Ни одна оценка не упирается в границу. FWHM относится к гауссиане до интегрирования. Базовый вариант linear использует равные веса, линейный фон, окно ±3,4 нм. По одному меняем окно на ±4 нм (wide), фон на квадратичный (curve), веса на 1/FLUX_ERROR² (weighted).
+3. В координате v = c (λ/λ₀ − 1) строим прямую по 10 → 5 и 8 → 5. Отдельно оцениваем медиану попарных наклонов Тейла — Сена по 12 линиям и медиану остатков для свободного члена. Переход 9 → 5 исключён из обеих подгонок. [Разность](slopes.csv) равна измерению минус прогноз. Столбцы wide_kms_um и wide_delta_kms относятся к 12 линиям для любого варианта окна.
+
+| Программа | Локальный наклон, км/с на мкм | Наклон по 12 линиям | Отклонение 9 → 5, км/с, локально | По 12 линиям, км/с |
+|---|---:|---:|---:|---:|
+| 1125, июнь 2022 | 9,568 | 7,172 | +0,505 | +0,988 |
+| 1492, июль 2023 | 2,347 | 2,451 | +0,103 | −0,052 |
+
+Для четырёх вариантов локальный наклон положителен в обоих наблюдениях. В 1492 он меняется от 2,09 до 4,56 км/с на мкм, при весах по ошибкам отклонение 9 → 5 достигает 0,99 км/с. Это разброс при смене модели. Наблюдаемое смещение включает скорость газа, строение профиля и возможные наложения линий. Приближение не учитывает тонкую структуру, корреляцию отсчётов и пространственные различия источников. Два наблюдения одной туманности не определяют абсолютную поправку для движущейся протяжённой кометы.
+
+**English.** We fitted 13 H I profiles in each of two public G395H IFU spectra of SMP LMC 58. Neither the two-point interpolation nor the 12-line Theil–Sen fit used the 9 → 5 test line. The local slopes are positive in all four profile variants. The approximate hydrogen wavelengths and the nebula's velocity field limit this to a differential test. The results cannot set the comet's absolute wavelength zero point.
