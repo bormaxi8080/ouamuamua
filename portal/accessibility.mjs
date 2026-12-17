@@ -56,7 +56,7 @@ try{
    await audit(p,width+' #'+route)
    if(process.env.CONTRAST==='1')await p.evaluate(()=>scrollTo(0,0))
    if(route==='compare/audit'||route==='compare/reduction'||route==='compare/retrieval'||route==='compare/calibration'||route==='compare/repeat'||route==='compare/systematics'||route==='compare/validation'){
-    const studies=route==='compare/validation'?['gls','lines','standards','exposures','filters','footprint','response','excitation','crossvisit','masking','precision23']:route==='compare/systematics'?['shifts','seasons','transport','neighbors','sampling']:route==='compare/repeat'?['stars','pointings','edge','fluor','orders']:route==='compare/calibration'?['visits','influence','depth','scan','precision']:route==='compare/retrieval'?['ratio23','isotopes','star','hydrogen','cluster']:route==='compare/audit'?['methane','co','water','dust']:['beam','masks','grains','clock','ring']
+    const studies=route==='compare/validation'?['gls','lines','standards','exposures','filters','footprint','response','excitation','crossvisit','masking','precision23','ethane','dispersion','methane17']:route==='compare/systematics'?['shifts','seasons','transport','neighbors','sampling']:route==='compare/repeat'?['stars','pointings','edge','fluor','orders']:route==='compare/calibration'?['visits','influence','depth','scan','precision']:route==='compare/retrieval'?['ratio23','isotopes','star','hydrogen','cluster']:route==='compare/audit'?['methane','co','water','dust']:['beam','masks','grains','clock','ring']
     for(const study of studies){
      await p.selectOption('#cmp-study',study)
      if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))violations.push([width,study,'page overflow'])

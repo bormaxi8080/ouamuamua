@@ -62,7 +62,7 @@ for(const lang of ['ru','en']){
  for(const id of ['aug-ratio','dec-ratio','miri-water1','swan-15'])assert.ok(text.includes('href="#claim/'+id+'"'),id)
  const views=new Set(Array.from(text.matchAll(/href="#compare\/([a-z]+)"/g),m=>m[1]))
  assert.deepEqual([...views].sort(),['audit','calibration','chemistry','dust','orbits','profiles','questions','reduction','repeat','retrieval','systematics','validation'])
- for(const study of ['gls','lines','standards','exposures','filters','footprint','response','excitation','crossvisit','masking','precision23'])assert.ok(text.includes('href="#compare/validation/'+study+'"'),study)
+ for(const study of ['gls','lines','standards','exposures','filters','footprint','response','excitation','crossvisit','masking','precision23','ethane','dispersion','methane17'])assert.ok(text.includes('href="#compare/validation/'+study+'"'),study)
  for(const study of ['shifts','seasons','transport','neighbors','sampling'])assert.ok(text.includes('href="#compare/systematics/'+study+'"'),study)
  for(const plot of ['flybys','borisov-dust','miri','co-audit','carbon','miri-rings','swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters','paired-blocks','channel-shifts','water-depth','scan-clock','dust-orders','dither-water','mask-edge','stellar-clock','fluor-rings','polar-grid','cube-errors','blend-offsets','swan-decade','expanding-water','nearby-lines','dust-weights','noise-transfer','water-gls','line-registration','swan-colour','miri-positions','vlt-bands','miri-shared','miri-predict','miri-quench'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
 }
@@ -89,6 +89,10 @@ assert.deepEqual(Object.keys(data.comparison).filter(k=>k.startsWith('val_')).so
 for(const [key,n] of Object.entries(experiments))assert.equal(data.comparison['val_'+key].length,n,key)
 assert.ok(data.comparison.val_exposures.every(r=>+r.f_ring>0&&+r.f_ring<=1))
 
+for(const [key,n] of Object.entries({replay:208,centroids:104,slopes:8,sensitivity:216})){
+ assert.equal(data.comparison['ch_'+key].length,n,key)
+ assert.ok(read('sw.js').includes('data/methane/'+key+'.csv'))
+}
 for(const [key,n] of Object.entries({pairs:540,water:24,ratios:3})){
  assert.equal(data.comparison['c03_'+key].length,n,key)
  assert.ok(read('sw.js').includes('data/transfer/'+key+'.csv'))

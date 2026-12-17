@@ -161,6 +161,38 @@ Each pointing responds differently. A drop in median reduced χ² from 3.98 to 2
 
 [Compare the endpoints](https://bormaxi8080.github.io/ouamuamua/#compare/validation/precision23) obtained by allowing half a last digit per printed input. Even the high end for the text is below both low ends for the table. Rounding cannot explain the gap. However, 95.5% is within the reported 103 ± 8%. We retain both pending clarification.
 
+## Ethane in the methane band
+
+For a quadratic baseline, methane D/H in 3I/ATLAS is 3.33 ± 0.31% in [preprint v3, Table 2](https://arxiv.org/pdf/2603.20445v3#page=22) and 3.18 ± 0.30% in [the journal supplement, Table 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM1_ESM.pdf#page=5). Which steps can we verify in [Roth's archive](https://doi.org/10.5281/zenodo.23246274)?
+
+[Compare the notebook formula](https://bormaxi8080.github.io/ouamuamua/#compare/validation/ethane) (A) with the PSG input (B). Channel 105 at 3.325591 μm gives 239.021 and 213.445 μJy. The 25.576 μJy difference matches the ethane contribution. Subtracting the supplied C₂H₆ template reproduces all 110 CH₃D input fluxes.
+
+![Channels 103–107. Subtracting ethane reduces the flux most at channel 105.](../plots/methane-ethane.svg)
+
+Adding the square of 0.128079 times the ethane template to the variance predicts the uncertainties to within 10⁻⁸ μJy. We fitted the coefficient on 38 even unmasked channels and tested it on 38 odd ones. The CH₃D input already includes the 0.399 nm wavelength shift. Applying it twice would misalign the spectrum.
+
+## An independent check near 3.30 μm
+
+Measure 13 hydrogen lines in two spectra of SMP LMC 58. Use transitions 10 → 5 and 8 → 5 to [predict the offset](https://bormaxi8080.github.io/ouamuamua/#compare/validation/dispersion) at 9 → 5. All three transitions share a lower level. Subtracting the prediction removes a common gas velocity to first order.
+
+![The slope in programme 1125 exceeds that in 1492 for each of four profile fits.](../plots/methane-slope.svg)
+
+From top to bottom the fits use a linear baseline, a wider window, a quadratic baseline and error weights. In the first case the slopes are 9.57 and 2.35 km/s per μm. The held-out line differs from the prediction by +0.51 and +0.10 km/s. Error weights raise the latter to +0.99 km/s. Field position and intrinsic line profiles limit transfer to the comet.
+
+## Twelve channels at the edge
+
+The [reply to reviewers](https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM2_ESM.pdf#page=11) discusses masking 3.320–3.328 μm. The archived CH₃D input retains regular weights there. [Test D/H sensitivity](https://bormaxi8080.github.io/ouamuamua/#compare/validation/methane17) by varying channel selection at fixed line shapes.
+
+| Degree | Archive weights | Drop suppressed channels | Also drop edge |
+|---|---:|---:|---:|
+| 2 | 3.1679% | 3.1671% | 3.3743% |
+| 3 | 3.2232% | 3.2225% | 3.3147% |
+| 4 | 3.2452% | 3.2444% | 3.3102% |
+
+![Reducing CH₃D coverage from 76 to 64 channels raises D/H most for degree two.](../plots/methane-edge.svg)
+
+At degree two the extra mask changes D/H by 0.2072 percentage points. Both trial slopes anchored at 3.29 μm give shifts below 0.0009 points on identical channels. [All 216 fits](../../data/methane/README.md) use rounded production rates. Reduced χ² for CH₄ is about 187 with archive weights and a quadratic baseline. Without the exact v3 inputs the reason for the published difference remains open.
+
 ## A Solar System comparison
 
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.

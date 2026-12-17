@@ -4,6 +4,7 @@
 
 | Вопрос | Источник и уровень обработки | Что можно проверить |
 |---|---|---|
+| Как изменяют D/H вычитание этана и выбор каналов? | [Архив C86 и спектры калибратора](methane/README.md) | [Шкала](methane/slopes.csv), [216 расчётов](methane/sensitivity.csv) |
 | Переносятся ли ошибки между визитами? | [28 экспозиций NIRSpec и статья C03](transfer/README.md) | [Отбор каналов](transfer/masks.csv), [парные разности](transfer/pairs.csv), [подгонка воды](transfer/water.csv), [округление](transfer/ratios.csv) |
 | Повторяется ли избыток на одном участке комы? | [MIRI, программа 9442 и туманность SMP LMC 058](miri/README.md) | [Маски](miri/tiles.csv), [интегралы](miri/overlap.csv), [ширины](miri/widths.csv), [прогноз](miri/forecast.csv), [перенос](miri/excitation.csv) |
 | Переносятся ли оценки на другие данные? | [Проверка моделей](validation/README.md) | [Прогноз шума](validation/differences.csv), [вода](validation/gls.csv), [примеси](validation/offsets.csv), [звёзды](validation/stars.csv), [экспозиции](validation/exposures.csv), [фильтры](validation/polarisation.csv) |

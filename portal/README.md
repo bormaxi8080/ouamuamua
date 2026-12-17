@@ -225,7 +225,7 @@ python scripts/check_pdf.py
 
 ## NIRSpec · 2.16
 
-В разделе 12 прямых ссылок. `npm --prefix portal run systematics -- --validation` проверяет 417 сочетаний на каждом языке. Для проверки сохранённых результатов скачайте JSON. Таблицы, включая матрицы и реестр контрольных сумм, доступны в автономном режиме.
+В разделе 15 прямых ссылок. `npm --prefix portal run systematics -- --validation` проверяет 468 сочетаний на каждом языке. Для проверки сохранённых результатов скачайте JSON. Таблицы, включая матрицы и реестр контрольных сумм, доступны в автономном режиме.
 
 | Проверка | Как воспроизвести | Контрольный результат |
 |---|---|---|
@@ -236,3 +236,15 @@ python scripts/check_pdf.py
 Новые режимы добавляют 90, 12 и 2 сочетания соответственно. [Методика](../data/transfer/README.md) описывает допущения и границы вывода. Для переноса номера положений совпадают, калибровка и маска зафиксированы до оценки целевого спектра.
 
 **English.** Select 007 → 072 and the line band with the joint model and reference scaling. Compare both medians. The expandable influence table shows how strongly χ² responds to dropping one channel. The water experiment distinguishes fitting on fewer channels from training the covariance on fewer channels.
+
+## Метан 3I/ATLAS · 2.17
+
+| Проверка | Что выбрать | Что сверить |
+|---|---|---|
+| [Этан](https://bormaxi8080.github.io/ouamuamua/#compare/validation/ethane) | Каналы 100–109 | В шестой строке канал 105. Разность столбцов потока равна 25,5763 мкЯн |
+| [Шкала](https://bormaxi8080.github.io/ouamuamua/#compare/validation/dispersion) | Перейти от линейного фона к весам по ошибкам | Для 1492 отклонение от прогноза меняется с 0,1033 на 0,9885 км/с |
+| [D/H](https://bormaxi8080.github.io/ouamuamua/#compare/validation/methane17) | Архивный поток и степень 2. Сначала убрать подавленные каналы, затем также край | В первой строке 3,167129% сменяется на 3,37432%. В строках 2–6 одинаковый набор каналов |
+
+Три новых режима дают 11, 4 и 36 сочетаний. JSON сохраняет выборку и параметры, CSV содержат полные таблицы. [Методика и источники](../data/methane/README.md).
+
+**English.** Inspect CH₃D channels 100–109, change the hydrogen line fit, then compare the two hard masks at degree two. Check the full-span row separately from the five rows with common support.

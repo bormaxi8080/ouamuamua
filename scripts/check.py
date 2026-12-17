@@ -1922,7 +1922,8 @@ class Publication(unittest.TestCase):
                              'systematics/seasons','systematics/transport','systematics/neighbors','systematics/sampling',
                              'validation','validation/gls','validation/lines','validation/standards','validation/exposures','validation/filters',
                              'validation/footprint','validation/response','validation/excitation',
-                             'validation/crossvisit','validation/masking','validation/precision23'):
+                             'validation/crossvisit','validation/masking','validation/precision23',
+                             'validation/ethane','validation/dispersion','validation/methane17'):
                     route='https://bormaxi8080.github.io/ouamuamua/#compare/'+view
                     self.assertIn(route.encode(),pdf)
                     self.assertTrue(any(el.get('href')==route for el in document.iter()))
@@ -1957,6 +1958,8 @@ class Publication(unittest.TestCase):
             self.assertFalse(asset.startswith(('/', 'http')))
         for file in (ROOT/'lab').glob('*.html'):
             self.assertIn('lab/'+file.name,assets)
+        for file in (ROOT/'data/methane').glob('*.csv'):
+            self.assertIn('data/methane/'+file.name,assets)
         for file in (ROOT/'data/transfer').glob('*.csv'):
             self.assertIn('data/transfer/'+file.name,assets)
         for file in (ROOT/'data/miri').glob('*.csv'):

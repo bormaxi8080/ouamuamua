@@ -218,6 +218,8 @@ function profiles(){
   scan:tr('SWAN · архив 2.10','SWAN · 2.10 archive'),precision:tr('Поляризация 2I','2I polarisation')}
  const validation:Row={noise:tr('Прогноз шума','Noise prediction'),gls:tr('Вода и корреляции','Water and correlations'),
   crossvisit:tr('Перенос между визитами','Across visits'),masking:tr('Линии в полосе воды','Water band masks'),
+  ethane:tr('Этан в спектре CH₃D','Ethane in the CH₃D spectrum'),
+  dispersion:tr('Шкала NIRSpec','NIRSpec dispersion'),methane17:tr('Чувствительность D/H','D/H sensitivity'),
   precision23:tr('CO₂/H₂O и округление','CO₂/H₂O and rounding'),
   lines:tr('Совмещение линий','Line registration'),standards:tr('Прогноз SWAN','SWAN predictions'),
   exposures:tr('Экспозиции MIRI','MIRI exposures'),
@@ -242,6 +244,13 @@ function profiles(){
     select('part',tr('Диапазон','Band'),[['test',tr('Контрольный','Test')],['train',tr('Как при обучении','Training wavelengths')],['lines',tr('Полоса линий','Line band')]])+
     model+select('measure',tr('Масштаб','Scaling'),[['calibrated',tr('По опорному визиту','From reference visit')],['raw',tr('Без поправки','Unscaled')]]),
    masking:model+select('quantity',tr('Показатель','Quantity'),[['Q27','Q · 10²⁷ s⁻¹'],['opr','OPR'],['T_K','T · K'],['chi2_red','χ²ν']]),
+   ethane:select('block',tr('Каналы CH₃D','CH₃D channels'),Array.from({length:11},(_,i)=>[String(100-i*10),(100-i*10)+'–'+(109-i*10)])),
+   dispersion:select('profile',tr('Подгонка линий','Line fit'),[['linear',tr('Линейный фон','Linear baseline')+' · ±3.4 nm'],
+    ['wide',tr('Широкое окно','Wide window')+' · ±4 nm'],['curve',tr('Квадратичный фон','Quadratic baseline')],['weighted',tr('Веса по ошибкам','Error weights')]]),
+   methane17:select('input',tr('Вход CH₃D','CH₃D input'),[['archive',tr('Архив','Archive')],['flux',tr('Поток из кода','Notebook flux')],
+    ['sigma',tr('Ошибки из кода','Notebook errors')],['both',tr('Оба из кода','Both from notebook')]])+
+    select('mask',tr('Маска','Mask'),[['soft',tr('Веса архива','Archive weights')],['cut',tr('Убрать подавленные','Drop suppressed')],['edge',tr('Убрать также край','Also drop edge')]])+
+    list('degree',tr('Степень фона','Baseline degree'),['2','3','4']),
    precision23:select('units',tr('Шкала','Units'),[['percent',tr('Проценты','Percent')],['fraction',tr('Отношение','Ratio')]]),
    footprint:anchor+list('feature','λ · μm',['6.391','6.049','6.117','6.185','6.345','6.492'])+
     select('blank',tr('Фон','Sky'),[['both',tr('Средний','Mean')],['first','1'],['second','2'],['none',tr('Без вычитания','None')]]),
@@ -327,7 +336,7 @@ function profiles(){
  }
  function audit(){
   const study=val('study')
-  const folder=['crossvisit','masking','precision23'].includes(study)?'transfer':['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
+  const folder=['ethane','dispersion','methane17'].includes(study)?'methane':['crossvisit','masking','precision23'].includes(study)?'transfer':['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
   const refs='https://github.com/bormaxi8080/ouamuamua/blob/main/data/'+folder+'/README.md'
   const options=Object.fromEntries([...elem('settings').querySelectorAll('select')].map(el=>[el.id.slice(4),el.value]))
   const metric=(name:string,value:string)=>`<div><span>${name}</span><strong>${value}</strong></div>`
@@ -382,6 +391,63 @@ function profiles(){
    const curves=series.map(([field,label]):Series=>({label,scatter:true,
     points:rows.map((r,i):Point=>[i+1,+r[field],'',(labels[i]??pointing+' '+(i+1))+' · '+label+' '+num(+r[field],4)]).filter((_,i)=>valid(rows[i],field))}))
    return '<div class="phys-key">'+key.join('')+'</div>'+plot(title,caption,rows.map((_,i)=>i+1),levels,curves)
+  }
+  const methaneLinks='<a href="https://doi.org/10.5281/zenodo.23246274">Zenodo ↗</a><a href="https://doi.org/10.1038/s41550-026-03002-5">C86 ↗</a>'
+  const dhLink='<a href="#compare/validation/methane17">D/H →</a>'
+  const rowIndex=tr('Номер строки','Row index')
+  if(study==='ethane'){
+   const first=+val('block')
+   const rows=data.ch_replay.filter(r=>r.gas==='CH3D'&&+r.i>=first&&+r.i<first+10)
+   const code=tr('Формула блокнота','Notebook formula'),archive=tr('Вход PSG','PSG input')
+   const key=tr('Канал','Channel')
+   const curves:Series[]=['notebook','flux'].map((k,i)=>({label:i?archive:code,scatter:true,dx:i?3:-3,
+    points:rows.map((r,j)=>[j+1,+r[k],'',key+' '+r.i+' · '+num(+r[k])])}))
+   const flux=rows.flatMap(r=>[+r.notebook,+r.flux])
+   const low=Math.floor(Math.min(...flux)/5)*5,high=Math.ceil(Math.max(...flux)/5)*5
+   const peak=rows.reduce((a,b)=>+a.ethane>+b.ethane?a:b)
+   return report(tr('Сколько этана вычли из спектра?','How much ethane was subtracted?'),`
+    <p>${tr('В формуле остатка блокнота CH₃D пропущен этан. Вычитание архивного шаблона C₂H₆ воспроизводит поток на входе PSG во всех 110 каналах. Максимальная разность в выбранной десятке','The CH₃D notebook residual omits ethane. Subtracting the archived C₂H₆ template reproduces all 110 PSG input fluxes. The largest difference in this group is')} <strong>${num(+peak.ethane,4)} μJy</strong> (${key} ${peak.i}).</p>
+    <div class="phys-key"><strong style="color:var(--mint)">● ${code}</strong><strong style="color:var(--gold)">■ ${archive}</strong></div>
+    ${plot('CH₃D · μJy',rowIndex,rows.map((_,i)=>i+1),[low,(low+high)/2,high],curves)}
+    ${table('CH₃D · μJy',['№',key,'λ · μm',code,archive,'C₂H₆','σ · PSG',tr('Маска','Mask')],rows.map((r,i)=>[String(i+1),r.i,num(+r.um,7),...numberCells(r,['notebook','flux','ethane','sigma']),r.region==='open'?'—':r.region]))}
+    <p>${tr('Для ошибок восстановлен коэффициент 0,128079 при шаблоне этана. Его подобрали на 38 открытых каналах и проверили на 38 других. Большие σ уменьшают вес каналов с маской. Участок 3,320–3,328 мкм сохранил обычные веса.','An inferred factor of 0.128079 on the ethane template predicts the errors on 38 open channels after fitting 38 others. Large σ downweights masked channels. The 3.320–3.328 μm interval retains regular weights.')}</p>`,
+    rows,['replay','inputs','audit','files'],methaneLinks+dhLink)
+  }
+  if(study==='dispersion'){
+   const fits=data.ch_centroids.filter(r=>r.mode===val('profile'))
+   const slopes=data.ch_slopes.filter(r=>r.mode===val('profile'))
+   const rows:Row[]=fits.filter(r=>r.pid==='1125').map(r=>{
+    const other=fits.find(t=>t.pid==='1492'&&t.line===r.line)!
+    return {...r,v2:other.v_kms,center2:other.center_um}
+   })
+   const unit=tr('Смещение, км/с','Offset, km/s')
+   const curves:Series[]=['v_kms','v2'].map((k,i)=>({label:i?'1492':'1125',scatter:true,
+    points:rows.map(r=>[+r.rest_um,+r[k],'',r.line+' · '+num(+r[k])])}))
+   const speeds=rows.flatMap(r=>[+r.v_kms,+r.v2])
+   const lo=Math.floor(Math.min(...speeds)/5)*5,hi=Math.ceil(Math.max(...speeds)/5)*5
+   return report(tr('Насколько точно две линии предсказывают третью?','How well do two lines predict a third?'),`
+    <p>${tr('В двух спектрах туманности SMP LMC 58 проводим прямую через переходы водорода 10 → 5 и 8 → 5. Для линии 9 → 5 у 3,30 мкм вычитаем прогноз из измерения.','In two spectra of the nebula SMP LMC 58, draw a line through hydrogen transitions 10 → 5 and 8 → 5. Subtract its prediction from the measured offset for 9 → 5 near 3.30 μm.')}</p>
+    ${table('H I · 9 → 5',['ID',tr('Наклон, км/с на мкм','Slope, km/s per μm'),tr('Прогноз','Prediction'),tr('Измерение','Measured'),'Δ · km/s'],slopes.map(r=>[r.pid,...numberCells(r,['local_kms_um','predicted_kms','measured_kms','delta_kms'])]))}
+    <div class="phys-key"><strong style="color:var(--mint)">● 1125 · 2022</strong><strong style="color:var(--gold)">■ 1492 · 2023</strong></div>
+    ${plot(unit,'H I · λ₀ · μm',[2.8,3.4,4,4.6,5.2],[lo,(lo+hi)/2,hi],curves)}
+    ${table(unit,['№','H I','λ₀ · μm','1125','1492'],rows.map((r,i)=>[String(i+1),r.line.replace('-',' → '),num(+r.rest_um,6),...numberCells(r,['v_kms','v2'])]))}
+    <p>${tr('Скорость газа и форма линий влияют на смещения. Для метана проверяем только наклоны при линейном фоне. Перенос абсолютной скорости туманности на комету был бы ошибкой.','Gas velocity and line shape affect the offsets. We test only the linear-baseline slopes on methane. The absolute velocity of the nebula does not apply to the comet.')}</p>`,
+    rows,['slopes','centroids','samples','references'],dhLink+'<a href="https://jwst-docs.stsci.edu/jwst-calibration-status/nirspec-calibration-status/nirspec-ifu-calibration-status">STScI ↗</a>')
+  }
+  if(study==='methane17'){
+   const rows=data.ch_sensitivity.filter(r=>r.mode===val('input')&&r.mask===val('mask')&&r.degree===val('degree'))
+   const labels=[tr('Весь диапазон','Full span'),tr('База','Baseline'),'1125','1492','−0.1','+0.1']
+   const curve:Series={label:'D/H',scatter:true,points:rows.map((r,i)=>[i+1,+r.dh_pct,'',labels[i]+' · '+num(+r.dh_pct,6)])}
+   const values=rows.map(r=>+r.dh_pct)
+   const lo=Math.floor(Math.min(...values)*100)/100,hi=Math.ceil(Math.max(...values)*100)/100
+   return report(tr('Меняется ли доля дейтерия в метане?','How sensitive is the deuterium fraction in methane?'),`
+    <p>${tr('Сравните результат для всего диапазона с расчётом без крайних отсчётов. Меняйте вход CH₃D, маску и фон по одному. Дополнительная маска убирает участок 3,320–3,328 мкм.','Compare the full range with a fit that drops the endpoints. Change the CH₃D input, mask and baseline one at a time. The extra mask removes 3.320–3.328 μm.')}</p>
+    <div class="phys-metrics">${metric(tr('Весь диапазон','Full range'),num(values[0],5)+'%')}${metric(tr('Без крайних точек','Without endpoints'),num(values[1],5)+'%')}</div>
+    ${plot('D/H · %',rowIndex,[1,2,3,4,5,6],[lo,(lo+hi)/2,hi],[curve])}
+    ${table('CH₄ + CH₃D',['№',tr('Шкала','Scale'),'CH₄','CH₃D','D/H · %',tr('Δ, п. п.','Δ, pp'),'χ²ν CH₄','χ²ν CH₃D'],rows.map((r,i)=>[String(i+1),labels[i],r.n4,r.n3d,num(+r.dh_pct,6),i?num(+r.delta_pp,6):'—',...numberCells(r,['chi4_red','chi3d_red'])]))}
+    <p>${tr('Δ отсчитываем от строки 2. В строках 3 и 4 наклон шкалы взят по туманности, в 5 и 6 оба шаблона смещены на десятую долю канала. Состав каналов в строках 2–6 одинаков.','Δ is relative to row 2. Rows 3 and 4 apply slopes from the nebula. Rows 5 and 6 shift both templates by a tenth of a channel. Rows 2–6 use identical channels.')}</p>
+    <p>${tr('Формы линий фиксированы, приведённое χ² велико. Это проверка чувствительности. По ней нельзя объяснить разницу между 3,33% в препринте и 3,18% в приложении.','Line shapes are fixed and reduced χ² is large. This sensitivity test cannot identify the cause of the difference between 3.33% in the preprint and 3.18% in the supplement.')}</p>`,
+    rows,['sensitivity','slopes','replay'],methaneLinks+'<a href="#compare/validation/ethane">C₂H₆ →</a><a href="#compare/validation/dispersion">SMP LMC 58 →</a>')
   }
   if(study==='crossvisit'||study==='masking'){
    const test=study==='crossvisit'

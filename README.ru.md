@@ -8,11 +8,13 @@
 
 [Что изменилось после проверки источников](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [План исследований и развития сайта](research/roadmap.md)
 
+[Вычитание этана](https://bormaxi8080.github.io/ouamuamua/#compare/validation/ethane) · [Шкала по линиям водорода](https://bormaxi8080.github.io/ouamuamua/#compare/validation/dispersion) · [Чувствительность D/H метана](https://bormaxi8080.github.io/ouamuamua/#compare/validation/methane17) · [Данные и методика](data/methane/README.md)
+
 [Визиты NIRSpec](https://bormaxi8080.github.io/ouamuamua/#compare/validation/crossvisit) · [Отбор линий воды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/masking) · [CO₂/H₂O и округление](https://bormaxi8080.github.io/ouamuamua/#compare/validation/precision23) · [Данные и методика](data/transfer/README.md)
 
 [MIRI · общее поле](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint) · [Ширина линий](https://bormaxi8080.github.io/ouamuamua/#compare/validation/response) · [Возбуждение воды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/excitation) · [Данные и методика](data/miri/README.md)
 
-[Проверка моделей · двенадцать интерактивных сравнений](https://bormaxi8080.github.io/ouamuamua/#compare/validation) · [Данные и методика](data/validation/README.md) · [Отдельные экспозиции MIRI](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures)
+[Проверка моделей · пятнадцать интерактивных сравнений](https://bormaxi8080.github.io/ouamuamua/#compare/validation) · [Данные и методика](data/validation/README.md) · [Отдельные экспозиции MIRI](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures)
 
 [Систематические ошибки · JWST, SWAN, пыль и спектральные линии](https://bormaxi8080.github.io/ouamuamua/#compare/systematics) · [Методика и источники](data/systematics/README.md)
 
@@ -32,7 +34,7 @@
 
 [Шкала наблюдений](https://bormaxi8080.github.io/ouamuamua/#observations) · [Проверка архивных кадров](data/observations/README.md) · [Проверить 19 чисел](https://bormaxi8080.github.io/ouamuamua/#claims) · [Протокол сверки](research/review.md) · [Код расчётов](scripts/claims.py)
 
-**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.16.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.16.0.zip)
+**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.17.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.17.0.zip)
 
 [Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 

@@ -2,6 +2,42 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Метан 3I/ATLAS 2.17 · C86 methane
+
+[Входные данные, источники и допущения](../data/methane/README.md) · [Каналы CH₃D](https://bormaxi8080.github.io/ouamuamua/#compare/validation/ethane) · [Линии H I](https://bormaxi8080.github.io/ouamuamua/#compare/validation/dispersion) · [Проверка D/H](https://bormaxi8080.github.io/ouamuamua/#compare/validation/methane17)
+
+Из корня проекта в Python 3.12 с [зависимостями](requirements.txt) пересчитайте результаты по включённым таблицам без подключения к сети. Третий шаг использует результаты первых двух.
+
+```sh
+python analysis/methane_inputs.py
+python analysis/methane_reference.py
+python analysis/methane_sensitivity.py
+git diff --exit-code -- data/methane
+```
+
+Чтобы начать с первичных файлов, загрузите [архив](https://zenodo.org/records/23246274/files/data.zip) и два x1d из [реестра](../data/methane/references.csv). В этом варианте оба извлечения проверяют SHA-256 перед чтением. Если STScI заменит файлы результатами новой обработки, сохраните их отдельно и сравните версии конвейера. Блокноты из ZIP не исполняются.
+
+```sh
+mkdir -p /tmp/atlas-c86
+curl -fL https://zenodo.org/records/23246274/files/data.zip -o /tmp/atlas-c86/data.zip
+python - <<'PY'
+import csv
+from pathlib import Path
+from urllib.request import urlretrieve
+with open('data/methane/references.csv') as f:
+    for row in csv.DictReader(f):
+        url = row['url']
+        urlretrieve(url, Path('/tmp/atlas-c86') / url.rsplit('/',1)[1])
+PY
+python analysis/methane_inputs.py --archive /tmp/atlas-c86/data.zip
+python analysis/methane_reference.py --work /tmp/atlas-c86
+python analysis/methane_sensitivity.py
+python scripts/methane_plots.py
+git diff --exit-code -- data/methane docs/plots
+```
+
+**English.** The offline commands above replay the archived residuals, measure 13 lines per visit and calculate 216 D/H sensitivity cases. The second sequence also rebuilds the input tables from the pinned ZIP and two FITS files. Keep the archived CH₃D wavelength offset in place. The spectra of SMP LMC 58 test relative slopes only.
+
 ## Перенос между визитами 2.16 · NIRSpec transfer
 
 [Методика и таблицы](../data/transfer/README.md) · [Проверка на сайте](https://bormaxi8080.github.io/ouamuamua/#compare/validation/crossvisit)
@@ -136,7 +172,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.16.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.17.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

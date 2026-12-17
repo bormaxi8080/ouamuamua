@@ -576,7 +576,7 @@ try {
   assert.ok((await validate('noise',18)).every(r=>r.part==='test'))
   await p.selectOption('#cmp-sample','train')
   assert.ok((await validate('noise',18)).every(r=>r.calibrated==='1'))
-  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3]]){
+  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3],['ethane',10],['dispersion',13],['methane17',6]]){
    await p.selectOption('#cmp-study',study)
    const rows=await validate(study,count)
    if(study==='crossvisit'){
@@ -591,6 +591,21 @@ try {
     assert.ok((await validate(study,12)).every(r=>r.visit==='6'&&r.ref==='5'&&r.model==='clean'))
    }
    if(study==='masking')assert.deepEqual([...new Set(rows.map(r=>+r.channels))],[474,361])
+   if(study==='ethane'){
+    assert.equal(+rows[5].ethane,25.576294547)
+    await p.selectOption('#cmp-block','0')
+    assert.equal((await validate(study,10))[0].i,'0')
+   }
+   if(study==='dispersion'){
+    assert.equal(rows[2].line,'9-5')
+    await p.selectOption('#cmp-profile','weighted')
+    assert.match(await p.innerText('#cmp-result'),/0[.,]9885/)
+   }
+   if(study==='methane17'){
+    assert.equal(+rows[0].dh_pct,3.1678911471)
+    await p.selectOption('#cmp-mask','edge')
+    assert.equal(+(await validate(study,6))[0].dh_pct,3.3743195332)
+   }
    if(study==='precision23'){
     assert.equal(+rows[2].ratio,0.954954955)
     await p.selectOption('#cmp-units','fraction')

@@ -2,7 +2,9 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.17.0 — 2026-12-17
+
+- Published three bilingual methane studies, three figures and nine data tables. Updated the offline site, both books and browser regression tests.
 
 - Compared 216 fixed-template fits varying the CH₃D inputs, masks, background and relative wavelength scale. Separated endpoint selection from template shifts.
 

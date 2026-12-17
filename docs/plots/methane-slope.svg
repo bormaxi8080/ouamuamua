@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380">
+<title>SMP LMC 58   ·   H I   ·   Δv / Δλ · 10 → 5    /    8 → 5    ·    km s⁻¹ μm⁻¹</title>
+<rect width="900" height="380" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="36" y="39" >SMP LMC 58   ·   H I   ·   Δv / Δλ</text>
+<text x="614" y="39" fill="#6edcc8">●  1125</text>
+<text x="754" y="39" fill="#fec47f">■  1492</text>
+<path d="M117.0 64V282" stroke="#455b6a"/><text x="117.0" y="309" text-anchor="middle">0</text>
+<path d="M263.4 64V282" stroke="#455b6a"/><text x="263.4" y="309" text-anchor="middle">2</text>
+<path d="M409.8 64V282" stroke="#455b6a"/><text x="409.8" y="309" text-anchor="middle">4</text>
+<path d="M556.2 64V282" stroke="#455b6a"/><text x="556.2" y="309" text-anchor="middle">6</text>
+<path d="M702.6 64V282" stroke="#455b6a"/><text x="702.6" y="309" text-anchor="middle">8</text>
+<path d="M849.0 64V282" stroke="#455b6a"/><text x="849.0" y="309" text-anchor="middle">10</text>
+<text x="96" y="96.0" text-anchor="end">1</text>
+<path d="M817.39579828128 89.0H288.775955226" stroke="#9ab1be" stroke-width="3"/><circle cx="817.39579828128" cy="89.0" r="7" fill="#6edcc8"/><rect x="283.775955226" y="84.0" width="10" height="10" fill="#fec47f"/><text x="96" y="151.66666666666666" text-anchor="end">2</text>
+<path d="M787.9800758335199 144.66666666666666H269.86437451104" stroke="#9ab1be" stroke-width="3"/><circle cx="787.9800758335199" cy="144.66666666666666" r="7" fill="#6edcc8"/><rect x="264.86437451104" y="139.66666666666666" width="10" height="10" fill="#fec47f"/><text x="96" y="207.33333333333331" text-anchor="end">3</text>
+<path d="M829.13011801536 200.33333333333331H273.88383584052" stroke="#9ab1be" stroke-width="3"/><circle cx="829.13011801536" cy="200.33333333333331" r="7" fill="#6edcc8"/><rect x="268.88383584052" y="195.33333333333331" width="10" height="10" fill="#fec47f"/><text x="96" y="263.0" text-anchor="end">4</text>
+<path d="M831.99276835668 256.0H450.64581090384" stroke="#9ab1be" stroke-width="3"/><circle cx="831.99276835668" cy="256.0" r="7" fill="#6edcc8"/><rect x="445.64581090384" y="251.0" width="10" height="10" fill="#fec47f"/><text x="450" y="352" text-anchor="middle">10 → 5    /    8 → 5    ·    km s⁻¹ μm⁻¹</text>
+
+</g></svg>
