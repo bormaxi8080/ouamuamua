@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { marked } from 'marked'
 import { build } from 'esbuild'
+import { supportLink } from './src/support.js'
 
 const read = file => fs.readFileSync('../'+file,'utf8')
 const write = (file,s) => fs.writeFileSync('../'+file,s)
@@ -131,9 +132,12 @@ const collection={comparison,physics,observations,articles,stations,positions,me
 write('web/collection.js','const collection = '+JSON.stringify(collection)+';\n')
 await build({entryPoints:['src/app.ts'],bundle:true,format:'iife',outfile:'../web/portal.js',
   legalComments:'eof',charset:'utf8',target:'es2022'})
-write('index.html',fs.readFileSync('dist/index.html','utf8'))
 
 const version=read('VERSION').trim()
+if(!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(version))throw Error('Invalid VERSION')
+const template=fs.readFileSync('src/pages/index.html.in','utf8').trimEnd()
+const html=template.replaceAll('{{version}}',version).replace('{{support}}',()=>supportLink('ru'))
+write('index.html',html)
 const assets=['scripts/claims.py','data/astrometry/residuals.csv','research/claims.json','research/relations.json',
  'research/candidate-review.csv','research/fulltext.csv','index.html','explorer.html','manifest.webmanifest','output/pdf/SHA256SUMS','data/fit/sensitivity.csv',
  'data/photometry/bannister.csv','data/photometry/niri-apertures.csv','data/photometry/manifest.csv',

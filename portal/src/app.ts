@@ -4,7 +4,7 @@ import {physics} from './physics'
 import {observations} from './observations'
 import {evidence} from './evidence'
 import claims from '../../research/claims.json'
-import {supportLink, supportPanel} from './support'
+import {supportLink, supportPanel} from './support.js'
 import type {Chapter, Lang, Paper} from './types'
 
 const $ = <T extends HTMLElement = HTMLElement>(id:string)=>document.getElementById(id) as T

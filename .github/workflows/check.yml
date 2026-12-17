@@ -12,18 +12,16 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
-    env:
-      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Rebuild the plots, library and offline experiments
         run: python3 scripts/build.py
-      - name: Rebuild Astro pages and verify links
+      - name: Rebuild the static portal and verify links
         working-directory: portal
         run: |
-          npm ci --no-audit --no-fund
+          npm ci --include=dev --ignore-scripts --no-audit --no-fund
           npm run build
           npm run check
           export CHROME="$(command -v google-chrome)"

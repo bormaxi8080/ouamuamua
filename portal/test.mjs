@@ -38,7 +38,13 @@ for(const chapter of Object.values(data.articles)) for(const lang of ['ru','en']
     else if(!url.startsWith('#')&&!url.startsWith('https:')) assert.ok(existsSync('../'+url.split('#')[0]),url)
   }
 }
-assert.ok(read('index.html').includes('web/portal.js?v='+archive.version))
+const page=read('index.html')
+assert.doesNotMatch(page,/\{\{|\}\}/)
+assert.ok(page.includes('href="web/portal.css?v='+archive.version+'"'))
+assert.deepEqual([...page.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]),
+ ['data','collection','portal'].map(name=>`<script defer src="web/${name}.js?v=${archive.version}"></script>`))
+assert.equal(page.match(/class="coffee"/g)?.length,1)
+assert.match(page,/<noscript>.*oumuamua-ru\.pdf.*oumuamua-en\.pdf.*research\/sources\.csv.*<\/noscript>/s)
 assert.match(read('index.html'),/<header[^>]*>.*?href="https:\/\/buymeacoffee\.com\/osintech".*?Buy Me a Coffee.*?<\/header>/s)
 for (const entry of Object.values(data.meta)) for(const id of entry.cites) assert.ok(data.meta[id])
 console.log('Checked article paths and citation targets in both languages.')

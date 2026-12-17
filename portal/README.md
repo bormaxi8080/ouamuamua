@@ -4,7 +4,7 @@
 
 ```sh
 python3 scripts/build.py
-npm ci --prefix portal
+npm ci --prefix portal --include=dev --ignore-scripts
 npm --prefix portal run build
 npm --prefix portal run check
 python3 scripts/check.py
@@ -13,7 +13,7 @@ git diff --exit-code
 ```
 
 1. Python пересчитывает таблицы, графики и данные путеводителя. Для пересчёта первичных моделей используйте [отдельное руководство](../analysis/README.md).
-2. Astro создаёт статический HTML. Скрипт build.mjs читает локальные Markdown, преобразует внутренние ссылки, собирает данные и компилирует TypeScript с помощью esbuild. DOMPurify очищает разметку глав при выводе. Новые пары статей регистрируйте в groups. Размер выборки для тестов обновляется при добавлении глав.
+2. Скрипт [build.mjs](build.mjs) подставляет версию и ссылку поддержки в [шаблон главной](src/pages/index.html.in), читает локальные Markdown, преобразует внутренние ссылки, собирает данные и компилирует TypeScript с помощью esbuild. DOMPurify очищает разметку глав при выводе. Новые пары статей регистрируйте в groups. Размер выборки для тестов обновляется при добавлении глав.
 3. В Git попадают готовые index.html и ресурсы web. GitHub Pages использует корень main. Сборка сработает и на компьютере читателя до публикации. Для просмотра откройте index.html из распакованного архива. Ссылки #pass, #guide, #atlas ведут в прежний explorer.html. Автономные модели остаются в lab.
 4. Команда check проверяет типы, внутренние пути и рёбра цитирования. Браузерные тесты проверяют размеры 1360 и 390 пикселей, клавиши / и Escape, мобильное меню, переходы из моделей и ширину всех 35 глав на двух языках. У графиков лаборатории есть текстовые результаты и ссылки на CSV с исходными или итоговыми числами. Переменная BASE позволяет проверить опубликованную версию. В CI повторная сборка должна оставлять чистый Git.
 
@@ -79,7 +79,7 @@ npm --prefix portal run offline
 
 ## Поддержка проекта · Support links
 
-Адрес и тексты двух языковых версий находятся в [support.json](src/support.json). Их используют [сайт](src/support.ts) и [сборщик книг](book.mjs). Вверху главной страницы видна жёлтая кнопка Buy Me a Coffee. На узком экране она находится под строкой навигации. В подвале остаётся компактная ссылка, на страницах [«О проекте»](https://bormaxi8080.github.io/ouamuamua/#about) и [«Книги и данные»](https://bormaxi8080.github.io/ouamuamua/#downloads) есть пояснения. Ссылки открываются в новой вкладке с `noopener noreferrer`. Значки загружаются из репозитория. Для перехода на страницу автора нужен интернет.
+Адрес и тексты двух языковых версий находятся в [support.json](src/support.json). Их используют [сайт и шаблон главной](src/support.js) и [сборщик книг](book.mjs). Вверху главной страницы видна жёлтая кнопка Buy Me a Coffee. На узком экране она находится под строкой навигации. В подвале остаётся компактная ссылка, на страницах [«О проекте»](https://bormaxi8080.github.io/ouamuamua/#about) и [«Книги и данные»](https://bormaxi8080.github.io/ouamuamua/#downloads) есть пояснения. Ссылки открываются в новой вкладке с `noopener noreferrer`. Значки загружаются из репозитория. Для перехода на страницу автора нужен интернет.
 
 Если меняется аккаунт, обновите [FUNDING.yml](../.github/FUNDING.yml), обе версии README, [SUPPORT.md](../SUPPORT.md), адрес в JSON и ожидаемый адрес в тестах. [GitHub использует поле buy_me_a_coffee](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository). Проверьте видимость Sponsor в публичном репозитории.
 

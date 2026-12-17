@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Replaced the single Astro wrapper with a static HTML template and a shared, type-checked support link. Updated esbuild to 0.28.2, separated browser and build dependencies and tested installation with lifecycle scripts disabled.
+
 ## 2.19.0 — 2026-12-17
 
 - Published four bilingual FORS2 and dust comparisons, four print figures and fourteen CSV tables. Rebuilt the offline site and both PDF and EPUB editions.

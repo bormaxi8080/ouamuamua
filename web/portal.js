@@ -5174,7 +5174,7 @@
     }
   };
 
-  // src/support.ts
+  // src/support.js
   function supportLink(lang2, compact = false) {
     const { title: title2, tab } = support_default[lang2];
     const label = compact ? title2 : "Buy Me a Coffee";
