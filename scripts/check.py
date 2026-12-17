@@ -455,6 +455,67 @@ class Publication(unittest.TestCase):
             self.assertTrue(math.isclose(joint, float(r['joint']), rel_tol=2e-10))
         self.assertTrue(all(float(r['factor'])>=.1 for r in bands if r['lag']=='0'))
 
+    def test_c03_frozen_prediction(self):
+        from statistics import median
+        from itertools import combinations, product
+        from collections import defaultdict
+        keys = 'ref visit part model mask'.split()
+        pairs = defaultdict(list)
+        scale = {}
+        for r in read('transfer/pairs.csv'):
+            key = tuple(r[k] for k in keys)
+            pairs[key].append(r)
+            ref, visit, part, model, mask = key
+            self.assertEqual(ref, '5' if visit=='6' else '7')
+            pair = ref, model, mask, r['a'], r['b']
+            # Training scale cannot depend on the held-out visit or its band.
+            self.assertEqual(r['scale'],scale.setdefault(pair,r['scale']))
+            n = int(r['dof'])
+            self.assertEqual(n,int(r['channels'])-3)
+            raw = float(r['raw'])
+            self.assertAlmostEqual(raw/float(r['scale']),float(r['calibrated']),places=8)
+            self.assertTrue(0<float(r['fraction'])<1)
+            self.assertTrue(math.isclose((n-1)*float(r['omitted'])**2,
+                                        n*raw**2*(1-float(r['fraction'])),rel_tol=1e-7))
+        cases = set(product(('6','71','72','73','74'),('train','test','lines'),
+                            ('diagonal','joint','clean'),('all','trim')))
+        self.assertEqual({key[1:] for key in pairs}, cases)
+        results = read('transfer/summary.csv')
+        self.assertEqual(len(results),90)
+        self.assertEqual({tuple(r[k] for k in keys) for r in results},set(pairs))
+        for r in results:
+            group = pairs[tuple(r[k] for k in keys)]
+            self.assertEqual([(s['a'],s['b']) for s in group],list(combinations('1234',2)))
+            for field in ('raw','calibrated'):
+                values = [float(s[field]) for s in group]
+                for suffix, f in [('_min',min),('',median),('_max',max)]:
+                    self.assertAlmostEqual(float(r[field+suffix]), f(values), places=8)
+        for visit, mask, expected in [('72','all',2.466),('72','trim',2.943),('74','all',2.320),('74','trim',.730)]:
+            group = pairs['7',visit,'lines','joint',mask]
+            self.assertAlmostEqual(median(float(r['calibrated']) for r in group),expected,places=3)
+        peak = pairs['7','72','lines','joint','all'][4]
+        self.assertAlmostEqual(float(peak['peak_um']),3.330512,places=6)
+        self.assertAlmostEqual(float(peak['fraction']),.93518,places=5)
+
+    def test_c03_refits(self):
+        from statistics import median
+        fits = read('transfer/water.csv')
+        self.assertEqual(len(fits),24)
+        self.assertTrue(all(r['flags']=='0' for r in fits))
+        for model in ('joint','clean','diagonal'):
+            for mask,n in [('all','474'),('trim','361')]:
+                group=[r for r in fits if (r['model'],r['mask'])==(model,mask)]
+                self.assertEqual([r['position'] for r in group],list('1234'))
+                self.assertTrue(all(r['channels']==n for r in group))
+                if model=='joint':
+                    self.assertAlmostEqual(median(float(r['Q27']) for r in group),
+                                           .945018 if mask=='all' else 1.096354,places=5)
+                if model!='clean' and mask=='all':
+                    for r in group:
+                        old,=[v for v in read('validation/gls.csv') if v['method']==model and v['position']==r['position']]
+                        for field in ('Q27','T_K','chi2_red','opr','shift_nm'):
+                            self.assertAlmostEqual(float(r[field]),float(old[field]),delta=1e-5)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations

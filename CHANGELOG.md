@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Transferred covariance to offset sky and four comet visits. Scored 540 pair comparisons, checked channel influence and refitted the G235H water band 24 times.
+
 - Extracted seven NIRSpec observations, froze two reference masks and reproduced the earlier G235H covariance from its normalised bands.
 
 - Checked all three printed routes to CO₂/H₂O in C03 and separated rounding bounds from observational uncertainty.
