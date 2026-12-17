@@ -207,7 +207,8 @@ function profiles(){
  const studies:Row={carbon:tr('Изотопы углерода','Carbon isotopes'),methane:tr('Метан · четыре редакции','Methane · four editions'),
   co:tr('Спектр CO','CO spectrum'),water:tr('Вода · MIRI и SWAN','Water · MIRI and SWAN'),dust:tr('Пыль · ALMA и VLT','Dust · ALMA and VLT')}
  const reductions:Row={maps:tr('Карты SOHO/SWAN','SOHO/SWAN maps'),beam:tr('Размытие MIRI','MIRI blurring'),
-  masks:tr('Веса и маски метана','Methane weights and masks'),grains:tr('Смеси пыли 2I','2I dust mixtures'),clock:tr('Время JWST','JWST timing')}
+  masks:tr('Веса и маски метана','Methane weights and masks'),grains:tr('Смеси пыли 2I','2I dust mixtures'),clock:tr('Время JWST','JWST timing'),
+  ring:tr('Кольцо NIRSpec','NIRSpec annulus')}
  const auditFields=()=>select('study',tr('Проверка','Study'),Object.entries(mode==='reduction'?reductions:studies))+'<div id="cmp-settings"></div>'
  function configureStudy(){
   const list=(key:string,label:string,values:string[])=>select(key,label,values.map(s=>[s,s]))
@@ -218,6 +219,8 @@ function profiles(){
    beam:select('epoch',tr('Дата','Date'),[['6','2025-12-16'],['15','2025-12-27']])+list('tau',tr('Толщина τ при 0,25″','Opacity τ at 0.25″'),['0','0.3','1','3']),
    masks:list('order',tr('Степень фона','Baseline degree'),['2','3','4']),
    grains:list('void',tr('Доля пустот','Void fraction'),['0','0.4','0.7'])+list('median',tr('Медиана, мкм','Median, μm'),['0.2','0.1','0.4','0.8']),
+   ring:list('polynomial',tr('Степень фона','Baseline degree'),['2','3'])+
+    select('offset',tr('Сдвиг центра · 0,1″','Centre shift · 0.1″'),[['0,0',tr('Без сдвига','Centred')],['-1,0','−x'],['1,0','+x'],['0,-1','−y'],['0,1','+y']]),
    clock:'',carbon:select('carrier',tr('Молекула','Carrier'),[['CO2','CO₂'],['CO','CO']]),
    methane:select('degree',tr('Порядок полинома','Polynomial order'),['2','3','4'].map(s=>[s,s])),
    co:select('co-source',tr('Извлечение','Extraction'),[['median_mJy',tr('Медиана пяти','Median of five')],...['o007','o071','o072','o073','o074'].map(s=>[s,s])]),
@@ -314,6 +317,30 @@ function profiles(){
     ${table(tr('Прогноз для контрольных точек','Held-out predictions'),[tr('Доля','Area'),'106 GHz · μJy','V (%)','R (%)','Σχ²'],
      rows.map(r=>[num(100*+r.fraction)+'%',num(+r.flux106,2),num(+r.PV18_06,2),num(+r.PR18_06,2),num(+r.score,0)]))}`,rows,
     ['mixtures'],'<a href="#read/borisov">2I / Borisov →</a>')
+  }
+  if(study==='ring'){
+   const rows=data.ring.filter(r=>r.order===val('polynomial')&&r.dx+','+r.dy===val('offset'))
+   const maps=rows.map(r=>{
+    const cells=[]
+    let n=0
+    for(let y=17;y>=-17;y--)for(let x=-17;x<=17;x++){
+     const r2=x*x+y*y
+     if(r2<16**2||r2>=18**2)continue
+     const filled=r.mask[n++]==='1'
+     cells.push(`<rect x="${(17+x)*4}" y="${(17-y)*4}" width="3.7" height="3.7" fill="${filled?'var(--mint)':'none'}" stroke="${filled?'none':'var(--dim)'}" stroke-width=".65"/>`)
+    }
+    const title=tr('Визит ','Visit ')+r.visit+' · '+r.paired+'/'+r.total
+    return `<figure><svg role="img" aria-label="${title}" viewBox="-2 -2 144 144">${cells.join('')}
+     <text x="70" y="75" text-anchor="middle">${num(100*+r.paired/+r.total,1)}%</text></svg><figcaption>${title}</figcaption></figure>`
+   })
+   return report(tr('Какая часть кольца доступна в двух обработках?','How much of the annulus survives both reductions?'),`
+    <p>${tr('20 кадров NRS2, по четыре на визит. В кольце 1,6–1,8″ оставляем ячейки с общими каналами в обеих полосах. Закрашенные квадраты вошли в расчёт, пустые обозначают пропуски. На схеме север вверху, восток слева. Меняйте центр на один пиксель и сравнивайте результаты.','Four NRS2 exposures per visit, 20 total. Filled squares in the 1.6–1.8″ annulus have enough shared channels in both bands. Outlines mark gaps. North is up and east is left. Shift the aperture by one pixel to test sensitivity.')}</p>
+    <div class="cmp-rings">${maps.join('')}</div>
+    ${table(tr('Изменение при возврате к калибровке статьи','Change on returning to the paper’s calibration'),
+      [tr('Визит','Visit'),tr('Общие','Paired'),'Δ CO₂ (%)','Δ H₂O (%)',tr('Δ отношения (%)','Δ ratio (%)')],
+      rows.map(r=>[r.visit,r.paired+'/'+r.total,num(+r.change_c_pct,2),num(+r.change_w_pct,2),num(+r.ratio_change_pct,2)]))}
+    <p>${tr('Δ сравнивает среднюю амплитуду спектрального шаблона в обработке 1.20.2 с архивной 3.0.0. Последняя колонка показывает изменение отношения двух средних. Шаблоны фиксированы. Для перехода к расходу газа нужны температура, оптическая толщина и модель возбуждения молекул.','Δ compares mean template amplitudes from pipeline 1.20.2 with archive 3.0.0. The last column compares the ratios of the two means. The templates stay fixed. Production rates require temperature, opacity and molecular excitation modelling.')}</p>`,
+    rows,['ring','pixels','cube_centers','detector','dark'],'<a href="#read/comparison">NIRSpec · C03 →</a>')
   }
   if(study==='clock'){
    const rows=data.clocks

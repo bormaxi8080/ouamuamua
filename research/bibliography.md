@@ -2326,13 +2326,13 @@ CN and metal production decline more slowly outbound in this spectroscopic serie
 
 [Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS](https://doi.org/10.3847/2041-8213/ae3c97)
 
-Статья · по аннотации · 2026 · The Astrophysical Journal Letters · 3I · химия
+Статья · метод и таблица 1 препринта v2 · 2026 · The Astrophysical Journal Letters · 3I · химия
 
 **Tan и др. · Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS** · DOI `10.3847/2041-8213/ae3c97`
 
-Изучается асимметрия выделения воды при подходе и удалении. Космические измерения заполняют пробел около Солнца.
+Сверены 16 дат SWAN. На объединённых картах повторено выделение сигнала и проверен перенос ноябрьской нормировки на декабрь. Абсолютная калибровка сенсоров остаётся открытой.
 
-Space observations bridge the ground-based solar gap to test asymmetry of water production around perihelion.
+Checked the v2 method and 16 SWAN epochs. The merged-map replay tests relative production and leaves sensor calibration open.
 
 [Open version / Открытая версия](https://arxiv.org/abs/2601.15443)
 

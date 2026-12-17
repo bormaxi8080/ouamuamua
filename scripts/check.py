@@ -45,7 +45,7 @@ class Page(HTMLParser):
 class Publication(unittest.TestCase):
     def test_print_plots_are_valid_svg(self):
         plots = {f.stem:f for f in (ROOT/'docs/plots').glob('*.svg')}
-        self.assertTrue({'co-audit', 'carbon', 'miri-rings', 'swan-recovery','swan-fields','miri-transfer','methane-window','mixtures'} <= plots.keys())
+        self.assertTrue({'co-audit', 'carbon', 'miri-rings', 'swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage'} <= plots.keys())
         for name, path in plots.items():
             with self.subTest(name=name):
                 self.assertEqual(ET.parse(path).getroot().tag, '{http://www.w3.org/2000/svg}svg')
@@ -281,6 +281,53 @@ class Publication(unittest.TestCase):
             self.assertEqual((b-a).total_seconds(),.064 if int(clock['visit'])>=72 else 0)
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
+
+    def test_recalibrated_annuli(self):
+        from statistics import mean
+        from itertools import product
+        visits=['7','71','72','73','74']
+        centers=read('reduction/cube_centers.csv')
+        self.assertEqual(len(centers),10)
+        for visit in visits:
+            a,b=[r for r in centers if r['visit']==visit]
+            self.assertEqual([a['version'],b['version']],['3.0.0','1.20.2'])
+            self.assertEqual([a['context'],b['context']],['jwst_1584.pmap','jwst_1464.pmap'])
+            self.assertEqual([a['cube'],b['cube']],['COMPLETE']*2)
+            east=(float(a['ra_deg'])-float(b['ra_deg']))*math.cos(math.radians(float(a['dec_deg'])))
+            north=float(a['dec_deg'])-float(b['dec_deg'])
+            self.assertLess(math.hypot(east,north)*3600,.1)
+        samples=read('reduction/pixels.csv')
+        by_pixel={(r['visit'],r['order'],int(r['x']),int(r['y'])):r for r in samples}
+        self.assertEqual(len(by_pixel),len(samples))
+        for r in samples:
+            for key,n in [('nc',241),('nw',623)]:
+                self.assertEqual(r[key],r[key+'_old'])
+                self.assertTrue(.8*n<=int(r[key])<=n)
+            self.assertTrue(all(math.isfinite(float(v)) for v in r.values()))
+            self.assertTrue(all(float(v)>0 for k,v in r.items() if k.startswith('err_')))
+        ring=read('reduction/ring.csv')
+        self.assertEqual(len(ring),50)
+        cases=set(product(visits,['2','3'],[(0,0),(-1,0),(1,0),(0,-1),(0,1)]))
+        used=set()
+        for r in ring:
+            visit,order=r['visit'],r['order']
+            dx,dy=int(r['dx']),int(r['dy'])
+            cases.remove((visit,order,(dx,dy)))
+            keys={(visit,order,x+dx,y+dy) for x,y in product(range(-17,18),repeat=2)
+                  if 256<=x*x+y*y<324}
+            self.assertEqual(len(keys),int(r['total']))
+            common=keys.intersection(by_pixel)
+            used.update(common)
+            self.assertEqual(len(common),int(r['paired']))
+            self.assertLess(len(common),212)
+            for key in ['co2','water','co2_old','water_old']:
+                self.assertAlmostEqual(mean(float(by_pixel[k][key]) for k in common),float(r[key]),places=8)
+            c=float(r['co2_old'])/float(r['co2'])
+            w=float(r['water_old'])/float(r['water'])
+            for value,key in [(c,'change_c_pct'),(w,'change_w_pct'),(c/w,'ratio_change_pct')]:
+                self.assertAlmostEqual((value-1)*100,float(r[key]),delta=.00001)
+        self.assertFalse(cases)
+        self.assertEqual(used,set(by_pixel))
 
     def test_swan_field_photometry(self):
         """Reconstruct the mid-exposure aperture sum from the public sky panels."""
@@ -798,6 +845,13 @@ class Publication(unittest.TestCase):
                 metadata = book.read('OPS/package.opf').decode()
                 self.assertIn(':'+lang+':'+text('VERSION').strip()+'<',metadata)
                 document = ET.fromstring(book.read('OPS/book.xhtml'))
+                self.assertIn('schema:accessibilityFeature',metadata)
+                self.assertIn('alternativeText',metadata)
+                self.assertFalse(any('align' in el.attrib for el in document.iter()))
+                self.assertTrue(all(t.get('scope')=='col' for t in document.findall('.//{*}th')))
+                self.assertTrue(all(t.get('alt','').strip() for t in document.findall('.//{*}img')))
+                self.assertIn(b'.align-right',book.read('OPS/book.css'))
+                self.assertIn('OPS/docs/plots/nrs2-coverage.svg',book.namelist())
                 sections = document.findall('.//{*}section')
                 self.assertEqual(len(sections),37)  # cover, 35 chapters and support
                 end = sections[-1]

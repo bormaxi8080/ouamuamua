@@ -2,15 +2,14 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.8.0 — 2026-12-17
 
-- Matched the five printed NIRSpec times to visit starts and measured the lag to science exposures. Tested 18 methane fits on the archived and shared spectral grids with explicit masks and weights.
-
-- Extracted a moving signal from 48 SWAN maps, tested a November normalisation on nine December epochs, compared MIRI line transfer with instrument blurring and tested 60 dust mixtures against held-out ALMA and VLT measurements.
-
-- Added a bilingual reanalysis view with offline data, keyboard-scrollable tables with pinned row identifiers, and checks across 88 interface states. Published the 20 NRS2 input hashes and the selected CRDS dark ranges.
-
-- Published background-subtracted SWAN fields for 16 dates with adjustable apertures. Added five illustrations and two-language chapters on hydrogen, spectral windows, opacity and grain mixtures. Verified all 48 static sums directly from the displayed cells.
+- Published [six interactive studies](https://bormaxi8080.github.io/ouamuamua/#compare/reduction), [reproduction instructions](data/reduction/README.md), six figures and updated Russian and English PDF and EPUB editions.
+- Calibrated 20 NRS2 exposures with JWST 1.20.2 and jwst_1464.pmap. Compared all five cubes to archive 3.0.0 on matched spaxels and channels. Released coverage maps and 50 tests of baseline and aperture sensitivity. The fits measure spectral amplitudes, leaving the C03 production-rate discrepancy open.
+- Matched five printed times to visit starts and measured the delays to science frames. Tested 18 methane fits using explicit masks and weights on native and shared grids.
+- Extracted a moving signal from 48 SOHO/SWAN maps. Updated the C89 catalogue review, published 16 fields with adjustable apertures and verified 48 static sums from the displayed cells. Transferred a November normalisation to nine December dates.
+- Calculated 80 MIRI transfer and blurring cases and tested 60 dust mixtures against withheld ALMA and VLT data.
+- Added offline tables and tests for keyboard scrolling and pinned headers. Fixed EPUB alignment markup and added column scope and accessibility metadata. [Checks](research/accessibility.md) cover 90 interface states, 36 contrast samples and both EPUB editions.
 
 ## 2.7.0 — 2026-12-17
 

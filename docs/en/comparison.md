@@ -46,6 +46,24 @@ The correlation across 376 channels is 0.99992, yet the median flux ratio is 0.9
 
 Check the evidence for [August](https://bormaxi8080.github.io/ouamuamua/#claim/aug-ratio), [December](https://bormaxi8080.github.io/ouamuamua/#claim/dec-ratio), [water from MIRI](https://bormaxi8080.github.io/ouamuamua/#claim/miri-water1) and [hydrogen from SWAN](https://bormaxi8080.github.io/ouamuamua/#claim/swan-15).
 
+## Returning to the calibration used in the paper
+
+[Shift the aperture](https://bormaxi8080.github.io/ouamuamua/#compare/reduction) · [Data and fitting procedure](../../data/reduction/README.md) · [Roth et al., methods](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=2)
+
+We processed 20 raw NRS2 exposures with JWST pipeline 1.20.2 and jwst_1464.pmap. Each of the five resulting spectral cubes shares its wavelength grid with its counterpart from archive pipeline 3.0.0. Estimated sky centres agree within 0.003″ at 0.1″ per pixel.
+
+![The five annuli contain 193, 169, 154, 201 and 154 shared spaxels out of 212](../plots/nrs2-coverage.svg)
+
+*North is up and east is left. Open squares lack enough shared channels in both bands. Coverage in the 1.6–1.8″ annulus ranges from 73 to 95%. The location of gaps matters for an asymmetric coma.*
+
+We fit a template amplitude and baseline simultaneously per spaxel. With a quadratic baseline, the mean CO₂ amplitude is 0.90–1.43% higher in the replay. The weaker water feature changes by −7.18 to +1.84%. The ratio of those means changes by −0.40 to +8.70% across visits. In the first visit, [shifting the annulus by one pixel](../../data/reduction/ring.csv) moves the comparison between −5.99 and +10.43%.
+
+These are amplitude diagnostics. Published production rates also depend on molecular excitation, opacity and temperature. The 23 December water retrieval uses another band observed on 22 December. These tests cannot select between the two published CO₂/H₂O values.
+
+### When did science exposures start?
+
+All five times in [Table 2](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=8) match the hours and minutes of the visit start VSTSTART. Visit 7 began at 08:07 UTC and the first science frame at 09:32. The [delays](../../data/reduction/clocks.csv) range from 40 to 85 minutes. Use science exposure times for rotational phase comparisons.
+
 ## A Solar System comparison
 
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.

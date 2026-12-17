@@ -56,7 +56,7 @@ try{
    await audit(p,width+' #'+route)
    if(process.env.CONTRAST==='1')await p.evaluate(()=>scrollTo(0,0))
    if(route==='compare/audit'||route==='compare/reduction'){
-    const studies=route==='compare/audit'?['methane','co','water','dust']:['beam','masks','grains','clock']
+    const studies=route==='compare/audit'?['methane','co','water','dust']:['beam','masks','grains','clock','ring']
     for(const study of studies){
      await p.selectOption('#cmp-study',study)
      if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))violations.push([width,study,'page overflow'])

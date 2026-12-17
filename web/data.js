@@ -1,5 +1,5 @@
 const archive = {
- "version": "2.7.0",
+ "version": "2.8.0",
  "times": [
   "2017-08-01T00:00",
   "2017-08-01T06:00",
@@ -6478,7 +6478,7 @@ const archive = {
   {
    "id": "C89",
    "year": "2026",
-   "kind_ru": "Статья · по аннотации",
+   "kind_ru": "Статья · метод и таблица 1 препринта v2",
    "topic_ru": "3I · химия",
    "label_ru": "Tan и др. · Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS",
    "title_crossref": "Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS",
@@ -6486,9 +6486,9 @@ const archive = {
    "doi": "10.3847/2041-8213/ae3c97",
    "url": "https://doi.org/10.3847/2041-8213/ae3c97",
    "additional_url": "https://arxiv.org/abs/2601.15443",
-   "use_ru": "Изучается асимметрия выделения воды при подходе и удалении. Космические измерения заполняют пробел около Солнца.",
-   "reviewed": "2026-12-15",
-   "note_en": "Space observations bridge the ground-based solar gap to test asymmetry of water production around perihelion.",
+   "use_ru": "Сверены 16 дат SWAN. На объединённых картах повторено выделение сигнала и проверен перенос ноябрьской нормировки на декабрь. Абсолютная калибровка сенсоров остаётся открытой.",
+   "reviewed": "2026-12-17",
+   "note_en": "Checked the v2 method and 16 SWAN epochs. The merged-map replay tests relative production and leaves sensor calibration open.",
    "label_en": "Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS"
   },
   {

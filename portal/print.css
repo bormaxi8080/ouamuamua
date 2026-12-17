@@ -27,6 +27,8 @@ code,pre{font:9pt/1.4 Menlo,monospace;white-space:pre-wrap}
 pre{padding:9pt;background:#eff4f7}
 ul,ol{padding-left:1.35em}
 .refs{font:9pt/1.35 Arial}
+p.refs:has(a[href$="#compare/reduction"]){break-after:avoid}
+h3:has(+ p img[src$="mixtures.svg"]){break-before:page}
 nav a{display:block;font:10pt/1.25 Arial;margin:0;padding:1.8pt 0;border-bottom:.5pt solid #cad8df;break-inside:avoid}
 nav b{display:inline-block;width:23pt;color:#607b8b}
 

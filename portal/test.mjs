@@ -62,7 +62,7 @@ for(const lang of ['ru','en']){
  for(const id of ['aug-ratio','dec-ratio','miri-water1','swan-15'])assert.ok(text.includes('href="#claim/'+id+'"'),id)
  const views=new Set(Array.from(text.matchAll(/href="#compare\/([a-z]+)"/g),m=>m[1]))
  assert.deepEqual([...views].sort(),['audit','chemistry','dust','orbits','profiles','questions','reduction'])
- for(const plot of ['flybys','borisov-dust','miri','co-audit','carbon','miri-rings','swan-recovery','swan-fields','miri-transfer','methane-window','mixtures'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
+ for(const plot of ['flybys','borisov-dust','miri','co-audit','carbon','miri-rings','swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
 }
 for(const r of data.comparison.atlas){
  assert.ok(archive.sources.some(source=>source.id===r.source),r.id)

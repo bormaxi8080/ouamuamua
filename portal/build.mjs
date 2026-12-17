@@ -81,7 +81,20 @@ function tables(files){
 }
 const comparison=tables(['orbits','atlas','miri','phase','dust','polarimetry'].map(name=>'comparison/'+name))
 Object.assign(comparison,tables(['flyby/events','audit/co','audit/carbon','audit/methane','audit/water','audit/emission','audit/reflection']))
-Object.assign(comparison,tables(['weights','signal','recovery','mixtures','transfer','clocks','fields'].map(name=>'reduction/'+name)))
+Object.assign(comparison,tables(['weights','signal','recovery','mixtures','transfer','clocks','fields','ring'].map(name=>'reduction/'+name)))
+// Keep a compact coverage mask per visit, degree and shift. Full fits are a separate download.
+const pairs=new Set(records('reduction/pixels').map(row=>row.slice(0,4).join(',')))
+for(const row of comparison.ring){
+ const cells=[]
+ for(let y=17;y>=-17;y--)for(let x=-17;x<=17;x++){
+  const r2=x*x+y*y
+  if(r2<16**2||r2>=18**2)continue
+  const key=[row.visit,row.order,x+(+row.dx),y+(+row.dy)].join(',')
+  cells.push(pairs.has(key)?'1':'0')
+ }
+ if(cells.length!==+row.total||cells.filter(v=>v==='1').length!==+row.paired)throw Error('NRS2 coverage mismatch')
+ row.mask=cells.join('')
+}
 const physics=tables(['physics/heating','physics/inventory','physics/predictions','physics/skill','fit/forecast'])
 const collection={comparison,physics,observations,articles,stations,positions,meta:JSON.parse(read('research/metadata.json'))}
 write('web/collection.js','const collection = '+JSON.stringify(collection)+';\n')

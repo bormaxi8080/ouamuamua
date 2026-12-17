@@ -100,7 +100,26 @@ def dust():
     figure('mixtures.svg','2I · VLT and the lowest-scoring mixture at the withheld phase angle',375,marks)
 
 
+def coverage():
+    paired={(r['visit'],int(r['x']),int(r['y'])) for r in read('reduction/pixels.csv') if r['order']=='2'}
+    rows=[r for r in read('reduction/ring.csv') if r['order']=='2' and r['dx']==r['dy']=='0']
+    marks=[label(32,34,'NRS2 · 2025-12-23 · 1.6″ ≤ ρ < 1.8″'),label(733,34,'N ↑    E ←')]
+    for i,row in enumerate(rows):
+        cx=110+i*170
+        visit=row['visit']
+        marks.append(label(cx,75,'#'+visit,MID))
+        for y in range(-17,18):
+            for x in range(-17,18):
+                if not 256<=x*x+y*y<324:continue
+                style=f'fill="{COLORS[0]}"' if (visit,x,y) in paired else 'fill="none" stroke="#a3b2c0" stroke-width=".65"'
+                marks.append(f'<rect x="{cx+4*x-2}" y="{163-4*y-2}" width="3.6" height="3.6" {style}/>')
+        marks.append(label(cx,170,f"{100*int(row['paired'])/int(row['total']):.1f}%",MID))
+        marks.append(label(cx,267,row['paired']+' / '+row['total'],MID))
+    figure('nrs2-coverage.svg','NRS2 · paired spaxels across five visits with a quadratic continuum',295,marks)
+
+
 if __name__=='__main__':
+    coverage()
     fields()
     swan()
     transfer()

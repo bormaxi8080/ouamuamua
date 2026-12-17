@@ -4,6 +4,7 @@
 
 | Вопрос | Источник и уровень обработки | Что можно проверить |
 |---|---|---|
+| Что меняет повторная обработка? | [20 кадров NRS2 и 48 карт SWAN](reduction/README.md) | [Кольцо](reduction/ring.csv), [небо](reduction/fields.csv), [расход воды](reduction/recovery.csv), [размытие](reduction/transfer.csv), [метан](reduction/weights.csv), [смеси пыли](reduction/mixtures.csv) |
 | Как влияют фон и апертура? | [Проверка спектров и моделей](audit/README.md) | [CO](audit/co.csv), [изотопы углерода](audit/carbon.csv), [метан](audit/methane.csv), [вода](audit/water.csv), [поляризация](audit/reflection.csv) |
 | Чем различаются три объекта? | [Сравнение эпох и методов](comparison/README.md) | [Пролёты](comparison/orbits.csv), [газ и поляризация](comparison/atlas.csv), [профили MIRI](comparison/miri.csv) |
 | Как предсказать положение на снимках Hubble? | [Сопоставление MPC и 16 решений](fit/README.md) | [Прогноз для 30 позиций и разбор порогов](fit/forecast-rows.csv) |

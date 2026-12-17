@@ -364,6 +364,24 @@ try {
   await p.selectOption('#cmp-median','0.4')
   assert.ok((await atlas()).rows.some(r=>+r.PV18_06<0))
   await checkSize()
+  await p.selectOption('#cmp-study','ring')
+  const checkRing=async()=>{
+   const {rows}=await atlas()
+   assert.equal(rows.length,5)
+   for(const [i,row] of rows.entries()){
+    const squares=p.locator('.cmp-rings svg').nth(i).locator('rect')
+    assert.equal(await squares.count(),212)
+    assert.equal(await squares.evaluateAll(nodes=>nodes.filter(el=>el.getAttribute('fill')==='var(--mint)').length),+row.paired)
+    assert.ok(Math.abs((+row.co2_old/+row.co2*(+row.water/+row.water_old)-1)*100- +row.ratio_change_pct)<1e-5)
+   }
+  }
+  await checkRing()
+  assert.equal((await atlas()).rows[0].paired,'193')
+  await p.selectOption('#cmp-polynomial','3')
+  await p.selectOption('#cmp-offset','0,-1')
+  await checkRing()
+  assert.ok((await atlas()).rows.every(r=>r.dy==='-1'&&r.dx==='0'&&r.order==='3'))
+  await checkSize()
   await p.selectOption('#cmp-study','clock')
   assert.equal((await atlas()).rows[0].science_utc,'09:32:16.650')
   await p.locator('#cmp-result .scroll').focus()

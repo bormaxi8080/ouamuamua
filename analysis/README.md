@@ -2,6 +2,14 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Повторный анализ 2.8 · Reanalysis
+
+[Инструкции и версии библиотек](../data/reduction/README.md) · [Интерактивная проверка](https://bormaxi8080.github.io/ouamuamua/#compare/reduction)
+
+Для восстановления спектров используйте отдельную среду JWST и пустой каталог данных. [Калибровка 20 кадров](reduce_nrs2.py) и [попарная подгонка](ring_fit.py) требуют исходников, места для промежуточных файлов и эталонов CRDS. Для проверки опубликованных чисел достаточно стандартной библиотеки Python. Команда `python3 scripts/check.py` пересчитывает суммы по картам и средние в кольце из сохранённых ячеек.
+
+**English.** Use a new directory and the pinned JWST environment for the raw ramps. The [methods](../data/reduction/README.md) include the commands for both environments. The normal site build and tests read only the compact tables.
+
 ## Физические модели версии 2.5
 
 Из корня проекта в среде Python 3.12 выполните
@@ -41,7 +49,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.7.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.8.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

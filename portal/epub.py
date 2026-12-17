@@ -22,13 +22,19 @@ def pack(source,target):
     root=ET.fromstring(book['body'])
     ET.register_namespace('',xhtml)
     for el in root.iter():
-        el.attrib.pop('tabindex',None)
-        if el.tag=='{'+xhtml+'}img':
-            el.set('alt',el.get('alt',''))
+        if el.get('class')!='scroll':
+            el.attrib.pop('tabindex',None)
+        alignment=el.attrib.pop('align',None)
+        if alignment in ('left','center','right'):
+            el.set('class',(el.get('class','')+' align-'+alignment).strip())
+        if el.tag=='{'+xhtml+'}th':
+            el.set('scope','col')
+        if el.tag=='{'+xhtml+'}img' and not el.get('alt','').strip():
+            raise ValueError('Missing image description: '+el.get('src',''))
     page=header+ET.tostring(root,encoding='unicode')+'</html>'
     assets={'book.xhtml':('application/xhtml+xml',page.encode()),
             'nav.xhtml':('application/xhtml+xml',nav.encode()),
-            'book.css':('text/css',b'body{line-height:1.5} img{max-width:100%;height:auto} section,nav{break-before:page} nav a{display:block;margin-bottom:.5em} nav b{margin-right:1em} table{font-size:.8em;border-collapse:collapse} th,td{border:1px solid gray;padding:.4em} a,code{overflow-wrap:anywhere}pre{white-space:pre-wrap}.coffee img{width:9em}.coffee{break-inside:avoid}')}
+            'book.css':('text/css',b'body{line-height:1.5} img{max-width:100%;height:auto} section,nav{break-before:page} nav a{display:block;margin-bottom:.5em} nav b{margin-right:1em} table{font-size:.9em;border-collapse:collapse;max-width:100%}.align-right{text-align:right}.align-center{text-align:center}.align-left{text-align:left}.scroll{max-width:100%;overflow-x:auto}th,td{border:1px solid gray;padding:.35em;min-width:5.4em;hyphens:auto;overflow-wrap:anywhere} a,code{overflow-wrap:anywhere}pre{white-space:pre-wrap}.coffee img{width:9em}.coffee{break-inside:avoid}')}
     for name in book['images']:
         assert '..' not in name and name.startswith(('figures/','img/','docs/plots/'))
         assets[name]=('image/svg+xml' if name.endswith('svg') else 'image/jpeg',(Path('..')/name).read_bytes())
@@ -42,6 +48,11 @@ def pack(source,target):
     <dc:identifier id="uid">{uid}</dc:identifier><dc:title>{title}</dc:title>
     <dc:creator>bormaxi8080 and contributors</dc:creator><dc:language>{lang}</dc:language>
     <dc:rights>CC BY 4.0 for original text. See credits for third-party media.</dc:rights>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessMode">visual</meta>
+    <meta property="schema:accessibilityFeature">tableOfContents</meta>
+    <meta property="schema:accessibilityFeature">alternativeText</meta>
+    <meta property="schema:accessibilityFeature">structuralNavigation</meta>
     <meta property="dcterms:modified">{date}T00:00:00Z</meta></metadata>
     <manifest>{items}</manifest><spine><itemref idref="item0"/></spine></package>'''
     container='<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OPS/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'
