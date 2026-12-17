@@ -40,8 +40,8 @@ def sources(work):
         yield [name,sha(f),url]
 
 
-def spectra(work):
-    for star,(name,_,_) in STARS.items():
+def spectra(work,stars=STARS):
+    for star,(name,_,_) in stars.items():
         data=fits.getdata(work/name)
         wave=data['WAVELENGTH'].astype(float)
         flux=data['FLUX'].astype(float)

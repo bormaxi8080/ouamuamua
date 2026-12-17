@@ -453,6 +453,23 @@ class Publication(unittest.TestCase):
                         and x['gas']==gas and x['T']==r['case'][5:]]
                     self.assertEqual(r[gas],m['delta_nm'])
 
+    def test_validation_stars(self):
+        from statistics import mean,median
+        measurements=read('validation/starlight.csv')
+        self.assertEqual(len(measurements),313)
+        stars=read('validation/stars.csv')
+        self.assertEqual(len(stars),3*2*3*7)
+        for r in stars:
+            group=[s for s in stars if all(s[k]==r[k] for k in ['year','side','tilt'])]
+            train=[s for s in group if s['training']=='1']
+            self.assertEqual({s['star'] for s in train},{'Sirius','Vega'})
+            gain=mean(float(s['flux'])/float(s['median']) for s in train)
+            sample=[float(s['counts_sr']) for s in measurements if s['date'].startswith(r['year'])
+                    and s['star']==r['star'] and s['side']==r['side']]
+            self.assertEqual(len(sample),int(r['n']))
+            self.assertAlmostEqual(gain,float(r['gain']))
+            self.assertAlmostEqual(median(sample)/float(r['prediction']),float(r['ratio']))
+
     def test_water_gridding(self):
         from itertools import product
         from statistics import median
