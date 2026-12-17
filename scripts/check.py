@@ -610,6 +610,31 @@ class Publication(unittest.TestCase):
             self.assertTrue(svg.findtext('{*}title'))
             self.assertNotRegex(text(path), r'\b(?:nan|inf)\b')
 
+    def test_hst_forecast(self):
+        scores = read('fit/forecast.csv')
+        details = read('fit/forecast-rows.csv')
+        accepted = {r['row']:r for r in read('fit/angles.csv') if r['accept']=='1'}
+        ids = {r['row'] for r in read('fit/catalogue.csv')
+               if r['status']=='unique' and r['astcat']!='UNK'}
+        self.assertEqual(len(scores),16)
+        for s in scores:
+            rows = [r for r in details if all(r[k]==s[k] for k in ('variant','model','subset'))]
+            self.assertEqual({r['row'] for r in rows},set(accepted))
+            hst = [r for r in rows if accepted[r['row']]['mpc']=='250']
+            self.assertEqual(len(hst),30)
+            self.assertEqual(sum(bool(r['catalog']) for r in rows),165)
+            self.assertTrue(all(not r['catalog'] or r['row'] in ids for r in rows))
+            for r in rows:
+                self.assertEqual(r['fitted']=='0',s['subset']=='ground' and r in hst)
+            rms = math.sqrt(sum(float(r[k])**2 for r in hst for k in ('east_sigma','north_sigma'))/60)
+            self.assertAlmostEqual(rms,float(s['HST_rms_sigma']),places=5)
+            if s['subset']=='ground':
+                self.assertTrue(6 < rms < 8 if s['model']=='radial' else 46 < rms < 51)
+            for n in [3,5]:
+                count = sum(max(abs(float(r[k])) for k in ('east_sigma','north_sigma'))>n
+                            for r in rows if r['fitted']=='1')
+                self.assertEqual(count,int(s['above'+str(n)]))
+
     def test_refit(self):
         rows = read("fit/solutions.csv")
         self.assertEqual([int(r["n"]) for r in rows],[209,209,216,179,207,182])

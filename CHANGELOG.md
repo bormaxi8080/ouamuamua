@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Cross-matched the public MPC catalogue records with the spreadsheet, added solar 1PN and light-time corrections, grouped ground observations by local observing night and predicted 30 withheld HST positions. Kept the original fit and row selection.
+
 ## 2.4.0 — 2026-12-17
 
 - Published the bilingual [observation timeline](https://bormaxi8080.github.io/ouamuamua/#observations) with four instruments, aperture and result filters, UTC comparisons, [downloadable tables](data/observations/README.md) and a directional tail recovery map.

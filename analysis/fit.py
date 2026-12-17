@@ -67,7 +67,19 @@ def inputs():
     return records,times,ephem,observer,tangent
 
 
-def evaluate(state, times, ephem, observer, tangent, power=2):
+def solar_1pn(p, v):
+    """Schwarzschild correction in au/day² and partials wrt position and velocity."""
+    r = np.linalg.norm(p)
+    k = SUN*(499.004783836/DAY)**2/r**3
+    a = 4*SUN/r - v@v
+    b = 4*(p@v)
+    force = k*(a*p + b*v)
+    dp = k*(a*np.eye(3) - 4*SUN*np.outer(p,p)/r**3 + 4*np.outer(v,v))
+    dv = k*(b*np.eye(3) - 2*np.outer(p,v) + 4*np.outer(v,p))
+    return force, dp - 3*np.outer(force,p)/r**2, dv
+
+
+def evaluate(state, times, ephem, observer, tangent, power=2, solar_velocity=None):
     # Integrate the state and its derivatives with respect to all seven parameters.
     mu = SUN-AUNIT*state[6] if power==2 else SUN
     eye = np.eye(3)
@@ -83,6 +95,10 @@ def evaluate(state, times, ephem, observer, tangent, power=2):
         jac += 3*(delta.T*(w/np.sum(delta**2,axis=1)))@delta - w.sum()*eye
         ds = y[6:].reshape(6,7)
         deriv = jac@ds[:3]
+        if solar_velocity is not None:
+            correction, dp, dv = solar_1pn(p, y[3:6])
+            force += correction
+            deriv += dp@ds[:3] + dv@ds[3:]
         if power!=2:
             # d(p / r^(k+1)) / dp
             coeff = AUNIT*state[6]/r**(power+1)
@@ -100,23 +116,39 @@ def evaluate(state, times, ephem, observer, tangent, power=2):
     for _ in range(5):
         q = sol.sol(te).T
         delta = q[:,:3]-observer
+        if solar_velocity is not None:
+            delta += solar_velocity*(te-times)[:,None]
         distance = np.linalg.norm(delta,axis=1)
         te = times-light*distance
+        if solar_velocity is not None:
+            ro = np.linalg.norm(q[:,:3],axis=1)
+            total = ro + np.linalg.norm(observer,axis=1)
+            shapiro = 2*SUN*light**3
+            te -= shapiro*np.log((total+distance)/(total-distance))
     u = delta/distance[:,None]
     # O-C projected onto local east, north. Differentiate photon emission time too.
     projection = -tangent/distance[:,None,None]
     res = -np.einsum('ijk,ik->ij',tangent,u)
     dr = q[:,6:].reshape(-1,6,7)[:,:3,:]
-    dt = -light*np.einsum('ij,ijk->ik',u,dr)/(1+light*np.sum(u*q[:,3:6],axis=1))[:,None]
-    dr += q[:,3:6,None]*dt[:,None,:]
+    velocity = q[:,3:6]
+    grad = light*u
+    denom = 1+np.sum(grad*velocity,axis=1)
+    if solar_velocity is not None:
+        velocity = velocity + solar_velocity
+        radial = q[:,:3]/ro[:,None]
+        factor = 2*shapiro/(total**2-distance**2)
+        grad = (light+factor*total)[:,None]*u - (factor*distance)[:,None]*radial
+        denom = 1+np.sum(grad*velocity,axis=1) + factor*distance*np.sum(radial*solar_velocity,axis=1)
+    dt = -np.einsum('ij,ijk->ik',grad,dr)/denom[:,None]
+    dr += velocity[:,:,None]*dt[:,None,:]
     dr -= u[:,:,None]*np.einsum('ij,ijk->ik',u,dr)[:,None,:]
     return res, projection@dr
 
 
-def solve(state, mask, params, data, power=2, whitening=None, noise=None):
+def solve(state, mask, params, data, power=2, whitening=None, noise=None, solar_velocity=None):
     state = state.copy()
     for _ in range(10):
-        r,j = evaluate(state,*data,power)
+        r,j = evaluate(state,*data,power,solar_velocity)
         if noise is not None:
             r = r + noise
         a,b = j[mask,:,:params].reshape(-1,params),r[mask].ravel()
