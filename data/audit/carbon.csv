@@ -1,0 +1,16 @@
+carrier,order,mask,ratio,stat_sigma,reduced_chi2
+CO2,1,full,144,3,9.956
+CO2,2,full,161,3,6.847
+CO2,3,full,154,3,4.228
+CO2,4,full,168,4,3.853
+CO2,5,full,172,4,3.022
+CO2,1,omit-P,158,3,13.70
+CO2,2,omit-P,161,3,10.74
+CO2,3,omit-P,182,4,6.759
+CO2,4,omit-P,186,4,7.218
+CO2,5,omit-P,187,4,3.536
+CO,1,high-J,136,10,1.761
+CO,2,high-J,133,10,1.702
+CO,3,high-J,147,12,1.562
+CO,4,high-J,156,13,1.463
+CO,5,high-J,158,14,1.426

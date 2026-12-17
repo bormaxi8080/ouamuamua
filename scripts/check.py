@@ -254,6 +254,33 @@ class Publication(unittest.TestCase):
             self.assertEqual(newer[param],expected)
             self.assertNotIn(param,opt)
 
+    def test_audit_models(self):
+        from audit import swan,annuli,dust_spectrum,polarization,envelope
+        carbon=read('audit/carbon.csv')
+        for gas,limits in [('CO2',(141,191)),('CO',(123,172))]:
+            self.assertEqual(envelope([r for r in carbon if r['carrier']==gas]),limits)
+        for rh,delta in [(2.202,1.799),(2.541,1.826)]:
+            for length in [0,500,2000,10000,50000]:
+                fine=swan(rh,length,.05)
+                coarse=swan(rh,length)
+                self.assertAlmostEqual(sum(p for _,p in coarse),1)
+                self.assertTrue(all(p>=0 for _,p in coarse))
+                self.assertAlmostEqual(sum(t*p for t,p in coarse),sum(t*p for t,p in fine),delta=.002)
+                for x,y in zip(annuli(rh,delta,length),annuli(rh,delta,length,20000)):
+                    self.assertAlmostEqual(x,y,delta=.0002)
+        for r in read('audit/water.csv'):
+            self.assertTrue(0<float(r['within3'])<float(r['within10'])<1)
+            self.assertGreater(float(r['line_ratio']),float(r['continuum_ratio']))
+        self.assertAlmostEqual(polarization(0,1.6+.1j),0)
+        self.assertAlmostEqual(polarization(18.06,1.6+.1j),3.119729,places=5)
+        for mode in (100,1000):
+            for k in [.03,.1,.3]:
+                coarse=list(dust_spectrum(mode,complex(1.6,k)))
+                fine=list(dust_spectrum(mode,complex(1.6,k),2400))
+                self.assertEqual([r[2] for r in coarse if r[3]=='0'],['106'])
+                for a,b in zip(coarse,fine):
+                    self.assertAlmostEqual(a[-2],b[-2],delta=.001)
+
     def test_jwst_extraction(self):
         from statistics import correlation,median
         products=read('audit/products.csv')
