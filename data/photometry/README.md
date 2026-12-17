@@ -1,5 +1,7 @@
 # Как из 53 экспозиций получились пять точек WHT
 
+[Продолжение в 2.4](../observations/README.md) · [Шкала наблюдений](https://bormaxi8080.github.io/ouamuamua/#observations). Ниже сохранена исходная проверка заголовков и сумм до обработки отдельных кадров.
+
 [Снимки и файлы](https://www.canfar.net/storage/list/ColOSSOS/Interstellar) · [Статья](https://doi.org/10.3847/2041-8213/aaa07c) · [Препринт, `2.1–2.2](https://arxiv.org/pdf/1711.06214#page=3) · [Таблица 1](bannister.csv) · [Журнал и хеши](manifest.csv) · [Повторить](../../analysis/README.md)
 
 ## Что опубликовано

@@ -2172,6 +2172,243 @@
   }
   var purify_default = createDOMPurify();
 
+  // src/observations.ts
+  var devices = [
+    ["acam", "WHT · ACAM", "4,6,8", "6"],
+    ["niri", "Gemini · NIRI", "5,7,9,12,15", "9"],
+    ["gmos", "Gemini · GMOS", "6", "6"],
+    ["hst", "Hubble · WFC3", "2,3,5", "3"]
+  ];
+  var iso = (mjd) => new Date(Math.round((mjd - 40587) * 864e5)).toISOString();
+  var time = (mjd) => iso(mjd).slice(11, 19);
+  var day = (mjd) => iso(mjd).slice(0, 10);
+  var mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+  var sec = (s) => s.split(":").reduce((a, b) => 60 * a + Number(b), 0);
+  var labels = {
+    measurement: ["Измерение", "Measurement"],
+    weak: ["Ниже порога", "Below threshold"],
+    empty: ["Нет регистрации в статье", "Not detected in paper"],
+    position: ["Есть позиция", "Position matched"],
+    absent: ["Нет позиции", "No position"]
+  };
+  var base = "data/observations/";
+  var report = "https://github.com/bormaxi8080/ouamuamua/blob/main/data/observations/README.md";
+  var input = collection.observations;
+  function observations(id, lang2, esc) {
+    const [key, instrument, radii, initial] = devices.find((d) => d[0] === id) || devices[0];
+    const tr2 = (ru, en) => lang2 === "ru" ? ru : en;
+    const label = (s) => tr2(...labels[s]);
+    const fmt = (v, places = 2) => Number(v).toLocaleString(lang2, { maximumFractionDigits: places, useGrouping: false });
+    const options = (values, selected = "") => values.map((v) => `<option value="${esc(v)}" ${selected === v ? "selected" : ""}>${esc(v)}</option>`).join("");
+    const heading = tr2("Шкала наблюдений", "Observation timeline");
+    const data = input[key];
+    const published = input.bannister.filter((r) => r.instrument === { acam: "ACAM", niri: "NIRI", gmos: "GMOS-N" }[key]);
+    const sizes = key === "hst" ? 45 : key === "gmos" ? 6 : key === "niri" ? 3 : 7;
+    const descriptions = {
+      acam: tr2("Семь серий и пять опубликованных точек. Полосы показывают сигнал в единицах шума фона. Звёздная величина показана при сигнале выше 3σ.", "Seven runs and five published points. Bars show signal in units of sky noise. Magnitudes require a signal above 3σ."),
+      niri: tr2("Три суммы в J. Полосы показывают сигнал после вычитания фона. Сравните 9 и 15 пикселей.", "Three J stacks. Bars show the sky-subtracted signal. Compare 9 and 15 pixels."),
+      gmos: tr2("Шесть экспозиций со слежением. Полосы показывают число электронов в апертуре. Зелёный и красный фильтры сравнивайте отдельно.", "Six tracked exposures. Bars show electrons in the aperture. Compare green and red filters separately."),
+      hst: tr2("45 экспозиций, 30 астрометрических позиций. Полосы показывают разброс фоновых сумм в электронах. Поток цели не определён.", "45 exposures, 30 astrometric positions. Bars show sky scatter in electrons. Target flux is undetermined.")
+    };
+    const links = {
+      acam: ["acam-stacks", "acam", "acam-stars"],
+      niri: ["niri-frames", "niri-stacks", "niri", "niri-zp", "niri-combinations"],
+      gmos: ["gmos", "tails"],
+      hst: ["hst", "hst-sky", "hst-archive"]
+    };
+    function entries2(radius) {
+      if (key === "hst") return data.map((r) => {
+        const sky = input["hst-sky"].find((s) => s.id === r.id && s.radius_px === radius);
+        return {
+          id: r.id,
+          code: r.visit + " · " + r.id,
+          start: +r.start_mjd,
+          mid: +r.mid_mjd,
+          end: +r.end_mjd,
+          status: r.source_row ? "position" : "absent",
+          bar: +sky.sky_sigma_e,
+          value: fmt(sky.sky_sigma_e) + " e⁻",
+          unit: "σ " + tr2("фона", "sky"),
+          info: `HST ${r.proposal} · F350LP · 380 s · DQ ${fmt(r.flagged_pct)}% · ${tr2("Контроли", "Controls")} ${sky.used}/${sky.attempted}. ` + (r.source_row ? `${tr2("Строка", "Row")} ${r.source_row} · Δt ${fmt(r.position_minus_mid_s, 5)} s` : tr2("В таблице нет позиции для этой экспозиции.", "The table gives no position for this exposure.")),
+          members: [r]
+        };
+      });
+      if (key === "gmos") return data.filter((r) => r.counts_e).map((r, i) => {
+        const start = 58055 + sec(r.ut) / 86400;
+        return {
+          id: r.frame,
+          code: r.filter[0] + " · S" + r.frame,
+          start,
+          mid: start + 150 / 86400,
+          end: 58055 + sec(r.end) / 86400,
+          pub: +published[i].mjd,
+          status: "measurement",
+          bar: +r.counts_e,
+          value: fmt(r.counts_e, 0),
+          unit: "e⁻",
+          info: `CANFAR ${fmt(r.canfar_e)} e⁻ · Δ ${fmt(r.change_pct, 4)}%. UTEND − UTSTART = ${fmt(sec(r.end) - sec(r.ut), 3)} s. ${tr2("Середина рассчитана по номинальным 300 с.", "Midpoint uses the nominal 300 s.")}`,
+          members: [r]
+        };
+      });
+      return input[key + "-stacks"].filter((r) => r.radius_px === radius).map((s, i) => {
+        const niri = key === "niri";
+        const members = data.filter((r) => niri ? r.group === s.stack && r.status === "used" : r.run === s.run);
+        const midpoints = members.map((r) => +(niri ? r.mid_ut : r.mid_mjd));
+        const half = (niri ? 120.001 : 100.01) / 172800;
+        const pub = published[i];
+        const code = niri ? "J · " + s.stack : ["r₁", "g", "r₂", "i", "r₃", "z", "r₄"][i];
+        const reference = pub ? `${tr2("В статье", "Paper")} ${fmt(pub.mag)} ± ${fmt(pub.sigma_mag)} mag. ` : "";
+        return {
+          id: String(i + 1),
+          code,
+          start: midpoints[0] - half,
+          end: midpoints.at(-1) + half,
+          mid: mean(midpoints),
+          pub: pub ? +pub.mjd : void 0,
+          status: niri || s.mag_ps1 ? "measurement" : pub ? "weak" : "empty",
+          bar: niri ? +s.counts : +s.snr_sky,
+          unit: niri ? tr2("отсчётов", "counts") : "σ",
+          value: fmt(niri ? s.counts : s.snr_sky),
+          members,
+          info: reference + (niri ? `J ≈ ${fmt(s.j_mko, 3)} ± ${fmt(s.partial_sigma, 3)} mag (MKO). ${tr2("Среднее отдельных кадров", "Mean of individual frames")} ${fmt(s.mean_counts)}. σ = ${fmt(s.sky_sigma)}.` : `${s.mag_ps1 ? "PS1 ≈ " + fmt(s.mag_ps1, 3) + " ± " + fmt(s.mag_noise, 3) + " mag. " : tr2("Величина не определена. ", "Magnitude undetermined. ")}F₂₅ = ${fmt(s.flux25)} ± ${fmt(s.sky_sigma25)}. ${tr2("Восстановлено при", "Recovered at")} m = 23 · ${s.recovered_23}/${s.validation}. ${tr2("Ложные срабатывания", "False positives")} · ${s.false}/${s.validation}.`)
+        };
+      });
+    }
+    function panel() {
+      return `<div class="heading"><small>1I / 2017 — 2018</small><h1>${heading}</h1>
+    <p>${tr2("Выберите прибор и радиус апертуры. Откройте строку, чтобы увидеть время, измерения и ссылки на кадры.", "Select an instrument and aperture radius. Open a row for times, measurements and source files.")}</p></div>
+    <div class="fact-tabs obs-tabs">${devices.map(([k, v]) => `<a href="#observations/${k}" ${k === key ? 'aria-current="page"' : ""}>${v}</a>`).join("")}</div>
+    <section class="obs"><div class="obs-tools">
+     <label>${tr2("Радиус, пиксели", "Radius, pixels")}<select id="radius" ${key === "gmos" ? "disabled" : ""}>${options(radii.split(","), initial)}</select></label>
+     <label>${tr2("Результат", "Result")}<select id="outcome"></select></label>
+     <label>${tr2("Дата UTC", "UTC date")}<select id="obsdate"></select></label>
+    </div><p>${descriptions[key]}</p>
+    <div id="obscount" role="status"></div><div id="obslist"></div></section>
+    <div id="analysis-panels"></div>
+    <h2>${tr2("Данные и методика", "Data and methods")}</h2>
+    <div class="actions fact-links"><a href="#read/${key === "gmos" ? "gmos" : "archives"}">${tr2("Читать главу", "Read chapter")}</a>
+    <a href="${report}">${tr2("Методика на GitHub", "Method on GitHub")} ↗</a>
+    <a href="#timeline">${tr2("Хронология открытий", "Discovery timeline")}</a>
+    ${[...links[key], key + "-inputs"].map((v) => `<a href="${base + v}.csv" download>${v}.csv</a>`).join("")}</div>`;
+    }
+    function clock(r) {
+      const span = r.end - r.start;
+      const left = (v) => 100 * (v - r.start) / span;
+      const gaps = r.members.map((m) => {
+        if (!m.mid_ut && !m.mid_mjd) return "";
+        const mid = Number(m.mid_ut || m.mid_mjd);
+        const width = r.members.length === 1 ? span : (m.mid_ut ? 120.001 : 100.01) / 86400;
+        return `<span style="left:${Math.max(0, left(mid - width / 2))}%;width:${width / span * 100}%"></span>`;
+      }).join("");
+      const pub = r.pub;
+      const last = Math.max(r.end, r.mid, pub || 0);
+      return `<div class="obs-clock" aria-hidden="true">
+     <div style="width:${100 * span / (last - r.start)}%">${gaps || '<span style="width:100%"></span>'}
+     <i style="left:${left(r.mid)}%"></i>${pub ? `<em style="left:${left(pub)}%"></em>` : ""}</div>
+    </div><div class="obs-key">${time(r.start)} <span>● ${tr2("Середина", "Midpoint")}</span>
+     ${pub ? `<b>◆ ${tr2("Статья", "Paper")}</b>` : ""} ${time(last)}</div>`;
+    }
+    function frameData(r, radius) {
+      const rows = input["niri-frames"].filter((f) => f.stack === r.id && f.radius_px === radius);
+      return `<div class="scroll" tabindex="0"><table>
+     <caption>${tr2("Вычитание фона по кадрам", "Per-frame background subtraction")} · r = ${radius} px</caption>
+     <thead><tr><th>${tr2("Кадр", "Frame")}</th><th>UT</th><th>Σ</th><th>${tr2("Фон / px", "Sky / px")}</th><th>px</th><th>${tr2("Сигнал", "Signal")}</th></tr></thead>
+     <tbody>${rows.map((f) => {
+        const row2 = r.members.find((m) => m.frame === f.frame);
+        return `<tr><th scope="row">S${f.frame.padStart(4, "0")}</th><td>${row2.start_utc}</td><td>${fmt(f.aperture_sum, 1)}</td>
+        <td>${fmt(f.background_per_px)}</td><td>${f.pixels}</td><td>${fmt(f.counts, 1)}</td></tr>`;
+      }).join("")}</tbody></table></div>`;
+    }
+    function details(r, radius) {
+      const diff = r.pub !== void 0 ? (r.mid - r.pub) * 86400 : null;
+      const metric = (name, text2) => `<div><dt>${name}</dt><dd>${text2}</dd></div>`;
+      const members = r.members.map((m) => {
+        if (m.mast) return `<a href="${esc(m.mast)}">MAST · ${esc(m.id)} FLC ↗</a>`;
+        const file = m.name || "N20171029S" + m.frame.padStart(4, "0") + ".fits";
+        const path = input[key + "-inputs"].find((rec) => rec.file === file);
+        const stamp = m.start_utc || (m.mid_mjd ? time(+m.mid_mjd) : m.ut);
+        return `<a href="${esc(path.url)}">${esc(file)} · ${stamp} ↗</a>`;
+      }).join("");
+      return `<div class="obs-body"><p>${r.info}</p>${clock(r)}<dl>
+   ${metric(tr2("Начало", "Start"), time(r.start))}
+   ${metric(tr2("Среднее время", "Mean midpoint"), time(r.mid))}
+   ${metric(tr2("Конец", "End"), time(r.end))}
+   ${metric(tr2("В статье", "Paper"), r.pub ? time(r.pub) : "—")}
+   ${metric("MJD · UTC", fmt(r.mid, 7))}
+   ${diff !== null ? metric("Δt · s", fmt(diff, 2)) : ""}</dl>
+   ${key === "niri" ? frameData(r, radius) : ""}
+   <div class="fact-links">${members}</div></div>`;
+    }
+    function heatmap() {
+      const trls = input.tails;
+      const names2 = [...new Set(trls.map((r) => r.frame))];
+      return `<h2>${tr2("Можно ли заметить хвост?", "Would a tail be visible?")}</h2>
+   <p>${tr2("Добавили к точке узкий хвост. В ячейке — процент восстановлений на 58 контрольных участках. Угол отсчитывается на детекторе. Заголовки столбцов показывают поток хвоста относительно потока в апертуре точки.", "A narrow tail was added to a point source. Cells show percent recovered in 58 test patches. Angles are in detector coordinates. Columns give added flux relative to the point core.")}</p>
+   <label>${tr2("Кадр", "Frame")} <select id="tail-frame">${options(names2, "0071")}</select></label>
+   <div id="tail-map"></div>`;
+    }
+    function drawMap(frame) {
+      const trials = input.tails.filter((r) => r.frame === frame);
+      const control = trials[0];
+      const ratios = ["0.05", "0.1", "0.2", "0.4", "0.8"];
+      const lines = Array.from({ length: 8 }, (_, i) => {
+        const cells = ratios.map((ratio) => {
+          const t = trials.find((t2) => t2.tail_ratio === ratio && +t2.angle_deg === i * 45);
+          const rate = +t.detections / +t.validation;
+          return `<td><b>${fmt(100 * rate, 1)}%</b><span class="muted">${fmt(t.peak_e_arcsec2, 0)}</span><div class="obs-track"><i style="width:${rate * 100}%"></i></div></td>`;
+        });
+        return `<tr><th scope="row">${45 * i}°</th>${cells.join("")}</tr>`;
+      });
+      document.getElementById("tail-map").innerHTML = `<p>${tr2("Под процентом — пиковая яркость добавки в e⁻/arcsec². Ложные срабатывания", "Peak added brightness in e⁻/arcsec² below each percentage. False positives")} · ${control.detections}/${control.validation}.</p>
+    <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">°</th>${ratios.map((r) => `<th scope="col">+${Number(r) * 100}%</th>`).join("")}</tr></thead>
+    <tbody>${lines.join("")}</tbody></table></div>
+    <p>${tr2("Ни один из шести кадров цели не превысил порог. Опыт проверяет только эту модель хвоста.", "The target stayed below threshold in all six frames. This test only covers the injected morphology.")}</p>`;
+    }
+    function controls() {
+      const radius = document.querySelector("#radius");
+      const status = document.querySelector("#outcome");
+      const date = document.querySelector("#obsdate");
+      const all2 = `<option value="">${tr2("Все", "All")}</option>`;
+      const extra = document.getElementById("analysis-panels");
+      const notes = {
+        acam: tr2("Время начала и конца охватывает всю серию. Δt — среднее время середин экспозиций минус эпоха статьи. Ошибки PS1 учитывают только фон. Авторы применяли систему SDSS.", "The interval spans the entire run. Δt is the mean exposure midpoint minus the published epoch. PS1 errors include sky noise only. The authors used SDSS."),
+        niri: tr2("Время по UT. При использовании MJD_OBS середина сдвигается примерно на 191 с, что воспроизводит опубликованные эпохи. S0048 отсутствует в серии CANFAR. S0052 исключён по результатам реконструкции. Погрешности частичные.", "Times use UT. Using MJD_OBS shifts midpoints by about 191 s and reproduces the published epochs. S0048 is outside the CANFAR sequence. The reconstruction excludes S0052. Errors are partial."),
+        hst: tr2("Номера слева обозначают посещение и экспозицию. В заголовках 380 с, в статье 370 с. Средняя метка сверена с таблицей астрометрии.", "The left column gives set and exposure IDs. Headers give 380 s and the paper gives 370 s. Midpoints were checked against the astrometry table."),
+        gmos: tr2("Для S0045 и S0046 время окончания в заголовке отличается от ожидаемого. Величина Δt сравнивает середину номинальной выдержки с меткой статьи.", "The recorded end differs from expectation for S0045 and S0046. Δt compares nominal midpoint with the published time.")
+      };
+      extra.innerHTML = `<p class="obs-note">${notes[key]}</p>` + (key === "gmos" ? heatmap() : "");
+      if (key === "gmos") {
+        const selector = document.querySelector("#tail-frame");
+        selector.onchange = () => drawMap(selector.value);
+        drawMap(selector.value);
+      }
+      const first = entries2(initial);
+      date.innerHTML = all2 + options([...new Set(first.map((r) => day(r.start)))]);
+      const draw = () => {
+        const rows = entries2(radius.value);
+        const current = status.value;
+        status.innerHTML = all2 + [...new Set(rows.map((r) => r.status))].map((s) => `<option value="${s}">${label(s)}</option>`).join("");
+        if (rows.some((r) => r.status === current)) status.value = current;
+        const max = Math.max(...rows.map((r) => r.bar));
+        const list = rows.filter((r) => (!status.value || r.status === status.value) && (!date.value || day(r.start) === date.value));
+        const opened = document.querySelector(".obs-row[open]")?.dataset.id;
+        document.getElementById("obscount").textContent = instrument + " · " + list.length + " / " + sizes + " · UTC";
+        const table = document.getElementById("obslist");
+        table.innerHTML = list.map((r, i) => {
+          const first2 = i === 0 || day(r.start) !== day(list[i - 1].start);
+          return (first2 ? `<h3>${day(r.start)}</h3>` : "") + `<details data-id="${r.id}" class="obs-row ${r.status}" ${opened === r.id ? "open" : ""}>
+        <summary><span><b>${r.code}</b><time datetime="${iso(r.mid)}">${time(r.mid)}</time></span>
+        <span class="obs-track" aria-hidden="true"><i style="width:${Math.max(0, r.bar / max * 100)}%"></i></span>
+        <span class="obs-value">${r.value} ${r.unit}</span><span class="obs-mark">${label(r.status)}</span></summary>
+        ${details(r, radius.value)}</details>`;
+        }).join("") || `<p>${tr2("Совпадений нет. Измените дату или результат.", "No matches. Change the date or result.")}</p>`;
+      };
+      radius.onchange = status.onchange = date.onchange = draw;
+      draw();
+    }
+    return { panel, controls };
+  }
+
   // ../research/claims.json
   var claims_default = [
     {
@@ -2814,7 +3051,7 @@
   };
   function evidence(lang2, esc) {
     const tr2 = (ru, en) => lang2 === "ru" ? ru : en;
-    const label = (labels) => labels[lang2 === "ru" ? 0 : 1];
+    const label = (labels2) => labels2[lang2 === "ru" ? 0 : 1];
     const name = tr2("Откуда это известно?", "How do we know?");
     const catalogue2 = tr2("Проверка чисел", "Evidence explorer");
     const format = (x) => x.toLocaleString(lang2, { maximumFractionDigits: 5, useGrouping: false });
@@ -3044,7 +3281,7 @@
  ${metric(tr("1,201", "1.201"), "", tr("Эксцентриситет", "Eccentricity"))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr("Межзвёздные гости", "Interstellar visitors")}</h2>${chapter("comparison", tr("Сравнить объекты", "Compare objects") + icon("next"))}</div>
  ${objects()}
- <div class="actions shortcuts">${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
+ <div class="actions shortcuts">${link("#observations", tr("Шкала наблюдений", "Observation timeline") + icon("next"))}${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr("С чего начать", "Where to start")}</h2>${link("#chapters", tr("Все главы", "All chapters") + icon("next"))}</div>
  ${["evidence", "acceleration", "hypotheses", "origins", "mission"].map((id) => row("#read/" + id, escape(docs[id][lang].title))).join("")}</div>`;
@@ -3063,7 +3300,7 @@
  <div class="path">${ids.map((id, i) => row("#read/" + id, i + 1 + " · " + escape(docs[id][lang].title))).join("")}</div>`;
   }
   function index() {
-    return title("01 — " + all.length, tr("Исследования", "Research")) + readingMode() + Object.entries(groups2).map(([g, labels]) => `<h2>${tr(...labels)}</h2>${all.filter((d) => d.group === g).map((d) => row("#read/" + d.id, escape(d[lang].title))).join("")}`).join("");
+    return title("01 — " + all.length, tr("Исследования", "Research")) + readingMode() + Object.entries(groups2).map(([g, labels2]) => `<h2>${tr(...labels2)}</h2>${all.filter((d) => d.group === g).map((d) => row("#read/" + d.id, escape(d[lang].title))).join("")}`).join("");
   }
   function read(c) {
     if (!c?.[lang]) return missing();
@@ -3140,11 +3377,11 @@
     if (!r) return missing();
     const citedBy = papers.filter((p) => meta[p.id]?.cites.includes(id));
     const cites = meta[id]?.cites || [];
-    const labels = names(r);
+    const labels2 = names(r);
     const refs = (list) => list.map((k) => link("#paper/" + k, k, "chip")).join(" ");
     return `<article>${link("#library", tr("← Библиотека", "← Library"))}
  ${title(r.id + " · " + escape(r.year) + " · " + escape(topic(r.topic_ru)), escape(r["label_" + lang]))}
- ${labels.length ? "<details open><summary>" + tr("Авторы", "Authors") + " (" + labels.length + ')</summary><div class="names">' + labels.map((a, i) => {
+ ${labels2.length ? "<details open><summary>" + tr("Авторы", "Authors") + " (" + labels2.length + ')</summary><div class="names">' + labels2.map((a, i) => {
       const orcid = meta[id].authors[i].ORCID;
       return link("#library/author/" + encodeURIComponent(a), escape(a)) + (orcid?.startsWith("https://orcid.org/") ? " " + link(orcid, "ORCID", "idlink") : "");
     }).join(" · ") + "</div></details>" : ""}
@@ -3264,7 +3501,7 @@
   }
   function downloads() {
     const books = ["ru", "en"].map((code) => "<h2>" + (code === "ru" ? "Русский" : "English") + "</h2>" + row("output/pdf/oumuamua-" + code + ".pdf", tr("Для печати", "Print edition"), "PDF") + row("output/pdf/oumuamua-" + code + ".epub", tr("Для электронной книги", "Reflowable edition"), "EPUB")).join("");
-    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
+    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("#observations", tr("Архивная фотометрия", "Archive photometry"), "WHT · Gemini · HST") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
   }
   var cached = false;
   function cacheStatus() {
@@ -3276,6 +3513,7 @@
   }
   function explore() {
     return title("ʻOumuamua", tr("Все разделы", "Explore the archive")) + [
+      ["observations", "Шкала наблюдений", "Observation timeline"],
       ["claims", "Проверка чисел", "Evidence explorer"],
       ["read/evidence", "Проверка источников", "Source review"],
       ["timeline", "Хронология наблюдений", "Timeline"],
@@ -3300,13 +3538,13 @@
   }
   function animateOrbit() {
     const c = $("track"), ctx = c.getContext("2d");
-    const [iso, earth] = collection.positions;
-    const day = $("day");
-    const extent = (j) => Math.max(...iso.concat(earth).map((v) => Math.abs(v[j])));
+    const [iso2, earth] = collection.positions;
+    const day2 = $("day");
+    const extent = (j) => Math.max(...iso2.concat(earth).map((v) => Math.abs(v[j])));
     const scale = Math.min(372 / extent(0), 177 / extent(1));
     const xy = ([x, y]) => [c.width / 2 + scale * x, c.height / 2 - scale * y];
     const draw = () => {
-      const i = Number(day.value);
+      const i = Number(day2.value);
       ctx.clearRect(0, 0, c.width, c.height);
       const point = (v, color, name) => {
         const [x, y] = xy(v);
@@ -3318,7 +3556,7 @@
         ctx.textAlign = x > 735 ? "right" : "left";
         ctx.fillText(name, x + (x > 735 ? -13 : 13), y - 12);
       };
-      for (const [n, set] of [iso, earth].entries()) {
+      for (const [n, set] of [iso2, earth].entries()) {
         const col = n ? "#7abaff" : "#68e1ca";
         ctx.beginPath();
         set.forEach((v) => {
@@ -3332,14 +3570,14 @@
       }
       point([0, 0], "#f4c176", tr("Солнце", "Sun"));
       $("stamp").textContent = new Date(Date.UTC(2017, 8, 9 + i - 180)).toLocaleDateString(lang, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-      $("distance").textContent = tr("От Земли", "From Earth") + " · " + Math.hypot(...iso[i].map((v, j) => v - earth[i][j])).toFixed(3) + tr(" а.е.", " au");
+      $("distance").textContent = tr("От Земли", "From Earth") + " · " + Math.hypot(...iso2[i].map((v, j) => v - earth[i][j])).toFixed(3) + tr(" а.е.", " au");
     };
     let running = false, then = 0;
     const tick = (t) => {
       if (!running || !c.isConnected) return;
       if (t - then > 85) {
         then = t;
-        day.value = String((+day.value + 1) % 361);
+        day2.value = String((+day2.value + 1) % 361);
         draw();
       }
       requestAnimationFrame(tick);
@@ -3349,7 +3587,7 @@
       $("move").textContent = running ? tr("Пауза", "Pause") : tr("Пуск", "Play");
       if (running) requestAnimationFrame(tick);
     };
-    day.oninput = draw;
+    day2.oninput = draw;
     draw();
   }
   var dates = [
@@ -3374,7 +3612,7 @@
     ["2025-12-22", "3I", "Повторный спектр NIRSpec", "Second NIRSpec epoch", "comparison"]
   ];
   function timeline() {
-    return title("2017 — 2025", tr("Хронология", "Timeline")) + filterField("when", tr("Объект", "Visitor"), ["1I", "2I", "3I"]) + '<div id="events"></div>';
+    return title("2017 — 2025", tr("Хронология", "Timeline")) + row("#observations", tr("Шкала наблюдений 1I", "Observation timeline for 1I"), "WHT · Gemini · HST") + filterField("when", tr("Объект", "Visitor"), ["1I", "2I", "3I"]) + '<div id="events"></div>';
   }
   function timelineControls() {
     const select = $("when");
@@ -3432,8 +3670,8 @@
   }
   function graph(id) {
     const root = Object.hasOwn(meta, id) ? id : "O05";
-    const input = papers.filter((p) => meta[p.id]);
-    return title("Crossref · " + input.length + " DOI", tr("Граф цитирования", "Citation graph"), tr("Бирюзовые линии ведут к источникам выбранной работы. Золотые показывают, кто на неё ссылается. На схеме до 12 узлов с каждой стороны. Полные списки доступны в карточке.", "Teal links lead to references. Gold links show papers citing the selection. The graph shows up to 12 on each side. Open the record for all links.")) + `<select aria-label="DOI" id="focus">${input.map((p) => `<option ${p.id === root ? "selected" : ""} value="${p.id}">${p.id} · ${escape(p.label_en)}</option>`).join("")}</select>${facts().changes(root, true)}<div id="network"></div>`;
+    const input2 = papers.filter((p) => meta[p.id]);
+    return title("Crossref · " + input2.length + " DOI", tr("Граф цитирования", "Citation graph"), tr("Бирюзовые линии ведут к источникам выбранной работы. Золотые показывают, кто на неё ссылается. На схеме до 12 узлов с каждой стороны. Полные списки доступны в карточке.", "Teal links lead to references. Gold links show papers citing the selection. The graph shows up to 12 on each side. Open the record for all links.")) + `<select aria-label="DOI" id="focus">${input2.map((p) => `<option ${p.id === root ? "selected" : ""} value="${p.id}">${p.id} · ${escape(p.label_en)}</option>`).join("")}</select>${facts().changes(root, true)}<div id="network"></div>`;
   }
   function graphControls(id) {
     const field = $("focus");
@@ -3505,6 +3743,7 @@
       home,
       top: home,
       objects: () => title("1I / 2I / 3I", tr("Межзвёздные гости", "Interstellar visitors")) + objects() + row("#read/comparison", tr("Сравнение", "Comparison")) + row("#read/meteors", tr("Метеоры-кандидаты", "Meteor candidates")),
+      observations: () => observations(id, lang, escape).panel(),
       claims: () => facts().list(id),
       claim: () => facts().single(id) || missing(),
       chapters: index,
@@ -3529,6 +3768,7 @@
     if (key === "authors") authorsList();
     if (key === "graph") graphControls(id);
     if (key === "timeline") timelineControls();
+    if (key === "observations") observations(id, lang, escape).controls();
     if (key === "gallery") galleryControls();
     if ($("track")) animateOrbit();
     main.dataset.route = route();

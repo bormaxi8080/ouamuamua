@@ -85,6 +85,7 @@ def main(folder):
                         mjd_header=h['MJD_OBS'],delta_s=round((h['MJD_OBS']-start)*86400,3),
                         airmass=h['AIRMASS'],exptime_s=round(duration,3),group='',
                         status='outside-series',dx='',dy='',correlation='',stars='',star_dx='',star_dy=''))
+    individual = []
     by_id = {r['frame']:r for r in raw}
     for k in (0,1):
         name = f'GD246_{k}.fits.gz'
@@ -138,7 +139,14 @@ def main(folder):
                 continue
             x,y = int(centre['x'])+dx, int(centre['y'])+dy
             stamp = a[y-25:y+26,x-25:x+26].astype(float)
-            stamps.append(stamp-np.median(stamp[(R>=18)&(R<=25)]))
+            backdrop = np.median(stamp[(R>=18)&(R<=25)])
+            stamps.append(stamp-backdrop)
+            for radius in RADII:
+                signal = flux(stamp,radius)
+                individual.append(dict(frame=i,stack=k,radius_px=radius,x=x,y=y,
+                                       aperture_sum=round(stamp[R<=radius].sum(),3),
+                                       background_per_px=round(backdrop,6),pixels=int((R<=radius).sum()),
+                                       counts=round(signal,3)))
             count,u,v = verify_stars(a,x,y,by_id[i]['mid_ut'],sky,track)
             by_id[i].update(dx=dx,dy=dy,stars=count,star_dx=round(u,2) if count else '',
                             star_dy=round(v,2) if count else '')
@@ -154,6 +162,7 @@ def main(folder):
                              mean_counts=round(signals.mean(),2),sample_se=round(signals.std(ddof=1)/np.sqrt(n),2),
                              median_stack=round(flux(np.median(stamps,axis=0),radius),2),
                              j_mko=round(np.mean(zp)-2.5*np.log10(counts/h['EXPTIME']),3),partial_sigma=round(error,3)))
+    save('niri-frames.csv',individual)
     save('niri.csv',raw)
     save('niri-zp.csv',calibration)
     save('niri-stacks.csv',phot)

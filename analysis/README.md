@@ -2,9 +2,28 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Повторить фотометрию версии 2.4
+
+Установите зависимости из [requirements.txt](requirements.txt) для Python 3.12 и используйте curl для загрузки публичных файлов. [Манифесты, диапазоны байтов FLC, допущения и формулы](../data/observations/README.md). Запуск из корня репозитория.
+
+```sh
+python3 analysis/archive_inputs.py ../frames hst
+python3 analysis/hubble.py ../frames
+python3 analysis/archive_inputs.py ../frames acam
+python3 analysis/acam.py ../frames
+python3 analysis/archive_inputs.py ../frames niri
+python3 analysis/niri.py ../frames
+python3 analysis/archive_inputs.py ../frames gmos
+python3 analysis/gmos_raw.py ../frames
+python3 scripts/build.py
+python3 scripts/check.py
+```
+
+Загрузчик сверяет SHA-256 до записи и при повторном использовании. При обновлении калибровок в архиве сохраните обе версии отдельно и повторите анализ. Большие FITS остаются за пределами Git. Публикацию можно собрать по производным CSV без сети. Допуски тестов не гарантируют побайтного совпадения вычислений с плавающей точкой на разных платформах.
+
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.3.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.4.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

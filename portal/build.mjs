@@ -22,7 +22,7 @@ for(let i=1;i<=12;i++) filenames.set('models/'+String(i).padStart(2,'0'),'models
 
 function rewrite(href,src) {
   const site = 'https://bormaxi8080.github.io/ouamuamua/'
-  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+)$/.test(href.slice(site.length))) return href.slice(site.length)
+  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
   if (href.startsWith("https://") || href.startsWith("#")) return href
   if (/^[a-z]+:/i.test(href)) throw new Error('Unexpected protocol in '+src)
   const [file,fragment] = href.split('#')
@@ -50,7 +50,7 @@ for (const [id,group] of filenames) {
   articles[id]=chapter
 }
 // Numeric CSVs with fixed columns and no quoted delimiters.
-const records = name=>read('data/'+name+'.csv').trim().split('\n').slice(1).map(s=>s.split(','))
+const records = (name,skip=1)=>read('data/'+name+'.csv').trim().split('\n').slice(skip).map(s=>s.split(','))
 const stationNames=JSON.parse(read('data/fit/stations.json'))
 const stats=records('astrometry/stations').slice(1)
 const stations=records('fit/sensitivity').slice(3).map(([key,,a,error])=>{
@@ -59,7 +59,16 @@ const stations=records('fit/sensitivity').slice(3).map(([key,,a,error])=>{
 })
 const paths=records('flyby/vectors')
 const positions=['1i','1i-earth'].map(code=>paths.filter(r=>r[0]===code).map(r=>r.slice(2,5).map(Number)))
-const collection={articles,stations,positions,meta:JSON.parse(read('research/metadata.json'))}
+// These exports have simple fields. Fail the build if a new field needs CSV quoting.
+const observations={}
+for(const table of ['acam','acam-stacks','acam-inputs','gmos','gmos-inputs','tails','hst','hst-sky','niri','niri-frames','niri-stacks','niri-inputs','bannister']){
+  const [header,...items]=records((table==='bannister'?'photometry/':'observations/')+table,0)
+  observations[table]=items.map(cells=>{
+    if(cells.length!==header.length||cells.some(c=>c.includes('"')))throw Error('Unexpected CSV field in '+table)
+    return Object.fromEntries(header.map((key,i)=>[key,cells[i]]))
+  })
+}
+const collection={observations,articles,stations,positions,meta:JSON.parse(read('research/metadata.json'))}
 write('web/collection.js','const collection = '+JSON.stringify(collection)+';\n')
 await build({entryPoints:['src/app.ts'],bundle:true,format:'iife',outfile:'../web/portal.js',
   legalComments:'eof',charset:'utf8',target:'es2022'})
@@ -73,6 +82,9 @@ const assets=['scripts/claims.py','data/astrometry/residuals.csv','research/clai
  'research/doi-status.csv','research/crossref-status.csv','data/flyby/events.csv','data/galaxy/encounters.csv',
  'research/sources.csv','research/citations.dot','research/library.csl.json','research/library.ris','research/library.bib',
  'data/mission/transfers.csv','data/mission/assists.csv','data/orbital/distances.csv']
+for(const f of fs.readdirSync('../data/observations').sort()){
+  if(f.endsWith('.csv'))assets.push('data/observations/'+f)
+}
 for(const folder of ['web','img','lab','figures','docs/plots','output/pdf']){
  for(const f of fs.readdirSync('../'+folder).sort()){
   if(/\.(?:css|svg|html|js|jpg|pdf|epub|png)$/.test(f)&&f!=='ouamuamua.png')assets.push(folder+'/'+f)

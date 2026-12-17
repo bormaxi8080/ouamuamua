@@ -43,6 +43,14 @@ assert.match(read('index.html'),/<header[^>]*>.*?href="https:\/\/buymeacoffee\.c
 for (const entry of Object.values(data.meta)) for(const id of entry.cites) assert.ok(data.meta[id])
 console.log('Checked article paths and citation targets in both languages.')
 
+const obs=data.observations
+assert.equal(obs.hst.length,45)
+assert.equal(obs['niri-frames'].length,100)
+assert.equal(obs['acam-stacks'].length,21)
+assert.equal(obs.tails.length,288)
+for(const key of ['gmos','acam','niri']){
+  for(const row of obs[key+'-inputs'])assert.ok(row.url.startsWith('https://'))
+}
 assert.equal(data.stations.length,28)
 assert.ok(data.stations.every(s=>s.name && s.count>0))
 assert.equal(data.stations.reduce((n,r)=>n+r.count,0),209)

@@ -2,8 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.4.0 — 2026-12-17
 
+- Published the bilingual [observation timeline](https://bormaxi8080.github.io/ouamuamua/#observations) with four instruments, aperture and result filters, UTC comparisons, [downloadable tables](data/observations/README.md) and a directional tail recovery map.
+- Added per-frame NIRI background subtraction, WHT and GMOS figures, and updated both languages of the PDF and EPUB books. Expanded the automated accessibility sample to 50 states.
 - Read the release date for the exact VERSION in citation and EPUB metadata, even when the changelog starts with work in progress.
 - Recovered NIRI stack membership and compared the two GD 246 zero points. Reprocessed the GMOS target chip from raw frames with the recorded bias and flats. Tested narrow tails at eight orientations.
 - Registered all 53 ACAM images against Pan-STARRS, combined seven runs and tested three apertures and four simulated brightness levels on held-out sky positions.

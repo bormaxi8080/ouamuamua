@@ -1,4 +1,5 @@
 import DOMPurify from 'dompurify'
+import {observations} from './observations'
 import {evidence} from './evidence'
 import claims from '../../research/claims.json'
 import {supportLink, supportPanel} from './support'
@@ -95,7 +96,7 @@ function home(){
  ${metric(tr('1,201','1.201'),'',tr('Эксцентриситет','Eccentricity'))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr('Межзвёздные гости','Interstellar visitors')}</h2>${chapter('comparison',tr('Сравнить объекты','Compare objects')+icon('next'))}</div>
  ${objects()}
- <div class="actions shortcuts">${link('#claims',tr('Проверка чисел','Evidence explorer')+icon('next'))}${link('#gallery',tr('Галерея','Gallery')+icon('next'))}${link('#graph',tr('Граф цитирования','Citation graph')+icon('next'))}${link('#faq',tr('Вопросы и заблуждения','Questions and misconceptions')+icon('next'))}${link('#downloads',tr('PDF и EPUB','PDF and EPUB')+icon('next'))}</div>
+ <div class="actions shortcuts">${link('#observations',tr('Шкала наблюдений','Observation timeline')+icon('next'))}${link('#claims',tr('Проверка чисел','Evidence explorer')+icon('next'))}${link('#gallery',tr('Галерея','Gallery')+icon('next'))}${link('#graph',tr('Граф цитирования','Citation graph')+icon('next'))}${link('#faq',tr('Вопросы и заблуждения','Questions and misconceptions')+icon('next'))}${link('#downloads',tr('PDF и EPUB','PDF and EPUB')+icon('next'))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr('С чего начать','Where to start')}</h2>${link('#chapters',tr('Все главы','All chapters')+icon('next'))}</div>
  ${['evidence','acceleration','hypotheses','origins','mission'].map(id=>row('#read/'+id,escape(docs[id][lang].title))).join('')}</div>`
@@ -272,6 +273,7 @@ function downloads(){
  '<p role="status" id="offline"></p>'+books+supportPanel(lang,'downloads')+'<h2>'+tr('Материалы','Resources')+'</h2>'+
  row(repo+'/archive/refs/tags/v'+archive.version+'.zip',tr('Полный репозиторий','Complete source archive'),'ZIP')+
  row('data/physics/recoil.csv',tr('Проверка отдачи газа','Gas recoil scenarios'),'CSV')+
+ row('#observations',tr('Архивная фотометрия','Archive photometry'),'WHT · Gemini · HST')+
  row('research/claims.json',tr('Реестр чисел','Numerical claims'),'JSON')+
  row('research/relations.json',tr('Версии и поправки','Versions and corrections'),'JSON')+
  row('research/fulltext.csv',tr('Указатель текстов','Full-text index'),'CSV')+
@@ -300,7 +302,7 @@ function about(){
 function explore(){
  return title('ʻOumuamua',tr('Все разделы','Explore the archive'))+
  [
- ['claims','Проверка чисел','Evidence explorer'],['read/evidence','Проверка источников','Source review'],['timeline','Хронология наблюдений','Timeline'],['gallery','Снимки и реконструкции','Image gallery'],['graph','Граф цитирования','Citation graph'],
+ ['observations','Шкала наблюдений','Observation timeline'],['claims','Проверка чисел','Evidence explorer'],['read/evidence','Проверка источников','Source review'],['timeline','Хронология наблюдений','Timeline'],['gallery','Снимки и реконструкции','Image gallery'],['graph','Граф цитирования','Citation graph'],
  ['authors','Каталог исследователей','Researcher index'],['stations','Обсерватории и измерения','Observatories and measurements'],
  ['read/glossary','Словарь','Glossary'],['faq','Вопросы и заблуждения','Questions and misconceptions'],
  ['downloads','Скачать книги и данные','Download books and data'],['bookmarks','Закладки','Bookmarks'],['about','О проекте','About']
@@ -374,7 +376,7 @@ const dates=[
  ['2025-12-22','3I','Повторный спектр NIRSpec','Second NIRSpec epoch','comparison']
 ]
 function timeline(){
- return title('2017 — 2025',tr('Хронология','Timeline'))+filterField('when',tr('Объект','Visitor'),['1I','2I','3I'])+'<div id="events"></div>'
+ return title('2017 — 2025',tr('Хронология','Timeline'))+row('#observations',tr('Шкала наблюдений 1I','Observation timeline for 1I'),'WHT · Gemini · HST')+filterField('when',tr('Объект','Visitor'),['1I','2I','3I'])+'<div id="events"></div>'
 }
 function timelineControls(){
  const select=$<HTMLSelectElement>('when')
@@ -485,6 +487,7 @@ function render(){
  if(['pass','atlas','guide'].includes(key)){location.replace('explorer.html#'+key);return}
  const views:Record<string,()=>string>={downloads,bookmarks,explore,gallery,authors,timeline,stations,faq,graph:()=>graph(id),
    home,top:home,objects:()=>title('1I / 2I / 3I',tr('Межзвёздные гости','Interstellar visitors'))+objects()+row('#read/comparison',tr('Сравнение','Comparison'))+row('#read/meteors',tr('Метеоры-кандидаты','Meteor candidates')),
+   observations:()=>observations(id,lang,escape).panel(),
    claims:()=>facts().list(id),claim:()=>facts().single(id)||missing(),
    chapters:index,lab:()=>laboratory(id),library,read:()=>read(docs[id]),paper:()=>paper(id),about
  }
@@ -499,6 +502,7 @@ function render(){
  if(key==='authors')authorsList()
  if(key==='graph')graphControls(id)
  if(key==='timeline')timelineControls()
+ if(key==='observations')observations(id,lang,escape).controls()
  if(key==='gallery')galleryControls()
  if($('track'))animateOrbit()
  main.dataset.route=route()

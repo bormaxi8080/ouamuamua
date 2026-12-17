@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
+<title>WHT/ACAM · aperture signal over sky scatter · 4, 6, 8 px · dashed 3σ</title>
+<rect width="900" height="400" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="41" >WHT / ACAM   ·   2017-10-29   ·   F / σ</text>
+<text x="594" y="41" fill="#6edcc8">● 4 px</text>
+<text x="692" y="41" fill="#99bbfe">● 6 px</text>
+<text x="790" y="41" fill="#fec47f">● 8 px</text>
+<text x="48" y="352" text-anchor="end" font-size="16">0</text>
+<path stroke="#415665" d="M65 346H870"/><text x="48" y="307" text-anchor="end" font-size="16">3</text>
+<path stroke="#415665" d="M65 301H870"/><text x="48" y="262" text-anchor="end" font-size="16">6</text>
+<path stroke="#415665" d="M65 256H870"/><text x="48" y="217" text-anchor="end" font-size="16">9</text>
+<path stroke="#415665" d="M65 211H870"/><text x="48" y="172" text-anchor="end" font-size="16">12</text>
+<path stroke="#415665" d="M65 166H870"/><text x="48" y="127" text-anchor="end" font-size="16">15</text>
+<path stroke="#415665" d="M65 121H870"/><text x="48" y="82" text-anchor="end" font-size="16">18</text>
+<path stroke="#415665" d="M65 76H870"/><text x="118" y="378" text-anchor="middle">r₁</text>
+<rect x="82" y="104.35" width="22" height="241.65" fill="#6edcc8"/><rect x="107" y="196.31" width="22" height="149.69" fill="#99bbfe"/><rect x="132" y="212.41" width="22" height="133.59" fill="#fec47f"/><text x="234" y="378" text-anchor="middle">g</text>
+<rect x="198" y="290.41" width="22" height="55.59" fill="#6edcc8"/><rect x="223" y="309.37" width="22" height="36.63" fill="#99bbfe"/><rect x="248" y="325.11" width="22" height="20.89" fill="#fec47f"/><text x="350" y="378" text-anchor="middle">r₂</text>
+<rect x="314" y="174.82" width="22" height="171.18" fill="#6edcc8"/><rect x="339" y="240.59" width="22" height="105.41" fill="#99bbfe"/><rect x="364" y="269.31" width="22" height="76.70" fill="#fec47f"/><text x="466" y="378" text-anchor="middle">i</text>
+<rect x="430" y="195.29" width="22" height="150.71" fill="#6edcc8"/><rect x="455" y="253.06" width="22" height="92.94" fill="#99bbfe"/><rect x="480" y="267.55" width="22" height="78.45" fill="#fec47f"/><text x="582" y="378" text-anchor="middle">r₃</text>
+<rect x="546" y="264.77" width="22" height="81.22" fill="#6edcc8"/><rect x="571" y="302.75" width="22" height="43.24" fill="#99bbfe"/><rect x="596" y="326.80" width="22" height="19.20" fill="#fec47f"/><text x="698" y="378" text-anchor="middle">z</text>
+<rect x="662" y="339.36" width="22" height="6.65" fill="#6edcc8"/><rect x="687" y="340.48" width="22" height="5.52" fill="#99bbfe"/><rect x="712" y="341.41" width="22" height="4.59" fill="#fec47f"/><text x="814" y="378" text-anchor="middle">r₄</text>
+<rect x="778" y="310.90" width="22" height="35.10" fill="#6edcc8"/><rect x="803" y="325.15" width="22" height="20.85" fill="#99bbfe"/><rect x="828" y="335.74" width="22" height="10.26" fill="#fec47f"/><path d="M65 301H870" stroke="white" stroke-width="2" stroke-dasharray="6 5"/>
+</g></svg>

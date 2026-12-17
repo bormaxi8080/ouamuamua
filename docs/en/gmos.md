@@ -29,6 +29,14 @@ Threshold the residual flux in the 6–10 pixel annulus above the 95th percentil
 
 Reading MJD-OBS as UTC puts it 64.852–65.615 seconds after UTSTART. UTEND minus UTSTART gives 244.533 and 100.667 seconds for 0045 and 0046 despite EXPTIME = 300. The other eight durations agree. Both discrepant frames have unusually large peak offsets. Establishing the cause requires observing logs. We retain UTSTART and nominal exposures for the comparison.
 
+## From the raw target chip
+
+All ten raw headers preserve the same UTSTART, UTEND and EXPTIME as the reduced files. We corrected overscan, subtracted the recorded master bias, applied gains and divided by the recorded flat on the four central CCD channels. The six target aperture sums agree with CANFAR within 0.5%. They share centres and calibration files. [Measurements](../../data/observations/gmos.csv).
+
+![Recovery by detector angle and added flux. Each cell is a percentage of 348 validation positions.](../plots/tails.svg)
+
+We tested a narrow tail convolved with the stellar profile. The threshold accounts for the maximum over eight angles. The zero column repeats the same 15 false positives among 348 validation positions. A tail with 40% of the point aperture flux was recovered in about 46% of trials. The target stayed below threshold in all six frames. This does not rule out other dust morphologies. [Interactive map](https://bormaxi8080.github.io/ouamuamua/#observations/gmos) · [Trials](../../data/observations/tails.csv).
+
 ## Sources and further reading
 
 - [canfar.net · Gemini_North_GMOS](https://www.canfar.net/storage/list/ColOSSOS/Interstellar/Gemini_North_GMOS)

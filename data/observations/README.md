@@ -61,7 +61,7 @@ python3 analysis/acam.py ../frames
 
 ## NIRI · восстановление трёх сумм
 
-[Оригиналы и SHA-256](niri-inputs.csv) · [Журнал 40 экспозиций](niri.csv) · [231 вариант](niri-combinations.csv) · [Стандарт](niri-zp.csv) · [Апертура и шум](niri-stacks.csv) · [Повторить анализ](../../analysis/niri.py)
+[Оригиналы и SHA-256](niri-inputs.csv) · [Журнал 40 экспозиций](niri.csv) · [Вычитание фона в 100 апертурах](niri-frames.csv) · [231 вариант](niri-combinations.csv) · [Стандарт](niri-zp.csv) · [Апертура и шум](niri-stacks.csv) · [Повторить анализ](../../analysis/niri.py)
 
 В [CADC](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/search/) под метками GN-2017B-DD-8-15-001…022 нашлись 22 экспозиции объекта в J. В [папке авторов](https://www.canfar.net/storage/list/ColOSSOS/Interstellar/Gemini_North_NIRI/individual_images) серия начинается с S0049. Причина отсутствия S0048 в этом наборе неизвестна. По [статье, с. 4](https://arxiv.org/pdf/1711.06214#page=4) из 21 исключили один кадр из-за наложения фонового источника. Номер в тексте не указан.
 

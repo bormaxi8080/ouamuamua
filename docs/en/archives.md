@@ -6,6 +6,8 @@
 
 In the MAST portal select HST programmes 15405 and 15447. Search for A-2017-U1 and OUMUAMUA with WFC3/UVIS and F350LP. Start on 21–22 November 2017. Compare exposure midpoints, dataset identifiers, tracking mode and spacecraft position with Extended Data Table 2 in the astrometry paper. A visit can include several exposures. Each exposure can yield several calibrated products. Record which product enters any stack.
 
+[All 45 FLC exposures](https://bormaxi8080.github.io/ouamuamua/#observations/hst) give 30 unique matches to the astrometric table within 0.01 s. The January positions come from sets 06 and 08. Sets 05, 07 and 09 have no matching position. All headers give 380 s, although the paper quotes 370 s. At radius 3 pixels the median background scatter across 45 masked UVIS2 regions is 55.3 electrons. Estimating target brightness requires an independent moving-target registration. [Frame log](../../data/observations/hst.csv).
+
 ## The night of 29 October
 
 Start with the Col-OSSOS Interstellar README. For Gemini North GMOS inspect the ten FITS files. Identify sidereal fields and the r_G0303 and g_G0301 science frames. For NIRI compare three J stacks with integration times of 840, 840 and 720 seconds. The WHT/ACAM directory contains four filter folders while the published table lists g, r and i. The z folder alone is insufficient evidence of another published point.
@@ -31,7 +33,17 @@ For even-length runs, adding half the exposure to the mean header time yields ep
 
 ![Stack 3 exceeds stack 1 at radii 5 to 12 pixels but falls below it at 15](../plots/niri.svg)
 
-We located a common compact feature in the three reduced images and summed the original pixels above a local annulus median. At radii 5, 7, 9, 12 and 15 pixels the third-to-first instrumental ratios are 1.258, 1.268, 1.197, 1.087 and 0.740. Rounded magnitudes in the paper imply 1.202. Choosing only 9 pixels after looking at five results would overstate agreement. The widest aperture gives substantial scatter in 224 control positions. Independent calibration requires the original exposures and GD 246. [Method](../../data/photometry/README.md) · [Measurements](../../data/photometry/niri-apertures.csv).
+We located a common compact feature in the three reduced images and summed the original pixels above a local annulus median. At radii 5, 7, 9, 12 and 15 pixels the third-to-first instrumental ratios are 1.258, 1.268, 1.197, 1.087 and 0.740. Rounded magnitudes in the paper imply 1.202. Choosing only 9 pixels after looking at five results would overstate agreement. The widest aperture gives substantial scatter in 224 control positions. We tested the normalisation against individual frames and GD 246. [Method](../../data/photometry/README.md) · [Measurements](../../data/photometry/niri-apertures.csv).
+
+### The missing J exposure
+
+Only one of [231 ordered selections](../../data/observations/niri-combinations.csv) from 22 raw frames reproduces all three timestamps and airmasses. S0048 is absent from the 21 reduced science images and S0052 has very low pixel correlation with stack one. UT gives epochs about 191 seconds earlier than MJD_OBS. At radius 9 pixels the two GD 246 zero points are 23.851 and 23.852. The three J estimates are 21.15 ± 0.16, 21.26 ± 0.20 and 20.96 ± 0.12. Errors share a standard and omit atmospheric and PSF systematics. [Check every contributing frame](https://bormaxi8080.github.io/ouamuamua/#observations/niri).
+
+### Seven WHT runs
+
+![WHT signal over sky scatter for radii 4, 6 and 8 pixels in green, blue and orange. The dashed line marks 3σ.](../plots/acam.svg)
+
+We registered 53 frames to PS1 stars and combined them at JPL positions. At 6 pixels the first two r estimates are 22.48 and 22.82. The paper gives 22.47 and 22.83 in SDSS, a different system. The g and third r signals exceed 3σ only at 4 pixels. The fourth r run and z stay below threshold. In z, only 38 of 108 simulated magnitude 23 sources pass at 6 pixels. [Compare runs](https://bormaxi8080.github.io/ouamuamua/#observations/acam) · [Table](../../data/observations/acam-stacks.csv).
 
 ## JWST and future visitors
 

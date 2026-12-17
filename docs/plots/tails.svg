@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440">
+<title>GMOS-N · recovery rate by orientation and injected tail flux (%)</title>
+<rect width="900" height="440" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="40" >GMOS-N   ·   6 × 58   ·   N / 348 (%)</text>
+<text x="540" y="40" >F(tail) / F(r ≤ 6 px) →</text>
+<text x="70" y="117" text-anchor="end">0°</text>
+<text x="158" y="79" text-anchor="middle">0%</text>
+<rect x="96" y="92" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="158" y="117" fill="#ffffff" text-anchor="middle">4.3</text>
+<text x="287" y="79" text-anchor="middle">5%</text>
+<rect x="225" y="92" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="287" y="117" fill="#ffffff" text-anchor="middle">4.3</text>
+<text x="416" y="79" text-anchor="middle">10%</text>
+<rect x="354" y="92" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="416" y="117" fill="#ffffff" text-anchor="middle">4.3</text>
+<text x="545" y="79" text-anchor="middle">20%</text>
+<rect x="483" y="92" width="125" height="37" rx="5" fill="#1c3c4d"/><text x="545" y="117" fill="#ffffff" text-anchor="middle">5.2</text>
+<text x="674" y="79" text-anchor="middle">40%</text>
+<rect x="612" y="92" width="125" height="37" rx="5" fill="#3e7e80"/><text x="674" y="117" fill="#07151f" text-anchor="middle">44.3</text>
+<text x="803" y="79" text-anchor="middle">80%</text>
+<rect x="741" y="92" width="125" height="37" rx="5" fill="#5ebdb0"/><text x="803" y="117" fill="#07151f" text-anchor="middle">81.6</text>
+<text x="70" y="158" text-anchor="end">45°</text>
+<rect x="96" y="133" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="158" y="158" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="225" y="133" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="287" y="158" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="354" y="133" width="125" height="37" rx="5" fill="#1c3b4c"/><text x="416" y="158" fill="#ffffff" text-anchor="middle">4.6</text>
+<rect x="483" y="133" width="125" height="37" rx="5" fill="#1e4050"/><text x="545" y="158" fill="#ffffff" text-anchor="middle">7.5</text>
+<rect x="612" y="133" width="125" height="37" rx="5" fill="#418384"/><text x="674" y="158" fill="#07151f" text-anchor="middle">47.4</text>
+<rect x="741" y="133" width="125" height="37" rx="5" fill="#60c0b2"/><text x="803" y="158" fill="#07151f" text-anchor="middle">83.3</text>
+<text x="70" y="199" text-anchor="end">90°</text>
+<rect x="96" y="174" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="158" y="199" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="225" y="174" width="125" height="37" rx="5" fill="#1c3b4c"/><text x="287" y="199" fill="#ffffff" text-anchor="middle">4.6</text>
+<rect x="354" y="174" width="125" height="37" rx="5" fill="#1c3b4c"/><text x="416" y="199" fill="#ffffff" text-anchor="middle">4.9</text>
+<rect x="483" y="174" width="125" height="37" rx="5" fill="#1d3c4d"/><text x="545" y="199" fill="#ffffff" text-anchor="middle">5.5</text>
+<rect x="612" y="174" width="125" height="37" rx="5" fill="#408182"/><text x="674" y="199" fill="#07151f" text-anchor="middle">46.0</text>
+<rect x="741" y="174" width="125" height="37" rx="5" fill="#5dbbaf"/><text x="803" y="199" fill="#07151f" text-anchor="middle">80.7</text>
+<text x="70" y="240" text-anchor="end">135°</text>
+<rect x="96" y="215" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="158" y="240" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="225" y="215" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="287" y="240" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="354" y="215" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="416" y="240" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="483" y="215" width="125" height="37" rx="5" fill="#1e3e4f"/><text x="545" y="240" fill="#ffffff" text-anchor="middle">6.6</text>
+<rect x="612" y="215" width="125" height="37" rx="5" fill="#418384"/><text x="674" y="240" fill="#07151f" text-anchor="middle">47.4</text>
+<rect x="741" y="215" width="125" height="37" rx="5" fill="#5fbfb2"/><text x="803" y="240" fill="#07151f" text-anchor="middle">82.8</text>
+<text x="70" y="281" text-anchor="end">180°</text>
+<rect x="96" y="256" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="158" y="281" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="225" y="256" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="287" y="281" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="354" y="256" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="416" y="281" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="483" y="256" width="125" height="37" rx="5" fill="#1d3d4d"/><text x="545" y="281" fill="#ffffff" text-anchor="middle">5.7</text>
+<rect x="612" y="256" width="125" height="37" rx="5" fill="#3d7c7e"/><text x="674" y="281" fill="#07151f" text-anchor="middle">43.4</text>
+<rect x="741" y="256" width="125" height="37" rx="5" fill="#5dbaae"/><text x="803" y="281" fill="#07151f" text-anchor="middle">79.9</text>
+<text x="70" y="322" text-anchor="end">225°</text>
+<rect x="96" y="297" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="158" y="322" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="225" y="297" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="287" y="322" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="354" y="297" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="416" y="322" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="483" y="297" width="125" height="37" rx="5" fill="#1e3f4f"/><text x="545" y="322" fill="#ffffff" text-anchor="middle">6.9</text>
+<rect x="612" y="297" width="125" height="37" rx="5" fill="#3f8081"/><text x="674" y="322" fill="#07151f" text-anchor="middle">45.7</text>
+<rect x="741" y="297" width="125" height="37" rx="5" fill="#5fbeb1"/><text x="803" y="322" fill="#07151f" text-anchor="middle">82.5</text>
+<text x="70" y="363" text-anchor="end">270°</text>
+<rect x="96" y="338" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="158" y="363" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="225" y="338" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="287" y="363" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="354" y="338" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="416" y="363" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="483" y="338" width="125" height="37" rx="5" fill="#1c3c4d"/><text x="545" y="363" fill="#ffffff" text-anchor="middle">5.2</text>
+<rect x="612" y="338" width="125" height="37" rx="5" fill="#3e7d7f"/><text x="674" y="363" fill="#07151f" text-anchor="middle">43.7</text>
+<rect x="741" y="338" width="125" height="37" rx="5" fill="#5dbaae"/><text x="803" y="363" fill="#07151f" text-anchor="middle">79.9</text>
+<text x="70" y="404" text-anchor="end">315°</text>
+<rect x="96" y="379" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="158" y="404" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="225" y="379" width="125" height="37" rx="5" fill="#1c3a4c"/><text x="287" y="404" fill="#ffffff" text-anchor="middle">4.3</text>
+<rect x="354" y="379" width="125" height="37" rx="5" fill="#1c3b4c"/><text x="416" y="404" fill="#ffffff" text-anchor="middle">4.6</text>
+<rect x="483" y="379" width="125" height="37" rx="5" fill="#1d3e4e"/><text x="545" y="404" fill="#ffffff" text-anchor="middle">6.3</text>
+<rect x="612" y="379" width="125" height="37" rx="5" fill="#408283"/><text x="674" y="404" fill="#07151f" text-anchor="middle">46.8</text>
+<rect x="741" y="379" width="125" height="37" rx="5" fill="#60c1b3"/><text x="803" y="404" fill="#07151f" text-anchor="middle">83.9</text>
+
+</g></svg>

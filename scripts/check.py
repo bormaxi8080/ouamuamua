@@ -79,6 +79,16 @@ class Publication(unittest.TestCase):
         zp=read('observations/niri-zp.csv')
         stacks=read('observations/niri-stacks.csv')
         self.assertEqual(len(stacks),15)
+        samples=read('observations/niri-frames.csv')
+        self.assertEqual(len(samples),100)
+        for s in samples:
+            self.assertNotIn(s['frame'],['48','52'])
+            self.assertAlmostEqual(float(s['aperture_sum'])-float(s['background_per_px'])*int(s['pixels']),
+                                   float(s['counts']),places=2)
+        for r in stacks:
+            flux=[float(s['counts']) for s in samples if s['stack']==r['stack'] and s['radius_px']==r['radius_px']]
+            self.assertEqual(len(flux),int(r['n']))
+            self.assertLess(abs(sum(flux)/len(flux)-float(r['mean_counts'])),.01)
         for i,m in enumerate(read('photometry/manifest.csv')[:3],1):
             run=[r for r in raw if r['group']==str(i) and r['status']=='used']
             n=len(run)
