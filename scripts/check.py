@@ -897,6 +897,24 @@ class Publication(unittest.TestCase):
             self.assertAlmostEqual(max(values)-min(values),float(r['span']),8)
             self.assertTrue(min(values)<=float(pooled[key(r)][r['band']])<=max(values))
 
+    def test_chain_and_tetra_controls(self):
+        blocks=read('radii/controls.csv')
+        axis=read('radii/axis_checks.csv')
+        self.assertEqual((len(blocks),len(axis)),(16,8))
+        self.assertEqual({r['shape'] for r in blocks},{'chain','tetra'})
+        for table,count in [(blocks,64),(axis,16)]:
+            self.assertEqual({r['carbon'] for r in table},{'0','0.25'})
+            self.assertEqual({float(r['um']) for r in table},{.34,.55,.65,.88})
+            for r in table:
+                self.assertEqual(int(r['n']),count)
+                for k in 'sp':
+                    old,new,peak=[float(r[prefix+k]) for prefix in ('old_','new_','peak_')]
+                    self.assertGreater(min(old,new),0.)
+                    self.assertLessEqual(abs(new/old-1),peak+1e-9)
+                    self.assertLess(peak,1.e-6)
+                if table is axis:
+                    self.assertTrue(0<=float(r['reflection'])<1e-9)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations

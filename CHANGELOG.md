@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Added symmetry blocks for coupled scattering by four spheres and a product quadrature for the chain axis. Compared both solvers with the original orientation-by-orientation calculation in 24 numerical controls.
+
 ## 2.20.0 — 2026-12-17
 
 - Released the portal and both book formats in Russian and English after a clean installation. The full and production-only npm audits reported zero known vulnerabilities on the release date.
