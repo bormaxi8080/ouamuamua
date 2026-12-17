@@ -254,6 +254,41 @@ class Publication(unittest.TestCase):
             self.assertEqual(newer[param],expected)
             self.assertNotIn(param,opt)
 
+    def test_atlas(self):
+        from visitors import combined,verify
+        rows=read('comparison/atlas.csv')
+        self.assertEqual(len(rows),82)
+        self.assertEqual([r['id'] for r in rows],[r['id'] for r in combined()])
+        obs={r['id']:r for r in rows}
+        claims=json.loads((ROOT/'research/claims.json').read_text())
+        common=[c for c in claims if c['id'] in obs]
+        self.assertEqual(len(common),10)
+        for c in common:
+            r=obs[c['id']]
+            self.assertEqual((r['url'],float(r['value'])),(c['url'],c['value']))
+            self.assertEqual(float(r['sigma'] or 0),c['error_plus'] or 0)
+        for name,change in [('irac-water',dict(value='0')),('co-revised',dict(sigma='1')),
+                            ('aug-ratio',dict(denominator='')),('aug-water',dict(unit='%')),
+                            ('dec-ratio',dict(value='nan')),('water-journal',dict(sigma='-1'))]:
+            with self.assertRaises(ValueError):
+                verify({**obs[name],**change})
+        v=lambda key:float(obs[key]['value'])
+        self.assertAlmostEqual(v('dec-co2')/v('dec-h2o'),v('dec-ratio'),places=2)
+        self.assertAlmostEqual(v('dec-text-co2')/v('dec-text-h2o'),.955,places=3)
+        self.assertEqual(obs['dec-text-co2']['family'],obs['dec-ratio']['family'])
+        self.assertEqual(obs['dec-text-h2o']['role'],'alternative')
+        self.assertEqual(obs['swan-15']['day'],obs['miri-water1']['day'])
+        self.assertAlmostEqual(v('swan-15')/v('miri-water1'),2.99,places=2)
+
+    def test_miri_profile(self):
+        rows=read('comparison/miri.csv')
+        self.assertEqual(len(rows),72)
+        for component,peak in [('H2O',-52.5),('CO2',-82.5),('dust',-52.5)]:
+            points={float(r['azimuth_deg']):float(r['relative']) for r in rows if r['species']==component}
+            self.assertEqual(sorted(points),[-172.5+15*j for j in range(24)])
+            self.assertTrue(all(0<v<=1 for v in points.values()))
+            self.assertEqual(points[peak],1)
+
     def test_synchronised_orbits(self):
         from compare_orbits import KM_S
         rows=read('comparison/orbits.csv')

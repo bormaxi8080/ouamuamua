@@ -6,6 +6,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 - Aligned heliocentric distance and speed for all three visitors on a common perihelion clock. Matched the 2I polarimetry by phase and reproduced two dust distributions.
 
+- Added the [observation atlas](data/comparison/README.md) with 82 rows and 72 digitised MIRI profile points. Kept the divergent numbers in Roth et al. Table 1 and §4.1 separate and checked ten values against the evidence cards.
+
 ## 2.5.0 — 2026-12-17
 
 - Published [four bilingual experiments](https://bormaxi8080.github.io/ouamuamua/#physics) with plots, model controls, versioned JSON exports, offline CSV files and links to the methods. Rebuilt the PDF and EPUB editions with the [physical comparisons](data/physics/README.md) and [astrometric predictions](data/fit/README.md).
