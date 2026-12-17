@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Compared 24 individual JWST cubes, registered four water maps, propagated spectral errors with 512 refits and checked both sides of the methane mask in 20 exposures.
+
 ## 2.10.0 — 2026-12-17
 
 - Published [six interactive calibration checks](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) with offline downloads, [reproduction notes](data/calibration/README.md), five new figures and updated Russian and English PDF and EPUB editions.

@@ -21,8 +21,8 @@ def rows(name):
     with (ROOT/'data'/name).open() as f:return list(csv.DictReader(f))
 
 
-def save(name,cols,values):
-    with (OUT/name).open('w',newline='') as f:
+def save(name,cols,values,folder=OUT):
+    with (folder/name).open('w',newline='') as f:
         writer=csv.writer(f,lineterminator='\n')
         writer.writerow(cols.split())
         for row in values:

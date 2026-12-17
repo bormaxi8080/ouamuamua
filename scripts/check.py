@@ -283,6 +283,50 @@ class Publication(unittest.TestCase):
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
 
+    def test_repeat_water(self):
+        from statistics import mean,median,stdev
+        files=read('repeat/inputs.csv')
+        self.assertEqual({(int(r['visit']),int(r['position'])) for r in files},
+                         {(v,p) for v in [5,7,71,72,73,74] for p in range(1,5)})
+        self.assertEqual(len({r['sha256'] for r in files}),24)
+        for f in files:
+            self.assertTrue(f['url'].endswith('/'+f['file']))
+            self.assertRegex(f['sha256'],'^[0-9a-f]{64}$')
+        water=read('repeat/water.csv')
+        draws=read('repeat/draws.csv')
+        cells=read('repeat/cells.csv')
+        self.assertEqual((len(water),len(draws),len(cells)),(12,512,2440))
+        for r in read('repeat/scatter.csv'):
+            k=r['quantity']
+            a=[float(z[k]) for z in water if z['center']=='profile']
+            self.assertAlmostEqual(mean(a),float(r['mean']))
+            self.assertAlmostEqual(stdev(a),float(r['sd']))
+            self.assertAlmostEqual(median(stdev(float(z[k]) for z in draws if z['position']==p)
+                                          for p in '1234'),float(r['noise']))
+            for method in ['profile','integer']:
+                values={}
+                for z in cells:
+                    if z['center']==method:values.setdefault((z['x'],z['y']),[]).append(float(z[k]))
+                self.assertEqual(len(values),int(r['common']))
+                self.assertTrue(all(len(z)==4 for z in values.values()))
+                self.assertAlmostEqual(math.sqrt(2*mean(stdev(v)**2 for v in values.values())),
+                                       float(r['rms_'+method]),places=6)
+
+    def test_repeat_methane(self):
+        sample=read('repeat/methane.csv')
+        self.assertEqual(len(sample),660)
+        for r in sample:
+            self.assertAlmostEqual(float(r['um'])-float(r['native_um']),.000399)
+            self.assertGreaterEqual(float(r['coverage']),.85)
+        groups={}
+        for r in sample:
+            if r['center']=='profile':
+                groups.setdefault((r['visit'],r['position']),{})[int(r['offset'])]=float(r['raw_uJy'])
+        self.assertEqual(len(groups),20)
+        for z in groups.values():
+            self.assertEqual(set(z),set(range(-5,6)))
+            self.assertTrue(z[-1]>z[0]>z[1])
+
     def test_paired_water(self):
         from statistics import mean,median,stdev
         pairs=read('calibration/paired.csv')
