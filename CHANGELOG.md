@@ -4,6 +4,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Registered all 53 ACAM images against Pan-STARRS, combined seven runs and tested three apertures and four simulated brightness levels on held-out sky positions.
 - Matched 30 astrometric positions to 45 Hubble F350LP exposures. Preserved 15 unmatched frames, measured background scatter and recorded byte ranges and hashes of the science and quality arrays.
 
 ## 2.3.0 — 2026-12-17

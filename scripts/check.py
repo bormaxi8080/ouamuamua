@@ -43,6 +43,32 @@ class Page(HTMLParser):
 
 
 class Publication(unittest.TestCase):
+    def test_acam_reduction(self):
+        for row in read('observations/sky-inputs.csv'):
+            self.assertEqual(hashlib.sha256((ROOT/'data/observations'/row['file']).read_bytes()).hexdigest(),row['csv_hash'])
+        frames = read('observations/acam.csv')
+        self.assertEqual(len(frames),53)
+        self.assertEqual({r['file'] for r in read('observations/acam-inputs.csv')},{r['name'] for r in frames})
+        stars = read('observations/acam-stars.csv')
+        for r in frames:
+            count = sum(int(k['used']) for k in stars if k['name']==r['name'])
+            self.assertEqual(int(r['stars']),count)
+            self.assertGreaterEqual(count,3)
+            self.assertLess(float(r['rms_px']),3)
+        rows = read('observations/acam-stacks.csv')
+        self.assertEqual({(int(r['run']),int(r['radius_px'])) for r in rows},
+                         {(i,j) for i in range(1,8) for j in (4,6,8)})
+        for r in rows:
+            snr=float(r['snr_sky'])
+            self.assertAlmostEqual(snr,float(r['flux25'])/float(r['sky_sigma25']),places=2)
+            self.assertEqual(bool(r['mag_ps1']),snr>3)
+            if r['run'] in ('6','7'):
+                self.assertFalse(r['mag_ps1'])
+            if r['mag_ps1']:
+                self.assertAlmostEqual(float(r['mag_ps1']),25-2.5*math.log10(float(r['flux25'])),places=2)
+            curve=[int(r['validation'])]+[int(r['recovered_'+str(m)]) for m in (22,23,24,25)]+[int(r['false'])]
+            self.assertEqual(curve,sorted(curve,reverse=True))
+
     def test_hubble_exposures(self):
         frames = read('observations/hst.csv')
         data = [r for r in read('astrometry/residuals.csv') if r['mpc']=='250']
