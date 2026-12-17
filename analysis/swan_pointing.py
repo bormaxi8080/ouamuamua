@@ -55,13 +55,15 @@ def sky(rays,h,t,*,ecliptic=False):
     return np.degrees(np.arctan2(p[:,:,1],p[:,:,0]))%360,np.degrees(np.arcsin(np.clip(p[:,:,2],-1,1)))
 
 
-def project(folder,rec,side,position,*,ecliptic=False):
+def project(folder,rec,side,position,*,ecliptic=False,map_digest=None):
     ix=int(side<0)
     v=ix*8
     tables=readsav(check(folder/['pos','neg'][ix],OFFSETS[ix]))
     name='swan_bckgn_sm_20'+rec['file'][4:10]+'_0001.fts'
-    meta,=[r for r in rows('reduction/maps.csv') if r['file']==name]
-    im,h=fits.getdata(check(folder/name,meta['sha256']),header=True)
+    if map_digest is None:
+        meta,=[r for r in rows('reduction/maps.csv') if r['file']==name]
+        map_digest=meta['sha256']
+    im,h=fits.getdata(check(folder/name,map_digest),header=True)
     with fits.open(check(folder/rec['file'],rec['sha256'])) as f:
         def data(i,fmt='>f4'):
             return f[i+v].data.view(fmt).astype(float)

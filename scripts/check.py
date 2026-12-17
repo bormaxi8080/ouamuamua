@@ -301,6 +301,34 @@ class Publication(unittest.TestCase):
                 v=[float(r['DH_pct']) for r in fits if r['method']==method and r['species']=='all' and r['floor']==floor]
                 self.assertTrue(all(direction*(b-a)>0 for a,b in zip(v,v[1:])))
 
+    def test_swan_seasons(self):
+        from statistics import median
+        files=read('systematics/sky_files.csv')
+        sky=read('systematics/seasons.csv')
+        p=read('systematics/profiles.csv')
+        self.assertEqual((len(files),len(sky),len(p)),(62,120,500))
+        for year,old,new in [('2015',90,2082),('2025',71,2598)]:
+            for frame,total in [('0',old),('1',new)]:
+                dates=[r for r in sky if r['date'].startswith(year) and r['ecliptic']==frame]
+                self.assertEqual(sum(int(r['matches']) for r in dates),total)
+                self.assertEqual({int(float(r['roll'])>3) for r in dates},{0,1})
+            for side in ['1','-1']:
+                bins=[r for r in p if r['year']==year and r['side']==side]
+                self.assertEqual(len({(r['pixel'],r['lo']) for r in bins}),125)
+                for r in bins:
+                    self.assertTrue(float(r['p25'])<=float(r['median'])<=float(r['p75']))
+        spectra=read('systematics/response.csv')
+        points=read('systematics/photometry.csv')
+        self.assertEqual((len(spectra),len(points)),(6,59))
+        for row in read('systematics/standards.csv'):
+            m,=[r for r in spectra if r['star']==row['star'] and r['tilt']==row['tilt']]
+            flux=4*math.pi*float(m['photons'])/1e6
+            for yr in ('15','25'):
+                value=median(float(r['counts_sr']) for r in points if r['star']==row['star'] and
+                             r['side']==row['side'] and r['detected']=='1' and r['date'].startswith('20'+yr))
+                self.assertAlmostEqual(flux/value,float(row['gain'+yr]),places=7)
+            self.assertAlmostEqual(float(row['ratio']),float(row['signal25'])/float(row['signal15']),places=8)
+
     def test_water_fluorescence(self):
         models=read('repeat/fluorescence.csv')
         spectra=read('repeat/spectrum.csv')
