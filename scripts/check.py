@@ -470,6 +470,23 @@ class Publication(unittest.TestCase):
             self.assertAlmostEqual(gain,float(r['gain']))
             self.assertAlmostEqual(median(sample)/float(r['prediction']),float(r['ratio']))
 
+    def test_miri_reference_spectra(self):
+        from statistics import median
+        self.assertEqual(len(read('miri/nebula.csv')),3)
+        samples=read('miri/features.csv')
+        self.assertEqual(len(samples),333)
+        fits=read('miri/widths.csv')
+        self.assertEqual(len(fits),60)
+        for r in fits:
+            lam=float(r['reference_um'])+float(r['delta_nm'])/1000
+            self.assertAlmostEqual(299.792458*float(r['width_nm'])/lam,float(r['kms']))
+            self.assertEqual(int(r['n']),sum(p['visit']==r['visit'] and p['line']==r['line']
+                and abs(float(p['um'])-float(r['reference_um']))*1000<=float(r['radius_nm']) for p in samples))
+        line=[r for r in fits if r['line']=='H13-7' and r['radius_nm']=='7' and r['weighted']=='0']
+        self.assertEqual({r['visit'] for r in line},{'1','2','3'})
+        self.assertTrue(all(r['flag']=='0' for r in line))
+        self.assertAlmostEqual(median(float(r['width_nm']) for r in line),1.85358436)
+
     def test_validation_miri(self):
         files=read('validation/miri_files.csv')
         self.assertEqual([r['visit'] for r in files],['015']*4+['016']*2)

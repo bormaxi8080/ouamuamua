@@ -1,0 +1,4 @@
+file,sha256,url,start,version,context
+jw01049-o001_t001_miri_ch1-medium_x1d.fits,3bd570a26d264a2802ed081910148fd48b3fea7970d8568c4608beaa8595fe05,https://stpubdata.s3.amazonaws.com/jwst/public/jw01049/L3/t/o001/jw01049-o001_t001_miri_ch1-medium_x1d.fits,2022-06-04T22:21:07.938,3.0.0,jwst_1584.pmap
+jw01049-o002_t001_miri_ch1-medium_x1d.fits,33736281b118130a01088472905e9147aa30c0d9e34356529d1d8c63767bb477,https://stpubdata.s3.amazonaws.com/jwst/public/jw01049/L3/t/o002/jw01049-o002_t001_miri_ch1-medium_x1d.fits,2022-06-05T00:21:51.003,3.0.0,jwst_1584.pmap
+jw01049-o003_t001_miri_ch1-medium_x1d.fits,f135e43b247cb15a9738126c7a2f25a53b64795187b0dd5abe70f68df65d50e8,https://stpubdata.s3.amazonaws.com/jwst/public/jw01049/L3/t/o003/jw01049-o003_t001_miri_ch1-medium_x1d.fits,2022-06-05T02:10:01.940,3.0.0,jwst_1584.pmap

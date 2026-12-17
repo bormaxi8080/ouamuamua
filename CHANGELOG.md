@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Measured five independent MRS 1B features in three SMP LMC 058 spectra with four fitting choices.
+
 ## 2.14.0 — 2026-12-17
 
 - Published six bilingual interactive comparisons, six figures, 24 CSV tables and updated PDF and EPUB editions. Added 179 settings per language to the local publication tests.
