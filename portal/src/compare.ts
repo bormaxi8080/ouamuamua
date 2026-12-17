@@ -15,7 +15,7 @@ const repo='https://github.com/bormaxi8080/ouamuamua/blob/main/data/comparison/R
 export function compare(id:string,lang:Lang,esc:(v:unknown)=>string){
  const tr=(a:string,b:string)=>lang==='ru'?a:b
  const tabs:Row={orbits:tr('Пролёты','Flybys'),chemistry:tr('Наблюдения','Observations'),dust:tr('Пыль 2I','2I dust'),
-  systematics:tr('Источники ошибок','Systematic errors'),repeat:tr('Погрешности','Uncertainties'),calibration:tr('Калибровка','Calibration'),retrieval:tr('Физика комы','Coma physics'),reduction:tr('Повторный анализ','Reanalysis'),profiles:tr('Кома 3I','3I coma'),audit:tr('Проверка данных','Data checks'),questions:tr('Открытые вопросы','Open questions')}
+  validation:tr('Проверка моделей','Model validation'),systematics:tr('Источники ошибок','Systematic errors'),repeat:tr('Погрешности','Uncertainties'),calibration:tr('Калибровка','Calibration'),retrieval:tr('Физика комы','Coma physics'),reduction:tr('Повторный анализ','Reanalysis'),profiles:tr('Кома 3I','3I coma'),audit:tr('Проверка данных','Data checks'),questions:tr('Открытые вопросы','Open questions')}
  const [section,requestedStudy]=id.split('/')
  const mode=Object.hasOwn(tabs,section)?section:'orbits'
  const objNames=['1I / ʻOumuamua','2I / Borisov','3I / ATLAS']
@@ -36,7 +36,7 @@ export function compare(id:string,lang:Lang,esc:(v:unknown)=>string){
  const link=(r:Row)=>`<a href="${esc(r.url)}">${esc(r.source)} · ${esc(r.page)} ↗</a>`
  const table=(title:string,cols:string[],rows:string[][])=>`<div class="scroll" role="region" aria-label="${title}" tabindex="0"><table>
   <caption>${title}</caption><thead><tr>${cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map(row=>`<tr>${row.map((c,i)=>mode==='systematics'&&i===0?`<th scope="row">${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+  <tbody>${rows.map(row=>`<tr>${row.map((c,i)=>(mode==='systematics'||mode==='validation')&&i===0?`<th scope="row">${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  const select=(name:string,label:string,choices:string[][])=>`<label>${label}<select id="cmp-${name}">${choices.map(([value,text])=>
    `<option value="${esc(value)}">${esc(text)}</option>`).join('')}</select></label>`
  const slider=(name:string,label:string,min:number,max:number,v:number)=>
@@ -216,19 +216,34 @@ function profiles(){
  const calibrations:Row={blocks:tr('Две обработки JWST','Two JWST reductions'),visits:tr('Пять визитов','Five visits'),
   influence:tr('Метан по каналам','Methane channels'),depth:tr('Линии MIRI','MIRI lines'),
   scan:tr('SWAN · архив 2.10','SWAN · 2.10 archive'),precision:tr('Поляризация 2I','2I polarisation')}
+ const validation:Row={noise:tr('Прогноз шума','Noise prediction'),gls:tr('Вода и корреляции','Water and correlations'),
+  lines:tr('Совмещение линий','Line registration'),standards:tr('Прогноз SWAN','SWAN predictions'),
+  exposures:tr('Экспозиции MIRI','MIRI exposures'),filters:tr('Полосы VLT','VLT passbands')}
  const systematics:Row={kernels:tr('Построение кубов JWST','JWST cube construction'),shifts:tr('Сдвиг примесей','Contaminant shifts'),
   seasons:tr('Сезоны и датчики SWAN','SWAN seasons and detectors'),transport:tr('Скорость и поглощение','Velocity and absorption'),
   neighbors:tr('Соседние линии','Nearby transitions'),sampling:tr('Размеры и состав пыли','Dust sizes and composition')}
  const repeats:Row={timing:tr('Время SWAN и Солнце','SWAN and the Sun'),stars:tr('Опорные звёзды','Reference stars'),
   pointings:tr('Четыре положения JWST','Four JWST pointings'),edge:tr('Край маски метана','Methane mask edge'),
   fluor:tr('Смеси линий MIRI','MIRI blends'),orders:tr('Пыль и ориентация','Dust orientation')}
- const analysisMode=mode==='reduction'||mode==='retrieval'||mode==='calibration'||mode==='repeat'||mode==='systematics'
- const menu=mode==='systematics'?systematics:mode==='repeat'?repeats:mode==='calibration'?calibrations:mode==='retrieval'?retrievals:mode==='reduction'?reductions:studies
+ const analysisMode=mode==='reduction'||mode==='retrieval'||mode==='calibration'||mode==='repeat'||mode==='systematics'||mode==='validation'
+ const menu=mode==='validation'?validation:mode==='systematics'?systematics:mode==='repeat'?repeats:mode==='calibration'?calibrations:mode==='retrieval'?retrievals:mode==='reduction'?reductions:studies
  const auditFields=()=>select('study',tr('Проверка','Study'),Object.entries(menu))+'<div id="cmp-settings"></div>'
  function configureStudy(){
   const list=(key:string,label:string,values:string[])=>select(key,label,values.map(s=>[s,s]))
   const centering=select('centering',tr('Центр','Centre'),[['profile',tr('По профилю','Fitted profile')],['integer',tr('С округлением','Rounded')],['alternate',tr('Другая полоса','Alternate band')]])
   const choices:Row={
+   noise:select('sample',tr('Участок спектра','Spectral interval'),[['test','2.525–2.560 μm'],['train','2.480–2.515 μm']]),
+   gls:select('weight',tr('Модель шума','Noise model'),[['joint',tr('Совместная','Joint')],['separable',tr('Разделимая','Separable')],['diagonal',tr('Независимая','Independent')]]),
+   lines:list('excitation','T · K',['34','27','41'])+list('fwhm','FWHM · nm',['1.32','1.2','1.44'])+
+    list('poly',tr('Степень фона','Baseline degree'),['3','2']),
+   standards:select('unit',tr('Датчик','Sensor'),[['1','SU+Z'],['-1','SU−Z']])+list('year',tr('Год','Year'),['2020','2015','2025'])+
+    select('tilt',tr('Наклон отклика','Response tilt'),[['0','0'],['-0.25','−25%'],['0.25','+25%']]),
+   exposures:list('feature','λ · μm',['6.391','6.049','6.117','6.185','6.345','6.492'])+
+    select('blank',tr('Фон','Sky'),[['both',tr('Средний','Mean')],['first','1'],['second','2'],['none',tr('Без вычитания','None')]])+
+    select('centre',tr('Сдвиг центра','Centre offset'),[['base','0'],['right','+x'],['left','−x'],['up','+y'],['down','−y']]),
+   filters:select('grid',tr('Порядок / радиусы','Order / radii'),[['10/9','10 / 9'],['10/5','10 / 5'],['8/5','8 / 5']])+
+    list('angles',tr('Ориентации','Rotations'),['256','128'])+
+    select('dustpart',tr('Доля площади','Area share'),[['0.5','50%'],['0.2','20%'],['0.05','5%']]),
    kernels:select('kernel',tr('Интерполяция','Interpolation'),[['drizzle','Drizzle'],['emsm','EMSM'],['msm','MSM']])+
     select('kind',tr('Корреляция','Correlation'),[['both',tr('Пространство и спектр','Spatial and spectral')],['diagonal',tr('Без связи','Independent')],['space',tr('Пространство','Spatial')],['spectrum',tr('Спектр','Spectral')]]),
    shifts:select('species',tr('Сдвигать','Shift'),[['all',tr('Все примеси','All contaminants')],['CH3OH','CH₃OH'],['H2CO','H₂CO'],['OH','OH']])+
@@ -333,6 +348,79 @@ function profiles(){
     <p>${tr('Одна ячейка занимает 1° по долготе вправо и 1° по широте вверх. Круг показывает апертуру в середине наблюдения. Тёплые цвета означают избыток в единицах карты, синие — дефицит. Штрих отмечает пропуск.','Each cell spans 1° in longitude to the right and 1° in latitude upwards. The circle marks the mid-exposure aperture. Warm colours indicate excess in map units, blue tones a deficit. A slash marks missing data.')}</p></figure>`
   }
   const atlasLink='<a href="#read/atlas">3I / ATLAS →</a>'
+  const waterLink='<a href="#read/comparison">G235H →</a>'
+  const pointing=tr('Положение телескопа','Pointing')
+  const numberCells=(r:Row,keys:string[])=>keys.map(k=>num(+r[k],4))
+  // Use distinct point shapes for categories. The table below carries every exact value.
+  const dots=(title:string,rows:Row[],labels:string[],series:[string,string][],step:number)=>{
+   const valid=(r:Row,k:string)=>k!=='delta_nm'||r.flag!=='1'
+   const values=rows.flatMap(r=>series.filter(([k])=>valid(r,k)).map(([k])=>+r[k]))
+   const lo=Math.floor(Math.min(0,...values)/step)*step
+   const hi=Math.max(step,Math.ceil(Math.max(0,...values)/step)*step)
+   const levels=[lo,(lo+hi)/2,hi]
+   if(lo<0&&hi>0&&!levels.includes(0))levels.splice(1,1,0)
+   const key=series.map(([,name],i)=>`<strong style="color:${colours[i]}">${i?'■':'●'} ${name}</strong>`)
+   const caption=labels.length===0?pointing:labels.map((name,i)=>String(i+1)+' · '+name).join('   /   ')
+   const curves=series.map(([field,label]):Series=>({label,scatter:true,
+    points:rows.map((r,i):Point=>[i+1,+r[field],'',(labels[i]??pointing+' '+(i+1))+' · '+label+' '+num(+r[field],4)]).filter((_,i)=>valid(rows[i],field))}))
+   return '<div class="phys-key">'+key.join('')+'</div>'+plot(title,caption,rows.map((_,i)=>i+1),levels,curves)
+  }
+  if(study==='noise'){
+   const rows=data.val_differences.filter(r=>r.part===val('sample'))
+   const types=[['diagonal',tr('Без связей','Independent')],['separable',tr('По осям','Separable')],['joint',tr('Совместно','Joint')]]
+   const series=types.map(([key,label]):Series=>({label,points:rows.filter(r=>r.method===key).map((r,i)=>[i+1,+r.scatter])}))
+   const pairs=rows.filter(r=>r.method==='joint')
+   return report(tr('Предсказывают ли ошибки разброс в соседней полосе?','Does the noise prediction transfer to another band?'),`
+    <p>${tr('Цель — единица. На графике показан разброс разности двух экспозиций в единицах прогноза до поправки. В таблице второе число в ячейке учитывает масштаб, измеренный на 2,480–2,515 мкм. Поэтому на этом участке оно всегда равно единице. Шесть пар используют четыре общих положения.','The target is one. The chart shows the scatter of each exposure difference in predicted units before scaling. The second number in each cell applies the scale from 2.480–2.515 μm and is one there by construction. Six pairs share four positions.')}</p>
+    ${legend(series.map(s=>s.label))}${plot(tr('Разброс / прогноз','Scatter / prediction'),tr('Номер пары','Pair index'),[1,2,3,4,5,6],[0,1,2,3],series)}
+    ${table(tr('До и после поправки','Before and after scaling'),['№',tr('Пара','Pair'),...series.map(s=>s.label)],pairs.map((p,i)=>[String(i+1),p.a+' − '+p.b,...types.map(([key])=>{
+     const r=rows.find(s=>s.a===p.a&&s.b===p.b&&s.method===key)!
+     return num(+r.scatter)+' / '+num(+r.calibrated)
+    })]))}`,rows,['differences','prediction','training','channels','covariance'],waterLink)
+  }
+  if(study==='gls'){
+   const rows=data.val_gls.filter(r=>r.method===val('weight'))
+   return report(tr('Как меняется оценка выделения воды?','How does the water production estimate change?'),`
+    <p>${tr('Каждое положение даёт 474 канала. Меняйте матрицу ошибок и сравнивайте температуру, отношение орто- и пара-воды (OPR) и скорость выделения молекул Q. Даже при совместной модели приведённое χ² выше единицы.','Each pointing supplies 474 channels. Change the error matrix and compare temperature, the ortho-to-para ratio (OPR) and production rate Q. Even with joint correlations reduced χ² exceeds one.')}</p>
+    ${dots(tr('Приведённое χ² по положениям','Reduced χ² by pointing'),rows,[],[['chi2_red','χ²ν']],2)}
+    ${table('G235H · GLS',['№','T · K','OPR','Q · 10²⁷ s⁻¹','χ²ν','δλ · nm'],rows.map(r=>[r.position,...numberCells(r,['T_K','opr','Q27','chi2_red','shift_nm'])]))}`,
+    rows,['gls','covariance','channels'],waterLink)
+  }
+  if(study==='lines'){
+   const rows=data.val_offsets.filter(r=>r.T===val('excitation')&&r.width_nm===val('fwhm')&&r.degree===val('poly'))
+   return report(tr('Какую примесь удаётся привязать по длине волны?','Which contaminant constrains the wavelength scale?'),`
+    <p>${tr('Сравните общий и отдельные сдвиги трёх примесей за пределами метановой полосы. Ошибка σ формальная. Прочерк означает нулевую амплитуду или сдвиг на границе. Значения χ²ν и слабый сигнал OH ограничивают интерпретацию. Перенос на 3,3 мкм остаётся условным.','Compare shared and individual offsets outside the methane band. Errors are formal. Dashes indicate zero amplitude or a boundary solution. Large reduced χ² and weak OH limit the interpretation. Transfer to 3.3 μm remains conditional.')}</p>
+    ${dots(tr('Сдвиг по длине волны, нм','Wavelength offset, nm'),rows,rows.map(r=>species(r.gas)),[['common_nm',tr('Общий','Shared')],['delta_nm',tr('Отдельный','Individual')]],.1)}
+    ${table('G395H · 3.47–3.62 μm',[tr('Примесь','Gas'),tr('Общий · нм','Shared · nm'),'δλ · nm','σ · nm','χ²ν','Δχ² (0.399 nm)'],rows.map(r=>[species(r.gas),num(+r.common_nm,4),...(r.flag==='1'?['—','—']:numberCells(r,['delta_nm','formal_nm'])),num(+r.chi2_red),r.flag==='1'?'—':num(+r.penalty)]))}`,
+    rows,['offsets','control','isotope','blends','responses'],atlasLink)
+  }
+  if(study==='standards'){
+   const rows=data.val_stars.filter(r=>r.year===val('year')&&r.side===val('unit')&&r.tilt===val('tilt')&&r.training==='0')
+   return report(tr('Насколько точен прогноз для других звёзд?','How well do two stars predict the others?'),`
+    <p>${tr('Сириус и Вега задают масштаб. Для остальных звёзд сравниваем медианный сигнал с прогнозом. Единица означает совпадение. Для Lyα требуется отдельная калибровка.','Sirius and Vega set the scale. Compare each other star’s median signal with the prediction. One means agreement. Lyα requires its own calibration.')}</p>
+    ${dots(tr('Сигнал / прогноз SWAN','SWAN signal / prediction'),rows.map(r=>({...r,reference:'1'})),rows.map(r=>esc(r.star)),[['ratio',tr('Отношение','Ratio')],['reference',tr('Совпадение','Agreement')]],.5)}
+    ${table('SWAN · CALSPEC · '+tr('отсчёты · ср/с','counts · sr/s'),[tr('Звезда','Star'),'N',tr('Медиана','Median'),tr('Прогноз','Prediction'),tr('Отношение','Ratio')],rows.map(r=>[esc(r.star),r.n,...numberCells(r,['median','prediction','ratio'])]))}`,
+    rows,['stars','colours','starlight','star_files'],atlasLink)
+  }
+  if(study==='exposures'){
+   const rows=data.val_exposures.filter(r=>r.line===val('feature')&&r.sky===val('blank')&&r.centre===val('centre'))
+   return report(tr('Повторяется ли избыток в кольце?','Does the annular excess repeat?'),`
+    <p>${tr('Покрытие показывает, какая часть кольца вошла в расчёт. Меняйте фон и сдвиг центра на один пиксель. Сохраняем отрицательные остатки после вычитания континуума. При неположительном сигнале отношение не имеет физического смысла.','Coverage is the fraction of the full annulus sampled. Change the sky field or shift the centre by one pixel. We retain negative continuum residuals. Ratios with non-positive signals have no physical interpretation.')}</p>
+    ${dots(tr('Яркость в окне','Window integral')+' · MJy nm / sr',rows,[],[['core',tr('Центр','Centre')],['ring',tr('Кольцо','Annulus')]],10)}
+    ${table('MIRI · MJy nm / sr',['№',tr('Центр','Centre'),tr('Кольцо','Annulus'),tr('Кольцо / центр','Annulus / centre'),tr('Покрытие','Coverage')],rows.map(r=>[r.position,...numberCells(r,['core','ring','ratio']),num(100*+r.f_ring,1)+'%']))}`,
+    rows,['exposures','miri_pixels','effective','pumping','miri_files'],atlasLink)
+  }
+  if(study==='filters'){
+   const rows=data.val_polarisation.filter(r=>r.order+'/'+r.radii===val('grid')&&r.rotations===val('angles')&&r.fraction===val('dustpart'))
+   const mono=rows.filter(r=>r.filter==='mono')
+   return report(tr('Что меняется при учёте полос VLT?','What changes across the VLT passbands?'),`
+    <p>${tr('Сначала усредняем интенсивности с учётом солнечного спектра и пропускания. Сравните поляризацию в центре полосы и по трём узлам фильтра. Угол фазы 18,06°. Ориентиры наблюдений — V = −1,05 ± 0,15% и R = −0,82 ± 0,13%.','We average intensities using sunlight and throughput weights. Compare monochromatic and three-node passband polarisation at phase 18.06°. Observed V = −1.05 ± 0.15% and R = −0.82 ± 0.13%.')}</p>
+    ${dots(tr('Поляризация в полосах, %','Passband polarisation, %'),rows.filter(r=>r.filter==='band'),mono.map(r=>(r.shape==='chain'?tr('Цепь','Chain'):tr('Тетраэдр','Tetra'))+' '+num(+r.slope)),[['V','V'],['R','R']],1)}
+    ${table('2I · FORS2 · P (%)',[tr('Форма · s','Shape · s'),'V₀','V','R₀','R'],mono.map(r=>{
+     const b=rows.find(x=>x.filter==='band'&&x.slope===r.slope&&x.shape===r.shape)!
+     return [(r.shape==='chain'?tr('Цепь','Chain'):tr('Тетраэдр','Tetra'))+' · '+num(+r.slope),num(+r.V),num(+b.V),num(+r.R),num(+b.R)]
+    }))}`,rows,['polarisation','nodes','filters','scattering'],'<a href="#read/borisov">2I / Borisov →</a>')
+  }
   if(study==='kernels'){
    const fits=data.sys_uncertainty.filter(r=>r.kernel===val('kernel'))
    const rows:Row[]=fits.filter(r=>r.kind===val('kind')).map(r=>{
@@ -761,7 +849,7 @@ function profiles(){
  function panel(){
   const controls:Record<string,()=>string>={orbits:flybyFields,chemistry:search,
    dust:()=>select('weight',tr('Взвешивание по','Weight by'),[['count',tr('Числу частиц','Particle count')],['area',tr('Площади','Area')]]),
-   audit:auditFields,reduction:auditFields,retrieval:auditFields,calibration:auditFields,repeat:auditFields,systematics:auditFields,profiles:()=>slider('sector',tr('Центр сектора','Sector centre'),0,23,8),questions:()=>''}
+   audit:auditFields,reduction:auditFields,retrieval:auditFields,calibration:auditFields,repeat:auditFields,validation:auditFields,systematics:auditFields,profiles:()=>slider('sector',tr('Центр сектора','Sector centre'),0,23,8),questions:()=>''}
   return `<div class="phys cmp" data-view="${mode}"><div class="heading"><small>1I / 2I / 3I</small><h1>${tr('Сравнительный атлас','Comparison atlas')}</h1></div>
    <div class="phys-tabs">${Object.entries(tabs).map(([key,name])=>`<a href="#compare/${key}" ${mode===key?'aria-current="page"':''}>${name}</a>`).join('')}</div>
    ${mode==='chemistry'?`<p>${tr('12C/13C — диапазон по моделям фона или отдельная подгонка. Q — молекул в секунду, ratio — отношение темпов, D/H — атомное отношение, Pr — поляризация, flux — плотность потока. Чтобы увидеть прежние редакции и другие обработки, выберите «Все версии».','12C/13C shows a baseline envelope or an individual fit. Q is molecules per second, ratio compares rates, D/H is atomic, Pr is polarisation and flux is flux density. Select “All versions” for previous editions and alternative reductions.')}</p>`:''}
@@ -800,8 +888,8 @@ function profiles(){
   form.oninput=e=>{
    if(e.target===elem('study')){
     configureStudy()
-    if(mode==='systematics'){
-     const route='compare/systematics/'+val('study')
+    if(mode==='systematics'||mode==='validation'){
+     const route='compare/'+mode+'/'+val('study')
      history.replaceState(null,'','#'+route)
      const main=document.querySelector('main')
      if(main)main.dataset.route=route
@@ -810,7 +898,7 @@ function profiles(){
    if((e.target===elem('version')&&val('version')||e.target===elem('error_basis')&&val('error_basis')==='statistical')&&val('role')==='primary')elem('role').value=''
    update()
   }
-  if(mode==='systematics'&&requestedStudy&&Object.hasOwn(systematics,requestedStudy))elem('study').value=requestedStudy
+  if((mode==='systematics'||mode==='validation')&&requestedStudy&&Object.hasOwn(menu,requestedStudy))elem('study').value=requestedStudy
   if(mode==='audit'||analysisMode)configureStudy()
   form.onsubmit=e=>e.preventDefault()
   form.onreset=()=>queueMicrotask(update)

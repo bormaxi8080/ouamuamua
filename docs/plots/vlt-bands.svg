@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Passband polarisation versus size exponent for two silicate clusters</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >2I   ·   FORS2   ·   18.06°</text>
+<text x="853" y="35" text-anchor="end">f = 0.5   ·   L = 10</text>
+<text x="32" y="76" >chain   ·   P (%)</text>
+<text x="472" y="76" fill="#6edcc8">V</text>
+<text x="616" y="76" fill="#fec47f">R</text>
+<text x="72" y="265.0" text-anchor="end">-5.0</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="226.0" text-anchor="end">-3.0</text>
+<path stroke="#415665" d="M86 220.0H848"/><text x="72" y="187.0" text-anchor="end">-1.0</text>
+<path stroke="#415665" d="M86 181.0H848"/><text x="72" y="148.0" text-anchor="end">1.0</text>
+<path stroke="#415665" d="M86 142.0H848"/><text x="72" y="109.0" text-anchor="end">3.0</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">2.5</text>
+<text x="467.0" y="289" text-anchor="middle">3.5</text>
+<text x="848.0" y="289" text-anchor="middle">4.5</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,252.67 467.00,203.86 848.00,159.77"/><circle cx="86.00" cy="252.67" r="4" fill="#6edcc8"/><circle cx="467.00" cy="203.86" r="4" fill="#6edcc8"/><circle cx="848.00" cy="159.77" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,185.50 467.00,152.09 848.00,123.74"/><circle cx="86.00" cy="185.50" r="4" fill="#fec47f"/><circle cx="467.00" cy="152.09" r="4" fill="#fec47f"/><circle cx="848.00" cy="123.74" r="4" fill="#fec47f"/><text x="32" y="340" >tetra   ·   P (%)</text>
+<text x="472" y="340" fill="#6edcc8">V</text>
+<text x="616" y="340" fill="#fec47f">R</text>
+<text x="72" y="529.0" text-anchor="end">-2.0</text>
+<path stroke="#415665" d="M86 523.0H848"/><text x="72" y="490.0" text-anchor="end">-0.5</text>
+<path stroke="#415665" d="M86 484.0H848"/><text x="72" y="451.0" text-anchor="end">1.0</text>
+<path stroke="#415665" d="M86 445.0H848"/><text x="72" y="412.0" text-anchor="end">2.5</text>
+<path stroke="#415665" d="M86 406.0H848"/><text x="72" y="373.0" text-anchor="end">4.0</text>
+<path stroke="#415665" d="M86 367.0H848"/><text x="86.0" y="553" text-anchor="middle">2.5</text>
+<text x="467.0" y="553" text-anchor="middle">3.5</text>
+<text x="848.0" y="553" text-anchor="middle">4.5</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,519.98 467.00,473.14 848.00,430.99"/><circle cx="86.00" cy="519.98" r="4" fill="#6edcc8"/><circle cx="467.00" cy="473.14" r="4" fill="#6edcc8"/><circle cx="848.00" cy="430.99" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,453.99 467.00,421.79 848.00,394.20"/><circle cx="86.00" cy="453.99" r="4" fill="#fec47f"/><circle cx="467.00" cy="421.79" r="4" fill="#fec47f"/><circle cx="848.00" cy="394.20" r="4" fill="#fec47f"/><text x="460" y="588" text-anchor="middle">s   /   n(a) ∝ a⁻ˢ</text>
+
+</g></svg>

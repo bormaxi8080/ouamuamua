@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Methanol and common wavelength offsets versus adopted line width</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >G395H   ·   3.47–3.62 μm</text>
+<text x="853" y="35" text-anchor="end">N = 226</text>
+<text x="32" y="76" >CH₃OH   ·   δλ (nm)</text>
+<text x="472" y="76" fill="#6edcc8">27 K</text>
+<text x="616" y="76" fill="#fec47f">34 K</text>
+<text x="760" y="76" fill="#99bbfe">41 K</text>
+<text x="72" y="265.0" text-anchor="end">0.4</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="213.0000000000001" text-anchor="end">0.42</text>
+<path stroke="#415665" d="M86 207.0000000000001H848"/><text x="72" y="161.00000000000006" text-anchor="end">0.44</text>
+<path stroke="#415665" d="M86 155.00000000000006H848"/><text x="72" y="109.0" text-anchor="end">0.46</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">1.2</text>
+<text x="467.00000000000034" y="289" text-anchor="middle">1.32</text>
+<text x="848.0" y="289" text-anchor="middle">1.44</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,149.72 467.00,170.83 848.00,193.38"/><circle cx="86.00" cy="149.72" r="4" fill="#6edcc8"/><circle cx="467.00" cy="170.83" r="4" fill="#6edcc8"/><circle cx="848.00" cy="193.38" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,138.31 467.00,166.23 848.00,199.08"/><circle cx="86.00" cy="138.31" r="4" fill="#fec47f"/><circle cx="467.00" cy="166.23" r="4" fill="#fec47f"/><circle cx="848.00" cy="199.08" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,132.49 467.00,158.95 848.00,200.20"/><circle cx="86.00" cy="132.49" r="4" fill="#99bbfe"/><circle cx="467.00" cy="158.95" r="4" fill="#99bbfe"/><circle cx="848.00" cy="200.20" r="4" fill="#99bbfe"/><text x="32" y="340" >OH + CH₃OH + H₂CO   ·   δλ (nm)</text>
+<text x="472" y="340" fill="#6edcc8">27 K</text>
+<text x="616" y="340" fill="#fec47f">34 K</text>
+<text x="760" y="340" fill="#99bbfe">41 K</text>
+<text x="72" y="529.0" text-anchor="end">0.4</text>
+<path stroke="#415665" d="M86 523.0H848"/><text x="72" y="477.0000000000001" text-anchor="end">0.42</text>
+<path stroke="#415665" d="M86 471.0000000000001H848"/><text x="72" y="425.00000000000006" text-anchor="end">0.44</text>
+<path stroke="#415665" d="M86 419.00000000000006H848"/><text x="72" y="373.0" text-anchor="end">0.46</text>
+<path stroke="#415665" d="M86 367.0H848"/><text x="86.0" y="553" text-anchor="middle">1.2</text>
+<text x="467.00000000000034" y="553" text-anchor="middle">1.32</text>
+<text x="848.0" y="553" text-anchor="middle">1.44</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,420.70 467.00,442.81 848.00,475.49"/><circle cx="86.00" cy="420.70" r="4" fill="#6edcc8"/><circle cx="467.00" cy="442.81" r="4" fill="#6edcc8"/><circle cx="848.00" cy="475.49" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,402.86 467.00,433.89 848.00,466.33"/><circle cx="86.00" cy="402.86" r="4" fill="#fec47f"/><circle cx="467.00" cy="433.89" r="4" fill="#fec47f"/><circle cx="848.00" cy="466.33" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,391.18 467.00,421.04 848.00,463.93"/><circle cx="86.00" cy="391.18" r="4" fill="#99bbfe"/><circle cx="467.00" cy="421.04" r="4" fill="#99bbfe"/><circle cx="848.00" cy="463.93" r="4" fill="#99bbfe"/><text x="460" y="588" text-anchor="middle">FWHM   ·   nm</text>
+
+</g></svg>

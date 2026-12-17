@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Ratios of measured to predicted signal in five stellar fields for each sensor</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >SOHO   ·   SWAN</text>
+<text x="853" y="35" text-anchor="end">CALSPEC   ·   β = 0</text>
+<text x="32" y="76" >SU+Z   ·   F / F₀</text>
+<text x="472" y="76" fill="#6edcc8">2015</text>
+<text x="616" y="76" fill="#fec47f">2020</text>
+<text x="760" y="76" fill="#99bbfe">2025</text>
+<text x="72" y="265.0" text-anchor="end">0.5</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="213.0" text-anchor="end">1</text>
+<path stroke="#415665" d="M86 207.0H848"/><text x="72" y="161.0" text-anchor="end">1.5</text>
+<path stroke="#415665" d="M86 155.0H848"/><text x="72" y="109.0" text-anchor="end">2</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">10 Lac</text>
+<text x="276.5" y="289" text-anchor="middle">η UMa</text>
+<text x="467.0" y="289" text-anchor="middle">HD 93521</text>
+<text x="657.5" y="289" text-anchor="middle">λ Lep</text>
+<text x="848.0" y="289" text-anchor="middle">μ Col</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,120.74 276.50,219.56 467.00,227.28 657.50,184.72 848.00,161.26"/><circle cx="86.00" cy="120.74" r="4" fill="#6edcc8"/><circle cx="276.50" cy="219.56" r="4" fill="#6edcc8"/><circle cx="467.00" cy="227.28" r="4" fill="#6edcc8"/><circle cx="657.50" cy="184.72" r="4" fill="#6edcc8"/><circle cx="848.00" cy="161.26" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,123.80 276.50,217.74 467.00,238.43 657.50,188.16 848.00,183.93"/><circle cx="86.00" cy="123.80" r="4" fill="#fec47f"/><circle cx="276.50" cy="217.74" r="4" fill="#fec47f"/><circle cx="467.00" cy="238.43" r="4" fill="#fec47f"/><circle cx="657.50" cy="188.16" r="4" fill="#fec47f"/><circle cx="848.00" cy="183.93" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,124.77 276.50,224.27 467.00,215.72 657.50,190.58 848.00,200.31"/><circle cx="86.00" cy="124.77" r="4" fill="#99bbfe"/><circle cx="276.50" cy="224.27" r="4" fill="#99bbfe"/><circle cx="467.00" cy="215.72" r="4" fill="#99bbfe"/><circle cx="657.50" cy="190.58" r="4" fill="#99bbfe"/><circle cx="848.00" cy="200.31" r="4" fill="#99bbfe"/><text x="32" y="340" >SU−Z   ·   F / F₀</text>
+<text x="472" y="340" fill="#6edcc8">2015</text>
+<text x="616" y="340" fill="#fec47f">2020</text>
+<text x="760" y="340" fill="#99bbfe">2025</text>
+<text x="72" y="529.0" text-anchor="end">0.5</text>
+<path stroke="#415665" d="M86 523.0H848"/><text x="72" y="490.0" text-anchor="end">1</text>
+<path stroke="#415665" d="M86 484.0H848"/><text x="72" y="451.0" text-anchor="end">1.5</text>
+<path stroke="#415665" d="M86 445.0H848"/><text x="72" y="412.0" text-anchor="end">2</text>
+<path stroke="#415665" d="M86 406.0H848"/><text x="72" y="373.0" text-anchor="end">2.5</text>
+<path stroke="#415665" d="M86 367.0H848"/><text x="86.0" y="553" text-anchor="middle">10 Lac</text>
+<text x="276.5" y="553" text-anchor="middle">η UMa</text>
+<text x="467.0" y="553" text-anchor="middle">HD 93521</text>
+<text x="657.5" y="553" text-anchor="middle">λ Lep</text>
+<text x="848.0" y="553" text-anchor="middle">μ Col</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,396.57 276.50,482.22 467.00,490.57 657.50,457.59 848.00,447.95"/><circle cx="86.00" cy="396.57" r="4" fill="#6edcc8"/><circle cx="276.50" cy="482.22" r="4" fill="#6edcc8"/><circle cx="467.00" cy="490.57" r="4" fill="#6edcc8"/><circle cx="657.50" cy="457.59" r="4" fill="#6edcc8"/><circle cx="848.00" cy="447.95" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,402.35 276.50,485.93 467.00,503.28 657.50,453.70 848.00,450.55"/><circle cx="86.00" cy="402.35" r="4" fill="#fec47f"/><circle cx="276.50" cy="485.93" r="4" fill="#fec47f"/><circle cx="467.00" cy="503.28" r="4" fill="#fec47f"/><circle cx="657.50" cy="453.70" r="4" fill="#fec47f"/><circle cx="848.00" cy="450.55" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,400.75 276.50,483.27 467.00,497.95 657.50,445.60 848.00,440.28"/><circle cx="86.00" cy="400.75" r="4" fill="#99bbfe"/><circle cx="276.50" cy="483.27" r="4" fill="#99bbfe"/><circle cx="467.00" cy="497.95" r="4" fill="#99bbfe"/><circle cx="657.50" cy="445.60" r="4" fill="#99bbfe"/><circle cx="848.00" cy="440.28" r="4" fill="#99bbfe"/><text x="460" y="588" text-anchor="middle">CALSPEC</text>
+
+</g></svg>

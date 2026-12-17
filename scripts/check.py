@@ -1640,10 +1640,12 @@ class Publication(unittest.TestCase):
                 for name in ['nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters',
                              'paired-blocks','channel-shifts','dust-orders','water-depth','scan-clock',
                              'dither-water','mask-edge','stellar-clock','fluor-rings','polar-grid',
-                             'cube-errors','blend-offsets','swan-decade','expanding-water','nearby-lines','dust-weights']:
+                             'cube-errors','blend-offsets','swan-decade','expanding-water','nearby-lines','dust-weights',
+                             'noise-transfer','water-gls','line-registration','swan-colour','miri-positions','vlt-bands']:
                     self.assertIn('OPS/docs/plots/'+name+'.svg',book.namelist())
                 for view in ('retrieval','calibration','repeat','systematics','systematics/shifts',
-                             'systematics/seasons','systematics/transport','systematics/neighbors','systematics/sampling'):
+                             'systematics/seasons','systematics/transport','systematics/neighbors','systematics/sampling',
+                             'validation','validation/gls','validation/lines','validation/standards','validation/exposures','validation/filters'):
                     route='https://bormaxi8080.github.io/ouamuamua/#compare/'+view
                     self.assertIn(route.encode(),pdf)
                     self.assertTrue(any(el.get('href')==route for el in document.iter()))
@@ -1678,6 +1680,8 @@ class Publication(unittest.TestCase):
             self.assertFalse(asset.startswith(('/', 'http')))
         for file in (ROOT/'lab').glob('*.html'):
             self.assertIn('lab/'+file.name,assets)
+        for file in (ROOT/'data/validation').glob('*.csv'):
+            self.assertIn('data/validation/'+file.name,assets)
         for file in (ROOT/'data/systematics').glob('*.csv'):
             self.assertIn('data/systematics/'+file.name,assets)
         for file in (ROOT/'data/repeat').glob('*.csv'):

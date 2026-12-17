@@ -2,6 +2,26 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Проверка моделей 2.14 · Model validation
+
+[Границы проверок, входные файлы и версии](../data/validation/README.md) · [Сравнить результаты](https://bormaxi8080.github.io/ouamuamua/#compare/validation)
+
+Из корня репозитория в научном окружении выполните команды ниже. Загрузка файлов из архивов нужна только для повторного извлечения. Сначала воспроизведите расчёт на сохранённых таблицах.
+
+```sh
+python3 analysis/heldout.py
+python3 analysis/registration.py
+python3 analysis/star_trials.py
+python3 analysis/single_miri.py
+python3 analysis/passbands.py
+python3 scripts/validation_plots.py
+git diff -- data/validation docs/plots
+```
+
+Аргумент `--work WORK` указывает на локальные входные файлы. Для первых четырёх скриптов это архивные кубы NRS2, zen86.zip, карты с калибровочными файлами SWAN и кубы MIRI соответственно. Для рассеяния нужны treams, miepython и данные ESO, CALSPEC и Draine. Для обновления сеток PSG запустите `python3 analysis/validation_psg.py WORK --request`. Если ответы изменились, сравните их контрольные суммы с прежними перед обновлением производных файлов.
+
+**English.** The commands above reproduce the fits, aggregation and plots offline from the archived CSV files. Adding `--work WORK` rebuilds inputs from the local files listed in the methods. Only `validation_psg.py WORK --request` submits model parameters to the external service when responses are missing.
+
 ## Систематические ошибки 2.13 · Systematic uncertainties
 
 [Методы и ограничения](../data/systematics/README.md) · [Сравнить шесть проверок](https://bormaxi8080.github.io/ouamuamua/#compare/systematics)
@@ -81,7 +101,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.13.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.14.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

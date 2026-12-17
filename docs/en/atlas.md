@@ -64,6 +64,14 @@ The spectrum used for methane contains contributions from methanol, formaldehyde
 
 At the original weights the [joint linear shift](../../data/systematics/shifts.csv) spans 4.49–4.75% D/H. Moving only methanol produces almost the same effect. With a 5% model term the slope reverses. This sensitivity test leaves the difference between published versions unresolved.
 
+### Can other lines fix the wavelength offset?
+
+The [Roth archive](https://doi.org/10.5281/zenodo.23246274) supplies 226 additional channels at 3.47–3.62 μm. First fit a shared offset, then [let each contaminant move](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lines). At 34 K with a width of 1.32 nm and a cubic baseline we obtain +0.436, +0.363 and +0.294 nm for methanol, formaldehyde and OH. Their formal errors are 0.025, 0.165 and 0.476 nm respectively.
+
+![Methanol and shared offsets at three temperatures. A broader assumed profile reduces the inferred offset.](../plots/line-registration.svg)
+
+Methanol gives the tightest constraint. The OH uncertainty exceeds its offset. [Transferring only the difference](../../data/validation/isotope.csv) from the archived +0.399 nm to the 3.3 μm templates changes D/H by less than 0.021 percentage points on 89 common channels. Adding a 5% methane template error changes it by about 0.65 points. The large residuals and separate spectral regions limit this sensitivity test. Checking the [journal result](https://doi.org/10.1038/s41550-026-03002-5) still requires the authors’ exact masks and weights.
+
 ### How stable is the carbon isotope ratio?
 
 ![Fifteen carbon isotope fits for CO₂ and CO with statistical errors](../plots/carbon.svg)
@@ -179,6 +187,23 @@ Gas along a single ray moves at different projected speeds. A photon emitted on 
 
 The [HITRAN screen](../../data/systematics/neighbors.csv) counts 610 transitions for ten isotopologues in the ±4 nm window. Methane has a candidate near 6.38781 μm. The calculated ammonia strength increases sharply between 10 and 50 K. [Change the temperature and instrumental profile](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/neighbors). None of these coincidences establishes a detection.
 
+### Does every exposure show excess light at 6.391 μm?
+
+[Separate the four MIRI pointings](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures) from 27 December and subtract the mean spectrum of two blank fields. Compare mean surface brightness in a 1–1.5″ annulus and a 0.5″ central aperture. Keep the sign after continuum subtraction.
+
+| Position | Annulus sampled | Annulus / centre at 6.391 μm | At 6.185 μm |
+|---|---:|---:|---:|
+| 1 | 86% | 1.69 | 0.45 |
+| 2 | 58% | 0.32 | 0.52 |
+| 3 | 95% | 0.83 | 0.33 |
+| 4 | 58% | −0.28 | 0.47 |
+
+Only the first position has a brighter annulus. Shifting its centre by one pixel gives ratios from 0.52 to 2.96. The fourth annular residual stays negative for [all four background choices](../../data/validation/exposures.csv) at the nominal centre. Subtraction and partial coverage limit the interpretation of the excess in the merged cube.
+
+![Central and annular integrals at 6.391 μm in four exposures. Predictions from two other windows vary less than the data.](../plots/miri-positions.svg)
+
+To predict this window separately, fit the amplitude, effective width and offset at 6.117 and 6.185 μm. The [PSG](https://psg.gsfc.nasa.gov/) fluorescence model includes solar pumping of water. At 10 K [inferred widths](../../data/validation/effective.csv) span 1.33–1.90 nm. Isolated calibration lines would help separate the instrumental response from the properties of the blends.
+
 ### From hydrogen light to water production
 
 ![Published production rates and two SWAN calibrations using simulated hydrogen trajectories](../plots/swan-scale.svg)
@@ -212,6 +237,14 @@ We repeated the test on [30 spring and summer maps](../../data/systematics/seaso
 For Vega and Sirius the [raw SU+Z signal](../../data/systematics/standards.csv) in 2025 is about 89% of its 2015 level. On SU−Z the figures are 62% and 53%. Folding their CALSPEC spectra through an approximate ground response gives different conversions as the assumed spectral slope changes. [Pryor et al.](https://doi.org/10.3847/PSJ/ad7502) distinguish a 2020 cross-calibration from an inferred initial sensitivity. Our data cannot separate ageing and gain or determine the initial sensitivity independently.
 
 [Compare detector elements](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/seasons)
+
+### What do Sirius and Vega predict for other stars?
+
+Using [45 pairs of maps](../../data/validation/starlight.csv) in 2015, 2020 and 2025, set the scale with Sirius and Vega. Spectra for five more stars come from [CALSPEC](https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html). [Compare each sensor with the prediction](https://bormaxi8080.github.io/ouamuamua/#compare/validation/standards).
+
+![Both sensors measure more light from 10 Lac than predicted in all three epochs. The size and direction of the discrepancy vary among stars.](../plots/swan-colour.svg)
+
+For 10 Lac the +Z signal stays about 80% above prediction. In 2020 the nominal broadband gain is 2.91 rayleighs per count per second, compared with 3.8 from the [PHEBUS comparison](https://iopscience.iop.org/article/10.3847/PSJ/ad7502/pdf#page=2). A stellar continuum and a narrow hydrogen line weight the response differently. The PHEBUS comparison gives 3.2 when referred to the start of operations. This yields [κ](https://arxiv.org/pdf/2601.15443v2#page=4) = 4.1 / 3.2 ≈ 1.28. Confirming the scale independently requires a calibration at Lyα itself.
 
 ### Archived comparison from 2.10
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Measured and predicted integrals of the 6.391 micron feature in four exposures</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >MIRI   ·   6.391 μm</text>
+<text x="853" y="35" text-anchor="end">PSG   ·   10 K</text>
+<text x="32" y="76" >r &lt; 0.5″</text>
+<text x="472" y="76" fill="#6edcc8">MIRI</text>
+<text x="616" y="76" fill="#fec47f">PSG</text>
+<text x="72" y="265.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="213.0" text-anchor="end">30</text>
+<path stroke="#415665" d="M86 207.0H848"/><text x="72" y="161.0" text-anchor="end">60</text>
+<path stroke="#415665" d="M86 155.0H848"/><text x="72" y="109.0" text-anchor="end">90</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">1</text>
+<text x="340.0" y="289" text-anchor="middle">2</text>
+<text x="594.0" y="289" text-anchor="middle">3</text>
+<text x="848.0" y="289" text-anchor="middle">4</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,239.22 340.00,110.54 594.00,202.07 848.00,121.27"/><circle cx="86.00" cy="239.22" r="4" fill="#6edcc8"/><circle cx="340.00" cy="110.54" r="4" fill="#6edcc8"/><circle cx="594.00" cy="202.07" r="4" fill="#6edcc8"/><circle cx="848.00" cy="121.27" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,226.16 340.00,232.23 594.00,232.38 848.00,226.60"/><circle cx="86.00" cy="226.16" r="4" fill="#fec47f"/><circle cx="340.00" cy="232.23" r="4" fill="#fec47f"/><circle cx="594.00" cy="232.38" r="4" fill="#fec47f"/><circle cx="848.00" cy="226.60" r="4" fill="#fec47f"/><text x="32" y="340" >1″ ≤ r &lt; 1.5″</text>
+<text x="472" y="340" fill="#6edcc8">MIRI</text>
+<text x="616" y="340" fill="#fec47f">PSG</text>
+<text x="72" y="529.0" text-anchor="end">-30</text>
+<path stroke="#415665" d="M86 523.0H848"/><text x="72" y="490.0" text-anchor="end">-15</text>
+<path stroke="#415665" d="M86 484.0H848"/><text x="72" y="451.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 445.0H848"/><text x="72" y="412.0" text-anchor="end">15</text>
+<path stroke="#415665" d="M86 406.0H848"/><text x="72" y="373.0" text-anchor="end">30</text>
+<path stroke="#415665" d="M86 367.0H848"/><text x="86.0" y="553" text-anchor="middle">1</text>
+<text x="340.0" y="553" text-anchor="middle">2</text>
+<text x="594.0" y="553" text-anchor="middle">3</text>
+<text x="848.0" y="553" text-anchor="middle">4</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,394.78 340.00,372.94 594.00,374.44 848.00,503.52"/><circle cx="86.00" cy="394.78" r="4" fill="#6edcc8"/><circle cx="340.00" cy="372.94" r="4" fill="#6edcc8"/><circle cx="594.00" cy="374.44" r="4" fill="#6edcc8"/><circle cx="848.00" cy="503.52" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,430.37 340.00,422.44 594.00,428.54 848.00,425.07"/><circle cx="86.00" cy="430.37" r="4" fill="#fec47f"/><circle cx="340.00" cy="422.44" r="4" fill="#fec47f"/><circle cx="594.00" cy="428.54" r="4" fill="#fec47f"/><circle cx="848.00" cy="425.07" r="4" fill="#fec47f"/><text x="460" y="588" text-anchor="middle">MIRI   ·   #   /   MJy nm sr⁻¹</text>
+
+</g></svg>

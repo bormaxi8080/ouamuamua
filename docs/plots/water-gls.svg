@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Correlated noise reduces the water fit statistic more than it changes the production rate</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >G235H   ·   H₂O   ·   GLS</text>
+<text x="853" y="35" text-anchor="end">N = 474</text>
+<text x="32" y="76" >Q   ·   10²⁷ s⁻¹</text>
+<text x="472" y="76" fill="#6edcc8">Diag</text>
+<text x="616" y="76" fill="#fec47f">x × y × λ</text>
+<text x="760" y="76" fill="#99bbfe">Joint</text>
+<text x="72" y="265.0" text-anchor="end">0.936</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="213.00000000000063" text-anchor="end">0.942</text>
+<path stroke="#415665" d="M86 207.00000000000063H848"/><text x="72" y="161.00000000000034" text-anchor="end">0.948</text>
+<path stroke="#415665" d="M86 155.00000000000034H848"/><text x="72" y="109.0" text-anchor="end">0.954</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">1</text>
+<text x="340.0" y="289" text-anchor="middle">2</text>
+<text x="594.0" y="289" text-anchor="middle">3</text>
+<text x="848.0" y="289" text-anchor="middle">4</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,168.68 340.00,135.34 594.00,147.13 848.00,223.56"/><circle cx="86.00" cy="168.68" r="4" fill="#6edcc8"/><circle cx="340.00" cy="135.34" r="4" fill="#6edcc8"/><circle cx="594.00" cy="147.13" r="4" fill="#6edcc8"/><circle cx="848.00" cy="223.56" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,188.49 340.00,154.50 594.00,167.92 848.00,220.28"/><circle cx="86.00" cy="188.49" r="4" fill="#fec47f"/><circle cx="340.00" cy="154.50" r="4" fill="#fec47f"/><circle cx="594.00" cy="167.92" r="4" fill="#fec47f"/><circle cx="848.00" cy="220.28" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,182.15 340.00,161.56 594.00,179.53 848.00,213.44"/><circle cx="86.00" cy="182.15" r="4" fill="#99bbfe"/><circle cx="340.00" cy="161.56" r="4" fill="#99bbfe"/><circle cx="594.00" cy="179.53" r="4" fill="#99bbfe"/><circle cx="848.00" cy="213.44" r="4" fill="#99bbfe"/><text x="32" y="340" >χ²ν</text>
+<text x="472" y="340" fill="#6edcc8">Diag</text>
+<text x="616" y="340" fill="#fec47f">x × y × λ</text>
+<text x="760" y="340" fill="#99bbfe">Joint</text>
+<text x="72" y="529.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 523.0H848"/><text x="72" y="477.0" text-anchor="end">15</text>
+<path stroke="#415665" d="M86 471.0H848"/><text x="72" y="425.0" text-anchor="end">30</text>
+<path stroke="#415665" d="M86 419.0H848"/><text x="72" y="373.0" text-anchor="end">45</text>
+<path stroke="#415665" d="M86 367.0H848"/><text x="86.0" y="553" text-anchor="middle">1</text>
+<text x="340.0" y="553" text-anchor="middle">2</text>
+<text x="594.0" y="553" text-anchor="middle">3</text>
+<text x="848.0" y="553" text-anchor="middle">4</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,408.54 340.00,422.09 594.00,383.83 848.00,448.04"/><circle cx="86.00" cy="408.54" r="4" fill="#6edcc8"/><circle cx="340.00" cy="422.09" r="4" fill="#6edcc8"/><circle cx="594.00" cy="383.83" r="4" fill="#6edcc8"/><circle cx="848.00" cy="448.04" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,496.19 340.00,496.26 594.00,489.55 848.00,504.80"/><circle cx="86.00" cy="496.19" r="4" fill="#fec47f"/><circle cx="340.00" cy="496.26" r="4" fill="#fec47f"/><circle cx="594.00" cy="489.55" r="4" fill="#fec47f"/><circle cx="848.00" cy="504.80" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,505.43 340.00,509.31 594.00,509.10 848.00,510.13"/><circle cx="86.00" cy="505.43" r="4" fill="#99bbfe"/><circle cx="340.00" cy="509.31" r="4" fill="#99bbfe"/><circle cx="594.00" cy="509.10" r="4" fill="#99bbfe"/><circle cx="848.00" cy="510.13" r="4" fill="#99bbfe"/><text x="460" y="588" text-anchor="middle">NRS2   ·   #</text>
+
+</g></svg>

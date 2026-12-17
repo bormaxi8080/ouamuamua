@@ -4,8 +4,9 @@ import {pathToFileURL} from 'node:url'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 
-const counts={kernels:12,shifts:8,seasons:300,transport:9,neighbors:18,sampling:12}
-const url=pathToFileURL(path.resolve('../index.html')).href+'#compare/systematics'
+const validation=process.argv.includes('--validation')
+const counts=validation?{noise:2,gls:3,lines:18,standards:18,exposures:120,filters:18}:{kernels:12,shifts:8,seasons:300,transport:9,neighbors:18,sampling:12}
+const url=pathToFileURL(path.resolve('../index.html')).href+'#compare/'+(validation?'validation':'systematics')
 const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true})
 
 async function sweep(study){
@@ -24,11 +25,28 @@ async function sweep(study){
   const panel=document.querySelector('#cmp-result')
   const data=await (await fetch(panel.querySelector('#cmp-json').href)).json()
   const selected=Object.fromEntries(settings.map(s=>[s.id.slice(4),s.value]))
-  const expected={kernels:4,shifts:15,seasons:selected.year==='2015'?33:41,transport:10,neighbors:10,sampling:6}
+  const expected={noise:18,gls:4,lines:3,standards:5,exposures:4,filters:12,kernels:4,shifts:15,seasons:selected.year==='2015'?33:41,transport:10,neighbors:10,sampling:6}
   const valid=data.study===study&&data.rows.length===expected[study]&&
    Object.entries(selected).every(([key,value])=>data.options[key]===value)&&
    !/Infinity|undefined|NaN/.test(panel.innerText)&&document.documentElement.scrollWidth<=innerWidth+1&&
    [...panel.querySelectorAll('table')].every(t=>t.querySelector('tbody tr td'))
+  if(data.mode==='validation'){
+   const svg=panel.querySelector('figure svg[role="img"]')
+   if(!svg?.getAttribute('aria-label')||/NaN|Infinity|undefined/.test(svg.outerHTML))throw Error('Invalid plot '+study)
+   for(const th of panel.querySelectorAll('tr th:first-child')){
+    const words=th.innerText.trim().split(/\s+/)
+    if(th.scrollWidth>th.clientWidth+1)throw Error('Clipped heading '+th.innerText)
+    if(words.length===1){
+     const range=document.createRange()
+     range.selectNodeContents(th)
+     if(range.getClientRects().length>1)throw Error('Split label '+th.innerText)
+    }
+   }
+   if(study==='lines'){
+    const hidden=data.rows.filter(r=>r.flag==='1').length
+    if(svg.querySelectorAll('rect').length!==3-hidden)throw Error('Unconstrained shifts plotted')
+   }
+  }
   if(study==='seasons'&&[...panel.querySelectorAll('td')].some(cell=>cell.innerText==='-0'))throw Error('Rounded to negative zero')
   if(!valid)throw Error(study+' '+JSON.stringify(selected)+' rows='+data.rows.length)
   count++

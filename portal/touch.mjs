@@ -29,6 +29,7 @@ try{
    assert.match(await p.innerText('#cmp-pixel'),/x = -4, y = 5/)
    for(const [view,first,studies] of [
     ['calibration','block',['blocks','visits','influence','depth','scan','precision']],
+    ['validation','sample',['noise','gls','lines','standards','exposures','filters']],
     ['systematics','kernel',['kernels','shifts','seasons','transport','neighbors','sampling']],
     ['repeat','solar',['timing','stars','pointings','edge','fluor','orders']]
    ]){
@@ -58,14 +59,14 @@ try{
      sections:document.querySelectorAll('section').length,
      missing:[...document.images].filter(img=>!img.naturalWidth||!img.alt).map(img=>img.alt),
      wide:[...document.images].filter(img=>img.getBoundingClientRect().right>innerWidth+1).length,
-     links:['calibration','repeat','systematics'].map(view=>document.querySelectorAll('a[href*="#compare/'+view+'"]').length)
+     links:['calibration','repeat','systematics','validation'].map(view=>document.querySelectorAll('a[href*="#compare/'+view+'"]').length)
     }))
     assert.equal(state.sections,37)
     assert.deepEqual(state.missing,[])
     assert.equal(state.wide,0)
     assert.ok(state.links.every(n=>n>=3))
    }
-   console.log(engine.name(),profile,'touch map, eighteen experiments, RU and EN EPUB markup OK')
+   console.log(engine.name(),profile,'touch map, twenty-four experiments, RU and EN EPUB markup OK')
   }finally{await browser.close()}
  }
 }finally{rmSync(root,{recursive:true,force:true})}

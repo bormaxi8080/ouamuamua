@@ -86,6 +86,7 @@ try{
  for(const [view,first,studies] of [
   ['calibration','block',['blocks','visits','influence','depth','scan','precision']],
   ['repeat','solar',['timing','stars','pointings','edge','fluor','orders']],
+  ['validation','sample',['noise','gls','lines','standards','exposures','filters']],
   ['systematics','kernel',['kernels','shifts','seasons','transport','neighbors','sampling']]
  ]){
   await p.goto(base+'index.html#compare/'+view)
@@ -100,6 +101,9 @@ try{
    assert.ok(links.length>=2&&links.every(Boolean),study)
   }
  }
+ await p.goto(base+'index.html#compare/validation/exposures')
+ await p.waitForSelector('#cmp-feature')
+ assert.equal(await p.inputValue('#cmp-study'),'exposures')
  await p.goto(base+'index.html#compare/systematics/transport')
  await p.waitForSelector('#cmp-birth')
  assert.equal(await p.inputValue('#cmp-study'),'transport')

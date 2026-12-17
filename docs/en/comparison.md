@@ -112,6 +112,22 @@ Allowing both correlations increases the estimated scatter in water production Q
 
 [Change the gridding method](https://bormaxi8080.github.io/ouamuamua/#compare/systematics). Within a radius of 1″ the median water production across the four pointings changes from 0.965 for Drizzle to 0.787 for MSM in units of 10²⁷ molecules per second. All three methods use the same exposures. Continuum correlations can contain residual signal. Even the lowest reduced χ² with diagonal weights exceeds 80. The [noise experiment](../../data/systematics/uncertainty.csv) covers only part of the uncertainty.
 
+## Does the noise estimate transfer to a different band?
+
+A feature at 2.51397 μm appears at all four JWST pointings on 22 December 2025. Treating a repeatable signal as noise inflates the estimate. Subtracting spectra on a common grid reduces that contribution. We estimate correlations at 2.480–2.515 μm and [test the predictions](https://bormaxi8080.github.io/ouamuamua/#compare/validation) at 2.525–2.560 μm.
+
+![Scatter divided by prediction for six pairs. The independent model exceeds two before scaling. All three curves approach one after scaling.](../plots/noise-transfer.svg)
+
+The [six differences](../../data/validation/differences.csv) give median scatter in predicted units of 2.126 for independent errors, 1.114 for correlations factored by axis and 0.819 for joint spatial and spectral correlations. Scaling each pair by its first-band result yields 0.950, 0.977 and 1.005. Even the simple model approaches unity. The pairs share exposures, so small differences cannot rank the models reliably.
+
+### Does the water production rate change?
+
+[Generalised least squares](https://bormaxi8080.github.io/ouamuamua/#compare/validation/gls) accounts for the correlations when fitting 474 water channels. We use the original covariance estimates without the rescaling above. Temperature, the ortho-to-para ratio and production rate are fitted again at each pointing.
+
+![The production rate changes little at each of four pointings. Joint correlations reduce the fit statistic substantially, yet it stays above one.](../plots/water-gls.svg)
+
+The median production rate shifts from 0.948 to 0.945 × 10²⁷ molecules per second, while median reduced χ² falls from 31.06 to 3.98. [Substantial residuals remain](../../data/validation/gls.csv). This test for 22 December cannot resolve the [two C03 values](../../data/audit/README.md) for 23 December. We retain 1.03 and 0.955 separately.
+
 ## A Solar System comparison
 
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.

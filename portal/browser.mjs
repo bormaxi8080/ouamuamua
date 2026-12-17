@@ -523,7 +523,7 @@ try {
   await checkSize()
   await visit('compare/systematics')
   await p.waitForSelector('#cmp-kernel')
-  const assertStudy=async(study,count)=>{
+  const assertStudy=async(study,count,view='systematics')=>{
    const state=await atlas()
    assert.equal(state.study,study)
    assert.equal(state.rows.length,count)
@@ -539,7 +539,7 @@ try {
    assert.equal((tree.match(/- rowheader /g)||[]).length,await p.locator('#cmp-result tbody tr').count())
    assert.ok(await p.locator('#cmp-result table').evaluateAll(tables=>tables.every(t=>
     t.caption?.textContent.trim()&&[...t.rows].every((row,i)=>row.cells[0].scope===(i?'row':'col')))))
-   if(study!=='kernels')assert.equal(new URL(p.url()).hash,'#compare/systematics/'+study)
+   if(!['kernels','noise'].includes(study))assert.equal(new URL(p.url()).hash,'#compare/'+view+'/'+study)
    await checkSize()
    return state.rows
   }
@@ -570,6 +570,24 @@ try {
   await p.selectOption('#cmp-carbonvol','0.25')
   await p.selectOption('#cmp-quadrature','nodes')
   assert.ok((await assertStudy('sampling',6)).every(r=>r.carbon==='0.25'&&r.weight==='nodes'))
+  await visit('compare/validation')
+  await p.waitForSelector('#cmp-sample')
+  const validate=(study,n)=>assertStudy(study,n,'validation')
+  assert.ok((await validate('noise',18)).every(r=>r.part==='test'))
+  await p.selectOption('#cmp-sample','train')
+  assert.ok((await validate('noise',18)).every(r=>r.calibrated==='1'))
+  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12]]){
+   await p.selectOption('#cmp-study',study)
+   const rows=await validate(study,count)
+   if(study==='gls')assert.ok(rows.every(r=>r.method==='joint'))
+   if(study==='lines')assert.equal(rows.filter(r=>r.gas==='CH3OH').length,1)
+   if(study==='standards')assert.ok(rows.every(r=>r.training==='0'&&r.year==='2020'))
+   if(study==='exposures')assert.ok(rows.some(r=>+r.ring<0&&+r.f_ring<.6))
+   if(study==='filters')assert.ok(rows.every(r=>r.order==='10'&&r.radii==='9'))
+  }
+  await visit('compare/validation/constructor')
+  await p.waitForSelector('#cmp-sample')
+  assert.equal(await p.inputValue('#cmp-study'),'noise')
   await visit('compare/systematics/neighbors')
   await p.waitForSelector('#cmp-wings')
   assert.equal(await p.inputValue('#cmp-study'),'neighbors')

@@ -199,3 +199,20 @@ python scripts/check_pdf.py
 Скрипт проверяет язык, признак размеченного документа, порядок и описания иллюстраций, количество таблиц, заголовков и ячеек данных. Он сравнивает адреса интерактивных проверок во всех четырёх книгах и отклоняет ссылки на локальные файлы в PDF. Остаётся проверить навигацию по таблицам в программах чтения с экранными дикторами.
 
 **English.** Run the optional commands above from the repository root after rebuilding both formats. They compare tagged PDF structure, alternative text and comparison links with the EPUB markup. Screen reader navigation still needs testing in actual readers.
+
+## Проверка моделей · 2.14
+
+[Шесть проверок на сайте](https://bormaxi8080.github.io/ouamuamua/#compare/validation) · [Входные файлы, воспроизведение и допущения](../data/validation/README.md)
+
+| Представление | Что проверить |
+|---|---|
+| [Разности экспозиций](https://bormaxi8080.github.io/ouamuamua/#compare/validation/noise) | Вторая цифра в каждой ячейке на первом интервале равна единице по определению. Переключитесь на контрольный интервал. |
+| [GLS](https://bormaxi8080.github.io/ouamuamua/#compare/validation/gls) | Сопоставьте Q и приведённое χ² во всех трёх моделях шума. |
+| [Шкала длин волн](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lines) | Для 27 К и ширины 1,2 нм у OH нет измеренного индивидуального сдвига. Прочерк сохраняется в таблице. В JSON доступен исходный признак flag. |
+| [Звёзды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/standards) | Выберите датчик, год и наклон отклика. Для настройки масштаба использованы две другие звезды. |
+| [MIRI](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures) | При среднем фоне на 6,391 мкм четвёртое отношение отрицательно. Сдвиньте центр на один пиксель и проверьте покрытие. |
+| [Полосы VLT](https://bormaxi8080.github.io/ouamuamua/#compare/validation/filters) | Сравните V₀, R₀ на фиксированной длине волны и V, R с учётом пропускания. |
+
+Фрагмент URL хранит выбранную проверку. Чтобы сохранить конкретные настройки и значения, скачайте JSON. В нём есть имена исходных таблиц. Кнопки CSV загружают полные таблицы. Сборка добавляет долю покрытия кольца по стабильному ключу «положение, центр, окно». Большие сетки и исходные спектры хранятся в автономном кэше отдельно от JavaScript.
+
+`npm --prefix portal run systematics -- --validation` обходит 179 сочетаний параметров на каждом языке. `npm --prefix portal run offline` повторяет загрузку всех связанных данных при отключённой сети. `npm --prefix portal run touch` проверяет прокрутку и касания в мобильных профилях. [Ограничения этих тестов](../research/accessibility.md).

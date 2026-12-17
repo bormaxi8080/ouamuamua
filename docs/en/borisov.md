@@ -88,6 +88,23 @@ The gap between 0.20 and 0.28 μm is twice that between 0.16 and 0.20 μm. Our d
 
 For a silicate chain the mean R polarisation shifts from −0.009% to −0.919%. The latter is close to the VLT measurement of −0.82 ± 0.13%. Yet in V the mean shifts from −4.718% to −5.612%, far from −1.05 ± 0.15%. [Change composition and weights](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/sampling). None of the four repeats for any of the [72 variants](../../data/systematics/bands.csv) reaches both intervals together. Shared orientations allow paired comparisons. The test probes numerical averaging at one phase angle.
 
+### How much do the VLT passbands matter?
+
+On 20 March 2020 [Bagnulo and colleagues](https://www.nature.com/articles/s41467-021-22000-x#Tab1) measured polarisation at a phase angle of 18.06° in two broad bands. Sunlight and [FORS2 filter transmission](https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html) weight each wavelength differently. We add the two polarised intensities separately before forming their relative difference.
+
+[Compare two shapes](https://bormaxi8080.github.io/ouamuamua/#compare/validation/filters) made of four touching silicate spheres. They supply half the area. The size exponent is 2.5. We use nine radii from 0.08 to 0.28 μm, order 10 and 256 orientations.
+
+| Model | V, 550 nm | V band | R, 650 nm | R band |
+|---|---:|---:|---:|---:|
+| Chain | −4.00% | −4.68% | −0.81% | −1.23% |
+| Tetrahedron | −1.08% | −1.88% | +0.20% | +0.65% |
+
+At a single wavelength the chain appears to match the measured R value (−0.82 ± 0.13%) and the tetrahedron matches V (−1.05 ± 0.15%). Both coincidences disappear after integration. Agreement at one wavelength is weak evidence for a particular shape.
+
+![Passband polarisation in V and R versus size exponent for chains and tetrahedra of silicate spheres.](../plots/vlt-bands.svg)
+
+The [calculation](../../data/validation/polarisation.csv) uses three nodes per band. Finer size, orientation and wavelength sampling can change the result. Laboratory filter curves omit some losses between the atmosphere and the detector.
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

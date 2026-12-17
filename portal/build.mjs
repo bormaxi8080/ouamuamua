@@ -22,7 +22,7 @@ for(let i=1;i<=12;i++) filenames.set('models/'+String(i).padStart(2,'0'),'models
 
 function rewrite(href,src) {
   const site = 'https://bormaxi8080.github.io/ouamuamua/'
-  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|compare(?:\/(?:orbits|chemistry|dust|profiles|questions|audit|reduction|retrieval|calibration|repeat|systematics(?:\/(?:kernels|shifts|seasons|transport|neighbors|sampling))?))?|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
+  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|compare(?:\/(?:orbits|chemistry|dust|profiles|questions|audit|reduction|retrieval|calibration|repeat|validation(?:\/(?:noise|gls|lines|standards|exposures|filters))?|systematics(?:\/(?:kernels|shifts|seasons|transport|neighbors|sampling))?))?|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
   if (href.startsWith("https://") || href.startsWith("#")) return href
   if (/^[a-z]+:/i.test(href)) throw new Error('Unexpected protocol in '+src)
   const [file,fragment] = href.split('#')
@@ -82,6 +82,20 @@ function tables(files){
 const comparison=tables(['orbits','atlas','miri','phase','dust','polarimetry'].map(name=>'comparison/'+name))
 Object.assign(comparison,tables(['flyby/events','audit/co','audit/carbon','audit/methane','audit/water','audit/emission','audit/reflection']))
 Object.assign(comparison,tables(['weights','signal','recovery','mixtures','transfer','clocks','fields','ring'].map(name=>'reduction/'+name)))
+const validation=tables(['differences','gls','offsets','stars','exposures','polarisation'].map(name=>'validation/'+name))
+// Join the fraction of usable annulus pixels without shipping individual channels in JS.
+const coverage=new Map()
+const exposureKey=r=>[r.position,r.centre,r.line].join('/')
+for(const r of tables(['validation/miri_pixels']).miri_pixels){
+ const key=exposureKey(r)
+ if(coverage.has(key)&&coverage.get(key)!==r.f_ring)throw Error('Different pixel masks for '+key)
+ coverage.set(key,r.f_ring)
+}
+for(const r of validation.exposures){
+ if(!coverage.has(exposureKey(r)))throw Error('Missing MIRI mask')
+ r.f_ring=coverage.get(exposureKey(r))
+}
+for(const [name,rows] of Object.entries(validation))comparison['val_'+name]=rows
 const systematic=tables(['kernels','uncertainty','shifts','profiles','seasons','standards','neighbors','transfer','bands'].map(name=>'systematics/'+name))
 for(const [name,rows] of Object.entries(systematic))comparison['sys_'+name]=rows
 const repeat=tables(['water','scatter','methane','alignment','schedule','rates','windows','polar'].map(name=>'repeat/'+name))
@@ -116,6 +130,9 @@ const assets=['scripts/claims.py','data/astrometry/residuals.csv','research/clai
  'research/doi-status.csv','research/crossref-status.csv','data/flyby/events.csv','data/galaxy/encounters.csv',
  'research/sources.csv','research/citations.dot','research/library.csl.json','research/library.ris','research/library.bib',
  'data/mission/transfers.csv','data/mission/assists.csv','data/orbital/distances.csv']
+for(const f of fs.readdirSync('../data/validation').sort()){
+  if(f.endsWith('.csv'))assets.push('data/validation/'+f)
+}
 for(const f of fs.readdirSync('../data/systematics').sort()){
   if(f.endsWith('.csv'))assets.push('data/systematics/'+f)
 }

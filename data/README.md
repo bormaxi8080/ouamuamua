@@ -4,6 +4,7 @@
 
 | Вопрос | Источник и уровень обработки | Что можно проверить |
 |---|---|---|
+| Переносятся ли оценки на другие данные? | [Проверка моделей](validation/README.md) | [Прогноз шума](validation/differences.csv), [вода](validation/gls.csv), [примеси](validation/offsets.csv), [звёзды](validation/stars.csv), [экспозиции](validation/exposures.csv), [фильтры](validation/polarisation.csv) |
 | Как влияют допущения о сигнале и приборе? | [Систематические ошибки](systematics/README.md) | [JWST](systematics/uncertainty.csv), [сдвиги](systematics/shifts.csv), [звёзды](systematics/standards.csv), [перенос](systematics/transfer.csv), [соседние линии](systematics/neighbors.csv), [смеси](systematics/bands.csv) |
 | Что меняется при повторных измерениях? | [Погрешности и поправка SWAN](repeat/README.md) | [JWST](repeat/scatter.csv), [SWAN](repeat/schedule.csv), [MIRI](repeat/windows.csv), [пыль](repeat/polar.csv) |
 | Насколько устойчивы выводы? | [Калибровки и ошибки](calibration/README.md) | [Пары JWST](calibration/paired.csv), [каналы CH₄](calibration/influence.csv), [MIRI](calibration/depth.csv), [время SWAN до поправки 2.11](calibration/scan.csv), [сходимость](calibration/precision.csv) |

@@ -2,13 +2,16 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.14.0 — 2026-12-17
+
+- Published six bilingual interactive comparisons, six figures, 24 CSV tables and updated PDF and EPUB editions. Added 179 settings per language to the local publication tests.
 
 - Integrated silicate scattering over photon-weighted FORS2 passbands and tested 216 mixtures across size grids and expansion orders.
-- Extract six MIRI windows at four positions with two blank fields. Withhold 6.391 µm from the fluorescence and response fit.
-- Test SWAN across three epochs on five held-out CALSPEC stars and distinguish the PHEBUS epoch from the launch reference.
-- Measure nuisance-line shifts outside the methane band, archive eight PSG runs and test isotope sensitivity on a common mask.
+- Extracted six MIRI windows at four positions with two blank fields. Withheld 6.391 µm from the fluorescence and response fit.
+- Tested SWAN across three epochs on five held-out CALSPEC stars and distinguished the PHEBUS epoch from the launch reference.
+- Measured nuisance-line shifts outside the methane band, archived eight PSG runs and tested isotope sensitivity on a common mask.
 - Tested three error models on held-out G235H wavelengths and six exposure differences. Propagated the full covariance through water GLS fits.
+
 ## 2.13.0 — 2026-12-17
 
 - Published six studies with direct URLs, three interactive plots, JSON exports, 18 CSV files and six new figures in both languages. Rebuilt the PDF and EPUB editions.
