@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Predicted a second date independently for HST V and CFHT w. Published the concave mesh, shadow and occultation counts, absorption torque and errors against a spherical baseline.
+
 - Added speed-dependent aperture residence, a signed torque budget and a spherical heat solver. Separated laboratory release temperatures from conditional hydrogen inventories and checked three grid resolutions.
 
 - Cross-matched the public MPC catalogue records with the spreadsheet, added solar 1PN and light-time corrections, grouped ground observations by local observing night and predicted 30 withheld HST positions. Kept the original fit and row selection.

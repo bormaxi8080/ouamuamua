@@ -306,6 +306,26 @@ class Publication(unittest.TestCase):
         self.assertTrue(all(1.2<=float(r['rp_Rj'])<=100 for r in routes))
         self.assertEqual(routes[0]['jupiter'],'2032-06-03')
 
+    def test_withheld_photometry(self):
+        rows = read('physics/predictions.csv')
+        self.assertEqual(len(rows),72)
+        self.assertTrue(any(int(r['shadowed']) for r in rows))
+        self.assertTrue(any(int(r['hidden']) for r in rows))
+        self.assertEqual(len(read('physics/surface.csv')),80)
+        raw = {r['mjd_utc']:r for r in read('physics/belton.csv')}
+        self.assertEqual(len(raw),24)
+        for score in read('physics/skill.csv'):
+            points = [r for r in rows if all(r[k]==score[k] for k in ('law','instrument','band'))]
+            test = [r for r in points if r['split']=='test']
+            train = [r for r in points if r['split']=='train']
+            self.assertEqual((len(test),len(train)),(int(score['test']),int(score['train'])))
+            self.assertLess(max(r['mjd_utc'][:5] for r in train),min(r['mjd_utc'][:5] for r in test))
+            for r in points:
+                self.assertTrue(26.7 < float(r['phase_deg']) < 27.4)
+                self.assertAlmostEqual(float(r['prediction'])-float(raw[r['mjd_utc']]['mag']),float(r['residual']),places=6)
+            self.assertAlmostEqual(float(score['rmse_mag']),
+                                   math.sqrt(sum(float(r['residual'])**2 for r in test)/len(test)),places=7)
+
     def test_ice_inventory(self):
         rows = read('physics/heating.csv')
         self.assertEqual(len(rows),1234)
