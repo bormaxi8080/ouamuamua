@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Recomputed polarisation in V and R on 21 radii with eight scrambled Sobol runs and checked chains independently on 41 radii. Published the intensities, numerical comparisons with 2.19, continuous area-fraction intervals and offline tests.
+
 - Added symmetry blocks for coupled scattering by four spheres and a product quadrature for the chain axis. Compared both solvers with the original orientation-by-orientation calculation in 24 numerical controls.
 
 ## 2.20.0 — 2026-12-17

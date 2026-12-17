@@ -858,6 +858,10 @@ class Publication(unittest.TestCase):
     def test_fors_allowed_area(self):
         allowed=read('bands/allowed.csv')
         self.assertEqual(len(allowed),120)
+        for table,count in [('bounds',144),('singles',192)]:
+            extra=read('radii/'+table+'.csv')
+            self.assertEqual(len(extra),count)
+            allowed.extend(extra)
         for r in allowed:
             def pol(b,f):
                 s,p=[f*float(r[b+k])+(1-f)*float(r[b+k.upper()]) for k in 'sp']
@@ -914,6 +918,133 @@ class Publication(unittest.TestCase):
                     self.assertLess(peak,1.e-6)
                 if table is axis:
                     self.assertTrue(0<=float(r['reflection'])<1e-9)
+
+    def test_radii_spectra(self):
+        from itertools import product
+        seeds=(2019,2027,3037,4079,5011,6029,7043,8089)
+        for name,channels,grid in [
+            ('spectrum','s p s128 p128 S P',product(range(0,129,2),('chain','tetra'),range(80,281,10),(0,.25),seeds)),
+            ('axis','s12 p12 s24 p24 s40 p40 S P',product(range(0,129,2),('chain',),range(80,281,5),(0,.25),(0,)))]:
+            for r,key in zip(read('radii/'+name+'.csv'),grid,strict=True):
+                self.assertEqual((int(r['i']),r.get('shape','chain'),round(1000*float(r['a']),7),
+                                  float(r['carbon']),int(r.get('seed',0))),key)
+                self.assertAlmostEqual(float(r['um']),.34+.54*key[0]/128,10)
+                self.assertTrue(all(0<float(r[z])<math.inf for z in channels.split()))
+        controls=read('radii/reference.csv')
+        self.assertEqual(len(controls),130)
+        for r in controls:
+            for z in 'ds dp ds128 dp128 dS dP'.split():
+                self.assertTrue(0<=float(r[z])<1e-6)
+
+    def test_radii_replay(self):
+        # Independent trapezoid rule, directly interpolated at measured filter wavelengths.
+        for name,table,shape,c,q,radii,code in [
+            ('spectrum','steps','chain','0',2.5,[80,100,120,140,160,180,200,240,280],''),
+            ('spectrum','steps','tetra','0.25',4.5,list(range(80,281,10)),''),
+            ('axis','angles','chain','0',3.5,list(range(80,281,5)),'40')]:
+            area={a:(b-z)*a**(2-q) for a,b,z in zip(radii,radii[1:]+[280],[80]+radii[:-1])}
+            pairs=[[0.,0.] for i in range(65)]
+            for r in read('radii/'+name+'.csv'):
+                a=round(1000*float(r['a']))
+                if r.get('shape','chain')!=shape or r['carbon']!=c or a not in area:
+                    continue
+                for i,k in enumerate('sp'):
+                    pairs[int(r['i'])//2][i]+=area[a]*(.2*float(r[k+code])+.8*float(r[k.upper()]))
+            sample=[r for r in read('radii/'+table+'.csv') if r['shape']==shape and
+                    r['carbon']==c and r['model']=='system' and float(r['slope'])==q and
+                    r['fraction']=='0.2' and int(r['radii'])==len(radii) and r.get('directions','1600')=='1600']
+            self.assertEqual(len(sample),1)
+            for band in 'VR':
+                totals=[0.,0.]
+                for r in read('bands/curves.csv'):
+                    if r['band']!=band:
+                        continue
+                    x=(float(r['nm'])-340)*64/540
+                    j=min(int(x),63)
+                    weight=math.prod(float(r[f]) for f in ('base','al','air','thor'))
+                    for i in range(2):
+                        totals[i]+=weight*((1-x+j)*pairs[j][i]+(x-j)*pairs[j+1][i])
+                s,p=totals
+                self.assertAlmostEqual(100*(s-p)/(s+p),float(sample[0][band]),8)
+
+    def test_radius_and_orientation_comparisons(self):
+        from statistics import stdev
+        def key(r):
+            return tuple(r[k] for k in ('model','shape','carbon','slope'))
+        series=read('radii/series.csv')
+        steps=read('radii/steps.csv')
+        axis=read('radii/angles.csv')
+        self.assertEqual((len(series),len(steps),len(axis)),(792,360,216))
+        for row in series+steps+axis:
+            ok=abs(float(row['V'])+1.05)<=.15 and abs(float(row['R'])+.82)<=.13
+            self.assertEqual(int(row['match']),int(ok))
+        for r in steps:
+            if r['radii']!='21':
+                continue
+            def same(x):
+                return key(x)==key(r) and x['fraction']==r['fraction']
+            group=[x for x in series if same(x)]
+            self.assertEqual([x['run'] for x in group],
+                             '2019 2027 3037 4079 5011 6029 7043 8089 first last all'.split())
+            angles=[x for x in axis if same(x)]
+            self.assertEqual(len(angles),6 if r['shape']=='chain' else 0)
+            for b in 'VR':
+                self.assertAlmostEqual(stdev(float(x[b]) for x in group[:8]),float(r['sd'+b]),8)
+                self.assertEqual(r[b],group[-1][b])
+                if angles:
+                    self.assertEqual(r[b],angles[0][b])
+        prior={key(r):r for r in read('bands/allowed.csv') if r['seed']=='all'}
+        for r in read('radii/bounds.csv'):
+            if r['run']=='old129':
+                self.assertEqual({k:v for k,v in r.items() if k!='run'},
+                                 {k:v for k,v in prior.pop(key(r)).items() if k!='seed'})
+        self.assertFalse(prior)
+        stability=read('radii/stability.csv')
+        self.assertEqual(len(stability),32)
+        for r in stability:
+            self.assertEqual(int(r['cases']),18 if r['after'].startswith(('axis','n')) else 36)
+            for b in 'VR':
+                self.assertTrue(0<=float(r['med'+b])<=float(r['max'+b]))
+            self.assertTrue(0<=int(r['within'])<=int(r['cases']))
+
+    def test_axis_refinement(self):
+        cases=read('radii/refinement.csv')
+        self.assertEqual(len(cases),40)
+        def key(r):
+            return r['i'],r['a'],r['carbon']
+        self.assertEqual(len({key(r) for r in cases}),40)
+        axis={key(r):r for r in read('radii/axis.csv')}
+        for r in cases:
+            for k in 'sp':
+                self.assertAlmostEqual(float(axis[key(r)][k+'40']),float(r[k+'40']),10)
+                error=abs(float(r[k+'40'])/float(r[k+'64'])-1)
+                self.assertAlmostEqual(error,float(r['d'+k]),8)
+                self.assertLess(error,4e-4 if r['i']=='0' else 2e-6)
+
+    def test_chain_differences(self):
+        from statistics import median
+        rows=read('radii/angles.csv')
+        for model in ('system','filter'):
+            groups={}
+            for r in rows:
+                if r['model']==model:
+                    key=tuple(r[k] for k in ('carbon','slope','fraction'))
+                    groups.setdefault(key,{})[r['radii'],r['directions']]=r
+            self.assertEqual(len(groups),18)
+            for before,after,a,b in [('all','axis21',('21','2048'),('21','1600')),
+                                     ('axis21','axis41',('21','1600'),('41','1600')),
+                                     ('n24','axis41',('41','576'),('41','1600'))]:
+                ref=next(r for r in read('radii/stability.csv') if r['model']==model and
+                         r['before']==before and r['after']==after)
+                delta=[[abs(float(g[a][k])-float(g[b][k])) for k in 'VR'] for g in groups.values()]
+                self.assertEqual(sum(v<=.015 and p<=.013 for v,p in delta),int(ref['within']))
+                for k,d in zip('VR',zip(*delta)):
+                    flips=sum(float(g[a][k])*float(g[b][k])<0 for g in groups.values())
+                    self.assertEqual(flips,int(ref['flips'+k]))
+                    self.assertAlmostEqual(max(d),float(ref['max'+k]),8)
+                    self.assertAlmostEqual(median(d),float(ref['med'+k]),8)
+        self.assertFalse(any(r['lo'] for table in ('singles','bounds')
+                             for r in read('radii/'+table+'.csv')))
 
     def test_validation_water(self):
         from statistics import median

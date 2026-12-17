@@ -4,6 +4,7 @@
 
 | Вопрос | Источник и уровень обработки | Что можно проверить |
 |---|---|---|
+| Что меняют радиусы и повороты пыли 2I? | [Две формы и проверка оси цепочки](radii/README.md) | [Размеры](radii/steps.csv), [серии](radii/series.csv), [направления](radii/angles.csv), [доли](radii/bounds.csv), [устойчивость](radii/stability.csv) |
 | Хватает ли длин волн для пыли 2I? | [Оптика FORS2 и рассеяние](bands/README.md) | [Сходимость](bands/stability.csv), [повороты](bands/replicas.csv), [допустимые доли](bands/allowed.csv) |
 | Как изменялся отклик SWAN? | [Наблюдения, архивы и методика](swan/README.md) | [Звёзды](swan/comparison.csv), [эпохи](swan/history.csv), [вода](swan/scenarios.csv) |
 | Как изменяют D/H вычитание этана и выбор каналов? | [Архив C86 и спектры калибратора](methane/README.md) | [Шкала](methane/slopes.csv), [216 расчётов](methane/sensitivity.csv) |

@@ -2,6 +2,33 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Радиусы и повороты частиц 2I · 2.21
+
+[Данные, ограничения, проверка симметрий](../data/radii/README.md) · [Границы долей](../data/radii/bounds.csv) · [Изменение поляризации](../data/radii/stability.csv)
+
+Для повторения по опубликованным таблицам достаточно Python 3.12 и NumPy 2.2.6. Из корня проекта запустите
+
+```sh
+python analysis/test_dust_integral.py
+python analysis/test_radii_integral.py
+python analysis/radii_integral.py
+git diff --exit-code -- data/radii
+```
+
+Для полного пересчёта нужны только три файла оптических констант sil, pa, pe из раздела 2.19 и то же окружение. Выберите внешний каталог WORK. Проверьте контрольные суммы до расчёта. Для воспроизведения оставьте 65 длин волн. Внешний кэш позволяет продолжить с последней полностью записанной длины волны.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python analysis/check_dust_symmetry.py --work WORK
+python analysis/check_dust_axis.py --work WORK
+python analysis/check_axis_nodes.py --work WORK
+python analysis/dust_radii.py --work WORK --cache WORK/radii --jobs 4
+python analysis/dust_axis.py --work WORK --cache WORK/axis
+python analysis/radii_integral.py
+```
+
+**English.** Replay and tests require only NumPy. To recompute the two scattering grids, use the optical constants and environment below. Set WORK to a directory outside the repository. Each solver caches complete wavelengths. Check the input hashes and compare the resulting tables to the tagged version at the precision reported in the chapter.
+
 ## Пыль 2I и отклик FORS2 · 2.19
 
 [Отклик FORS2](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fors2) · [Сетка длин волн](https://bormaxi8080.github.io/ouamuamua/#compare/validation/wavelengths) · [Ориентации](https://bormaxi8080.github.io/ouamuamua/#compare/validation/orientations) · [Доля агрегатов](https://bormaxi8080.github.io/ouamuamua/#compare/validation/admixture)
