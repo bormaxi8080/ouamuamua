@@ -45,7 +45,8 @@ class Page(HTMLParser):
 class Publication(unittest.TestCase):
     def test_print_plots_are_valid_svg(self):
         plots = {f.stem:f for f in (ROOT/'docs/plots').glob('*.svg')}
-        self.assertTrue({'co-audit', 'carbon', 'miri-rings', 'swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage'} <= plots.keys())
+        self.assertTrue({'co-audit', 'carbon', 'miri-rings', 'swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage',
+                         'spin-water','joint-dh','star-blur','swan-scale','dust-clusters'} <= plots.keys())
         for name, path in plots.items():
             with self.subTest(name=name):
                 self.assertEqual(ET.parse(path).getroot().tag, '{http://www.w3.org/2000/svg}svg')
@@ -982,7 +983,11 @@ class Publication(unittest.TestCase):
                 self.assertTrue(all(t.get('scope')=='col' for t in document.findall('.//{*}th')))
                 self.assertTrue(all(t.get('alt','').strip() for t in document.findall('.//{*}img')))
                 self.assertIn(b'.align-right',book.read('OPS/book.css'))
-                self.assertIn('OPS/docs/plots/nrs2-coverage.svg',book.namelist())
+                for name in ['nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters']:
+                    self.assertIn('OPS/docs/plots/'+name+'.svg',book.namelist())
+                route='https://bormaxi8080.github.io/ouamuamua/#compare/retrieval'
+                self.assertIn(route.encode(),pdf)
+                self.assertTrue(any(el.get('href')==route for el in document.iter()))
                 sections = document.findall('.//{*}section')
                 self.assertEqual(len(sections),37)  # cover, 35 chapters and support
                 end = sections[-1]

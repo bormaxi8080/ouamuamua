@@ -2,11 +2,12 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.9.0 — 2026-12-17
 
+- Added six [interactive coma studies](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval), a keyboard-operated water map, downloads and [reproduction notes](data/retrieval/README.md). Updated three chapters in each language and added five shared figures to both PDF and EPUB editions.
 - Retrieved water columns and spin ratios from 1,004 NIRSpec spaxels. Published a 95-spectrum NASA PSG grid, tests of the Haser conversion, 60 comparisons of the 23 December bands and nine joint methane fits with residual covariance estimates.
-
 - Measured the MIRI response on HD 163466, examined both L1 SWAN detectors and calculated conditional water rates using GOES irradiance and hydrogen trajectories. Tested 150 dust mixtures, including coupled four-sphere clusters, and repeated 120 optical predictions at higher angular resolution.
+- Extended automated accessibility coverage to 102 states, including the new filters. Added keyboard, accessibility tree and offline download checks for the map and model tables.
 
 ## 2.8.0 — 2026-12-17
 

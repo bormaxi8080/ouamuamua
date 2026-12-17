@@ -48,6 +48,16 @@ Across [60 mixtures](../../data/reduction/mixtures.csv) we vary the radius of th
 
 Thirteen mixtures give negative V polarisation at 18.06°. The lowest score occurs with 5% fine compact grains of median radius 0.2 μm. At 106 GHz the predicted 10.18 μJy agrees within the uncertainty. In V and R the predictions are +1.05% and +2.00% against [−1.05% and −0.82%](../../data/comparison/polarimetry.csv). Even this fit is poor. The [effective medium](../../data/reduction/README.md) represents voids through a changed refractive index. It omits aggregate shape and scattering between constituents.
 
+## Light exchanged between neighbouring grains
+
+The [aggregate experiment](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) compares isolated spheres with four touching spheres arranged in a chain or a tetrahedron. The [silicate index](../../data/retrieval/indices.csv) varies with wavelength. We allow each sphere to scatter light from its neighbours, then disable this exchange while retaining phase differences.
+
+![At a fine area fraction of five per cent a chain of 0.28 μm spheres gives negative V but positive R polarisation](../plots/dust-clusters.svg)
+
+*Four circles mark a chain, a triangle and circle a tetrahedron. The horizontal axis gives the radius of a single sphere. The horizontal dotted line marks VLT. Each shape uses 1,024 orientations.*
+
+Of [150 mixtures](../../data/retrieval/aggregate.csv), 60 include multiple scattering. With 256 orientations ten give negative polarisation in both bands at 18.06°. [Quadrupling the sample](../../data/retrieval/orientations.csv) leaves eight. On the original grid the best coupled case is a tetrahedron with 0.28 μm spheres and a 5% area fraction. It predicts 8.22 μJy at 106 GHz. Both optical predictions remain positive in the figure. Even this case has a sum of squared normalised residuals of 1,759 over ten fitted points. Other materials and size distributions should face the same withheld tests.
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

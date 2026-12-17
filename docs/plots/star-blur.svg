@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="900" height="310">
+<title>3I · ten MIRI features with empirical blurring on HD 163466</title>
+<rect width="900" height="310" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="38" >3I · MIRI · I / I₀</text>
+<text x="472" y="38" fill="#6edcc8">MIRI</text>
+<text x="616" y="38" fill="#fec47f">τ → 0</text>
+<text x="760" y="38" fill="#99bbfe">τ = 3</text>
+<text x="72" y="227.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 221.0H848"/><text x="72" y="188.0" text-anchor="end">0.3</text>
+<path stroke="#415665" d="M86 182.0H848"/><text x="72" y="149.0" text-anchor="end">0.6</text>
+<path stroke="#415665" d="M86 143.0H848"/><text x="72" y="109.99999999999999" text-anchor="end">0.9</text>
+<path stroke="#415665" d="M86 103.99999999999999H848"/><text x="72" y="71.0" text-anchor="end">1.2</text>
+<path stroke="#415665" d="M86 65.0H848"/><text x="86.0" y="251" text-anchor="middle">6.049</text>
+<text x="170.66666666666669" y="251" text-anchor="middle">6.117</text>
+<text x="255.33333333333334" y="251" text-anchor="middle">6.185</text>
+<text x="340.0" y="251" text-anchor="middle">6.345</text>
+<text x="424.6666666666667" y="251" text-anchor="middle">6.391</text>
+<text x="509.3333333333333" y="251" text-anchor="middle">6.492</text>
+<text x="594.0" y="251" text-anchor="middle">6.642</text>
+<text x="678.6666666666666" y="251" text-anchor="middle">6.672</text>
+<text x="763.3333333333334" y="251" text-anchor="middle">6.827</text>
+<text x="848.0" y="251" text-anchor="middle">6.865</text>
+<path stroke="white" d="M551.6666666666667 60v166" stroke-dasharray="4 4"/><polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,161.63 170.67,173.92 255.33,164.75 340.00,184.74 424.67,79.81 509.33,118.34 594.00,160.87 678.67,153.59 763.33,149.90 848.00,184.12"/><circle cx="86.00" cy="161.63" r="4" fill="#6edcc8"/><circle cx="170.67" cy="173.92" r="4" fill="#6edcc8"/><circle cx="255.33" cy="164.75" r="4" fill="#6edcc8"/><circle cx="340.00" cy="184.74" r="4" fill="#6edcc8"/><circle cx="424.67" cy="79.81" r="4" fill="#6edcc8"/><circle cx="509.33" cy="118.34" r="4" fill="#6edcc8"/><circle cx="594.00" cy="160.87" r="4" fill="#6edcc8"/><circle cx="678.67" cy="153.59" r="4" fill="#6edcc8"/><circle cx="763.33" cy="149.90" r="4" fill="#6edcc8"/><circle cx="848.00" cy="184.12" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,190.75 170.67,190.83 255.33,190.81 340.00,190.77 424.67,190.78 509.33,190.86 594.00,190.70 678.67,190.65 763.33,190.62 848.00,190.68"/><circle cx="86.00" cy="190.75" r="4" fill="#fec47f"/><circle cx="170.67" cy="190.83" r="4" fill="#fec47f"/><circle cx="255.33" cy="190.81" r="4" fill="#fec47f"/><circle cx="340.00" cy="190.77" r="4" fill="#fec47f"/><circle cx="424.67" cy="190.78" r="4" fill="#fec47f"/><circle cx="509.33" cy="190.86" r="4" fill="#fec47f"/><circle cx="594.00" cy="190.70" r="4" fill="#fec47f"/><circle cx="678.67" cy="190.65" r="4" fill="#fec47f"/><circle cx="763.33" cy="190.62" r="4" fill="#fec47f"/><circle cx="848.00" cy="190.68" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,150.56 170.67,150.64 255.33,150.62 340.00,150.59 424.67,150.58 509.33,150.66 594.00,150.59 678.67,150.54 763.33,150.52 848.00,150.57"/><circle cx="86.00" cy="150.56" r="4" fill="#99bbfe"/><circle cx="170.67" cy="150.64" r="4" fill="#99bbfe"/><circle cx="255.33" cy="150.62" r="4" fill="#99bbfe"/><circle cx="340.00" cy="150.59" r="4" fill="#99bbfe"/><circle cx="424.67" cy="150.58" r="4" fill="#99bbfe"/><circle cx="509.33" cy="150.66" r="4" fill="#99bbfe"/><circle cx="594.00" cy="150.59" r="4" fill="#99bbfe"/><circle cx="678.67" cy="150.54" r="4" fill="#99bbfe"/><circle cx="763.33" cy="150.52" r="4" fill="#99bbfe"/><circle cx="848.00" cy="150.57" r="4" fill="#99bbfe"/><text x="464" y="289" text-anchor="middle">λ (μm)  ·  2025-12-27   /   2025-12-16</text>
+
+</g></svg>

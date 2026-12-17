@@ -15,7 +15,7 @@ const repo='https://github.com/bormaxi8080/ouamuamua/blob/main/data/comparison/R
 export function compare(id:string,lang:Lang,esc:(v:unknown)=>string){
  const tr=(a:string,b:string)=>lang==='ru'?a:b
  const tabs:Row={orbits:tr('Пролёты','Flybys'),chemistry:tr('Наблюдения','Observations'),dust:tr('Пыль 2I','2I dust'),
-  reduction:tr('Повторный анализ','Reanalysis'),profiles:tr('Кома 3I','3I coma'),audit:tr('Проверка данных','Data checks'),questions:tr('Открытые вопросы','Open questions')}
+  retrieval:tr('Физика комы','Coma physics'),reduction:tr('Повторный анализ','Reanalysis'),profiles:tr('Кома 3I','3I coma'),audit:tr('Проверка данных','Data checks'),questions:tr('Открытые вопросы','Open questions')}
  const mode=Object.hasOwn(tabs,id)?id:'orbits'
  const objNames=['1I / ʻOumuamua','2I / Borisov','3I / ATLAS']
  const au=tr('а.е.','au')
@@ -209,10 +209,26 @@ function profiles(){
  const reductions:Row={maps:tr('Карты SOHO/SWAN','SOHO/SWAN maps'),beam:tr('Размытие MIRI','MIRI blurring'),
   masks:tr('Веса и маски метана','Methane weights and masks'),grains:tr('Смеси пыли 2I','2I dust mixtures'),clock:tr('Время JWST','JWST timing'),
   ring:tr('Кольцо NIRSpec','NIRSpec annulus')}
- const auditFields=()=>select('study',tr('Проверка','Study'),Object.entries(mode==='reduction'?reductions:studies))+'<div id="cmp-settings"></div>'
+ const retrievals:Row={temperature:tr('Карта воды','Water map'),ratio23:tr('CO₂ и вода','CO₂ and water'),
+  isotopes:tr('Дейтерий в метане','Deuterium in methane'),star:tr('Звезда и кома','Star and coma'),
+  hydrogen:tr('Водород SWAN','SWAN hydrogen'),cluster:tr('Агрегаты пыли 2I','2I dust aggregates')}
+ const analysisMode=mode==='reduction'||mode==='retrieval'
+ const menu=mode==='retrieval'?retrievals:mode==='reduction'?reductions:studies
+ const auditFields=()=>select('study',tr('Проверка','Study'),Object.entries(menu))+'<div id="cmp-settings"></div>'
  function configureStudy(){
   const list=(key:string,label:string,values:string[])=>select(key,label,values.map(s=>[s,s]))
   const choices:Row={
+   temperature:select('layer',tr('Карта','Map'),[['T_K',tr('Температура, К','Temperature, K')],['opr',tr('Орто / пара','Ortho / para')],['N18','N · 10¹⁸ m⁻²']])+
+    select('model',tr('Расчёт по зонам','Zone model'),[['base',tr('С поглощением','With opacity')],['thin',tr('Тонкий слой','Optically thin')],['cubic',tr('Кубический фон','Cubic baseline')],['raw',tr('Без сдвига','No shift')]]),
+   ratio23:list('poly',tr('Степень фона','Baseline degree'),['2','3'])+
+    select('heat','T (H₂O) · K',[[data.quotient[1].T_water,num(+data.quotient[1].T_water)],['10','10'],['17','17']])+
+    select('opacity','CO₂',[['0',tr('С поглощением','With opacity')],['1',tr('Тонкий слой','Optically thin')]]),
+   isotopes:select('error',tr('Добавка к ошибке','Added uncertainty'),[['all',tr('Все','All')],['0','0%'],['0.02','2%'],['0.05','5%']]),
+   star:list('release',tr('Масштаб выделения, км','Release scale, km'),['0','500','2000','10000']),
+   hydrogen:select('source',tr('Выход воды','Production'),[['power',tr('Степенной закон','Power law')],['steady',tr('Постоянный','Constant')]])+
+    select('process',tr('Расчёт Q','Q model'),[['kappa',tr('Давление и κ','Pressure and κ')],['pressure',tr('Давление','Pressure')],['swings',tr('Эффект Свингса','Swings effect')],['fixed',tr('Центр линии','Line centre')],['middle',tr('Середина и κ','Midpoint and κ')]]),
+   cluster:select('shape',tr('Геометрия','Geometry'),[['tetra',tr('Тетраэдр','Tetrahedron')],['chain',tr('Цепочка','Chain')],['single',tr('Сфера','Sphere')]])+
+    list('fine',tr('Доля площади','Area fraction'),['0.05','0.01','0.2','0.5','0.8']),
    maps:list('aperture',tr('Радиус, млн км','Radius, million km'),['5','4','6'])+
      select('history',tr('Источник','Source'),[['power',tr('Степенной','Power law')],['steady',tr('Постоянный','Constant')]])+
      list('map-date',tr('Показать поле','Show field'),data.signal.filter(r=>r.radius_km==='5000000').map(r=>r.date)),
@@ -231,14 +247,14 @@ function profiles(){
  }
  function audit(){
   const study=val('study')
-  const folder=mode==='reduction'?'reduction':'audit'
+  const folder=analysisMode?mode:'audit'
   const refs='https://github.com/bormaxi8080/ouamuamua/blob/main/data/'+folder+'/README.md'
   const options=Object.fromEntries([...elem('settings').querySelectorAll('select')].map(el=>[el.id.slice(4),el.value]))
   const metric=(name:string,value:string)=>`<div><span>${name}</span><strong>${value}</strong></div>`
   const report=(title:string,body:string,rows:Row[],sources:string[],links:string)=>{
    const labels=[...elem('settings').querySelectorAll('select')].map(el=>
-    (mode==='reduction'?el.labels?.[0]?.firstChild?.textContent+' — ':'')+el.selectedOptions[0].text)
-   status([(studies[study]||reductions[study]),...labels].join(' · '))
+    (analysisMode?el.labels?.[0]?.firstChild?.textContent+' — ':'')+el.selectedOptions[0].text)
+   status([menu[study],...labels].join(' · '))
    return `<h2>${title}</h2>${body}<div class="phys-links">${links}<a href="${refs}">${tr('Методика','Methods')} ↗</a>
     ${json({study,options,rows,sources,methods:refs,...(study==='maps'?{field:data.fields.filter(r=>r.date===options['map-date'])}:{})})}
     ${sources.map(s=>`<a download href="data/${folder}/${s}.csv">${s}.csv ↓</a>`).join('')}</div>`
@@ -268,6 +284,94 @@ function profiles(){
     ${limits.map((t,i)=>`<text text-anchor="middle" x="${31+i*30}" y="281">${t}</text>`).join('')}</svg>
     <p>${label} · λ ${num(+lon,2)}° · β ${num(+lat,2)}°</p>
     <p>${tr('Одна ячейка занимает 1° по долготе вправо и 1° по широте вверх. Круг показывает апертуру в середине наблюдения. Тёплые цвета означают избыток в единицах карты, синие — дефицит. Штрих отмечает пропуск.','Each cell spans 1° in longitude to the right and 1° in latitude upwards. The circle marks the mid-exposure aperture. Warm colours indicate excess in map units, blue tones a deficit. A slash marks missing data.')}</p></figure>`
+  }
+  const atlasLink='<a href="#read/atlas">3I / ATLAS →</a>'
+  if(study==='temperature'){
+   const key=val('layer')
+   const rows=data.zones.filter(r=>(r.thin==='1'?'thin':r.degree==='3'?'cubic':+r.shift_nm===0?'raw':'base')===val('model'))
+   const colors=['#22385b','#27587c','#28818a','#3ba796','#86cab3','#f3dd8a','#ffad50','#e66b36']
+   const limits=key==='opr'?[2,2.3,2.5,2.7,2.9,3.1,3.5]:key==='T_K'?[9,12,15,18,21,24,27]:[.3,.5,.7,.9,1.2,1.5,2]
+   const caption=document.querySelector<HTMLSelectElement>('#cmp-layer')!.selectedOptions[0].text
+   const pixels=data.spaxels.map(r=>{
+    const fill=colors[limits.filter(n=>+r[key]>=n).length]
+    return `<rect x="${(17+ +r.x)*8}" y="${(17- +r.y)*8}" width="8" height="8" fill="${fill}" data-x="${r.x}" data-y="${r.y}"/>`
+   })
+   return report(tr('Как меняется вода с расстоянием от ядра?','How does water change away from the nucleus?'),`
+    <div class="phys-metrics">${metric('JWST · G235H','22.12.2025')+metric(tr('Орто / пара внутри 1″','Ortho / para within 1″'),num(2.699))+metric(tr('Q · 1,6–1,8″','Q · 1.6–1.8″'),num(+rows.at(-1)!.Q27)+' × 10²⁷ s⁻¹')}</div>
+    <div class="cmp-flight"><figure class="cmp-water"><figcaption>${caption} · ${tr('основная модель','reference model')}</figcaption>
+    <svg viewBox="-4 -4 288 328" role="img" aria-label="${caption} · 35 × 35 · 0.1″">
+     ${pixels.join('')}<g id="cmp-marker" pointer-events="none"><circle r="6" fill="none" stroke="black" stroke-width="4"/><circle r="6" fill="none" stroke="white" stroke-width="2"/></g>
+     ${colors.map((c,i)=>`<rect x="${i*35}" y="288" width="35" height="9" fill="${c}"/>`).join('')}
+     ${limits.map((l,i)=>`<text x="${(i+1)*35}" y="315" text-anchor="middle">${num(l)}</text>`).join('')}
+    </svg></figure><div class="cmp-probe"><h3>${tr('Параметры в точке','Pixel properties')}</h3>
+    <p>${tr('Коснитесь карты или измените координаты стрелками на ползунках. Один шаг равен 0,1″. Начало координат в центре, x растёт вправо, y вверх.','Tap the map or use the arrow keys on the sliders. One step is 0.1″ from the centre, x right and y up.')}</p>
+    ${['x','y'].map(axis=>`<label>${axis}<input id="cmp-${axis}" type="range" min="-17" max="17" value="0"></label>`).join('')}
+    <output id="cmp-pixel" for="cmp-x cmp-y"></output>
+    <p>${tr('Карта показывает 1 004 пространственных элемента. Две подгонки упираются в границу модели. В таблице заново подбираем параметры по среднему спектру каждой зоны. Переключатель расчёта меняет таблицу и Q над картой.','The map shows 1,004 spaxels. Two fits reach a model boundary. We refit each zone’s mean spectrum. The zone model changes the table and Q above the map.')}</p></div></div>
+    ${table(tr('Средние спектры · Q в 10²⁷ с⁻¹','Zone spectra · Q in 10²⁷ s⁻¹'),['ρ · ″','T · K','N · 10¹⁸ m⁻²','OPR','Q','χ²ν'],
+      rows.map(r=>[num(+r.inner_px/10)+'–'+num(+r.outer_px/10),...['T_K','N18','opr','Q27','chi2_red'].map(k=>num(+r[k]))]))}
+    <p>${tr('Разброс OPR внутри 1″ равен 0,115. Соседние измерения связаны. Перевод плотности в Q предполагает стационарное изотропное истечение со скоростью 310 м/с.','OPR scatter within 1″ is 0.115. Neighbouring pixels are correlated. Converting column density to Q assumes steady isotropic outflow at 310 m/s.')}</p>`,
+    rows,['spaxels','zones','g235','models'],atlasLink)
+  }
+  if(study==='ratio23'){
+   const rows=data.quotient.filter(r=>r.degree===val('poly')&&r.T_water===val('heat')&&r.thin_CO2===val('opacity'))
+   const sum=(k:string)=>rows.reduce((s,r)=>s+ +r[k],0)
+   return report(tr('Почему два средних дают разные отношения?','Why do the two averages disagree?'),`
+    <div class="phys-metrics">${metric(tr('Среднее отношений','Average of ratios'),num(sum('ratio')/rows.length))+metric(tr('Отношение средних','Ratio of averages'),num(sum('QC27')/sum('QW27')))}</div>
+    <p>${tr('23 декабря 2025. В таблице 1 напечатано 1,03, в `4.1 указано 0,955. Деление сумм даёт больший вес визитам с более высоким выходом воды. Нет данных, чтобы приписать расхождение в статье этому эффекту.','23 December 2025. Table 1 prints 1.03 and `4.1 gives 0.955. Dividing sums gives greater weight to visits with higher water production. There is no evidence that this explains the published discrepancy.')}</p>
+    ${table('Q · 10²⁷ s⁻¹',[tr('Визит','Visit'),'T (CO₂) · K','Q (CO₂)','Q (H₂O)','CO₂ / H₂O',tr('Граница','Boundary')],
+     rows.map(r=>[r.visit,num(+r.T_CO2),num(+r.QC27),num(+r.QW27),num(+r.ratio),+r.boundary?tr('да','yes'):tr('нет','no')]))}
+    <p>${tr('Спектры покрывают часть кольца. Температуру воды задаём по другому дню. Для сравнения нужны совместные ошибки и полная пространственная выборка.','The spectra cover part of an annulus. Water temperature comes from another day. Comparison requires joint errors and complete spatial coverage.')}</p>`,
+    rows,['quotient','band_models'],'<a href="#claim/dec-ratio">C03 →</a>')
+  }
+  if(study==='isotopes'){
+   const rows=data.joint.filter(r=>val('error')==='all'||r.floor===val('error'))
+   return report(tr('Насколько устойчив D/H в метане?','How stable is methane D/H?'),`
+    <p>${tr('Одна температура для CH₄ и CH₃D, 92 канала. К ошибкам добавляем в квадратуре долю яркости CH₄. Меняем знак остатков блоками по четыре канала 600 раз. Интервал охватывает центральные 68% реализаций.','CH₄ and CH₃D share a temperature across 92 channels. We add a fraction of CH₄ brightness in quadrature to the errors. We flip residual signs in blocks of four channels 600 times. The interval spans the central 68% of trials.')}</p>
+    ${table(tr('Совместная подгонка','Joint fit'),[tr('Фон','Degree'),'σ +','T · K','D/H · %','16–84%','ρ(T, D/H)','χ²ν'],rows.map(r=>[r.degree,num(+r.floor*100)+'%',num(+r.T_K,2),num(+r.DH_pct,2),interval(num(+r.p16,2),num(+r.p84,2)),num(+r.corr_T_DH),num(+r.chi2_red,1)]))}
+    <p>${tr('Даже минимальный приведённый χ² равен 13. Эти интервалы не учитывают всех систематических ошибок. Для сравнения используем журнальный результат 3,18 ± 0,30%.','Even the lowest reduced χ² is 13. These intervals omit systematic errors. We keep the journal value of 3.18 ± 0.30% for comparison.')}</p>`,
+    rows,['joint','covariance'],'<a href="https://doi.org/10.1038/s41550-026-03002-5">C86 ↗</a>')
+  }
+  if(study==='star'){
+   const rows=data.blur.filter(r=>r.length_km===val('release')).sort((a,b)=>+a.um- +b.um)
+   const names=[tr('Измерение','Measured'),tr('Тонкий слой','Thin limit'),'τ = 3']
+   const series=['measured','thin','tau3'].map((key,i):Series=>({label:names[i],scatter:true,points:rows.map(r=>[+r.um,+r[key],'',r.um+' μm · '+num(+r[key])])}))
+   return report(tr('Сколько света попадает в кольцо?','How much light reaches the annulus?'),`
+    <p>${tr('Делим среднюю яркость на 1–1,5″ на яркость внутри 0,5″. Для каждой длины волны измеряем размытие по звезде HD 163466. На графике два визита MIRI. Сравниваем с заданными оптическими толщинами при 0,25″.','Divide the mean brightness at 1–1.5″ by that inside 0.5″. We measure blurring at each wavelength on HD 163466. The chart combines two MIRI visits and compares assumed optical depths at 0.25″.')}</p>
+    ${legend(names)}${plot(tr('Кольцо / центр','Annulus / core'),'λ · μm',[6,6.3,6.6,6.9],[0,.3,.6,.9,1.2],series)}
+    ${table('JWST · MIRI',['λ · μm',tr('Визит','Visit'),'r₈₀ · ″',names[0],names[1],'τ = 0.3','τ = 1','τ = 3',tr('Подбор τ','Fitted τ')],
+    rows.map(r=>[num(+r.um),r.visit,...['r80_as','measured','thin','tau03','tau1','tau3','tau_match'].map(k=>r[k]?num(+r[k]):'—')]))}
+    <p>${tr('Прочерк означает, что при τ от 0 до 10 совпадения нет. Несколько распределений воды дают близкий профиль. Оптическая толщина конкретного перехода остаётся неизвестной.','A dash means no match for τ from 0 to 10. Different water distributions give similar profiles. The opacity of each transition remains unknown.')}</p>`,
+    rows,['blur','psf'],atlasLink)
+  }
+  if(study==='hydrogen'){
+   const key=val('process')
+   const rows=data.hydrogen.filter(r=>r.history===val('source')).map(r=>({...r,gap_s:data.sensors.find(s=>s.date===r.date)!.gap_s}) as Row)
+   const errors=rows.map(r=>100*Math.abs(+r[key]/+r.published-1)).sort((a,b)=>a-b)
+   const names=[tr('Статья','Published'),tr('Модель','Model')]
+   const series=['published',key].map((k,i):Series=>({label:names[i],points:rows.map(r=>[(Date.parse(r.date)-Date.UTC(2025,10,1))/86400000,+r[k]])}))
+   return report(tr('Как движение атомов меняет оценку выхода воды?','How does atomic motion affect the water estimate?'),`
+    <div class="phys-metrics">${metric(tr('Медиана |Q/Qст − 1|','Median |Q/Qpub − 1|'),num((errors[7]+errors[8])/2,1)+'%')+metric(tr('Частиц на момент','Particles per epoch'),'131 072')}</div>
+    <p>${tr('Проверяем условную абсолютную шкалу без подгонки по ноябрю. Сравните центр солнечной линии Lyα с освещением движущихся атомов, затем добавьте давление света. В вариантах с κ делим Q на 1,28.','Test a conditional absolute scale without fitting November. Compare solar Lyα line centre with illumination of moving atoms, then add radiation pressure. Options with κ divide Q by 1.28.')}</p>
+    ${legend(names)}${plot('Q · 10²⁸ s⁻¹',tr('Дни с 1 ноября 2025','Days since 1 Nov 2025'),[10,20,30,40,50],[0,2,4,6],series)}
+    ${table('SOHO / SWAN · 2025',[tr('Дата','Date'),'vᵣ · km/s','g · 10⁻³ s⁻¹',names[0],names[1],tr('Разрыв, ч','Gap, h')],rows.map(r=>[r.date.slice(5),num(+r.vr_kms,2),num(+r.g_comet*1000),num(+r.published),num(+r[key]),num(+r.gap_s/3600,2)]))}
+    <p>${tr('g дано для скорости ядра. Разрыв между отсчётами двух сенсоров 15 декабря достигает 15,91 ч. Поток взят с общей карты. Используем полосу GOES шириной 1 нм, без поправки на солнечную долготу.','g is shown at the nucleus velocity. The scan gap on 15 December reaches 15.91 h. Flux comes from the merged map. We use a 1 nm GOES band without a solar longitude correction.')}</p>`,
+    rows,['hydrogen','solar','sensors'],atlasLink)
+  }
+  if(study==='cluster'){
+   const rows=data.aggregate.filter(r=>r.shape===val('shape')&&r.fraction===val('fine'))
+   const checks=data.orientations.filter(r=>r.shape===val('shape')&&r.fraction===val('fine'))
+   const entry=(r:Row,b:string)=>checks.find(c=>c.band===b&&c.radius_um===r.radius_um&&r.coupled==='1')
+   const pol=(r:Row,b:string)=>{
+    const check=entry(r,b)
+    return num(+r['P'+b+'18_06'],2)+(check?' / '+num(+check.sample1024,2):'')
+   }
+   return report(tr('Удаётся ли предсказать знак поляризации 2I?','Can we predict the sign of polarisation for 2I?'),`
+    <p>${tr('Контроль при 18,06° даёт V = −1,05 ± 0,15% и R = −0,82 ± 0,13%. На 106 ГГц измерено 8 ± 6 мкЯн. Ни одна из этих точек не участвовала в настройке.','At 18.06° the controls give V = −1.05 ± 0.15% and R = −0.82 ± 0.13%. The flux at 106 GHz is 8 ± 6 μJy. All three points were withheld.')}</p>
+    ${table('VLT · % / ALMA · μJy',[tr('Радиус, мкм','Radius, μm'),tr('Связь','Coupled'),'V · %','R · %','106 GHz','Σχ²'],rows.map(r=>[num(+r.radius_um),r.shape==='single'?'—':+r.coupled?tr('да','yes'):tr('нет','no'),pol(r,'V'),pol(r,'R'),num(+r.flux106,4),num(+r.score,1)]))}
+    <p>${tr('Связь учитывает повторное рассеяние между четырьмя сферами. Через косую черту даны результаты для 256 и 1 024 ориентаций. Знак может зависеть от сетки. Сумма квадратов нормированных отклонений относится к семи оптическим и трём радиоточкам. Даже минимум превышает 1 270.','Coupling allows multiple scattering between four spheres. A slash separates results for 256 and 1,024 orientations. The sign can depend on sampling. The squared normalised residuals sum over seven optical and three radio points. Even the minimum exceeds 1,270.')}</p>`,
+    rows.map(r=>({...r,V1024:entry(r,'V')?.sample1024||'',R1024:entry(r,'R')?.sample1024||''})),
+    ['aggregate','orientations','phase','indices','continuum'],'<a href="#read/borisov">2I / Borisov →</a>')
   }
   if(study==='maps'){
    const rows=data.recovery.filter(r=>+r.radius_km===+val('aperture')*1e6&&r.history===val('history'))
@@ -407,28 +511,48 @@ function profiles(){
  function panel(){
   const controls:Record<string,()=>string>={orbits:flybyFields,chemistry:search,
    dust:()=>select('weight',tr('Взвешивание по','Weight by'),[['count',tr('Числу частиц','Particle count')],['area',tr('Площади','Area')]]),
-   audit:auditFields,reduction:auditFields,profiles:()=>slider('sector',tr('Центр сектора','Sector centre'),0,23,8),questions:()=>''}
+   audit:auditFields,reduction:auditFields,retrieval:auditFields,profiles:()=>slider('sector',tr('Центр сектора','Sector centre'),0,23,8),questions:()=>''}
   return `<div class="phys cmp" data-view="${mode}"><div class="heading"><small>1I / 2I / 3I</small><h1>${tr('Сравнительный атлас','Comparison atlas')}</h1></div>
    <div class="phys-tabs">${Object.entries(tabs).map(([key,name])=>`<a href="#compare/${key}" ${mode===key?'aria-current="page"':''}>${name}</a>`).join('')}</div>
    ${mode==='chemistry'?`<p>${tr('12C/13C — диапазон по моделям фона или отдельная подгонка. Q — молекул в секунду, ratio — отношение темпов, D/H — атомное отношение, Pr — поляризация, flux — плотность потока. Чтобы увидеть прежние редакции и другие обработки, выберите «Все версии».','12C/13C shows a baseline envelope or an individual fit. Q is molecules per second, ratio compares rates, D/H is atomic, Pr is polarisation and flux is flux density. Select “All versions” for previous editions and alternative reductions.')}</p>`:''}
    <form id="cmp-fields">${controls[mode]()}</form><div role="status" id="cmp-status"></div><div id="cmp-result"></div>
-   ${mode==='reduction'?'<p class="cmp-scroll-note">'+tr('В таблице можно перемещаться клавишами со стрелками после перехода к ней с помощью Tab.','Press Tab to focus the table, then use the arrow keys to scroll.')+'</p>':''}
+   ${analysisMode?'<p class="cmp-scroll-note">'+tr('В таблице можно перемещаться клавишами со стрелками после перехода к ней с помощью Tab.','Press Tab to focus the table, then use the arrow keys to scroll.')+'</p>':''}
    <div class="phys-links"><a href="#read/comparison">${tr('Читать главу','Read chapter')} →</a>
-    ${mode==='reduction'?'':`<a href="${repo}">${tr('Методика и данные','Methods and data')} ↗</a>`}</div></div>`
+    ${analysisMode?'':`<a href="${repo}">${tr('Методика и данные','Methods and data')} ↗</a>`}</div></div>`
+ }
+ function probe(){
+  const readPixel=()=>{
+   const x=+val('x'),y=+val('y')
+   const pixel=data.spaxels.find(p=>+p.x===x&&+p.y===y)
+   elem('marker').setAttribute('transform',`translate(${140+x*8} ${140-y*8})`)
+   elem('pixel').textContent=`x = ${x}, y = ${y} · `+(pixel?
+    `T = ${num(+pixel.T_K,2)} K · OPR = ${num(+pixel.opr)} · N = ${num(+pixel.N18)} × 10¹⁸ m⁻² · χ²ν = ${num(+pixel.chi2_red,2)}`+
+    (+pixel.boundary?tr(' · граница',' · boundary'):''):tr('нет данных','no data'))
+  }
+  elem('x').oninput=elem('y').oninput=readPixel
+  elem('result').onclick=e=>{
+   if(!(e.target instanceof SVGRectElement)||!e.target.dataset.x)return
+   elem('x').value=e.target.dataset.x
+   elem('y').value=e.target.dataset.y!
+   readPixel()
+  }
+  readPixel()
  }
  function controls(){
   const form=elem('fields')
   function update(){
    if(mode==='chemistry'){observations();return}
-   elem('result').innerHTML=mode==='orbits'?flyby():mode==='dust'?dust():mode==='profiles'?profiles():(mode==='audit'||mode==='reduction')?audit():
+   elem('result').innerHTML=mode==='orbits'?flyby():mode==='dust'?dust():mode==='profiles'?profiles():(mode==='audit'||analysisMode)?audit():
     questions.map(([o,title,desc,route])=>`<section><h2>${o} · ${title}</h2><p>${desc}</p><a href="#${route}">${tr('Подробнее','Read more')} · ${o} →</a></section>`).join('')
+   if(mode==='retrieval'&&val('study')==='temperature')probe()
+   else elem('result').onclick=null
   }
   form.oninput=e=>{
    if(e.target===elem('study'))configureStudy()
    if((e.target===elem('version')&&val('version')||e.target===elem('error_basis')&&val('error_basis')==='statistical')&&val('role')==='primary')elem('role').value=''
    update()
   }
-  if(mode==='audit'||mode==='reduction')configureStudy()
+  if(mode==='audit'||analysisMode)configureStudy()
   form.onsubmit=e=>e.preventDefault()
   form.onreset=()=>queueMicrotask(update)
   update()

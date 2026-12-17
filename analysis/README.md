@@ -2,6 +2,14 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Физика комы 2.9 · Coma physics
+
+[Методика и команды](../data/retrieval/README.md) · [Шесть опытов](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval)
+
+Для сравнения зон и проверки ошибок используйте сохранённые сетки [PSG](psg_grid.py). Для [траекторий водорода](hydrogen.py) достаточно таблиц двух сенсоров, солнечного потока и эфемерид. [Размытие MIRI](observed_psf.py) и [рассеяние на агрегатах](aggregate.py) используют файлы из ссылок в методике. Численные эксперименты запускаются отдельно от сборки сайта.
+
+**English.** The [methods and commands](../data/retrieval/README.md) list additional packages and input files. Reuse the saved spectral grids to avoid extra PSG requests. Rebuilding the books and website uses the committed tables offline.
+
 ## Повторный анализ 2.8 · Reanalysis
 
 [Инструкции и версии библиотек](../data/reduction/README.md) · [Интерактивная проверка](https://bormaxi8080.github.io/ouamuamua/#compare/reduction)
@@ -49,7 +57,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.8.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.9.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

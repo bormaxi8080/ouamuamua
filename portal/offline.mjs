@@ -73,10 +73,15 @@ try{
   const ok=await p.evaluate(async()=>Promise.all([...document.querySelectorAll('.phys-links a[download]')].map(async a=>(await fetch(a.href)).ok)))
   assert.ok(ok.length>=2 && ok.every(Boolean))
  }
- for(const mode of ['orbits','chemistry','dust','profiles','audit','reduction']){
+ for(const mode of ['orbits','chemistry','dust','profiles','audit','reduction','retrieval']){
   await p.goto(base+'index.html#compare/'+mode)
   await p.waitForSelector('#cmp-json')
   assert.ok(await p.evaluate(async()=> (await (await fetch(document.querySelector('#cmp-json').href)).json()).version))
+ }
+ for(const study of ['temperature','ratio23','isotopes','star','hydrogen','cluster']){
+  await p.selectOption('#cmp-study',study)
+  const links=await p.locator('#cmp-result a[download]').evaluateAll(items=>Promise.all(items.map(async a=>(await fetch(a.href)).ok)))
+  assert.ok(links.length>=3&&links.every(Boolean),study)
  }
  for(const name of ['ring','cube_centers','pixels','fields','clocks','dark','detector','weights','channels','signal','maps','soho','transfer','recovery','mixtures']){
   assert.ok(await p.evaluate(async name=>(await fetch('data/reduction/'+name+'.csv')).ok,name))

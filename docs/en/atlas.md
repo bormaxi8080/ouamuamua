@@ -97,6 +97,36 @@ We used 48 maps to estimate the background and locate the 16 observing epochs in
 
 Each history uses one overall multiplier set from seven November dates. The [median absolute relative error](../../data/reduction/recovery.csv) on nine December dates falls from 112.9% for constant production to 58.2% for a power law. The exponents come from the same study. The excess is easier to establish than the absolute water production rate. Independent calibration would require separate sensor data and the solar Lyα profile.
 
+## Reading one patch of the coma
+
+Use the [water map](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) to inspect the fitted temperature, number of molecules per projected area and ortho-to-para ratio (OPR) in any of 1,004 NIRSpec spaxels. The two forms differ in proton spin. Their rotational lines allow us to fit their relative abundance in 474 channels using [NASA PSG models](../../data/retrieval/models.csv).
+
+![Temperature and water column peak near the centre while the spin ratio varies less strongly](../plots/spin-water.svg)
+
+*22 December 2025. Rotational temperature, column density and OPR from left to right. Each cell spans 0.1″. Dashed circles mark 1″. Each panel has its own scale.*
+
+The 305 spaxels inside 1″ give a mean OPR of 2.699 and spatial scatter of 0.115. [Roth et al.](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=5) report 2.7 ± 0.2. Adjacent cells are correlated. Agreement of the means cannot establish an ice formation temperature. Rotational temperature describes the level populations of molecules in the coma.
+
+Fitting [six zone spectra](../../data/retrieval/zones.csv) gives 30.8 K near the centre and 13.0 K at 1.6–1.8″. In steady radial flow at 310 m/s, the outer annulus contains about 0.475% of surviving molecules. Averaging columns over [211 spaxels](../../data/retrieval/spaxels.csv) gives 1.481 × 10²⁷ s⁻¹, 5.7% below the reported 1.57 × 10²⁷ s⁻¹. Fitting the mean spectrum gives 1.494 × 10²⁷ s⁻¹. Omitting a 0.294 nm alignment shift lowers it to 1.171 × 10²⁷ s⁻¹. Calibration versions also differ.
+
+### Measuring blur with a star
+
+![Annulus to core ratio at ten wavelengths with two models blurred by HD 163466](../plots/star-blur.svg)
+
+*Six windows on 27 December and four on 16 December. Spacing is schematic. The first curve shows measurements, the others assume release at the nucleus.*
+
+With the [measured stellar response](../../data/retrieval/psf.csv), optically thin water gives an annular brightness of 0.232–0.234 times the central value. At 6.642 μm the observed ratio is 0.463. An effective depth of 2.02 at 0.25″ reproduces this for nuclear release. A 500 km release scale needs only 0.88. At 6.391 μm the annulus is brighter than the core. The [model](../../data/retrieval/blur.csv) misses this feature. Background and line blending deserve further tests.
+
+### From hydrogen light to water production
+
+![Published production rates and two SWAN calibrations using simulated hydrogen trajectories](../plots/swan-scale.svg)
+
+*Days since 1 November 2025. The vertical line marks a scan gap of nearly 16 hours on 15 December. Lines between observations guide the eye.*
+
+The [trajectory calculation](../../data/retrieval/hydrogen.csv) uses no November scale fit. It follows both hydrogen atoms released by the water and OH dissociations. Doppler shifts let atoms moving at different speeds sample different parts of the solar Lyα line, the Swings effect. Scattering also pushes atoms away from the Sun, changing their residence time.
+
+For a power-law production history, the median absolute relative difference from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) is 30.9% before division by 1.28 in their equation 1 and 46.0% afterwards. Agreement alone cannot select a calibration. We used [separate sensor files](../../data/retrieval/sensors.csv) for timing, merged maps for brightness and a 1 nm GOES band as a solar proxy. Independent absolute calibration remains open.
+
 ## Motion
 
 Anisotropic emission carries net momentum away. Astrometry can also follow a shifting centre of light. Fits with different sublimation laws illustrate why evidence for a force can be stronger than evidence for a particular mechanism. The inverse-power tests for 1I probe a similar ambiguity.

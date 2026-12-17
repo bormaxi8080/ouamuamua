@@ -134,3 +134,11 @@ python3 portal/support_qr.py
 [Отчёт о проверке сайта и книг](../research/accessibility.md)
 
 **English.** Open Reanalysis from the home page or downloads. Change the study and tab to the data table. Scroll using the arrow keys. Row identifiers stay in view. Use JSON for the selected run and CSV for the complete series.
+
+## Физика комы · 2.9.0
+
+В [новом разделе](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) выберите карту воды, сравнение CO₂ с водой, D/H метана, размытие по звезде, водород SWAN или агрегаты пыли. Карта работает с мышью и двумя ползунками. Показатели точки меняются при движении по x и y. У таблицы свой переключатель модели. Это разделяет результаты по отдельным ячейкам и по средним спектрам зон.
+
+Загрузки JSON фиксируют настройки и строки расчёта. Карта целиком доступна в spaxels.csv. После первой полной загрузки все предложенные в меню CSV доступны автономно. Три большие сетки PSG хранятся в [репозитории](../data/retrieval/README.md) и не попадают в кэш сайта. См. [результаты проверки](../research/accessibility.md).
+
+**English.** All six studies and their downloadable tables work offline. Choose a pixel with the sliders or by tapping the map. The zone selector updates the annular fits independently. The three forward grids are separate repository downloads.

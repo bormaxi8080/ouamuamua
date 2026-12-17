@@ -377,11 +377,11 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 #cmp-result th{z-index:1}
 
 /* Keep dates and row identifiers in view during keyboard and touch scrolling. */
-.cmp[data-view="reduction"] .scroll{scroll-padding-inline-start:7em;isolation:isolate}
-.cmp[data-view="reduction"] table{border-collapse:separate;border-spacing:0}
-.cmp[data-view="reduction"] tr>:first-child{position:sticky;left:0;background:var(--panel);box-shadow:1px 0 var(--rule);max-width:8em;overflow-wrap:anywhere}
-.cmp[data-view="reduction"] #cmp-result th:first-child{z-index:2}
-.cmp[data-view="reduction"] .scroll:focus-visible{outline-offset:3px}
+.cmp:is([data-view="reduction"],[data-view="retrieval"]) .scroll{scroll-padding-inline-start:7em;isolation:isolate}
+.cmp:is([data-view="reduction"],[data-view="retrieval"]) table{border-collapse:separate;border-spacing:0}
+.cmp:is([data-view="reduction"],[data-view="retrieval"]) tr>:first-child{position:sticky;left:0;background:var(--panel);box-shadow:1px 0 var(--rule);max-width:8em;overflow-wrap:anywhere}
+.cmp:is([data-view="reduction"],[data-view="retrieval"]) #cmp-result th:first-child{z-index:2}
+.cmp:is([data-view="reduction"],[data-view="retrieval"]) .scroll:focus-visible{outline-offset:3px}
 .cmp-scroll-note{font-size:.9em}
 
 .cmp-rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
@@ -389,3 +389,16 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 .cmp-rings svg{max-width:180px}
 .cmp-rings figcaption{font-size:14px}
 @media(max-width:420px){.cmp-rings{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp-rings svg{font-size:16px}}
+
+.cmp-water{max-width:420px;margin:0 auto;width:100%}
+.cmp-water rect[data-x]{cursor:crosshair}
+.cmp-probe label{display:flex;align-items:center;gap:16px;min-height:44px}
+.cmp-probe input{width:100%;min-height:40px;accent-color:var(--mint)}
+.cmp-probe output{display:block;min-height:4em;margin-top:12px;color:var(--mint);font-variant-numeric:tabular-nums}
+
+.cmp .cmp-water{margin-inline:auto}
+.cmp .cmp-water svg{max-height:465px}
+@media(min-width:801px){
+ .cmp[data-view="retrieval"] .phys-metrics:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cmp[data-view="retrieval"] .cmp-flight{grid-template-columns:1fr 1fr;align-items:center}
+}

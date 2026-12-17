@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 617" width="900" height="617">
+<title>2I · linear chain and tetrahedron at 1,024 orientations</title>
+<rect width="900" height="617" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="34" >2I   ·   α = 18.06°   ·   P (%)   ·   f = 0.05</text>
+<text x="32" y="76" >V</text>
+<text x="472" y="76" fill="#6edcc8">○○○○</text>
+<text x="616" y="76" fill="#fec47f">△ + ○</text>
+<text x="760" y="76" fill="#99bbfe">VLT</text>
+<text x="72" y="265.0" text-anchor="end">-3</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="242.71428571428572" text-anchor="end">-2</text>
+<path stroke="#415665" d="M86 236.71428571428572H848"/><text x="72" y="220.42857142857144" text-anchor="end">-1</text>
+<path stroke="#415665" d="M86 214.42857142857144H848"/><text x="72" y="198.14285714285714" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 192.14285714285714H848"/><text x="72" y="175.85714285714286" text-anchor="end">1</text>
+<path stroke="#415665" d="M86 169.85714285714286H848"/><text x="72" y="153.57142857142856" text-anchor="end">2</text>
+<path stroke="#415665" d="M86 147.57142857142856H848"/><text x="72" y="131.28571428571428" text-anchor="end">3</text>
+<path stroke="#415665" d="M86 125.28571428571428H848"/><text x="72" y="109.0" text-anchor="end">4</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">0.04</text>
+<text x="213.0" y="289" text-anchor="middle">0.08</text>
+<text x="339.99999999999994" y="289" text-anchor="middle">0.12</text>
+<text x="466.99999999999994" y="289" text-anchor="middle">0.16</text>
+<text x="594.0" y="289" text-anchor="middle">0.2</text>
+<text x="848.0" y="289" text-anchor="middle">0.28</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,125.30 213.00,122.99 340.00,122.24 467.00,156.96 594.00,149.35 848.00,246.98"/><circle cx="86.00" cy="125.30" r="4" fill="#6edcc8"/><circle cx="213.00" cy="122.99" r="4" fill="#6edcc8"/><circle cx="340.00" cy="122.24" r="4" fill="#6edcc8"/><circle cx="467.00" cy="156.96" r="4" fill="#6edcc8"/><circle cx="594.00" cy="149.35" r="4" fill="#6edcc8"/><circle cx="848.00" cy="246.98" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,124.71 213.00,121.32 340.00,117.70 467.00,145.58 594.00,162.78 848.00,161.98"/><circle cx="86.00" cy="124.71" r="4" fill="#fec47f"/><circle cx="213.00" cy="121.32" r="4" fill="#fec47f"/><circle cx="340.00" cy="117.70" r="4" fill="#fec47f"/><circle cx="467.00" cy="145.58" r="4" fill="#fec47f"/><circle cx="594.00" cy="162.78" r="4" fill="#fec47f"/><circle cx="848.00" cy="161.98" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,215.54 848.00,215.54"/><circle cx="86.00" cy="215.54" r="4" fill="#99bbfe"/><circle cx="848.00" cy="215.54" r="4" fill="#99bbfe"/><text x="32" y="336" >R</text>
+<text x="472" y="336" fill="#6edcc8">○○○○</text>
+<text x="616" y="336" fill="#fec47f">△ + ○</text>
+<text x="760" y="336" fill="#99bbfe">VLT</text>
+<text x="72" y="525.0" text-anchor="end">-3</text>
+<path stroke="#415665" d="M86 519.0H848"/><text x="72" y="502.7142857142857" text-anchor="end">-2</text>
+<path stroke="#415665" d="M86 496.7142857142857H848"/><text x="72" y="480.42857142857144" text-anchor="end">-1</text>
+<path stroke="#415665" d="M86 474.42857142857144H848"/><text x="72" y="458.1428571428571" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 452.1428571428571H848"/><text x="72" y="435.8571428571429" text-anchor="end">1</text>
+<path stroke="#415665" d="M86 429.8571428571429H848"/><text x="72" y="413.57142857142856" text-anchor="end">2</text>
+<path stroke="#415665" d="M86 407.57142857142856H848"/><text x="72" y="391.2857142857143" text-anchor="end">3</text>
+<path stroke="#415665" d="M86 385.2857142857143H848"/><text x="72" y="369.0" text-anchor="end">4</text>
+<path stroke="#415665" d="M86 363.0H848"/><text x="86.0" y="549" text-anchor="middle">0.04</text>
+<text x="213.0" y="549" text-anchor="middle">0.08</text>
+<text x="339.99999999999994" y="549" text-anchor="middle">0.12</text>
+<text x="466.99999999999994" y="549" text-anchor="middle">0.16</text>
+<text x="594.0" y="549" text-anchor="middle">0.2</text>
+<text x="848.0" y="549" text-anchor="middle">0.28</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,385.54 213.00,382.88 340.00,382.18 467.00,388.21 594.00,414.28 848.00,421.24"/><circle cx="86.00" cy="385.54" r="4" fill="#6edcc8"/><circle cx="213.00" cy="382.88" r="4" fill="#6edcc8"/><circle cx="340.00" cy="382.18" r="4" fill="#6edcc8"/><circle cx="467.00" cy="388.21" r="4" fill="#6edcc8"/><circle cx="594.00" cy="414.28" r="4" fill="#6edcc8"/><circle cx="848.00" cy="421.24" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,385.23 213.00,381.19 340.00,383.21 467.00,383.65 594.00,394.28 848.00,396.18"/><circle cx="86.00" cy="385.23" r="4" fill="#fec47f"/><circle cx="213.00" cy="381.19" r="4" fill="#fec47f"/><circle cx="340.00" cy="383.21" r="4" fill="#fec47f"/><circle cx="467.00" cy="383.65" r="4" fill="#fec47f"/><circle cx="594.00" cy="394.28" r="4" fill="#fec47f"/><circle cx="848.00" cy="396.18" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,470.42 848.00,470.42"/><circle cx="86.00" cy="470.42" r="4" fill="#99bbfe"/><circle cx="848.00" cy="470.42" r="4" fill="#99bbfe"/><text x="460" y="597" text-anchor="middle">a (μm)</text>
+
+</g></svg>

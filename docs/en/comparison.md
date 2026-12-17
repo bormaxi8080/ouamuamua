@@ -64,6 +64,18 @@ These are amplitude diagnostics. Published production rates also depend on molec
 
 All five times in [Table 2](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=8) match the hours and minutes of the visit start VSTSTART. Visit 7 began at 08:07 UTC and the first science frame at 09:32. The [delays](../../data/reduction/clocks.csv) range from 40 to 85 minutes. Use science exposure times for rotational phase comparisons.
 
+## Two ways of averaging a ratio
+
+In the ratio of total outputs, a visit with twice as much water has twice the weight. Averaging individual ratios gives each visit equal weight. For the [five spectra on 23 December](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval), those procedures yield CO₂/H₂O of 0.830 and 0.904 at a water temperature of 13 K taken from the previous day. Try [different temperatures, baselines and CO₂ opacity](../../data/retrieval/quotient.csv). Partial annular coverage and missing joint errors prevent us from explaining the [published 1.03 versus 0.955](https://bormaxi8080.github.io/ouamuamua/#claim/dec-ratio) by this mechanism.
+
+## Fitting methane temperature
+
+![Nine D/H fits in per cent using 92 channels, with conditional intervals and the journal value](../plots/joint-dh.svg)
+
+*CH₄ and CH₃D share a temperature. Bars span the central 68% of 600 trials. The grey band marks the [journal estimate](https://doi.org/10.1038/s41550-026-03002-5) of 3.18 ± 0.30%. The polynomial degree is n.*
+
+We count each channel once and add 0, 2 or 5% of the CH₄ template in quadrature to the error to downweight bright lines. With a quadratic baseline, the fitted temperature rises from 40.3 to 47.5 K and D/H falls from 4.61 to 3.92%. The [covariances](../../data/retrieval/covariance.csv) show that even the sign of the temperature correlation depends on the weights. Reduced χ² is at least 13 in [all nine fits](../../data/retrieval/joint.csv). The residuals are too large to replace the journal estimate.
+
 ## A Solar System comparison
 
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.
