@@ -2,7 +2,9 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.23.0 — 2026-12-17
+
+- Published four interactive 2I comparisons, figures and data exports in the bilingual atlas, including offline access. Updated both PDF and EPUB editions and extended the validation sweep to 1,204 combinations per language.
 
 - Compared eight Sobol runs with the new angular rule. Added 10,530 spectra across two materials and 81 radii, 96 continuous area-fraction checks, an offline replay and independent filter integration tests. The two band intervals remain disjoint or empty for the tested mixtures.
 

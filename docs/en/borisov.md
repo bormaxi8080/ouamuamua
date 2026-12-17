@@ -246,6 +246,57 @@ At eight pixels the estimates range from −0.796 to −0.529% in V and from −
 
 **This replay has yet to reproduce the published values.** The authors selected a growth-curve plateau. Eight pixels is a common reference radius for this comparison. The original masks and precise plateau selection remain unknown. We retain the published values for the model tests above. [Code, inputs and controls](../../data/fors/README.md).
 
+## Can one mixture explain both bands?
+
+[Angular grid](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lebedev) · [Rotation runs](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-runs) · [Radius spacing](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-sizes) · [Area fractions](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-area)
+
+At a phase angle of 18.06° on 20 March 2020, [Bagnulo and colleagues](https://www.nature.com/articles/s41467-021-22000-x/tables/1) measured −1.05 ± 0.15% in V and −0.82 ± 0.13% in R. Can a mixture of large grains and four touching spheres arranged as a regular tetrahedron reach both intervals? The [calculation and tables](../../data/tetra/README.md) use the published measurements while the independent image reduction remains sensitive to sky subtraction.
+
+### Two angles for the beam and one for the spin
+
+Keep the tetrahedron fixed and illuminate it from every direction. For each ray, rotate the scattering plane around it. Together these variables span all particle orientations. [Lebedev quadrature](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.lebedev_rule.html) supplies the ray directions and weights. At degree 41 the symmetry of four identical spheres reduces 590 directions to 36 representatives. Each has 24 spins spaced by 15°.
+
+![Maximum polarisation shifts across 18 mixtures on a logarithmic scale. The first four pairs vary the angular degree and the last two vary the number of spins.](../plots/tetra-angles.svg)
+
+With the full instrument response, raising the degree from 29 to 41 changes V by at most 0.000085 percentage points and R by 0.0000046. Increasing the spin count from 12 to 24 produces even smaller shifts. These tests concern band averages. At a single wavelength the discrepancy can be larger.
+
+### Eight rotation runs
+
+Take pure silicate, size exponent q = 2.5 and an aggregate area fraction of 20%. Keep 21 radii and 65 wavelengths. For eight Sobol runs with 256 rotations each, pool intensities before computing polarisation.
+
+![Eight runs for the same material, pooled intensities Σ and independent quadrature L. Circles show V and squares show R.](../plots/tetra-runs.svg)
+
+| Averaging method | V, % | R, % |
+|---|---:|---:|
+| Eight runs pooled | +0.8190 | +2.0370 |
+| Quadrature | +0.5956 | +1.7259 |
+| Observed | −1.05 ± 0.15 | −0.82 ± 0.13 |
+
+Across two compositions, three exponents and three trial fractions, the maximum shifts reach 0.467 percentage points in V and 0.669 in R. One V value changes sign. Even 2,048 orientations can leave substantial differences for the same particle model.
+
+### Why halve the step again?
+
+Small sphere radii range from 80 to 280 nm. The integral accounts for each interval width and the area weight a^(2−q). Use one tenth of each observational uncertainty as a numerical benchmark, or 0.015 percentage points in V and 0.013 in R.
+
+![Maximum changes in both bands decline as the step falls from 20 to 10, 5 and 2.5 nm. The labels give radius counts before and after each refinement.](../plots/tetra-steps.svg)
+
+Refining from 10 to 5 nm exceeds the benchmark in V for pure silicate at q = 4.5 and a 50% fraction. Halving the step to 2.5 nm brings all 18 cases within both thresholds. With the full response, maximum shifts are 0.00488 percentage points in V and 0.00168 in R.
+
+### A continuous interval for the area fraction
+
+Three trial fractions could miss a narrow solution. Polarisation is proportional to the difference of two intensities divided by their positive sum. Multiplying the observational limits by this sum gives linear inequalities in the area fraction. They cover the entire range from 0 to 100%.
+
+![For pure silicate at q = 2.5 the pooled runs have no R solution. With quadrature an R interval appears, far from V on all four grids.](../plots/tetra-bounds.svg)
+
+| Full response, q = 2.5 | V area, % | R area, % |
+|---|---:|---:|
+| Pooled, 21 radii | 42.55–47.35 | none |
+| Quadrature, 21 radii | 37.01–40.98 | 79.24–88.14 |
+| Quadrature, 41 radii | 36.90–40.86 | 79.29–88.19 |
+| Quadrature, 81 radii | 36.87–40.83 | 79.30–88.20 |
+
+**No common fraction fits both bands.** On the finest grid the nearest boundaries for pure silicate are about 38.47 percentage points apart. At q = 3.5 only V admits a solution, and at q = 4.5 neither band does. Adding 25% graphite by volume also gives no overlap. The conclusion holds for both response models across all 96 [interval checks](../../data/tetra/bounds.csv). It applies to the selected geometries, compositions and size laws. Other dust structures and observational systematics warrant separate tests.
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

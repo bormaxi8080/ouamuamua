@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 378" width="900" height="378">
+<title>2I   ·   max |ΔP|   /   %     ·     18 × (V, R) · N(a)     ·     80–280 nm     /     L = 41     /     N(ψ) = 24</title>
+<rect width="900" height="378" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="34" y="40" >2I   ·   max |ΔP|   /   %     ·     18 × (V, R)</text>
+<text x="638" y="40" fill="#6edcc8">●   V</text>
+<text x="772" y="40" fill="#fec47f">■   R</text>
+<text x="92" y="276.0" text-anchor="end">1e-3</text>
+<path d="M105 270.0H862" stroke="#485c68"/><text x="92" y="177.0" text-anchor="end">1e-2</text>
+<path d="M105 171.0H862" stroke="#485c68"/><text x="92" y="78.0" text-anchor="end">1e-1</text>
+<path d="M105 72.0H862" stroke="#485c68"/><circle cx="221.167" cy="81.854" r="6" fill="#6edcc8"/><rect x="236.167" y="123.105" width="10" height="10" fill="#fec47f"/><text x="231.16666666666669" y="306" text-anchor="middle">11 → 21</text>
+<circle cx="473.500" cy="142.215" r="6" fill="#6edcc8"/><rect x="488.500" y="183.163" width="10" height="10" fill="#fec47f"/><text x="483.5" y="306" text-anchor="middle">21 → 41</text>
+<circle cx="725.833" cy="201.848" r="6" fill="#6edcc8"/><rect x="740.833" y="242.772" width="10" height="10" fill="#fec47f"/><text x="735.8333333333334" y="306" text-anchor="middle">41 → 81</text>
+<text x="450" y="352" text-anchor="middle">N(a)     ·     80–280 nm     /     L = 41     /     N(ψ) = 24</text>
+
+</g></svg>

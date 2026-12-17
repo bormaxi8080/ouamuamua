@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 378" width="900" height="378">
+<title>2I   ·   max |ΔP|   /   %     ·     18 × (V, R) · L     /     N(ψ) = 24                     N(ψ)     /     L = 41</title>
+<rect width="900" height="378" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="34" y="40" >2I   ·   max |ΔP|   /   %     ·     18 × (V, R)</text>
+<text x="638" y="40" fill="#6edcc8">●   V</text>
+<text x="772" y="40" fill="#fec47f">■   R</text>
+<text x="92" y="276.0" text-anchor="end">1e-6</text>
+<path d="M105 270.0H862" stroke="#485c68"/><text x="92" y="243.0" text-anchor="end">1e-5</text>
+<path d="M105 237.0H862" stroke="#485c68"/><text x="92" y="210.0" text-anchor="end">1e-4</text>
+<path d="M105 204.0H862" stroke="#485c68"/><text x="92" y="177.0" text-anchor="end">1e-3</text>
+<path d="M105 171.0H862" stroke="#485c68"/><text x="92" y="144.0" text-anchor="end">1e-2</text>
+<path d="M105 138.0H862" stroke="#485c68"/><text x="92" y="111.0" text-anchor="end">1e-1</text>
+<path d="M105 105.0H862" stroke="#485c68"/><text x="92" y="78.0" text-anchor="end">1e0</text>
+<path d="M105 72.0H862" stroke="#485c68"/><circle cx="158.083" cy="85.399" r="6" fill="#6edcc8"/><rect x="173.083" y="70.142" width="10" height="10" fill="#fec47f"/><text x="168.08333333333334" y="306" text-anchor="middle">11→17</text>
+<circle cx="284.250" cy="97.799" r="6" fill="#6edcc8"/><rect x="299.250" y="99.727" width="10" height="10" fill="#fec47f"/><text x="294.25" y="306" text-anchor="middle">17→23</text>
+<circle cx="410.417" cy="115.321" r="6" fill="#6edcc8"/><rect x="425.417" y="141.068" width="10" height="10" fill="#fec47f"/><text x="420.4166666666667" y="306" text-anchor="middle">23→29</text>
+<circle cx="536.583" cy="206.359" r="6" fill="#6edcc8"/><rect x="551.583" y="243.132" width="10" height="10" fill="#fec47f"/><text x="546.5833333333333" y="306" text-anchor="middle">29→41</text>
+<circle cx="662.750" cy="98.660" r="6" fill="#6edcc8"/><rect x="677.750" y="107.094" width="10" height="10" fill="#fec47f"/><text x="672.75" y="306" text-anchor="middle">6→12</text>
+<circle cx="788.917" cy="236.798" r="6" fill="#6edcc8"/><rect x="803.917" y="264.388" width="10" height="10" fill="#fec47f"/><text x="798.9166666666666" y="306" text-anchor="middle">12→24</text>
+<text x="450" y="352" text-anchor="middle">L     /     N(ψ) = 24                     N(ψ)     /     L = 41</text>
+
+</g></svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 382" width="900" height="382">
+<title>2I   ·   f   /   %     ·     q = 2.5</title>
+<rect width="900" height="382" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="34" y="40" >2I   ·   f   /   %     ·     q = 2.5</text>
+<text x="638" y="40" fill="#6edcc8">●   V</text>
+<text x="772" y="40" fill="#fec47f">■   R</text>
+<text x="165.0" y="319" text-anchor="middle">0</text>
+<path d="M165.0 62V292" stroke="#475863"/><text x="301.0" y="319" text-anchor="middle">20</text>
+<path d="M301.0 62V292" stroke="#475863"/><text x="437.0" y="319" text-anchor="middle">40</text>
+<path d="M437.0 62V292" stroke="#475863"/><text x="573.0" y="319" text-anchor="middle">60</text>
+<path d="M573.0 62V292" stroke="#475863"/><text x="709.0" y="319" text-anchor="middle">80</text>
+<path d="M709.0 62V292" stroke="#475863"/><text x="845.0" y="319" text-anchor="middle">100</text>
+<path d="M845.0 62V292" stroke="#475863"/><text x="113" y="91" text-anchor="end">Σ</text>
+<path d="M454.3687891804 78H486.99881458" stroke="#6edcc8" stroke-width="4"/><circle cx="454.369" cy="78.000" r="6" fill="#6edcc8"/><circle cx="486.999" cy="78.000" r="6" fill="#6edcc8"/><text x="153" y="99" text-anchor="end">∅</text>
+<text x="113" y="137" text-anchor="end">L · 11</text>
+<path d="M419.9012240636 124H447.38172542359996" stroke="#6edcc8" stroke-width="4"/><circle cx="419.901" cy="124.000" r="6" fill="#6edcc8"/><circle cx="447.382" cy="124.000" r="6" fill="#6edcc8"/><path d="M702.8251833504 139H763.3562601492" stroke="#fec47f" stroke-width="4"/><rect x="697.825" y="134.000" width="10" height="10" fill="#fec47f"/><rect x="758.356" y="134.000" width="10" height="10" fill="#fec47f"/><text x="113" y="183" text-anchor="end">L · 21</text>
+<path d="M416.63653762399997 170H443.6590847696" stroke="#6edcc8" stroke-width="4"/><circle cx="416.637" cy="170.000" r="6" fill="#6edcc8"/><circle cx="443.659" cy="170.000" r="6" fill="#6edcc8"/><path d="M703.8106639732 185H764.3246476732" stroke="#fec47f" stroke-width="4"/><rect x="698.811" y="180.000" width="10" height="10" fill="#fec47f"/><rect x="759.325" y="180.000" width="10" height="10" fill="#fec47f"/><text x="113" y="229" text-anchor="end">L · 41</text>
+<path d="M415.92054149759997 216H442.8448144584" stroke="#6edcc8" stroke-width="4"/><circle cx="415.921" cy="216.000" r="6" fill="#6edcc8"/><circle cx="442.845" cy="216.000" r="6" fill="#6edcc8"/><path d="M704.1572193432 231H764.6850167604" stroke="#fec47f" stroke-width="4"/><rect x="699.157" y="226.000" width="10" height="10" fill="#fec47f"/><rect x="759.685" y="226.000" width="10" height="10" fill="#fec47f"/><text x="113" y="275" text-anchor="end">L · 81</text>
+<path d="M415.7451944196 262H442.64549483039997" stroke="#6edcc8" stroke-width="4"/><circle cx="415.745" cy="262.000" r="6" fill="#6edcc8"/><circle cx="442.645" cy="262.000" r="6" fill="#6edcc8"/><path d="M704.2484777504 277H764.7806221492" stroke="#fec47f" stroke-width="4"/><rect x="699.248" y="272.000" width="10" height="10" fill="#fec47f"/><rect x="759.781" y="272.000" width="10" height="10" fill="#fec47f"/><text x="450" y="358" text-anchor="middle">Σ   ·   N(a) = 21     /     L   ·   N(a) = 11, 21, 41, 81</text>
+
+</g></svg>

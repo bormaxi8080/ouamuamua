@@ -580,7 +580,7 @@ try {
   assert.ok((await validate('noise',18)).every(r=>r.part==='test'))
   await p.selectOption('#cmp-sample','train')
   assert.ok((await validate('noise',18)).every(r=>r.calibrated==='1'))
-  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3],['ethane',10],['dispersion',13],['methane17',6],['uvfield',5],['swanfit',6],['swanhistory',6],['lyalpha',16],['fors2',8],['wavelengths',5],['orientations',5],['admixture',5],['radii',5],['scrambles',11],['axis',6],['fractions',7],['strips',1],['throughput',6],['aperture',17],['skyboxes',54]]){
+  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3],['ethane',10],['dispersion',13],['methane17',6],['uvfield',5],['swanfit',6],['swanhistory',6],['lyalpha',16],['fors2',8],['wavelengths',5],['orientations',5],['admixture',5],['radii',5],['scrambles',11],['axis',6],['fractions',7],['strips',1],['throughput',6],['aperture',17],['skyboxes',54],['lebedev',7],['tetra-runs',10],['tetra-sizes',7],['tetra-area',8]]){
    await p.selectOption('#cmp-study',study)
    const rows=await validate(study,count)
    if(study==='crossvisit'){
@@ -648,6 +648,23 @@ try {
     await p.selectOption('#cmp-sky','right')
     await p.selectOption('#cmp-method','ratio')
     assert.ok((await validate(study,17)).every(r=>r.method==='ratio'&&r.sky==='right'))
+   }
+   if(study==='lebedev'){
+    assert.equal(await p.locator('#cmp-shape').count(),0)
+    assert.deepEqual(rows.map(r=>r.degree+'x'+r.spins),['11x24','17x24','23x24','29x24','41x6','41x12','41x24'])
+   }
+   if(study==='tetra-runs'){
+    assert.deepEqual(rows.slice(-2).map(r=>r.run),['all','r21'])
+    assert.ok(Math.abs(+rows[8].V-0.81903686572)<1e-8)
+   }
+   if(study==='tetra-sizes')assert.deepEqual(rows.map(r=>+r.radii),[5,9,11,17,21,41,81])
+   if(study==='tetra-area'){
+    assert.equal(rows[0].rlo,'')
+    const last=rows.at(-1)
+    assert.equal(last.run,'r81')
+    assert.ok(+last.vhi<.41&&+last.rlo>.79&&last.lo==='')
+    await p.selectOption('#cmp-carbon','0.25')
+    assert.ok((await validate(study,8)).every(r=>r.vlo===''&&r.rlo===''))
    }
    if(study==='skyboxes'){
     assert.equal(rows.filter(r=>r.valid==='1').length,49)

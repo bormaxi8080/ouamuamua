@@ -29,7 +29,7 @@ try{
    assert.match(await p.innerText('#cmp-pixel'),/x = -4, y = 5/)
    for(const [view,first,studies] of [
     ['calibration','block',['blocks','visits','influence','depth','scan','precision']],
-    ['validation','sample',['noise','gls','lines','standards','exposures','filters','footprint','response','excitation','crossvisit','masking','precision23','ethane','dispersion','methane17','uvfield','swanfit','swanhistory','lyalpha','fors2','wavelengths','orientations','admixture','radii','scrambles','axis','fractions','strips','throughput','aperture','skyboxes']],
+    ['validation','sample',['noise','gls','lines','standards','exposures','filters','footprint','response','excitation','crossvisit','masking','precision23','ethane','dispersion','methane17','uvfield','swanfit','swanhistory','lyalpha','fors2','wavelengths','orientations','admixture','radii','scrambles','axis','fractions','strips','throughput','aperture','skyboxes','lebedev','tetra-runs','tetra-sizes','tetra-area']],
     ['systematics','kernel',['kernels','shifts','seasons','transport','neighbors','sampling']],
     ['repeat','solar',['timing','stars','pointings','edge','fluor','orders']]
    ]){
@@ -66,7 +66,7 @@ try{
     assert.equal(state.wide,0)
     assert.ok(state.links.every(n=>n>=3))
    }
-   console.log(engine.name(),profile,'touch map, forty-nine experiments, RU and EN EPUB markup OK')
+   console.log(engine.name(),profile,'touch map, fifty-three experiments, RU and EN EPUB markup OK')
   }finally{await browser.close()}
  }
 }finally{rmSync(root,{recursive:true,force:true})}

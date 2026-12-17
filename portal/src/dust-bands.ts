@@ -21,13 +21,16 @@ export function dustChoices(tr:Translate,num:NumberText,select:(id:string,label:
  const portion=select('fraction',tr('Доля площади агрегатов','Aggregate area fraction'),[['0.2','20%'],['0.05','5%'],['0.5','50%']])
  const model=select('model',tr('Отклик','Response'),[['system',tr('Вся система','Full model')],['filter',tr('Только фильтр','Filter only')]])
  return {fors2:grain+portion,wavelengths:grain+portion+model,orientations:grain+portion+model,admixture:grain+model,
-  radii:grain+portion+model,scrambles:grain+portion+model,axis:composition+portion+model,fractions:grain+model}
+  radii:grain+portion+model,scrambles:grain+portion+model,axis:composition+portion+model,fractions:grain+model,
+  lebedev:composition+portion+model,'tetra-runs':composition+portion+model,
+  'tetra-sizes':composition+portion+model,'tetra-area':composition+model}
 }
 
 export function dustStudy(study:string,options:Row,{tr,num,table,dots,plot,legend,report}:UI){
  const data=collection.comparison
- const recent=['radii','scrambles','axis','fractions'].includes(study)
- const rowsFor=(name:string)=>data[(recent?'r21_':'d19_')+name].filter(r=>Object.entries(options).every(([key,value])=>r[key]===value))
+ const tetra=['lebedev','tetra-runs','tetra-sizes','tetra-area'].includes(study)
+ const recent=tetra||['radii','scrambles','axis','fractions'].includes(study)
+ const rowsFor=(name:string)=>data[(tetra?'t23_':recent?'r21_':'d19_')+name].filter(r=>Object.entries(options).every(([key,value])=>r[key]===value))
  const next=(id:string,ru:string,en:string)=>'<a href="#compare/validation/'+id+'">'+tr(ru,en)+' →</a>'
  const paper='<a href="https://www.nature.com/articles/s41467-021-22000-x#Tab1">Bagnulo et al. ↗</a>'
  const seed=(v:string)=>v==='all'?tr('Вместе','Pooled'):v
@@ -92,7 +95,50 @@ export function dustStudy(study:string,options:Row,{tr,num,table,dots,plot,legen
  const scrollHint='<p class="dust-scroll">'+tr('Прокрутите таблицу вправо, чтобы увидеть все столбцы.','Scroll the table to the right to see all columns.')+'</p>'
  const names:Row={first:tr('Первые 4','First 4'),last:tr('Новые 4','New 4'),all:tr('Все 8','All 8'),
   old129:'2.19 · 129 λ',old65:'2.19 · 65 λ',axis21:tr('Ось · 21','Axis · 21'),axis41:tr('Ось · 41','Axis · 41')}
+ const rule=tr('Квадратура','Quadrature')
  const run=(r:Row)=>names[r.run]??r.run
+ if(tetra){
+  for(const n of [11,21,41,81])names['r'+n]=rule+' · '+n
+  names.d29=tr('Степень 29','Degree 29')
+  names.s12=tr('12 углов','12 spins')
+  names.wave33='33 λ'
+ }
+ if(study==='lebedev'||study==='tetra-runs'||study==='tetra-sizes'){
+  const angular=study==='lebedev',rotations=study==='tetra-runs'
+  const source=angular?'angles':rotations?'rotations':'steps'
+  const sample=rowsFor(source)
+  const ref=sample.at(-1)!
+  const rows=sample.map(r=>diff(r,ref))
+  const label=(r:Row)=>angular?r.degree+' × '+r.spins:rotations?run(r):r.radii
+  const title=angular?tr('Сколько направлений нужно тетраэдру?','How many directions does a tetrahedron need?'):
+   rotations?tr('Что изменит другой способ усреднения?','What changes with the averaging method?'):
+   tr('Достаточно ли шага 5 нм?','Is a 5 nm step small enough?')
+  const heading=angular?tr('Степень × углы','Degree × spins'):rotations?tr('Серия','Run'):tr('Радиусы','Radii')
+  const intro=angular?tr('Четыре сферы образуют правильный тетраэдр. Меняем направление света и поворачиваем вокруг него плоскость рассеяния. В строках 1–4 и 7 сравниваем степени квадратуры Лебедева. В строках 5–7 меняем число поворотов. Везде 41 радиус.',
+   'Four spheres form a regular tetrahedron. We vary the incident direction and rotate the scattering plane around it. Rows 1–4 and 7 vary the Lebedev degree. Rows 5–7 vary the number of spins. All use 41 radii.'):
+   rotations?tr('Первые восемь строк показывают серии Соболя по 256 поворотов. В девятой объединены их интенсивности. В десятой использованы 590 направлений и 24 угла вокруг луча. Во всех строках 21 радиус и 65 длин волн.',
+   'The first eight rows use 256 Sobol rotations each. Row 9 pools their intensities. Row 10 uses 590 directions and 24 spins per ray. Every row uses 21 radii and 65 wavelengths.'):
+   tr('При одной угловой сетке меняем радиусы малых сфер от 80 до 280 нм. В сетках из 5, 9 и 17 точек шаг неодинаков. В сетках из 11, 21, 41 и 81 точки он равен 20, 10, 5 и 2,5 нм.',
+   'With the same angular grid we vary small sphere radii from 80 to 280 nm. The 5, 9 and 17 point grids use uneven spacing. The 11, 21, 41 and 81 point grids use 20, 10, 5 and 2.5 nm steps.')
+  const route=angular?next('tetra-runs','Серии поворотов','Rotation runs'):rotations?
+   next('tetra-sizes','Шаг по радиусу','Radius spacing'):next('tetra-area','Доли в двух полосах','Two-band fractions')
+  const files=angular?['rule','controls','spectrum']:rotations?['bounds','angles']:['spectrum','midpoints']
+  const check=angular?rows[3]:rows.at(-2)!
+  const comparison=angular?tr('Степень 29 → 41','Degree 29 → 41'):rotations?
+   tr('Восемь серий → квадратура','Eight runs → quadrature'):tr('Шаг 5 → 2,5 нм','Step 5 → 2.5 nm')
+  const stable=Math.abs(+check.dV)<=.015&&Math.abs(+check.dR)<=.013
+  const verdict=stable?tr('В обеих полосах сдвиг не превышает десятой части ошибки наблюдения.',
+   'Both shifts are within one tenth of the observational error.'):
+   tr('Хотя бы в одной полосе сдвиг больше десятой части ошибки наблюдения.',
+   'At least one shift exceeds one tenth of the observational error.')
+  return report(title,`
+   <p>${intro}</p><p>${tr('Разности отсчитаны от последней строки','Differences are relative to the final row')} · ${pair(+ref.V,+ref.R)}.</p>
+   ${dots(unit,rows,rows.map(label),labels,.01)}
+   ${scrollHint}${table(tr('Поляризация и сдвиг в п. п.','Polarisation and shifts in percentage points'),
+    ['№',heading,'V %','R %','ΔV','ΔR'],rows.map((r,i)=>[String(i+1),label(r),...values(r,'V','R'),num(+r.dV,7),num(+r.dR,7)]))}
+   <p><strong>${comparison}</strong> · |ΔV| ${num(Math.abs(+check.dV),7)} · |ΔR| ${num(Math.abs(+check.dR),7)} ${tr('п. п.','percentage points')}. ${verdict}</p>
+   ${observed}`,rows,[source,'stability',...files],paper+route)
+ }
  if(study==='radii'){
   const sample=rowsFor('steps')
   const fine=sample.at(-1)!
@@ -139,7 +185,8 @@ export function dustStudy(study:string,options:Row,{tr,num,table,dots,plot,legen
  const range=(r:Row,b:string)=>r[b+'lo']===''?tr('нет','none'):num(+r[b+'lo']*100,3)+'–'+num(+r[b+'hi']*100,3)
  const common=all.lo===''?tr('Общей доли нет.','No common fraction.'):
   tr('Общая доля','Common fraction')+' · '+range(all,'')+'%'
- const context=recent?'<p>'+tr('В первых двух строках девять радиусов и четыре серии при разном числе длин волн. Далее используем 65 длин волн и 21 радиус. Для цепочки отдельно проверяем 21 и 41 радиус при 1600 направлениях оси.',
+ const context=tetra?'<p>'+tr('Сначала объединяем восемь серий поворотов на 21 радиусе. Затем используем квадратуру. В строках 4–6 на 41 радиусе отдельно меняем степень, число поворотов и число длин волн. График показывает последнюю строку с шагом 2,5 нм.',
+  'First we pool eight rotation runs on 21 radii, then switch to quadrature. Rows 4–6 use 41 radii and separately vary the degree, spins and wavelengths. The graph shows the final row with 2.5 nm spacing.')+'</p>':recent?'<p>'+tr('В первых двух строках девять радиусов и четыре серии при разном числе длин волн. Далее используем 65 длин волн и 21 радиус. Для цепочки отдельно проверяем 21 и 41 радиус при 1600 направлениях оси.',
   'The first two rows use nine radii and four runs with different wavelength counts. We then use 65 wavelengths and 21 radii. For chains we also test 21 and 41 radii with 1,600 axis directions.')+'</p>':''
  const lines=['v','r'].map(b=>({label:b.toUpperCase(),points:Array.from({length:101},(_,i):Point=>{
   const mix=(k:string)=>i*+all[b+k]+(100-i)*+all[b+k.toUpperCase()]
@@ -155,6 +202,6 @@ export function dustStudy(study:string,options:Row,{tr,num,table,dots,plot,legen
     rows.map((r,i)=>[String(i+1),recent?run(r):seed(r.seed),range(r,'v'),range(r,'r'),range(r,'')]))}
   <p>${tr('Границы получены решением неравенств для интенсивностей. Совпадение требует одной и той же доли в обеих полосах. Это проверка при заданных составе, форме и распределении размеров. Доля площади не равна доле массы.',
    'Bounds come from intensity inequalities. Both bands must admit the same fraction for the selected composition, shape and size law. Area fraction differs from mass fraction.')}</p>`,
-  rows,recent?['bounds','singles','stability','series','angles']:['allowed','replicas','models','intensity'],
-  paper+(recent?next('fors2','Отклик FORS2','FORS2 response'):next('radii','Радиусы пыли','Dust radii')))
+  rows,tetra?['bounds','rotations','steps','angles','stability']:recent?['bounds','singles','stability','series','angles']:['allowed','replicas','models','intensity'],
+  paper+(tetra?next('lebedev','Угловая сетка','Angular grid'):recent?next('fors2','Отклик FORS2','FORS2 response'):next('radii','Радиусы пыли','Dust radii')))
 }

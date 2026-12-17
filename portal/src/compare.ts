@@ -51,7 +51,9 @@ export function compare(id:string,lang:Lang,esc:(v:unknown)=>string){
  function plot(title:string,xTitle:string,xs:number[],ys:number[],series:Series[],cursor?:number,logY=false){
   const panelWidth=elem('result').clientWidth
   const width=Math.max(302,Math.min(850,mode!=='profiles'&&innerWidth>800?(panelWidth-28)*.6:panelWidth))
-  const x=(v:number)=>46+(width-72)*(v-xs[0])/(xs.at(-1)!-xs[0])
+  // Leave room for a shifted first marker beside the y-axis labels.
+  const inset=series.some(s=>s.scatter&&(s.dx??0)<0)?8:0
+  const x=(v:number)=>46+inset+(width-72-inset)*(v-xs[0])/(xs.at(-1)!-xs[0])
   const y=(v:number)=>155-140*(v-ys[0])/(ys.at(-1)!-ys[0])
   const ticks=ys.map(v=>`<path d="M46 ${y(v)}H${width-26}" stroke="var(--rule)"/><text text-anchor="end" x="39" y="${y(v)+4}">${logY?'1e'+v:num(v)}</text>`)
   const paths=series.map(({scatter,points,dx=0},i)=>{
@@ -224,6 +226,8 @@ function profiles(){
   swanhistory:tr('Отклик SWAN по годам','SWAN response over time'),lyalpha:tr('Вода и шкала Lyα','Water and the Lyα scale'),
   strips:tr('Два луча 2I','2I beam pair'),throughput:tr('Стандарты FORS2','FORS2 standards'),
   aperture:tr('Апертура кометы 2I','2I comet aperture'),skyboxes:tr('Фон кометы 2I','2I sky selection'),
+  lebedev:tr('Тетраэдр · углы','Tetrahedron · angles'),'tetra-runs':tr('Тетраэдр · повороты','Tetrahedron · rotations'),
+  'tetra-sizes':tr('Тетраэдр · радиусы','Tetrahedron · radii'),'tetra-area':tr('Тетраэдр · доля','Tetrahedron · fraction'),
   fors2:tr('Отклик FORS2','FORS2 response'),wavelengths:tr('Сетка длин волн 2I','2I wavelength grid'),
   radii:tr('Радиусы пыли 2I','2I dust radii'),scrambles:tr('Восемь серий 2I','Eight runs for 2I'),
   axis:tr('Ось цепочки 2I','2I chain axis'),fractions:tr('Доли в двух полосах 2I','2I fractions in both bands'),
@@ -361,7 +365,7 @@ function profiles(){
  }
  function audit(){
   const study=val('study')
-  const folder=['strips','throughput','aperture','skyboxes'].includes(study)?'fors':['radii','scrambles','axis','fractions'].includes(study)?'radii':['fors2','wavelengths','orientations','admixture'].includes(study)?'bands':['uvfield','swanfit','swanhistory','lyalpha'].includes(study)?'swan':['ethane','dispersion','methane17'].includes(study)?'methane':['crossvisit','masking','precision23'].includes(study)?'transfer':['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
+  const folder=['lebedev','tetra-runs','tetra-sizes','tetra-area'].includes(study)?'tetra':['strips','throughput','aperture','skyboxes'].includes(study)?'fors':['radii','scrambles','axis','fractions'].includes(study)?'radii':['fors2','wavelengths','orientations','admixture'].includes(study)?'bands':['uvfield','swanfit','swanhistory','lyalpha'].includes(study)?'swan':['ethane','dispersion','methane17'].includes(study)?'methane':['crossvisit','masking','precision23'].includes(study)?'transfer':['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
   const refs='https://github.com/bormaxi8080/ouamuamua/blob/main/data/'+folder+'/README.md'
   const options=Object.fromEntries([...elem('settings').querySelectorAll('select')].map(el=>[el.id.slice(4),el.value]))
   const metric=(name:string,value:string)=>`<div><span>${name}</span><strong>${value}</strong></div>`
@@ -412,7 +416,7 @@ function profiles(){
    const levels=[lo,(lo+hi)/2,hi]
    if(lo<0&&hi>0){
     levels[1]=0
-    if(folder==='radii'){
+    if(folder==='radii'||folder==='tetra'){
      // Reserve at least a sixth of the plot for the smaller side of zero.
      const gap=Math.ceil((hi-lo)/5/step)*step
      levels[0]=Math.min(lo,-gap)
@@ -421,12 +425,12 @@ function profiles(){
    }
    const key=series.map(([,name],i)=>`<strong style="color:${colours[i]}">${i?'■':'●'} ${name}</strong>`)
    const caption=labels.length===0?pointing:labels.map((name,i)=>String(i+1)+' · '+name).join('   /   ')
-   const curves=series.map(([field,label],i):Series=>({label,scatter:true,dx:folder==='bands'||folder==='radii'?(i?4:-4):0,
+   const curves=series.map(([field,label],i):Series=>({label,scatter:true,dx:folder==='bands'||folder==='radii'||folder==='tetra'?(i?4:-4):0,
     points:rows.map((r,i):Point=>[i+1,+r[field],'',(labels[i]??pointing+' '+(i+1))+' · '+label+' '+num(+r[field],4)]).filter((_,i)=>valid(rows[i],field))}))
    return '<div class="phys-key">'+key.join('')+'</div>'+plot(title,caption,rows.map((_,i)=>i+1),levels,curves)
   }
   if(folder==='fors')return forsStudy(study,options,{tr,num,table,dots,plot,legend,report})
-  if(folder==='bands'||folder==='radii')return dustStudy(study,options,{tr,num,table,dots,plot,legend,report})
+  if(folder==='bands'||folder==='radii'||folder==='tetra')return dustStudy(study,options,{tr,num,table,dots,plot,legend,report})
   const swanLinks='<a href="https://swan.projet.latmos.ipsl.fr/data/">SWAN ↗</a>'
   const uvLink='<a href="#compare/validation/swanfit">'+tr('Проверить модель','Test the fit')+' →</a>'
   if(study==='uvfield'){

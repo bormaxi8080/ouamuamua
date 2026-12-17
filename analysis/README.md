@@ -2,6 +2,29 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Тетраэдры и поляризация 2I · 2.23
+
+[Данные, обозначения и ограничения](../data/tetra/README.md) · [Сходимость](../data/tetra/stability.csv) · [Доли площади](../data/tetra/bounds.csv)
+
+Из корня проекта можно повторить сравнение с восемью сериями Соболя по сохранённым интенсивностям. Для анализа достаточно NumPy 2.2.6, для графиков и тестов достаточно стандартной библиотеки.
+
+```sh
+python analysis/tetra_integral.py
+python scripts/tetra_plots.py
+git diff --exit-code -- data/tetra docs/plots
+python scripts/check.py
+```
+
+Для повторного решения задачи рассеяния установите [зависимости](requirements.txt) и подготовьте три файла sil, pa и pe, как для [расчёта 2.21](../data/radii/README.md). Последняя сетка добавляет только промежуточные радиусы. В расчёте по 81 радиусу участвуют обе таблицы.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python analysis/check_dust_tetra.py --work WORK
+python analysis/dust_tetra.py --work WORK --cache WORK/tetra --jobs 4
+python analysis/dust_tetra.py --work WORK --cache WORK/tetra --jobs 4 --midpoints
+python analysis/tetra_integral.py
+```
+
 ## Два луча FORS2 · 2.22
 
 [Архив, результаты и допущения](../data/fors/README.md) · [Реестр SHA-256](../data/fors/manifest.csv). Для пересчёта из таблиц интенсивностей и фона достаточно стандартной библиотеки Python 3.12. Из корня репозитория выполните
@@ -321,7 +344,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.22.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.23.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

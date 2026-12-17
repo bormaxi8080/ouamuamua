@@ -5,7 +5,7 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 
 const validation=process.argv.includes('--validation')
-const counts=validation?{noise:2,gls:3,lines:18,standards:18,exposures:120,filters:18,footprint:48,response:80,excitation:6,crossvisit:90,masking:12,precision23:2,ethane:11,dispersion:4,methane17:36,uvfield:24,swanfit:40,swanhistory:11,lyalpha:39,fors2:36,wavelengths:72,orientations:72,admixture:24,radii:72,scrambles:72,axis:36,fractions:24,strips:16,throughput:4,aperture:40,skyboxes:34}:{kernels:12,shifts:8,seasons:300,transport:9,neighbors:18,sampling:12}
+const counts=validation?{noise:2,gls:3,lines:18,standards:18,exposures:120,filters:18,footprint:48,response:80,excitation:6,crossvisit:90,masking:12,precision23:2,ethane:11,dispersion:4,methane17:36,uvfield:24,swanfit:40,swanhistory:11,lyalpha:39,fors2:36,wavelengths:72,orientations:72,admixture:24,radii:72,scrambles:72,axis:36,fractions:24,strips:16,throughput:4,aperture:40,skyboxes:34,lebedev:36,'tetra-runs':36,'tetra-sizes':36,'tetra-area':12}:{kernels:12,shifts:8,seasons:300,transport:9,neighbors:18,sampling:12}
 const url=pathToFileURL(path.resolve('../index.html')).href+'#compare/'+(validation?'validation':'systematics')
 const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true})
 
@@ -25,7 +25,7 @@ async function sweep(study){
   const panel=document.querySelector('#cmp-result')
   const data=await (await fetch(panel.querySelector('#cmp-json').href)).json()
   const selected=Object.fromEntries(settings.map(s=>[s.id.slice(4),s.value]))
-  const expected={noise:18,gls:4,lines:3,standards:5,exposures:4,filters:12,footprint:8,response:4,excitation:9,crossvisit:12,masking:8,precision23:3,ethane:10,dispersion:13,methane17:6,uvfield:5,swanfit:6,swanhistory:6,lyalpha:16,fors2:8,wavelengths:5,orientations:5,admixture:5,radii:5,scrambles:11,axis:6,fractions:selected.shape==='chain'?7:5,strips:1,throughput:6,aperture:17,skyboxes:54,kernels:4,shifts:15,seasons:selected.year==='2015'?33:41,transport:10,neighbors:10,sampling:6}
+  const expected={noise:18,gls:4,lines:3,standards:5,exposures:4,filters:12,footprint:8,response:4,excitation:9,crossvisit:12,masking:8,precision23:3,ethane:10,dispersion:13,methane17:6,uvfield:5,swanfit:6,swanhistory:6,lyalpha:16,fors2:8,wavelengths:5,orientations:5,admixture:5,radii:5,scrambles:11,axis:6,fractions:selected.shape==='chain'?7:5,strips:1,throughput:6,aperture:17,skyboxes:54,lebedev:7,'tetra-runs':10,'tetra-sizes':7,'tetra-area':8,kernels:4,shifts:15,seasons:selected.year==='2015'?33:41,transport:10,neighbors:10,sampling:6}
   const valid=data.study===study&&data.rows.length===expected[study]&&
    Object.entries(selected).every(([key,value])=>data.options[key]===value)&&
    !/Infinity|undefined|NaN/.test(panel.innerText)&&document.documentElement.scrollWidth<=innerWidth+1&&
@@ -62,16 +62,23 @@ async function sweep(study){
      if(data.rows.filter(r=>r.valid==='0').length*4!==(panel.innerText.match(/—/g)||[]).length)throw Error('Sky invalids')
     }
    }
-   if(['radii','scrambles','axis','fractions'].includes(study)){
-    if(data.folder!=='radii'||data.rows.some(r=>Object.entries(selected).some(([k,v])=>r[k]!==v)))
+   const tetra=['lebedev','tetra-runs','tetra-sizes','tetra-area'].includes(study)
+   if(tetra||['radii','scrambles','axis','fractions'].includes(study)){
+    if(tetra&&data.rows.some(r=>r.shape!=='tetra'))throw Error('Unexpected geometry '+study)
+    if(data.folder!==(tetra?'tetra':'radii')||data.rows.some(r=>Object.entries(selected).some(([k,v])=>r[k]!==v)))
      throw Error('Wrong size or rotation selection '+study)
     const region=panel.querySelector('.scroll')
     if(innerWidth===320&&region.scrollWidth>region.clientWidth&&!panel.querySelector('.dust-scroll')?.offsetHeight)
      throw Error('Hidden scroll hint '+study)
     const ticks=[...svg.querySelectorAll('text[text-anchor="end"]')].map(t=>t.getBBox()).sort((a,b)=>a.y-b.y)
     if(ticks.length<2||ticks.some((t,i)=>i&&ticks[i-1].y+ticks[i-1].height>=t.y))throw Error('Overlapping ticks '+study)
+    if(tetra&&study!=='tetra-area'){
+     const left=svg.querySelector('g circle').getBoundingClientRect().left
+     if([...svg.querySelectorAll('text[text-anchor="end"]')].some(t=>t.getBoundingClientRect().right>=left))
+      throw Error('Marker near axis label '+study)
+    }
     if(study==='axis'&&data.rows.some(r=>r.shape!=='chain'))throw Error('Only chains have a symmetry axis')
-    if(study==='fractions'){
+    if(study==='fractions'||study==='tetra-area'){
      for(const r of data.rows){
       const ok=r.vlo!==''&&r.rlo!==''&&Math.max(+r.vlo,+r.rlo)<=Math.min(+r.vhi,+r.rhi)
       if(ok!==(r.lo!==''&&r.hi!==''))throw Error('Inconsistent intersection')
