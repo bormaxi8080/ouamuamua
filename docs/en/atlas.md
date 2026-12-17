@@ -26,6 +26,16 @@ In methane the [v3 preprint](https://arxiv.org/abs/2603.20445v3) gives (3.33 ± 
 
 The [authors’ reply](https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM2_ESM.pdf#page=11) explains how uncertainties in molecular models entered the spectral noise weights. It does not quantify their contribution to the shift. We checked the supplement, [archived data](https://doi.org/10.5281/zenodo.23246274) and review file. The journal main text still needs checking.
 
+### Does the spectral window matter?
+
+![D/H proxy against baseline degree for native grids above and 98 common channels below](../plots/methane-window.svg)
+
+*Solid lines use the archived PSG uncertainties. Dashed lines use instrument noise alone after removing blends. The horizontal axis gives the polynomial degree.*
+
+We fit a baseline and a scale factor to each [archived line shape](https://doi.org/10.5281/zenodo.23246274), anchoring the D/H scale to the journal table. With a quadratic baseline, restricting CH₃D from 110 to 98 channels changes the estimate from 3.168% to 3.373%. On the native grids, removing the downweighted blends entirely changes it by less than 0.001 percentage point.
+
+The [18 fits](../../data/reduction/weights.csv) leave substantial residuals. They test the effect of the window with fixed spectral templates. [Preprint v3, pp. 13–14](https://arxiv.org/pdf/2603.20445v3#page=13) already accounts for model uncertainties. The dashed lines therefore cannot explain why D/H changed during review.
+
 ### How stable is the carbon isotope ratio?
 
 ![Fifteen carbon isotope fits for CO₂ and CO with statistical errors](../plots/carbon.svg)
@@ -62,6 +72,30 @@ At a JWST distance of 1.799 au on 16 December the annulus covered about 1300–1
 Across [ten lines](../../data/audit/miri.csv) the two water ratios are 0.470 and 0.478. The neighbouring continuum gives 0.321 and 0.197. Water falls off more slowly on both dates. Quantifying the role of icy grains would require optical depth and instrument blurring.
 
 [Ten scenarios](../../data/audit/water.csv) vary the water release length from zero to 50,000 km. Even instantaneous release yields a mean hydrogen photon delay of about 20 and 25 days in the two fixed geometries. The published SWAN inversion already accounts for delays. Shifting its production rates again would double count the effect. For 27 December the SWAN response is a prediction only.
+
+### Can opacity mimic an extended source?
+
+![MIRI ring to centre brightness at five release lengths and three optical depths for each date](../plots/miri-transfer.svg)
+
+*White lines mark the measurements. The horizontal positions represent five discrete release lengths in km. The curves include instrument blurring and differ in effective optical depth τ at 0.25″.*
+
+Saturation suppresses the central brightness relative to the outer ring. On 16 December the [transfer calculation](../../data/reduction/transfer.csv) gives 0.518 for direct release at τ = 3 and 0.522 for transparent gas with a release scale of 2,000 km. Both exceed the measured 0.470. Lines with different optical depths and an independent temperature map could help distinguish the scenarios.
+
+### Tracking hydrogen with SOHO
+
+[Explore the dates](https://bormaxi8080.github.io/ouamuamua/#compare/reduction) · [Map residuals](../../data/reduction/fields.csv) · [Methods](../../data/reduction/README.md)
+
+![SWAN fields centred near 3I on 13 November, 3 December and 17 December 2025](../plots/swan-fields.svg)
+
+*Each field follows the comet. Ecliptic longitude increases to the right, latitude upwards. Each cell spans 1° × 1°. Yellow shows excess and blue a deficit in map units after background removal. Slashes mark missing data. The white circle marks a 5 million km aperture at the mid-exposure position seen from SOHO. Source — [SOHO/SWAN, LATMOS](https://swan.projet.latmos.ipsl.fr/data/L2/FSKMAPS/).*
+
+We used 48 maps to estimate the background and locate the 16 observing epochs in [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=3). Averaging the aperture weights at three positions accounts for motion during the scan. On all 16 dates the sum exceeds all six control sums offset in latitude. Overlap and residual stars limit their use as independent controls.
+
+![Published SWAN water production and two reconstructions normalised in November and tested in December](../plots/swan-recovery.svg)
+
+*Day zero is 1 November. The vertical line is 1 December. The solid line connects published values. The other lines assume power-law or constant past production when computing hydrogen residence in the aperture.*
+
+Each history uses one overall multiplier set from seven November dates. The [median absolute relative error](../../data/reduction/recovery.csv) on nine December dates falls from 112.9% for constant production to 58.2% for a power law. The exponents come from the same study. The excess is easier to establish than the absolute water production rate. Independent calibration would require separate sensor data and the solar Lyα profile.
 
 ## Motion
 

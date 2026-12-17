@@ -38,6 +38,16 @@ For smooth spheres with a size mode of 1 mm and refractive index 1.6 + 0.1i, fit
 
 [Polarisation](../../data/audit/reflection.csv) gives a sharper test. At a phase angle of 18.06°, external reflection from a smooth surface gives +3.12% in V. The VLT measured −1.05 ± 0.15%. The model misses even the sign. Large particles remain possible. Surface structure and a mixture of sizes deserve testing against both signals.
 
+### Does a mixture solve the problem?
+
+![VLT measures negative polarisation in V and R at 18.06 degrees while the selected mixture predicts positive values](../plots/mixtures.svg)
+
+*Teal bars show the 20 March 2020 observations with 1σ errors. Orange bars show predictions. The ranking used observations above 20° and three ALMA frequencies, excluding the points shown.*
+
+Across [60 mixtures](../../data/reduction/mixtures.csv) we vary the radius of the fine grains, their fraction of the projected area and the void fraction. Both populations share one material index. Intensities add before we compute polarisation. Area fractions differ from mass fractions.
+
+Thirteen mixtures give negative V polarisation at 18.06°. The lowest score occurs with 5% fine compact grains of median radius 0.2 μm. At 106 GHz the predicted 10.18 μJy agrees within the uncertainty. In V and R the predictions are +1.05% and +2.00% against [−1.05% and −0.82%](../../data/comparison/polarimetry.csv). Even this fit is poor. The [effective medium](../../data/reduction/README.md) represents voids through a changed refractive index. It omits aggregate shape and scattering between constituents.
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

@@ -81,7 +81,7 @@ function tables(files){
 }
 const comparison=tables(['orbits','atlas','miri','phase','dust','polarimetry'].map(name=>'comparison/'+name))
 Object.assign(comparison,tables(['flyby/events','audit/co','audit/carbon','audit/methane','audit/water','audit/emission','audit/reflection']))
-Object.assign(comparison,tables(['weights','signal','recovery','mixtures','transfer','clocks'].map(name=>'reduction/'+name)))
+Object.assign(comparison,tables(['weights','signal','recovery','mixtures','transfer','clocks','fields'].map(name=>'reduction/'+name)))
 const physics=tables(['physics/heating','physics/inventory','physics/predictions','physics/skill','fit/forecast'])
 const collection={comparison,physics,observations,articles,stations,positions,meta:JSON.parse(read('research/metadata.json'))}
 write('web/collection.js','const collection = '+JSON.stringify(collection)+';\n')

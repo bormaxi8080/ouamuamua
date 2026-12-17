@@ -66,6 +66,15 @@ def download(cache):
                 path.write_bytes(content)
 
 
+def background_level(image,lon,lat):
+    y,x=np.indices(image.shape)
+    d=np.hypot((x+145.5-lon)*np.cos(np.deg2rad(lat)),y-15.5-lat)
+    sky=image[(d>2.5)&(d<=4.5)]
+    if np.isfinite(sky).sum()<20:
+        raise ValueError('Insufficient local sky')
+    return np.nanmedian(sky)
+
+
 def photometry(image, path, offset, radius):
     # Bins are one degree. Small field around the ecliptic, use a local tangent plane.
     j,i=np.indices(image.shape)
@@ -73,9 +82,7 @@ def photometry(image, path, offset, radius):
     cx,cy=path[len(path)//2][:2]
     cy+=offset
     d=np.hypot((x-cx)*np.cos(np.deg2rad(cy)),y-cy)
-    sky=image[(d>2.5)&(d<=4.5)]
-    if np.isfinite(sky).sum()<20:
-        raise ValueError('Insufficient local sky')
+    sky=background_level(image,cx,cy)
     near=d<2.25
     area=np.cos(np.deg2rad(y[near]))
     xx,yy=x[near],y[near]
@@ -86,7 +93,7 @@ def photometry(image, path, offset, radius):
         dx=(xx[:,None,None]+q[None,:,None]-lon)*area[:,None,None]
         dy=yy[:,None,None]+q-lat-offset
         w+=(dx**2+dy**2<angle**2).mean(axis=(1,2))*area/len(path)
-    vals=image[near]-np.nanmedian(sky)
+    vals=image[near]-sky
     good=np.isfinite(vals)
     coverage=w[good].sum()/w.sum()
     if coverage<.75:
@@ -94,7 +101,7 @@ def photometry(image, path, offset, radius):
     return np.nansum(vals*w)/coverage,coverage
 
 
-def analyse(cache,geometry_fn,files):
+def analyse(cache,geometry_fn,files,fields):
     times=[]
     maps=[]
     for name,sha,start,stop,*_ in files:
@@ -126,6 +133,13 @@ def analyse(cache,geometry_fn,files):
             warnings.simplefilter('ignore',RuntimeWarning)
             background=np.nanmedian(maps[abs(ref_lon-lon)>6],axis=0)
         diff=maps[idx]-background
+        # Integer offsets from the cell containing the ephemeris, no image interpolation.
+        center_i,center_j=int(lon)-145,int(np.floor(lat))+16
+        local=diff-background_level(diff,lon,lat)
+        for dy in range(-5,6):
+            strip=local[center_j+dy,center_i-5:center_i+6]
+            assert len(strip)==11
+            fields.append([day,dy,*[v if np.isfinite(v) else '' for v in strip]])
         for radius in (4e6,5e6,6e6):
             signal,cover=photometry(diff,path,0,radius)
             controls=[photometry(diff,path,u,radius)[0] for u in (-9,-6,-3,3,6,9)]
@@ -151,5 +165,7 @@ if __name__=='__main__':
     with (OUT/'maps.csv').open() as f:
         files=list(csv.reader(f))[1:]
     grid=np.loadtxt(OUT/'soho.csv',delimiter=',',skiprows=1)
+    fields=[]
     write('signal.csv','date file mid_utc lon lat rh delta radius_km coverage signal static control mad m9 m6 m3 p3 p6 p9 published',
-          analyse(args.cache,geometry(grid),files))
+          list(analyse(args.cache,geometry(grid),files,fields)))
+    write('fields.csv','date dy m5 m4 m3 m2 m1 center p1 p2 p3 p4 p5',fields)

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 572" width="900" height="572">
+<title>3I · methane D/H proxy by polynomial degree, grid and uncertainty model</title>
+<rect width="900" height="572" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="40" >D/H (%) · N = 98 + 110</text>
+<text x="472" y="40" fill="#6edcc8">PSG σ</text>
+<text x="616" y="40" fill="#fec47f">σ (inst.)</text>
+<text x="72" y="229.0" text-anchor="end">3.1</text>
+<path stroke="#415665" d="M86 223.0H848"/><text x="72" y="177.00000000000006" text-anchor="end">3.3</text>
+<path stroke="#415665" d="M86 171.00000000000006H848"/><text x="72" y="125.00000000000004" text-anchor="end">3.5</text>
+<path stroke="#415665" d="M86 119.00000000000004H848"/><text x="72" y="73.0" text-anchor="end">3.7</text>
+<path stroke="#415665" d="M86 67.0H848"/><text x="86.0" y="253" text-anchor="middle">2</text>
+<text x="467.0" y="253" text-anchor="middle">3</text>
+<text x="848.0" y="253" text-anchor="middle">4</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,205.35 467.00,190.96 848.00,185.25"/><circle cx="86.00" cy="205.35" r="4" fill="#6edcc8"/><circle cx="467.00" cy="190.96" r="4" fill="#6edcc8"/><circle cx="848.00" cy="185.25" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,181.32 467.00,123.23 848.00,112.15"/><circle cx="86.00" cy="181.32" r="4" fill="#fec47f"/><circle cx="467.00" cy="123.23" r="4" fill="#fec47f"/><circle cx="848.00" cy="112.15" r="4" fill="#fec47f"/><text x="32" y="295" >D/H (%) · N = 98 + 98</text>
+<text x="472" y="295" fill="#6edcc8">PSG σ</text>
+<text x="616" y="295" fill="#fec47f">σ (inst.)</text>
+<text x="72" y="484.0" text-anchor="end">3.1</text>
+<path stroke="#415665" d="M86 478.0H848"/><text x="72" y="432.00000000000006" text-anchor="end">3.3</text>
+<path stroke="#415665" d="M86 426.00000000000006H848"/><text x="72" y="380.00000000000006" text-anchor="end">3.5</text>
+<path stroke="#415665" d="M86 374.00000000000006H848"/><text x="72" y="328.0" text-anchor="end">3.7</text>
+<path stroke="#415665" d="M86 322.0H848"/><text x="86.0" y="508" text-anchor="middle">2</text>
+<text x="467.0" y="508" text-anchor="middle">3</text>
+<text x="848.0" y="508" text-anchor="middle">4</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,407.10 467.00,434.42 848.00,437.58"/><circle cx="86.00" cy="407.10" r="4" fill="#6edcc8"/><circle cx="467.00" cy="434.42" r="4" fill="#6edcc8"/><circle cx="848.00" cy="437.58" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,322.30 467.00,348.81 848.00,349.49"/><circle cx="86.00" cy="322.30" r="4" fill="#fec47f"/><circle cx="467.00" cy="348.81" r="4" fill="#fec47f"/><circle cx="848.00" cy="349.49" r="4" fill="#fec47f"/><text x="467" y="553" text-anchor="middle">n   ·   Pₙ(λ)</text>
+
+</g></svg>

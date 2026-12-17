@@ -10,6 +10,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 - Added a bilingual reanalysis view with offline data, keyboard-scrollable tables with pinned row identifiers, and checks across 88 interface states. Published the 20 NRS2 input hashes and the selected CRDS dark ranges.
 
+- Published background-subtracted SWAN fields for 16 dates with adjustable apertures. Added five illustrations and two-language chapters on hydrogen, spectral windows, opacity and grain mixtures. Verified all 48 static sums directly from the displayed cells.
+
 ## 2.7.0 — 2026-12-17
 
 - Published [five interactive checks](https://bormaxi8080.github.io/ouamuamua/#compare/audit) with [reproducible data](data/audit/README.md), three new figures and updated Russian and English PDF and EPUB editions.

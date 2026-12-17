@@ -78,7 +78,7 @@ try{
   await p.waitForSelector('#cmp-json')
   assert.ok(await p.evaluate(async()=> (await (await fetch(document.querySelector('#cmp-json').href)).json()).version))
  }
- for(const name of ['clocks','dark','detector','weights','channels','signal','maps','soho','transfer','recovery','mixtures']){
+ for(const name of ['fields','clocks','dark','detector','weights','channels','signal','maps','soho','transfer','recovery','mixtures']){
   assert.ok(await p.evaluate(async name=>(await fetch('data/reduction/'+name+'.csv')).ok,name))
  }
  for(const name of ['co','annulus','carbon','log','products','water','miri','methane','zenodo','alma','reflection','emission']){

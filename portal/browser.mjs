@@ -324,7 +324,26 @@ try {
   await p.focus('#cmp-study')
   await p.keyboard.press('Tab')
   assert.equal(await p.evaluate(()=>document.activeElement.id),'cmp-aperture')
+  assert.equal(await p.locator('.cmp-field rect').count(),129)
+  const radius=async()=>Number(await p.locator('.cmp-field circle').first().getAttribute('r'))
+  const initial=await radius()
   await p.selectOption('#cmp-aperture','4')
+  assert.ok(await radius()<initial)
+  await p.selectOption('#cmp-map-date','2025-12-17')
+  assert.ok((await atlas()).field.every(r=>r.date==='2025-12-17'))
+  assert.equal((await atlas()).field.length,11)
+  assert.match(await p.innerText('.cmp-field figcaption'),/2025-12-17/)
+  if(width===390){
+   const sky=p.locator('#cmp-result .scroll')
+   await sky.scrollIntoViewIfNeeded()
+   assert.ok(await sky.evaluate(box=>{
+    box.scrollLeft=box.scrollWidth
+    box.scrollTop=box.scrollHeight
+    const head=box.querySelector('th')
+    const {left,top,width,height}=head.getBoundingClientRect()
+    return document.elementFromPoint(left+width/2,top+height/2)===head
+   }))
+  }
   await p.selectOption('#cmp-history','steady')
   assert.ok((await atlas()).rows.every(r=>r.history==='steady'&&r.radius_km==='4000000'))
   await checkSize()

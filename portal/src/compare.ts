@@ -213,7 +213,8 @@ function profiles(){
   const list=(key:string,label:string,values:string[])=>select(key,label,values.map(s=>[s,s]))
   const choices:Row={
    maps:list('aperture',tr('Радиус, млн км','Radius, million km'),['5','4','6'])+
-     select('history',tr('Источник','Source'),[['power',tr('Степенной','Power law')],['steady',tr('Постоянный','Constant')]]),
+     select('history',tr('Источник','Source'),[['power',tr('Степенной','Power law')],['steady',tr('Постоянный','Constant')]])+
+     list('map-date',tr('Показать поле','Show field'),data.signal.filter(r=>r.radius_km==='5000000').map(r=>r.date)),
    beam:select('epoch',tr('Дата','Date'),[['6','2025-12-16'],['15','2025-12-27']])+list('tau',tr('Толщина τ при 0,25″','Opacity τ at 0.25″'),['0','0.3','1','3']),
    masks:list('order',tr('Степень фона','Baseline degree'),['2','3','4']),
    grains:list('void',tr('Доля пустот','Void fraction'),['0','0.4','0.7'])+list('median',tr('Медиана, мкм','Median, μm'),['0.2','0.1','0.4','0.8']),
@@ -236,24 +237,53 @@ function profiles(){
     (mode==='reduction'?el.labels?.[0]?.firstChild?.textContent+' — ':'')+el.selectedOptions[0].text)
    status([(studies[study]||reductions[study]),...labels].join(' · '))
    return `<h2>${title}</h2>${body}<div class="phys-links">${links}<a href="${refs}">${tr('Методика','Methods')} ↗</a>
-    ${json({study,options,rows,sources,methods:refs})}
+    ${json({study,options,rows,sources,methods:refs,...(study==='maps'?{field:data.fields.filter(r=>r.date===options['map-date'])}:{})})}
     ${sources.map(s=>`<a download href="data/${folder}/${s}.csv">${s}.csv ↓</a>`).join('')}</div>`
+  }
+  function skyMap(row:Row,field:Row[]){
+   const {lon,lat,delta}=row
+   const radius=Math.atan(+row.radius_km/(149597870.7*+delta))*180/Math.PI*22
+   const cx=(5+ +lon-Math.floor(+lon))*22
+   const cy=(6- +lat+Math.floor(+lat))*22
+   const colors=['#3772bd','#305988','#263c58','#182535','#4b4528','#98702e','#feba4a','#fff8ba']
+   const limits=[-30,-15,-5,5,15,30,60]
+   const keys='m5 m4 m3 m2 m1 center p1 p2 p3 p4 p5'.split(' ')
+   const pixels=field.flatMap(r=>keys.map((k,i)=>{
+    const y=(5- +r.dy)*22,x=i*22
+    const color=r[k]?colors[limits.filter(t=>+r[k]>=t).length]:'#000'
+    return `<rect x="${x}" y="${y}" width="22" height="22" fill="${color}"/>${r[k]?'':`<path stroke="#aaa" d="M${x+3} ${y+19}l16 -16"/>`}`
+   }))
+   const center=field.find(r=>r.dy==='0')!.center
+   const title=tr('После вычитания фона','Background subtracted')+' · '+row.mid_utc.slice(0,16).replace('T',' ')+' UTC'
+   const label=tr('Центральная ячейка','Central cell')+' · '+(center?num(+center,1):'—')
+   return `<figure class="cmp-field"><figcaption>${title}</figcaption>
+    <svg viewBox="-10 0 262 290" role="img" aria-label="${title} · ${label}">
+    ${pixels.join('')}
+    <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#000" stroke-width="4"/>
+    <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#fff" stroke-width="2"/>
+    ${colors.map((c,i)=>`<rect x="${1+i*30}" y="253" width="30" height="10" fill="${c}"/>`).join('')}
+    ${limits.map((t,i)=>`<text text-anchor="middle" x="${31+i*30}" y="281">${t}</text>`).join('')}</svg>
+    <p>${label} · λ ${num(+lon,2)}° · β ${num(+lat,2)}°</p>
+    <p>${tr('Одна ячейка занимает 1° по долготе вправо и 1° по широте вверх. Круг показывает апертуру в середине наблюдения. Тёплые цвета означают избыток в единицах карты, синие — дефицит. Штрих отмечает пропуск.','Each cell spans 1° in longitude to the right and 1° in latitude upwards. The circle marks the mid-exposure aperture. Warm colours indicate excess in map units, blue tones a deficit. A slash marks missing data.')}</p></figure>`
   }
   if(study==='maps'){
    const rows=data.recovery.filter(r=>+r.radius_km===+val('aperture')*1e6&&r.history===val('history'))
    const test=rows.filter(r=>r.train==='0')
    const errors=test.map(r=>Math.abs(+r.relative_error)*100).sort((a,b)=>a-b)
    const names=[tr('Статья','Published'),tr('Расчёт','Scaled estimate')]
-   const series=['published','scaled_Q'].map((key,i):Series=>({label:names[i],points:rows.map(r=>[1+(Date.parse(r.date)-Date.UTC(2025,10,1))/86400000,+r[key]])}))
+   const series=['published','scaled_Q'].map((key,i):Series=>({label:names[i],points:rows.map(r=>[(Date.parse(r.date)-Date.UTC(2025,10,1))/86400000,+r[key]])}))
    const result=rows.map(r=>({...r,...data.signal.find(s=>s.date===r.date&&s.radius_km===r.radius_km)}))
+   const field=data.fields.filter(r=>r.date===val('map-date'))
+   const selectedMap=result.find(r=>r.date===val('map-date'))!
    return report(tr('Можно ли перенести ноябрьскую шкалу на декабрь?','Does the November scale transfer to December?'),`
     <div class="phys-metrics">${metric(tr('Карт для настройки','Calibration maps'),'7')+metric(tr('Для проверки','Test maps'),'9')+metric(tr('Медианная ошибка по модулю','Median absolute error'),num(errors[4],1)+'%')}</div>
     <p>${tr('Взяли сигнал вдоль пути кометы в картах Lyα и настроили общий масштаб по первым семи датам. После вертикальной линии шкала фиксирована. Показатели степенного закона взяты из статьи. Абсолютный выход воды требует раздельной калибровки сенсоров и солнечного спектра.','We measured Lyα along the comet track and set the scale on the first seven dates. The scale stays fixed after the vertical line. Power-law exponents come from the paper. Absolute rates require separate sensor calibration and the solar spectrum.')}</p>
-    ${legend(names)}${plot('Q · 10²⁸ s⁻¹',tr('День от 1 ноября 2025 г. (1 ноября = 1)','Day from 1 November 2025 (1 Nov = 1)'),[13,20,30,40,47],[0,2,4,6],series,30)}
+    <div class="cmp-flight"><div>${legend(names)}${plot('Q · 10²⁸ s⁻¹',tr('Сутки с 1 ноября 2025 г. (1 ноября = 0)','Days since 1 November 2025 (1 Nov = 0)'),[10,20,30,40,50],[0,2,4,6],series,30)}</div>
+    ${skyMap(selectedMap,field)}</div>
     ${table(tr('Карты SWAN · 2025','SWAN maps · 2025'),['UTC',tr('Сигнал','Signal'),tr('Контроль','Control'),'Q · Tan','Q · '+tr('расчёт','scaled'),'Δ (%)'],
      result.map(r=>[r.mid_utc.slice(5,16).replace('T',' '),num(+r.signal,1),num(+r.control,1),num(+r.published),num(+r.scaled_Q),num(100*+r.relative_error,1)]))}
     <p>${tr('Сигнал и медиана шести контрольных апертур даны в единицах карты × градус². Δ — отклонение расчёта от публикации.','Signal and median of six controls in map units × deg². Δ is relative to the paper.')}</p>`,
-    result,['signal','recovery','maps','soho'],'<a href="#claim/swan-15">SWAN · C89 →</a>')
+    result,['signal','recovery','maps','soho','fields'],'<a href="#claim/swan-15">SWAN · C89 →</a>')
   }
   if(study==='beam'){
    const rows=data.transfer.filter(r=>r.visit===val('epoch')&&r.tau===val('tau'))

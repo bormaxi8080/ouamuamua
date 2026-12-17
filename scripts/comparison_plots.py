@@ -8,7 +8,7 @@ END = 'text-anchor="end"'
 MID = 'text-anchor="middle"'
 
 
-def plot(marks, top, name, keys, ticks, levels, series, cursor=None):
+def plot(marks, top, name, keys, ticks, levels, series, cursor=None, tick_labels=None):
     def x(a):
         return 86+762*(a-ticks[0])/(ticks[-1]-ticks[0])
 
@@ -22,8 +22,8 @@ def plot(marks, top, name, keys, ticks, levels, series, cursor=None):
     for value in levels:
         yy=y(value)
         marks.extend([label(72,yy+6,value,END),f'<path stroke="#415665" d="M86 {yy}H848"/>'])
-    for value in ticks:
-        marks.append(label(x(value),top+243,value,MID))
+    for i,value in enumerate(ticks):
+        marks.append(label(x(value),top+243,tick_labels[i] if tick_labels else value,MID))
     if cursor is not None:
         marks.append(f'<path stroke="white" d="M{x(cursor)} {top+52}v166" stroke-dasharray="4 4"/>')
     for i,points in enumerate(series):

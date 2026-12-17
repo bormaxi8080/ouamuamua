@@ -45,7 +45,7 @@ class Page(HTMLParser):
 class Publication(unittest.TestCase):
     def test_print_plots_are_valid_svg(self):
         plots = {f.stem:f for f in (ROOT/'docs/plots').glob('*.svg')}
-        self.assertTrue({'co-audit', 'carbon', 'miri-rings'} <= plots.keys())
+        self.assertTrue({'co-audit', 'carbon', 'miri-rings', 'swan-recovery','swan-fields','miri-transfer','methane-window','mixtures'} <= plots.keys())
         for name, path in plots.items():
             with self.subTest(name=name):
                 self.assertEqual(ET.parse(path).getroot().tag, '{http://www.w3.org/2000/svg}svg')
@@ -281,6 +281,32 @@ class Publication(unittest.TestCase):
             self.assertEqual((b-a).total_seconds(),.064 if int(clock['visit'])>=72 else 0)
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
+
+    def test_swan_field_photometry(self):
+        """Reconstruct the mid-exposure aperture sum from the public sky panels."""
+        fields=read('reduction/fields.csv')
+        self.assertEqual(len(fields),176)
+        keys='m5 m4 m3 m2 m1 center p1 p2 p3 p4 p5'.split()
+        offsets=[(j+.5)/16-.5 for j in range(16)]
+        for s in read('reduction/signal.csv'):
+            rows=[r for r in fields if r['date']==s['date']]
+            self.assertEqual([int(r['dy']) for r in rows],list(range(-5,6)))
+            lon,lat=float(s['lon']),float(s['lat'])
+            radius=math.degrees(math.atan(int(s['radius_km'])/149597870.7/float(s['delta'])))
+            value=area=coverage=0
+            for r in rows:
+                dy=int(r['dy'])+.5-lat%1
+                scale=math.cos(math.radians(dy+lat))
+                for j,key in enumerate(keys):
+                    dx=j-4.5-lon%1
+                    if math.hypot(dx*scale,dy)>=2.25:continue
+                    weight=sum(((dx+x)*scale)**2+(dy+y)**2<radius**2
+                               for x in offsets for y in offsets)*scale/256
+                    area+=weight
+                    if r[key]:
+                        coverage+=weight
+                        value+=weight*float(r[key])
+            self.assertAlmostEqual(value*area/coverage,float(s['static']),delta=.0001)
 
     def test_swan_moving_apertures(self):
         from datetime import datetime
