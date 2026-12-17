@@ -516,6 +516,35 @@ class Publication(unittest.TestCase):
                         for field in ('Q27','T_K','chi2_red','opr','shift_nm'):
                             self.assertAlmostEqual(float(r[field]),float(old[field]),delta=1e-5)
 
+    def test_methane_input_replay(self):
+        files = read('methane/files.csv')
+        self.assertEqual(len({r['member'] for r in files}),16)
+        for r in files:
+            self.assertRegex(r['sha256'],'^[a-f0-9]{64}$')
+        replay, inputs, old = map(read, ['methane/replay.csv','methane/inputs.csv','reduction/channels.csv'])
+        self.assertEqual(len(replay),208)
+        for r, p, v in zip(replay, inputs, old, strict=True):
+            self.assertEqual((r['gas'],r['i']),(p['gas'],p['i']))
+            self.assertEqual(r['gas'],v['gas'])
+            self.assertEqual(r['region']=='open',v['masked']=='0')
+            self.assertAlmostEqual(float(p['output_um'])-float(p['original_um']),.000399,places=8)
+            self.assertAlmostEqual(float(p['input_um'])-float(p['original_um']),
+                                   .000399 if p['gas']=='CH3D' else 0,places=7)
+            for k, other in [('flux','recovered'),('sigma','predicted')]:
+                self.assertAlmostEqual(float(v[k+'_uJy']),float(p[k]),delta=.001)
+                self.assertAlmostEqual(float(r[other]),float(p[k]),delta=.001)
+            if r['gas']=='CH3D':
+                self.assertAlmostEqual(float(r['notebook'])-float(r['flux']),float(r['ethane']),delta=1e-7)
+                if 3.320<=float(r['um'])<=3.328:
+                    self.assertEqual(r['region'],'open')
+        self.assertEqual(sum(int(r['train']) for r in replay),38)
+        a,b = read('methane/audit.csv')
+        self.assertEqual([a['masked'],b['masked'],b['test_n']],['5','34','38'])
+        self.assertAlmostEqual(float(b['ethane_factor']),.12807882,places=7)
+        self.assertAlmostEqual(float(b['code_gap']),25.576295,places=5)
+        self.assertLess(float(b['test_error']),1e-8)
+        self.assertLess(float(b['flux_gap']),1e-7)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations

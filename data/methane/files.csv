@@ -1,0 +1,17 @@
+gas,member,bytes,sha256
+CH4,data/CH4/notebooks/CH4-Residual-Generation.ipynb,212397,fc68721614a9a6ff168bee1814dd5c9c334c07a535b0729cc9fcc4b259c4e14e
+CH4,data/CH4/cfg/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.32um.CH4-residuals.masked.ret.cfg,8957,25c8f41a033b02c4bab5edeac9d8cbb34249d42f5eaa748db0afb9ab43acc462
+CH4,data/CH4/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.32um.CH4-residuals.masked.txt,6733,6b85ac187eec84be0ab6ca3de272b616da018349a50a0e02c165328c69451c83
+CH4,data/CH4/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.32um.CH4-model.txt,239183,1239583be56ee5aecd3dece0cc0d18f85c2c1c2f2a5486fc4d39c877bd07236b
+CH4,data/CH4/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.32um.CH3OH-forward-model-for-CH4-fits.txt,11313,8d9d3f7fce6ac3345b64afad3bc0057486985328596b4db4786d273dc90019c1
+CH4,data/CH4/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.32um.H2CO-forwawrd-model-for-CH4-fits.txt,11273,ef37755b2e9973cadf1cd3f8315b0cfc7ffbac76676d95a1ccb16bb6c43e3dd8
+CH4,data/CH4/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.32um.OH-forward-model-for-CH4-fits.txt,11273,347f49ea66651bce5ea4343c7da46e1cb71d97b9d48214bd3ce6535a4cdd0439
+CH3D,data/CH3D/notebooks/CH3D-Residual-Generation.ipynb,238625,70664c17caba553c0b823fd48f4e5aa95a77fef07e99b3a655ec319d93adda54
+CH3D,data/CH3D/cfg/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.33um.CH3D-residuals.masked.ret.cfg,8876,fb39ec803233e408807b5889f0b197d8c12c752a65582e33e18c1f014242cca1
+CH3D,data/CH3D/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.33um.CH3D-residuals.masked.txt,6692,701df21369ae58390c564e350281b2b08f34e96b22096c994a1f889bc65a1ca6
+CH3D,data/CH3D/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.33um.CH3D-residuals.masked.CH3D-model.txt,159067,d4858aa436f5f716937654e08dd8efaf95611036ce4e32e5a8db546c407c0c63
+CH3D,data/CH3D/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.33um.CH3OH-forward-model-for-CH3D-fits.txt,12214,4c39b88fec3bc2067ac89cbda4948e593afac75f05e721f75b5385e6999f9d32
+CH3D,data/CH3D/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.33um.H2CO-forward-model-for-CH3D-fits.txt,12174,39171d6b4ceca0f6d795a139d7580c43298df2aad1b1d545e2c7fa965cbb148e
+CH3D,data/CH3D/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.33um.OH-forward-model-for-CH3D-fits.txt,12174,ef48e0b7f041f8504d5424ca62e62d284f701d1929d88b811bf62df8cc5126ca
+CH3D,data/CH3D/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.33um.CH4-forward-model-for-CH3D-fits.txt,12323,2f8de436cc25af63cb65e28c8fc67aaec4ba0653b5a7aa583eca3d9a918c59a5
+CH3D,data/CH3D/spectra/JWST-Extract-0.75-arcsecRadius-0.00-arcsecXoffset-0.00-arcsecYoffset-3.25um-to-3.33um.C2H6-forward-model-for-CH3D-fits.txt,12174,de4cfe7aba355672bcaf088ceeab8cd6011e99bac64efe1a34c0edf8e866f663

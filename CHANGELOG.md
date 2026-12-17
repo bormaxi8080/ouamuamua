@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Reconciled 208 C86 inputs with archived spectra. Tested the ethane term on held-out channels and checked where PSG applies the wavelength shift.
+
 ## 2.16.0 — 2026-12-17
 
 - Published three new bilingual comparisons, three figures and eleven data tables. Updated offline access, PDF and EPUB editions, and browser tests.
