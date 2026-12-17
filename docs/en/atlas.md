@@ -16,7 +16,7 @@ CO₂/H₂O was 7.6 ± 0.3 in August. In December the two measurements were rela
 
 ## Which molecule carries the deuterium?
 
-The [ALMA study](https://doi.org/10.1038/s41550-026-02850-5) reports a lower bound on water D/H. Its value depends on how water production and methanol are constrained. [JWST](https://doi.org/10.1038/s41586-026-10771-6) gives D/H = (0.98 ± 0.06)% in water. The HDO/H₂O molecular ratio of 1.95% is roughly twice that atomic ratio because H₂O has two hydrogen sites. A lower bound cannot be averaged with a measurement.
+The [ALMA study](https://doi.org/10.1038/s41550-026-02850-5) reports a lower bound on water D/H. Including methanol gives a lower bound of 0.46%. Using the two water lines gives 0.66%. The 99th percentile applies to the water production limit. The [JWST preprint v1](https://arxiv.org/pdf/2603.06911v1#page=13) gives (0.95 ± 0.06)% from a 1.90% molecular ratio. The [journal version](https://doi.org/10.1038/s41586-026-10771-6) gives D/H = (0.98 ± 0.06)% in water. The HDO/H₂O molecular ratio of 1.95% is roughly twice that atomic ratio because H₂O has two hydrogen sites. A lower bound cannot be averaged with a measurement.
 
 In methane the [v3 preprint](https://arxiv.org/abs/2603.20445v3) gives (3.33 ± 0.31)%, while the [journal version](https://doi.org/10.1038/s41550-026-03002-5) gives (3.18 ± 0.30)%. The 0.15 percentage point difference belongs to two versions of one study. Using the journal value, methane D/H is about 3.24 times water D/H. This describes molecule-dependent enrichment. It does not identify a unique birthplace.
 

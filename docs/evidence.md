@@ -2,7 +2,19 @@
 
 [Библиотека](../research/bibliography.md) · [Повторить расчёты](../analysis/README.md)
 
-Одни расхождения можно объяснить по архиву, другие требуют исходных программ наблюдателей. Ниже собраны результаты проверки от 15 декабря 2026 года (UTC) и данные, которые позволят пойти дальше.
+Одни расхождения можно объяснить по архиву, другие требуют исходных программ наблюдателей. Ниже собраны результаты проверки за 15–17 декабря 2026 года (UTC) и данные, которые позволят пойти дальше.
+
+## Какие числа сравнивать
+
+| Наблюдение | Первая оценка | Вторая оценка | Интерпретация |
+|---|---|---|---|
+| [Spitzer](https://arxiv.org/pdf/1811.08072v1#page=8) · CO | [< 9 × 10²¹ с⁻¹](https://bormaxi8080.github.io/ouamuamua/#claim/co-original) | [< 9 × 10²³ с⁻¹](https://bormaxi8080.github.io/ouamuamua/#claim/co-revised) | Один предел потока и два пересчёта |
+| [Орбита](acceleration.md) | [207 в тексте](https://bormaxi8080.github.io/ouamuamua/#claim/orbit-paper) | [209 в файле](https://bormaxi8080.github.io/ouamuamua/#claim/orbit-sheet) | 25 и 30 выходов за 3σ. Смена двух строк не объясняет разницу |
+| [Allen Telescope Array](technosignatures.md) · 1 ГГц | 30 мВт | [10 Вт](https://bormaxi8080.github.io/ouamuamua/#claim/ata-power) | Мощность исправлена, сигнал по-прежнему не обнаружен |
+| [D/H метана](atlas.md) | [3,33% в v3](https://bormaxi8080.github.io/ouamuamua/#claim/methane-v3) | [3,18% в журнале](https://bormaxi8080.github.io/ouamuamua/#claim/methane-journal) | v3 размещена после публикации статьи |
+| [D/H воды](atlas.md) · JWST | [0,95% в v1](https://bormaxi8080.github.io/ouamuamua/#claim/water-v1) | [0,98% в журнале](https://bormaxi8080.github.io/ouamuamua/#claim/water-journal) | Общая серия наблюдений 23 декабря 2025 года |
+
+[Карточки с расчётами](https://bormaxi8080.github.io/ouamuamua/#claims) · [Протокол проверки](https://github.com/bormaxi8080/ouamuamua/blob/main/research/review.md)
 
 ## Когда поправка меняет вывод
 

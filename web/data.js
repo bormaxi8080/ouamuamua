@@ -1,5 +1,5 @@
 const archive = {
- "version": "2.2.1",
+ "version": "2.3.0",
  "times": [
   "2017-08-01T00:00",
   "2017-08-01T06:00",
@@ -5334,9 +5334,9 @@ const archive = {
    "doi": "10.1016/j.actaastro.2018.10.046",
    "url": "https://doi.org/10.1016/j.actaastro.2018.10.046",
    "additional_url": "https://arxiv.org/abs/1808.09355",
-   "use_ru": "Для оценки радиопоиска важны частотный диапазон, дрейф линии и время наблюдений. Выводы распространяются только на исследованные сигналы.",
-   "reviewed": "2026-12-15",
-   "note_en": "This radio search is bounded by frequency coverage, drift rate and observing time. Its constraints apply to the signal classes tested.",
+   "use_ru": "В исправлении на с. 11 arXiv v2 шкала мощности увеличена примерно в 316 раз. В чистых участках приведены ориентиры 10 Вт на 1 ГГц и 100 Вт на 7 ГГц. Потоки сохранились.",
+   "reviewed": "2026-12-17",
+   "note_en": "The page 11 erratum in arXiv v2 raises the power scale by about 316, to roughly 10 W at 1 GHz and 100 W at 7 GHz in clean spectral regions. Fluxes are unchanged.",
    "label_en": "Radio SETI observations of the interstellar object ′OUMUAMUA"
   },
   {
@@ -6726,9 +6726,9 @@ const archive = {
    "doi": "10.1038/s41586-026-10771-6",
    "url": "https://doi.org/10.1038/s41586-026-10771-6",
    "additional_url": "https://arxiv.org/abs/2603.06911",
-   "use_ru": "В воде D/H = (0,98 ± 0,06)%. Диапазоны изотопных отношений углерода зависят от выбора базовой линии спектра.",
-   "reviewed": "2026-12-15",
-   "note_en": "Water D/H is (0.98 ± 0.06)%. Plausible carbon isotope ratios depend on the spectral baseline.",
+   "use_ru": "Для воды D/H в препринте v1 (0,95 ± 0,06)%, в журнале (0,98 ± 0,06)%. Оценки изотопов углерода зависят от модели фона.",
+   "reviewed": "2026-12-17",
+   "note_en": "Water D/H is (0.95 ± 0.06)% in v1 and (0.98 ± 0.06)% in the journal. Carbon isotope ratios depend on the spectral baseline.",
    "label_en": "Isotopic evidence for a cold and distant origin of 3I/ATLAS"
   },
   {

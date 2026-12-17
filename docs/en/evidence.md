@@ -2,7 +2,19 @@
 
 [English contents](index.md) · [Русский](../evidence.md)
 
-The 15 December 2026 review (UTC) separates changes in a physical inference from changes to bibliographic information. The numbers below link to the calculations and observations that can test them.
+The 15–17 December 2026 review (UTC) separates changes in a physical inference from changes to bibliographic information. The numbers below link to the calculations and observations that can test them.
+
+## Which values can we compare?
+
+| Observation | First estimate | Second estimate | Interpretation |
+|---|---|---|---|
+| [Spitzer](https://arxiv.org/pdf/1811.08072v1#page=8) · CO | [< 9 × 10²¹ s⁻¹](https://bormaxi8080.github.io/ouamuamua/#claim/co-original) | [< 9 × 10²³ s⁻¹](https://bormaxi8080.github.io/ouamuamua/#claim/co-revised) | One flux limit, two conversions |
+| [Orbit](acceleration.md) | [207 in the paper](https://bormaxi8080.github.io/ouamuamua/#claim/orbit-paper) | [209 in the file](https://bormaxi8080.github.io/ouamuamua/#claim/orbit-sheet) | Changing two rows alone cannot explain 25 vs 30 outliers |
+| [Allen Telescope Array](technosignatures.md) · 1 GHz | 30 mW | [10 W](https://bormaxi8080.github.io/ouamuamua/#claim/ata-power) | The power scale changed. The null result stands. |
+| [Methane D/H](atlas.md) | [3.33% in v3](https://bormaxi8080.github.io/ouamuamua/#claim/methane-v3) | [3.18% in print](https://bormaxi8080.github.io/ouamuamua/#claim/methane-journal) | Version 3 was posted after journal publication |
+| [Water D/H](atlas.md) · JWST | [0.95% in v1](https://bormaxi8080.github.io/ouamuamua/#claim/water-v1) | [0.98% in print](https://bormaxi8080.github.io/ouamuamua/#claim/water-journal) | Shared observation on 23 December 2025 |
+
+[Evidence cards and calculations](https://bormaxi8080.github.io/ouamuamua/#claims) · [Review log](https://github.com/bormaxi8080/ouamuamua/blob/main/research/review.md)
 
 ## When a correction changes the conclusion
 

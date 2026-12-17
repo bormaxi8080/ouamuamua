@@ -2172,6 +2172,735 @@
   }
   var purify_default = createDOMPurify();
 
+  // ../research/claims.json
+  var claims_default = [
+    {
+      id: "irac-flux",
+      object: "1I",
+      chapter: "physical-properties",
+      epoch: "2017-11-21/22 UT",
+      instrument: "Spitzer · IRAC CH2 · 4.5 µm",
+      aperture: "PSF",
+      model: "Point source · mosaic",
+      source: "O06",
+      version: "arXiv:1811.08072v1",
+      url: "https://arxiv.org/pdf/1811.08072v1#page=4",
+      locator: "PDF 2, 4, 6 · Fig. 3",
+      quantity: "Fν",
+      kind: "upper",
+      value: 0.3,
+      unit: "µJy",
+      error_minus: null,
+      error_plus: null,
+      confidence: "3σ",
+      excerpt: "σ ≈ 0.10 µJy per PSF",
+      calculation: "scripts/claims.py",
+      formula: "3 × 0.10 = 0.30",
+      checked: "2026-12-17",
+      ru: {
+        title: "Поток на 4,5 мкм",
+        note: "По искусственным источникам в мозаике оценили шум. Это порог для точечного источника. На краю поля авторы оценили его в 0,32 мкЯн и для анализа приняли общий предел 0,30."
+      },
+      en: {
+        title: "Flux density at 4.5 µm",
+        note: "Artificial sources in the mosaic give the noise per PSF. The authors adopted a global point-source limit of 0.30 µJy despite a local value of 0.32 at the edge."
+      },
+      related: [
+        "irac-co2"
+      ]
+    },
+    {
+      id: "irac-co2",
+      object: "1I",
+      chapter: "physical-properties",
+      epoch: "2017-11-21/22 UT",
+      instrument: "Spitzer · IRAC CH2 · 4.5 µm",
+      aperture: "6 px · r = 5.2″ (Afρ)",
+      model: "IRAC CH2 → Q · fluorescence",
+      source: "O06",
+      version: "arXiv:1811.08072v1",
+      url: "https://arxiv.org/pdf/1811.08072v1#page=8",
+      locator: "PDF 8 · Afρ, Q(CO₂)",
+      quantity: "Q(CO₂)",
+      kind: "upper",
+      value: 9e22,
+      unit: "molecules/s",
+      error_minus: null,
+      error_plus: null,
+      confidence: "3σ",
+      excerpt: "0.30 µJy → 9 × 10²² s⁻¹",
+      calculation: "scripts/claims.py",
+      formula: "9 × 10²² / 0.30 = 3 × 10²³ s⁻¹ µJy⁻¹",
+      checked: "2026-12-17",
+      ru: {
+        title: "Предел выхода углекислого газа",
+        note: "Эффективный коэффициент получен из двух чисел статьи. Он применим к этой геометрии. Радиус 5,2″ указан для расчёта пыли. Самостоятельную калибровку IRAC этот тест не выполняет."
+      },
+      en: {
+        title: "Carbon dioxide production limit",
+        note: "The coefficient is inferred from two published values for this geometry. The stated radius describes the dust calculation. This check does not independently calibrate IRAC."
+      },
+      related: [
+        "irac-flux",
+        "co-original",
+        "co-revised"
+      ]
+    },
+    {
+      id: "co-original",
+      object: "1I",
+      chapter: "physical-properties",
+      epoch: "2017-11-21/22 UT",
+      instrument: "Spitzer · IRAC CH2 · 4.5 µm",
+      aperture: "6 px · r = 5.2″ (Afρ)",
+      model: "IRAC CH2 → Q · fluorescence",
+      source: "O06",
+      version: "arXiv:1811.08072v1",
+      url: "https://arxiv.org/pdf/1811.08072v1#page=8",
+      locator: "PDF 8 · Q(CO)",
+      quantity: "Q(CO)",
+      kind: "upper",
+      value: 9e21,
+      unit: "molecules/s",
+      error_minus: null,
+      error_plus: null,
+      confidence: "3σ",
+      excerpt: "Q(CO₂) < 9 × 10²² s⁻¹",
+      calculation: "scripts/claims.py",
+      formula: "9 × 10²² × 0.1 ≈ 9 × 10²¹",
+      checked: "2026-12-17",
+      ru: {
+        title: "Первоначальный предел CO",
+        note: "Историческая оценка. В O06 при масштабировании применили отношение эффективностей в прямом направлении. Для физического сравнения используйте пересчёт H18."
+      },
+      en: {
+        title: "Original CO limit",
+        note: "Historical value. O06 scaled by the efficiency ratio in the forward direction. Use the H18 conversion for physical comparisons."
+      },
+      related: [
+        "co-revised",
+        "irac-co2"
+      ]
+    },
+    {
+      id: "co-revised",
+      object: "1I",
+      chapter: "physical-properties",
+      epoch: "2017-11-21/22 UT",
+      instrument: "Spitzer · IRAC CH2 · 4.5 µm",
+      aperture: "O06 · IRAC CH2",
+      model: "Haser · g(CO)/g(CO₂) ≈ 0.1",
+      source: "H18",
+      version: "arXiv:2107.06834v1",
+      url: "https://arxiv.org/pdf/2107.06834v1#page=9",
+      locator: "PDF 9 · §4, Eq. 20, n. 3",
+      quantity: "Q(CO)",
+      kind: "upper",
+      value: 9e23,
+      unit: "molecules/s",
+      error_minus: null,
+      error_plus: null,
+      confidence: "3σ (O06)",
+      excerpt: "g(CO) = 2.46 × 10⁻⁴, g(CO₂) = 2.86 × 10⁻³",
+      calculation: "scripts/claims.py",
+      formula: "9 × 10²² / 0.1 ≈ 9 × 10²³",
+      checked: "2026-12-17",
+      ru: {
+        title: "Пересмотренный предел CO",
+        note: "При той же яркости более слабой флуоресценции соответствует больше молекул. H18 округляют отношение до 0,1. Поэтому предел выше в 100 раз. С точными напечатанными g получилось бы около 1,05 × 10²⁴. Наблюдение одно."
+      },
+      en: {
+        title: "Revised CO limit",
+        note: "Weaker fluorescence requires more molecules for the same flux. H18 round the ratio to 0.1, increasing the limit by a factor of 100. The printed g values would give about 1.05 × 10²⁴. Both estimates use one observation."
+      },
+      related: [
+        "co-original",
+        "irac-flux",
+        "irac-co2"
+      ]
+    },
+    {
+      id: "orbit-paper",
+      object: "1I",
+      chapter: "acceleration",
+      epoch: "2017-10 / 2018-01",
+      instrument: "Ground + HST",
+      aperture: null,
+      model: "Micheli et al. · gravity only",
+      source: "O05",
+      version: "Nature 559 (2018) · ESO eso1820a",
+      url: "https://www.eso.org/public/archives/releases/sciencepapers/eso1820/eso1820a.pdf#page=3",
+      locator: "PDF 3 · dataset",
+      quantity: "N",
+      kind: "reported",
+      value: 207,
+      unit: "positions",
+      error_minus: null,
+      error_plus: null,
+      confidence: null,
+      excerpt: "177 + 30 · 414 coordinates",
+      calculation: "scripts/claims.py",
+      formula: "177 + 30 = 414 / 2",
+      checked: "2026-12-17",
+      ru: {
+        title: "Позиции в тексте статьи",
+        note: "Одна позиция даёт две координаты. Из суммы нельзя узнать, какие именно строки приняли авторы."
+      },
+      en: {
+        title: "Positions in the paper",
+        note: "Each position supplies two coordinates. The total cannot identify the individual accepted rows."
+      },
+      related: [
+        "orbit-sheet",
+        "residual-paper"
+      ]
+    },
+    {
+      id: "residual-paper",
+      object: "1I",
+      chapter: "acceleration",
+      epoch: "2017-10 / 2018-01",
+      instrument: "Ground + HST",
+      aperture: null,
+      model: "Micheli et al. · gravity only",
+      source: "O05",
+      version: "Nature 559 (2018) · ESO eso1820a",
+      url: "https://www.eso.org/public/archives/releases/sciencepapers/eso1820/eso1820a.pdf#page=4",
+      locator: "PDF 4 · Fig. 2",
+      quantity: "N(>3σ)",
+      kind: "reported",
+      value: 25,
+      unit: "positions",
+      error_minus: null,
+      error_plus: null,
+      confidence: null,
+      excerpt: "25 / 207 · N(>5σ) = 10",
+      calculation: "scripts/claims.py",
+      formula: "100 × 25 / 207 ≈ 12.08%",
+      checked: "2026-12-17",
+      ru: {
+        title: "Отклонения за 3σ в статье",
+        note: "Это число позиций в описании гравитационного решения. Проверяем долю. Для воспроизведения самих 25 нужна авторская маска и обработка."
+      },
+      en: {
+        title: "Outliers beyond 3σ in the paper",
+        note: "This count refers to the authors’ gravitational solution. We check the fraction. Recovering the count itself needs their selection and processing."
+      },
+      related: [
+        "orbit-paper",
+        "residual-sheet"
+      ]
+    },
+    {
+      id: "orbit-sheet",
+      object: "1I",
+      chapter: "acceleration",
+      epoch: "2017-10 / 2018-01",
+      instrument: "Ground + HST",
+      aperture: null,
+      model: "MOESM2 · ab · Accept = 1",
+      data: "data/astrometry/residuals.csv",
+      source: "O05",
+      version: "MOESM2 · SHA256 7ce4d594c743e72da805cec0f3f94eca6ad99524fd16a8ff7dd73659864dd91b",
+      url: "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-018-0254-4/MediaObjects/41586_2018_254_MOESM2_ESM.xlsx",
+      locator: "ab · 2–217 · Accept",
+      quantity: "N",
+      kind: "recalculated",
+      value: 209,
+      unit: "positions",
+      error_minus: null,
+      error_plus: null,
+      confidence: null,
+      excerpt: "216 − 7 · 179 + 30",
+      calculation: "scripts/claims.py",
+      formula: "Σ(Accept = 1) = 209",
+      checked: "2026-12-17",
+      ru: {
+        title: "Позиции по флагу приложения",
+        note: "Сохраняем все строки с единицей. Разница с текстом составляет две наземные позиции по числу. Их идентичность неизвестна."
+      },
+      en: {
+        title: "Positions flagged in the supplement",
+        note: "Keep every row flagged 1. The ground-based count differs by two. The identities of the discrepant rows are unknown."
+      },
+      related: [
+        "orbit-paper",
+        "residual-sheet"
+      ]
+    },
+    {
+      id: "residual-sheet",
+      object: "1I",
+      chapter: "acceleration",
+      epoch: "2017-10 / 2018-01",
+      instrument: "Ground + HST",
+      aperture: null,
+      model: "MOESM2 · ab · Accept = 1",
+      data: "data/astrometry/residuals.csv",
+      source: "O05",
+      version: "MOESM2 · SHA256 7ce4d594c743e72da805cec0f3f94eca6ad99524fd16a8ff7dd73659864dd91b",
+      url: "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-018-0254-4/MediaObjects/41586_2018_254_MOESM2_ESM.xlsx",
+      locator: "ab · 2–217 · RA, Dec",
+      quantity: "N(>3σ)",
+      kind: "recalculated",
+      value: 30,
+      unit: "positions",
+      error_minus: null,
+      error_plus: null,
+      confidence: null,
+      excerpt: "19 + 11 · 30 / 209",
+      calculation: "scripts/claims.py",
+      formula: "max(|Δα* / σα|, |Δδ / σδ|) > 3",
+      checked: "2026-12-17",
+      ru: {
+        title: "Отклонения за 3σ по приложению",
+        note: "Позицию учитываем один раз, даже если порог превысили обе компоненты. Исключив любые две строки при фиксированных остатках, можно получить минимум 28. Повторная подгонка меняет и другие остатки."
+      },
+      en: {
+        title: "Outliers beyond 3σ in the supplement",
+        note: "Count a position once even if both components exceed the threshold. Removing any two rows at fixed residuals leaves at least 28. Refitting can move other residuals."
+      },
+      related: [
+        "residual-paper",
+        "orbit-sheet"
+      ]
+    },
+    {
+      id: "methane-v3",
+      object: "3I",
+      chapter: "atlas",
+      epoch: "2025-12-23 UT",
+      instrument: "JWST · NIRSpec IFU",
+      aperture: "Ø 1.5″",
+      model: "CH₃D / CH₄ · PSG",
+      source: "C86",
+      version: "arXiv:2603.20445v3 · 2026-10-25",
+      url: "https://arxiv.org/pdf/2603.20445v3#page=6",
+      locator: "PDF 6 · Table 1 + text, PDF 11",
+      quantity: "D/H (CH₄)",
+      kind: "measurement",
+      value: 3.33,
+      unit: "%",
+      error_minus: 0.31,
+      error_plus: 0.31,
+      confidence: null,
+      excerpt: "Q(CH₃D) / Q(CH₄) ≈ 0.25 / 1.90",
+      calculation: "scripts/claims.py",
+      formula: "100 × 0.25 / (4 × 1.90) ≈ 3.29%",
+      checked: "2026-12-17",
+      ru: {
+        title: "Метан в препринте v3",
+        note: "При малой доле тяжёлого изотопа учитываем четыре атома H. Округлённые расходы дают приближение в пределах опубликованной ошибки. Значение в тексте сохраняем без замены."
+      },
+      en: {
+        title: "Methane in preprint v3",
+        note: "Use four hydrogen sites in the dilute approximation. Rounded production rates give an estimate within the quoted uncertainty. The card retains the value in the text."
+      },
+      related: [
+        "methane-journal"
+      ]
+    },
+    {
+      id: "methane-journal",
+      object: "3I",
+      chapter: "atlas",
+      epoch: "2025-12 · C86 v3",
+      instrument: "JWST · NIRSpec IFU",
+      aperture: "Ø 1.5″ (v3)",
+      model: "CH₃D / CH₄ · journal abstract",
+      source: "C86",
+      version: "Nature Astronomy · 2026-10-23",
+      url: "https://doi.org/10.1038/s41550-026-03002-5",
+      locator: "Abstract · D/H",
+      quantity: "D/H (CH₄)",
+      kind: "measurement",
+      value: 3.18,
+      unit: "%",
+      error_minus: 0.3,
+      error_plus: 0.3,
+      confidence: null,
+      excerpt: "3.18 ± 0.30%",
+      calculation: "scripts/claims.py",
+      formula: "3.33 − 3.18 = 0.15 pp",
+      checked: "2026-12-17",
+      ru: {
+        title: "Метан в журнале",
+        note: "В аннотации издателя другое число. Дата v3 позже даты онлайн-публикации. Это одна работа. Причину расхождения по аннотации установить нельзя. Параметры наблюдения взяты из v3."
+      },
+      en: {
+        title: "Methane in the journal",
+        note: "The publisher abstract differs. Version 3 was posted after online publication. These are correlated versions of one study. The abstract does not establish why they differ. Observing details come from v3."
+      },
+      related: [
+        "methane-v3",
+        "water-journal"
+      ]
+    },
+    {
+      id: "water-joint",
+      object: "3I",
+      chapter: "atlas",
+      epoch: "2025-11-04 UT",
+      instrument: "ALMA · ACA",
+      aperture: "ACA · synthesized beam",
+      model: "SUBLIME · HDO + H₂O + CH₃OH",
+      source: "C105",
+      version: "Nature Astronomy 10 · 2026-04-23",
+      url: "https://doi.org/10.1038/s41550-026-02850-5",
+      locator: "Fig. 3 · nominal scenario",
+      quantity: "D/H (H₂O)",
+      kind: "lower",
+      value: 0.46,
+      unit: "%",
+      error_minus: null,
+      error_plus: null,
+      confidence: null,
+      excerpt: "HDO/H₂O > 9.2 × 10⁻³",
+      calculation: "scripts/claims.py",
+      formula: "100 × 0.0092 / 2 = 0.46%",
+      checked: "2026-12-17",
+      ru: {
+        title: "Вода по совместной модели ALMA",
+        note: "Возбуждение метанола косвенно ограничивает выход воды. Результат зависит от состава газа. Спектральной регистрации самой H₂O здесь нет."
+      },
+      en: {
+        title: "Water from the joint ALMA model",
+        note: "Methanol excitation indirectly constrains water production. The result depends on gas composition. There is no formal spectroscopic H₂O detection here."
+      },
+      related: [
+        "water-lines",
+        "water-journal"
+      ]
+    },
+    {
+      id: "water-lines",
+      object: "3I",
+      chapter: "atlas",
+      epoch: "2025-11-04 UT",
+      instrument: "ALMA · ACA",
+      aperture: "ACA · synthesized beam",
+      model: "SUBLIME · HDO + H₂O",
+      source: "C105",
+      version: "Nature Astronomy 10 · 2026-04-23",
+      url: "https://doi.org/10.1038/s41550-026-02850-5",
+      locator: "Fig. 3 · conservative scenario",
+      quantity: "D/H (H₂O)",
+      kind: "lower",
+      value: 0.66,
+      unit: "%",
+      error_minus: null,
+      error_plus: null,
+      confidence: null,
+      excerpt: "Q(H₂O) < 6.5 × 10²⁸ s⁻¹ · P99",
+      calculation: "scripts/claims.py",
+      formula: "100 × 6.6 × 10⁻³ = 0.66%",
+      checked: "2026-12-17",
+      ru: {
+        title: "Вода по двум линиям ALMA",
+        note: "99-й процентиль относится к верхнему пределу выхода воды. У D/H своя нижняя граница. Два сценария используют общие данные, их нельзя усреднять."
+      },
+      en: {
+        title: "Water from two ALMA lines",
+        note: "The 99th percentile applies to the upper water production limit. D/H has its own lower bound. Both scenarios use overlapping data and must not be averaged."
+      },
+      related: [
+        "water-joint",
+        "water-journal"
+      ]
+    },
+    {
+      id: "water-v1",
+      object: "3I",
+      chapter: "atlas",
+      epoch: "2025-12-23 UT",
+      instrument: "JWST · NIRSpec IFU",
+      aperture: "Q-curve · 5 outer annuli",
+      model: "Qₜ(HDO) / Qₜ(H₂O)",
+      source: "C104",
+      version: "arXiv:2603.06911v1 · 2026-03-06",
+      url: "https://arxiv.org/pdf/2603.06911v1#page=13",
+      locator: "PDF 13 · Methods",
+      quantity: "D/H (H₂O)",
+      kind: "measurement",
+      value: 0.95,
+      unit: "%",
+      error_minus: 0.06,
+      error_plus: 0.06,
+      confidence: null,
+      excerpt: "HDO/H₂O = (1.90 ± 0.13) × 10⁻²",
+      calculation: "scripts/claims.py",
+      formula: "1.90 / 2 = 0.95%",
+      checked: "2026-12-17",
+      ru: {
+        title: "Вода в препринте JWST",
+        note: "Для оценки атомного отношения делим молекулярное на два. Версия измерения совпадает с журнальной по объекту и эпохе."
+      },
+      en: {
+        title: "Water in the JWST preprint",
+        note: "Divide the molecular ratio by two for the atomic estimate. The target and observing epoch are shared with the journal version."
+      },
+      related: [
+        "water-journal"
+      ]
+    },
+    {
+      id: "water-journal",
+      object: "3I",
+      chapter: "atlas",
+      epoch: "2025-12-23 UT",
+      instrument: "JWST · NIRSpec IFU",
+      aperture: "Q-curve · 5 outer annuli",
+      model: "Qₜ(HDO) / Qₜ(H₂O)",
+      source: "C104",
+      version: "Nature 655 · 2026-06-22",
+      url: "https://doi.org/10.1038/s41586-026-10771-6",
+      locator: "Methods · HDO · Extended Data Fig. 1a",
+      quantity: "D/H (H₂O)",
+      kind: "measurement",
+      value: 0.98,
+      unit: "%",
+      error_minus: 0.06,
+      error_plus: 0.06,
+      confidence: "1σ",
+      excerpt: "HDO/H₂O = (1.95 ± 0.13) × 10⁻²",
+      calculation: "scripts/claims.py",
+      formula: "1.95 / 2 = 0.975% ≈ 0.98%",
+      checked: "2026-12-17",
+      ru: {
+        title: "Вода в журнале Nature",
+        note: "Использованы скорости выхода из внешних колец. Сохраняем округление и погрешность авторов. Сравнивать с ALMA можно только с учётом разницы эпох, методов и вида ограничения."
+      },
+      en: {
+        title: "Water in Nature",
+        note: "Production rates come from outer annuli. We retain the authors’ rounding and uncertainty. Comparison with ALMA requires accounting for epoch, method and the type of bound."
+      },
+      related: [
+        "water-v1",
+        "water-joint",
+        "water-lines",
+        "methane-journal"
+      ]
+    },
+    {
+      id: "ata-power",
+      object: "1I",
+      chapter: "technosignatures",
+      epoch: "2017-11-23 / 2017-12-05",
+      instrument: "Allen Telescope Array · 1–10 GHz",
+      aperture: "100 kHz · spectral channel",
+      model: "Isotropic · 1 GHz",
+      source: "O19",
+      version: "arXiv:1808.09355v2 · 2019-02-06",
+      url: "https://arxiv.org/pdf/1808.09355v2#page=11",
+      locator: "PDF 1, Fig. 3 (9), Erratum (11)",
+      quantity: "P (1 GHz)",
+      kind: "upper",
+      value: 10,
+      unit: "W",
+      error_minus: null,
+      error_plus: null,
+      confidence: "7.5σ",
+      excerpt: "1 GHz · 0.01 Jy · 30 mW → 10 W",
+      calculation: "scripts/claims.py",
+      formula: "0.030 × √100000 ≈ 9.49 W ≈ 10 W",
+      checked: "2026-12-17",
+      ru: {
+        title: "Мощность изотропного передатчика",
+        note: "В исправлении от 11 января 2019 года авторы пересчитали шкалу мощности для каналов 100 кГц. Значение при 1 ГГц относится к чистому от помех участку. Отсутствие сигнала в этих данных не говорит об источниках вне обследованных частот и времени."
+      },
+      en: {
+        title: "Isotropic transmitter power",
+        note: "The 11 January 2019 erratum revised the power scale for 100 kHz channels. The 1 GHz value applies to an interference-free region. A null result here cannot constrain signals outside the observed times and frequencies."
+      },
+      related: []
+    }
+  ];
+
+  // ../research/relations.json
+  var relations_default = [
+    {
+      kind: "conversion",
+      source: "O06",
+      target: "H18",
+      first: "co-original",
+      second: "co-revised",
+      url: "https://arxiv.org/pdf/2107.06834v1#page=9",
+      ru: "Изменено направление пересчёта по эффективности флуоресценции. Предел CO вырос в 100 раз при том же сигнале IRAC.",
+      en: "The conversion inverts the fluorescence efficiency ratio. The CO limit increases a hundredfold for the same IRAC signal."
+    },
+    {
+      kind: "correction",
+      source: "C43",
+      target: null,
+      first: null,
+      second: null,
+      url: "https://doi.org/10.1038/s41550-021-01367-3",
+      ru: "Издатель дополнил сведения об аффилиации Эрика Виллара. Вывод о размерах частиц не изменился.",
+      en: "The publisher added an affiliation for Eric Villard. The grain-size inference is unchanged."
+    },
+    {
+      kind: "versions",
+      source: "C86",
+      target: null,
+      first: "methane-v3",
+      second: "methane-journal",
+      url: "https://doi.org/10.1038/s41550-026-03002-5",
+      ru: "В журнале D/H метана ниже на 0,15 процентного пункта. Версия arXiv v3 датирована двумя днями позже.",
+      en: "The journal methane D/H is 0.15 percentage points lower. The arXiv v3 posting came two days later."
+    },
+    {
+      kind: "versions",
+      source: "C104",
+      target: null,
+      first: "water-v1",
+      second: "water-journal",
+      url: "https://doi.org/10.1038/s41586-026-10771-6",
+      ru: "В журнале D/H воды выше на 0,03 процентного пункта. Это две оценки одной серии наблюдений.",
+      en: "The journal water D/H is 0.03 percentage points higher. Both estimates use the same observing series."
+    },
+    {
+      kind: "sample",
+      source: "O05",
+      target: null,
+      first: "orbit-paper",
+      second: "orbit-sheet",
+      url: "https://doi.org/10.1038/s41586-018-0254-4",
+      ru: "Текст и флаг приложения дают разные выборки. Набор из статьи пока нельзя однозначно восстановить.",
+      en: "The paper and supplement flags give different counts. The published sample cannot yet be uniquely identified."
+    },
+    {
+      kind: "model",
+      source: "C105",
+      target: null,
+      first: "water-joint",
+      second: "water-lines",
+      url: "https://doi.org/10.1038/s41550-026-02850-5",
+      ru: "Два сценария анализа общего спектра ALMA дают разные нижние границы D/H.",
+      en: "Two analyses of the same ALMA data yield different lower bounds on D/H."
+    },
+    {
+      kind: "erratum",
+      source: "O19",
+      target: null,
+      first: "ata-power",
+      second: null,
+      url: "https://arxiv.org/pdf/1808.09355v2#page=11",
+      ru: "Внутри PDF исправлена шкала мощности передатчика в 316 раз. Измерения потока и отсутствие сигнала сохранились.",
+      en: "The in-document erratum raises the transmitter power scale by about 316. Flux measurements and the null detection stand."
+    }
+  ];
+
+  // src/evidence.ts
+  var groups = [
+    ["physical-properties", "Spitzer · CO", "Spitzer · CO"],
+    ["acceleration", "Орбита", "Orbit"],
+    ["atlas", "Изотопы", "Isotopes"],
+    ["technosignatures", "Радиопоиск", "Radio search"]
+  ];
+  var kinds = {
+    upper: ["Верхний предел", "Upper limit"],
+    lower: ["Нижний предел", "Lower limit"],
+    measurement: ["Измерение", "Measurement"],
+    reported: ["По статье", "Reported"],
+    recalculated: ["Пересчёт", "Recalculated"]
+  };
+  var relationsKey = {
+    correction: ["Поправка издателя", "Publisher correction"],
+    conversion: ["Пересчёт", "Reanalysis"],
+    erratum: ["Исправление в тексте", "In-document correction"],
+    sample: ["Отбор данных", "Sample selection"],
+    model: ["Варианты модели", "Model variants"],
+    versions: ["Версии статьи", "Paper versions"]
+  };
+  function evidence(lang2, esc) {
+    const tr2 = (ru, en) => lang2 === "ru" ? ru : en;
+    const label = (labels) => labels[lang2 === "ru" ? 0 : 1];
+    const name = tr2("Откуда это известно?", "How do we know?");
+    const catalogue2 = tr2("Проверка чисел", "Evidence explorer");
+    const format = (x) => x.toLocaleString(lang2, { maximumFractionDigits: 5, useGrouping: false });
+    function result(c) {
+      const prefix = c.kind === "upper" ? "&lt; " : c.kind === "lower" ? "&gt; " : "";
+      const value = c.value >= 1e6 ? c.value.toExponential().split("e+").map((s, i) => i ? " × 10<sup>" + s + "</sup>" : format(Number(s))).join("") : format(c.value);
+      const plus = c.error_plus, minus = c.error_minus;
+      const errors = plus === null || minus === null ? "" : plus === minus ? " ± " + format(plus) : " +" + format(plus) + " / −" + format(minus);
+      const unit = c.unit === "positions" ? tr2("позиций", "positions") : c.unit === "molecules/s" ? tr2("молекул/с", "molecules/s") : c.unit;
+      return prefix + value + errors + " " + esc(unit);
+    }
+    function ref(c) {
+      return `<a class="fact-ref" href="#claim/${c.id}">${esc(c[lang2].title)} <b>${result(c)}</b></a>`;
+    }
+    function card(c, single2 = false) {
+      const fields = [
+        [tr2("Версия", "Version"), c.version],
+        [tr2("Где искать", "Locator"), c.locator],
+        [tr2("Наблюдения", "Observation"), c.epoch],
+        [tr2("Инструмент", "Instrument"), c.instrument],
+        [tr2("Апертура или канал", "Aperture or channel"), c.aperture ?? tr2("Не применяется", "Not applicable")],
+        [tr2("Модель", "Model"), c.model],
+        [tr2("Уровень", "Level"), c.confidence ?? tr2("Не указан для этой величины", "Not specified for this quantity")],
+        [tr2("Дата сверки", "Checked"), c.checked]
+      ];
+      const data = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(c, null, 2));
+      return `<section class="fact" data-claim="${c.id}">
+    <div class="stamp"><small>${c.object} · ${c.source}</small><strong>${label(kinds[c.kind])}</strong></div>
+    <h2><a href="#claim/${c.id}">${esc(c[lang2].title)}</a></h2>
+    <div class="number">${result(c)}</div>
+    <details ${single2 ? "open" : ""}><summary>${name}</summary>
+     <p class="formula">${esc(c.excerpt)}<br><b>${esc(c.formula)}</b></p>
+     <p>${esc(c[lang2].note)}</p>
+     <dl>${fields.map(([field, value]) => `<div><dt>${field}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
+     <div class="fact-links"><a href="${esc(c.url)}">${tr2("Первоисточник", "Original source")} ↗</a>
+       <a href="#paper/${c.source}">${tr2("Статья", "Paper")} ${c.source}</a>
+       <a href="#read/${c.chapter}">${tr2("Глава", "Chapter")}</a>
+       ${c.data ? `<a href="${esc(c.data)}">CSV</a>` : ""}
+     </div>
+     <p>${tr2("Выполните команду из корня распакованного", "Run from the root of the extracted")} <a href="#downloads">${tr2("архива проекта", "project archive")} (ZIP)</a></p>
+     <code>python3 scripts/claims.py ${c.id}</code>
+     <div class="fact-links"><a href="${esc(c.calculation)}" download>${tr2("Скачать код", "Download code")}</a>
+       <a href="research/claims.json" download>${tr2("Все данные", "All data")}</a>
+       <a href="${data}" download="${c.id}.json">↓ JSON · ${c.id}</a></div>
+     ${c.related.length ? `<h3>${tr2("Сопоставить", "Compare")}</h3>${c.related.map((k) => ref(claims_default.find((r) => r.id === k))).join("")}` : ""}
+    </details>
+   </section>`;
+    }
+    function list(group) {
+      const active = groups.find((g) => g[0] === group);
+      const subset = claims_default.filter((c) => !active || c.chapter === group);
+      return `<div class="heading"><small>1I · 3I / ${subset.length}</small><h1>${catalogue2}</h1>
+     <p>${tr2("Раскройте карточку, чтобы сверить число с источником и повторить расчёт. Знаки < и > обозначают границы.", "Open a card to check the source and repeat the calculation. The symbols < and > mark bounds.").replace("<", "&lt;")}</p></div>
+     <div class="fact-tabs">${[["", tr2("Все", "All"), "All"], ...groups].map(([key, ru, en]) => `<a href="#claims${key ? "/" + key : ""}" ${key === (active?.[0] || "") ? 'aria-current="page"' : ""}>${tr2(ru, en)}</a>`).join("")}</div>
+     <div class="fact-grid">${subset.map((c) => card(c)).join("")}</div>
+     <div class="actions"><a href="#read/evidence">${tr2("Как менялись выводы", "Source review")}</a>
+      <a href="research/fulltext.csv" download>${tr2("Указатель текстов", "Full-text index")} · CSV</a>
+      <a href="research/candidate-review.csv" download>${tr2("Кандидаты", "Candidate review")} · CSV</a>
+      <a href="https://github.com/bormaxi8080/ouamuamua/blob/main/research/review.md">${tr2("Протокол", "Review log")}</a></div>`;
+    }
+    function single(id) {
+      const c = claims_default.find((item) => item.id === id);
+      if (!c) return "";
+      return `<div class="fact-single"><a href="#claims">← ${catalogue2}</a><h1>${esc(c.quantity)}</h1>${card(c, true)}</div>`;
+    }
+    function refs(id, chapter2 = false) {
+      const subset = claims_default.filter((c) => chapter2 ? c.chapter === id : c.source === id);
+      if (!subset.length) return "";
+      return `<div class="references"><h2>${name}</h2>${subset.map(ref).join("")}<a href="#claims">${catalogue2} ↗</a></div>`;
+    }
+    function changes(id, graph2 = false) {
+      const relevant = relations_default.filter((r) => r.source === id || r.target === id);
+      if (!graph2 && !relevant.length) return "";
+      const items = graph2 ? [...relevant, ...relations_default.filter((r) => !relevant.includes(r))] : relevant;
+      return `<details class="history"><summary>${tr2("Поправки, версии и пересчёты", "Corrections, versions and reanalyses")} · ${items.length}</summary>
+     <p class="muted">${tr2("Эти связи показаны отдельно и не увеличивают счётчик цитирований.", "These links are separate from the citation count.")}</p>
+     ${items.map((r) => `<div class="revision"><small>${label(relationsKey[r.kind])}</small>
+      <a href="#paper/${r.source}">${r.source}</a>${r.target ? ` → <a href="#paper/${r.target}">${r.target}</a>` : ""}
+      <p>${esc(r[lang2])}</p>
+      <div class="fact-links"><a href="${esc(r.url)}">${tr2("Сверить источник", "Check source")} ↗</a>
+      ${[r.first, r.second].map((key) => key ? `<a href="#claim/${key}">${esc(claims_default.find((c) => c.id === key)[lang2].title)}</a>` : "").join("")}</div></div>`).join("")}
+    </details>`;
+    }
+    return { list, single, refs, changes };
+  }
+
   // src/support.json
   var support_default = {
     url: "https://buymeacoffee.com/osintech",
@@ -2221,10 +2950,11 @@
   }
   var lang = store("lang") === "en" ? "en" : "ru";
   var tr = (ru, en) => lang === "ru" ? ru : en;
+  var facts = () => evidence(lang, escape);
   var docs = collection.articles;
   var all = Object.values(docs);
   var papers = archive.sources;
-  var groups = {
+  var groups2 = {
     observe: ["Наблюдения", "Observations"],
     theory: ["Динамика и гипотезы", "Dynamics and hypotheses"],
     objects: ["Другие объекты", "Other visitors"],
@@ -2314,7 +3044,7 @@
  ${metric(tr("1,201", "1.201"), "", tr("Эксцентриситет", "Eccentricity"))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr("Межзвёздные гости", "Interstellar visitors")}</h2>${chapter("comparison", tr("Сравнить объекты", "Compare objects") + icon("next"))}</div>
  ${objects()}
- <div class="actions shortcuts">${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
+ <div class="actions shortcuts">${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr("С чего начать", "Where to start")}</h2>${link("#chapters", tr("Все главы", "All chapters") + icon("next"))}</div>
  ${["evidence", "acceleration", "hypotheses", "origins", "mission"].map((id) => row("#read/" + id, escape(docs[id][lang].title))).join("")}</div>`;
@@ -2333,15 +3063,15 @@
  <div class="path">${ids.map((id, i) => row("#read/" + id, i + 1 + " · " + escape(docs[id][lang].title))).join("")}</div>`;
   }
   function index() {
-    return title("01 — " + all.length, tr("Исследования", "Research")) + readingMode() + Object.entries(groups).map(([g, labels]) => `<h2>${tr(...labels)}</h2>${all.filter((d) => d.group === g).map((d) => row("#read/" + d.id, escape(d[lang].title))).join("")}`).join("");
+    return title("01 — " + all.length, tr("Исследования", "Research")) + readingMode() + Object.entries(groups2).map(([g, labels]) => `<h2>${tr(...labels)}</h2>${all.filter((d) => d.group === g).map((d) => row("#read/" + d.id, escape(d[lang].title))).join("")}`).join("");
   }
   function read(c) {
     if (!c?.[lang]) return missing();
     const doc = c[lang];
     const siblings = all.filter((d) => d.group === c.group);
     const n = siblings.indexOf(c);
-    return `<article><div class="crumb">${link("#chapters", tr("Исследования", "Research"))} / ${tr(...groups[c.group])}</div>
- <h1>${escape(doc.title)}</h1>${saveButton("read/" + c.id)}${purify_default.sanitize(doc.html)}
+    return `<article><div class="crumb">${link("#chapters", tr("Исследования", "Research"))} / ${tr(...groups2[c.group])}</div>
+ <h1>${escape(doc.title)}</h1>${saveButton("read/" + c.id)}${purify_default.sanitize(doc.html)}${facts().refs(c.id, true)}
  <div class="actions">${chapter(siblings[(n + 1) % siblings.length].id, void 0, "secondary")}</div></article>`;
   }
   function laboratory(id) {
@@ -2424,6 +3154,7 @@
  ${id === "H18" ? chapter("physical-properties", tr("Проверка импульса", "Momentum test")) : ""}
  ${id === "C86" ? chapter("atlas", tr("Версии оценки D/H", "Compare D/H versions")) : ""}
  <div class="actions">${link(r.url, tr("Источник", "Source") + icon("up"), "primary")}${r.additional_url ? link(r.additional_url, tr("Открытая версия", "Open version"), "secondary") : ""}${saveButton("paper/" + id)}</div>
+ ${facts().refs(id)}${facts().changes(id)}
  ${meta[id] ? `<h2>${tr("Связи в каталоге", "Within this catalogue")}</h2><p>${tr("Ссылается на", "References")} · ${cites.length}</p>${refs(cites)}
  <p>${tr("Цитируют", "Cited by")} · ${citedBy.length}</p>${refs(citedBy.map((p) => p.id))}
  <p>${link("#graph/" + id, tr("Открыть граф", "Show graph"))}</p><p class="muted">${tr("Только связи DOI из Crossref внутри этой подборки.", "Only Crossref DOI matches within this collection.")}</p>` : ""}</article>`;
@@ -2436,7 +3167,7 @@
   function library() {
     const distinct = (values) => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, lang));
     return title(papers.length + " · " + tr("Источников", "Records"), tr("Библиотека", "Library")) + `
- <div class="actions">${link("#graph", "↗ " + tr("Граф цитирования", "Citation graph"))} ${link("#authors", tr("Авторы", "Authors"))} ${link("#bookmarks", icon("bookmark") + tr("Закладки", "Saved"), "secondary")}
+ <div class="actions">${link("#claims", tr("Проверка чисел", "Evidence explorer"))} ${link("#graph", "↗ " + tr("Граф цитирования", "Citation graph"))} ${link("#authors", tr("Авторы", "Authors"))} ${link("#bookmarks", icon("bookmark") + tr("Закладки", "Saved"), "secondary")}
  ${link("research/library.bib", "BibTeX")} ${link("research/library.ris", "RIS")} ${link("research/library.csl.json", "CSL JSON")}</div>
  <div class="filters"><input id="filter" type="search" aria-label="${tr("Поиск работ", "Find works")}" placeholder="${tr("Название, аннотация, DOI, автор…", "Title, annotation, DOI, author…")}">
  ${filterField("object", tr("Объект", "Visitor"), ["1I", "2I", "3I"])}
@@ -2499,6 +3230,21 @@
     };
     init();
   }
+  var claimIndex = claims_default.map((c) => fold([
+    c.id,
+    c.source,
+    c.version,
+    c.object,
+    c.quantity,
+    c.value,
+    String(c.value).replace(".", ","),
+    c.unit,
+    c.instrument,
+    c.ru.title,
+    c.en.title,
+    c.ru.note,
+    c.en.note
+  ].join(" ")));
   function search() {
     dialog.innerHTML = `<div class="line"><h2 id="dialogTitle">${tr("Поиск", "Search")}</h2>${tool("close", tr("Закрыть", "Close"))}</div>
  <input id="query" type="search" autofocus placeholder="Gaia, 2I, Hubble…" aria-labelledby="dialogTitle"><div id="hits"></div>`;
@@ -2508,7 +3254,9 @@
       const v = q.value.trim();
       const hits = all.filter((c) => match(contents[c.id], v)).sort((a, b) => Number(match(fold(b[lang].title), v)) - Number(match(fold(a[lang].title), v)));
       const found = papers.filter((p) => match(corpus[p.id], v));
+      const numbers = claims_default.filter((_, i) => match(claimIndex[i], v));
       $("hits").innerHTML = `<small>${tr("Главы", "Chapters")} · ${hits.length}</small>${hits.map((c) => row("#read/" + c.id, escape(c[lang].title))).join("")}
+     <small>${tr("Проверка чисел", "Evidence explorer")} · ${numbers.length}</small>${numbers.map((c) => row("#claim/" + c.id, escape(c[lang].title), c.source)).join("")}
      <small>${tr("Библиотека", "Library")} · ${found.length}</small>${found.map((p) => row("#paper/" + p.id, escape(p.label_en), p.id)).join("")}`;
     };
     q.dispatchEvent(new Event("input"));
@@ -2516,7 +3264,7 @@
   }
   function downloads() {
     const books = ["ru", "en"].map((code) => "<h2>" + (code === "ru" ? "Русский" : "English") + "</h2>" + row("output/pdf/oumuamua-" + code + ".pdf", tr("Для печати", "Print edition"), "PDF") + row("output/pdf/oumuamua-" + code + ".epub", tr("Для электронной книги", "Reflowable edition"), "EPUB")).join("");
-    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
+    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
   }
   var cached = false;
   function cacheStatus() {
@@ -2528,6 +3276,7 @@
   }
   function explore() {
     return title("ʻOumuamua", tr("Все разделы", "Explore the archive")) + [
+      ["claims", "Проверка чисел", "Evidence explorer"],
       ["read/evidence", "Проверка источников", "Source review"],
       ["timeline", "Хронология наблюдений", "Timeline"],
       ["gallery", "Снимки и реконструкции", "Image gallery"],
@@ -2684,7 +3433,7 @@
   function graph(id) {
     const root = Object.hasOwn(meta, id) ? id : "O05";
     const input = papers.filter((p) => meta[p.id]);
-    return title("Crossref · " + input.length + " DOI", tr("Граф цитирования", "Citation graph"), tr("Бирюзовые линии ведут к источникам выбранной работы. Золотые показывают, кто на неё ссылается. На схеме до 12 узлов с каждой стороны. Полные списки доступны в карточке.", "Teal links lead to references. Gold links show papers citing the selection. The graph shows up to 12 on each side. Open the record for all links.")) + `<select aria-label="DOI" id="focus">${input.map((p) => `<option ${p.id === root ? "selected" : ""} value="${p.id}">${p.id} · ${escape(p.label_en)}</option>`).join("")}</select><div id="network"></div>`;
+    return title("Crossref · " + input.length + " DOI", tr("Граф цитирования", "Citation graph"), tr("Бирюзовые линии ведут к источникам выбранной работы. Золотые показывают, кто на неё ссылается. На схеме до 12 узлов с каждой стороны. Полные списки доступны в карточке.", "Teal links lead to references. Gold links show papers citing the selection. The graph shows up to 12 on each side. Open the record for all links.")) + `<select aria-label="DOI" id="focus">${input.map((p) => `<option ${p.id === root ? "selected" : ""} value="${p.id}">${p.id} · ${escape(p.label_en)}</option>`).join("")}</select>${facts().changes(root, true)}<div id="network"></div>`;
   }
   function graphControls(id) {
     const field = $("focus");
@@ -2756,6 +3505,8 @@
       home,
       top: home,
       objects: () => title("1I / 2I / 3I", tr("Межзвёздные гости", "Interstellar visitors")) + objects() + row("#read/comparison", tr("Сравнение", "Comparison")) + row("#read/meteors", tr("Метеоры-кандидаты", "Meteor candidates")),
+      claims: () => facts().list(id),
+      claim: () => facts().single(id) || missing(),
       chapters: index,
       lab: () => laboratory(id),
       library,

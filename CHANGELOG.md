@@ -2,6 +2,14 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.3.0 — 2026-12-17
+
+- Added [15 bilingual evidence cards](https://bormaxi8080.github.io/ouamuamua/#claims) with stable links, source locators, assumptions, offline calculations and individual JSON exports. Linked the cards to chapters, search, paper records and the comparison table in both books.
+- Separated corrections, version changes and reanalyses from citation counts. Documented the Allen Telescope Array power correction and compared the methane and water D/H estimates by version.
+- [Checked 164 DOIs and reviewed 33 candidates](research/review.md). Indexed 2,201 pages in 157 public PDFs. The index records text coverage and checksums. Scientific review of the complete corpus remains open.
+- Preserved signals about known articles before deduplication. Tested live arXiv and the public ADS search. The authenticated ADS API remains untested.
+- Extended validation, mobile, offline, export and accessibility tests. Rebuilt the Russian and English PDF and EPUB books and their SHA-256 manifest.
+
 ## 2.2.1 — 2026-12-16
 
 - Made Buy Me a Coffee visible at the top of the home page on desktop and mobile, including the static HTML fallback. Kept the existing footer and book links.

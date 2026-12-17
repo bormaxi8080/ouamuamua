@@ -21,6 +21,8 @@ for (const [section,list] of Object.entries(groups)) {
 for(let i=1;i<=12;i++) filenames.set('models/'+String(i).padStart(2,'0'),'models')
 
 function rewrite(href,src) {
+  const site = 'https://bormaxi8080.github.io/ouamuamua/'
+  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+)$/.test(href.slice(site.length))) return href.slice(site.length)
   if (href.startsWith("https://") || href.startsWith("#")) return href
   if (/^[a-z]+:/i.test(href)) throw new Error('Unexpected protocol in '+src)
   const [file,fragment] = href.split('#')
@@ -64,7 +66,8 @@ await build({entryPoints:['src/app.ts'],bundle:true,format:'iife',outfile:'../we
 write('index.html',fs.readFileSync('dist/index.html','utf8'))
 
 const version=read('VERSION').trim()
-const assets=['index.html','explorer.html','manifest.webmanifest','output/pdf/SHA256SUMS','data/fit/sensitivity.csv',
+const assets=['scripts/claims.py','data/astrometry/residuals.csv','research/claims.json','research/relations.json',
+ 'research/candidate-review.csv','research/fulltext.csv','index.html','explorer.html','manifest.webmanifest','output/pdf/SHA256SUMS','data/fit/sensitivity.csv',
  'data/photometry/bannister.csv','data/photometry/niri-apertures.csv','data/photometry/manifest.csv',
  'data/photometry/acam-timing.csv','data/physics/recoil.csv','data/fit/pair-counts.csv','data/fit/pair-checks.csv',
  'research/doi-status.csv','research/crossref-status.csv','data/flyby/events.csv','data/galaxy/encounters.csv',

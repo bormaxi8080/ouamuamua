@@ -31,7 +31,7 @@ try{
    await p.click('#theme')
   }
   await p.addScriptTag({content:axe.source})
-  for(const route of ['home','chapters','read/archives','read/physical-properties','library','paper/O06','graph/O05','stations','downloads','about','lab']){
+  for(const route of ['home','chapters','read/archives','read/evidence','read/physical-properties','library','paper/O06','graph/O05','claims','claim/co-revised','claim/orbit-sheet','stations','downloads','about','lab']){
    await p.evaluate(s=>location.hash=s,route)
    await p.waitForFunction(s=>document.querySelector('main').dataset.route===s,route)
    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))violations.push([width,route,'page overflow'])

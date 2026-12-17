@@ -3,15 +3,37 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 const read = f => readFileSync('../'+f,'utf8')
 const data = vm.runInNewContext(read('web/collection.js')+';collection')
+const claims = JSON.parse(read('research/claims.json'))
 const archive = vm.runInNewContext(read('web/data.js')+';archive')
 assert.equal(archive.version,read('VERSION').trim())
 assert.equal(Object.keys(data.articles).length,35)
+assert.equal(claims.length,15)
+for(const c of claims){
+  assert.ok(data.articles[c.chapter],c.chapter)
+  assert.ok(archive.sources.some(p=>p.id===c.source),c.source)
+  assert.ok(existsSync('../'+c.calculation))
+  if(c.data)assert.ok(existsSync('../'+c.data))
+}
+const claimLinks = lang=>Array.from(data.articles.evidence[lang].html.matchAll(/href="#claim\/([^"]+)"/g),m=>m[1])
+assert.equal(new Set(claimLinks('en')).size,9)
+assert.deepEqual(claimLinks('ru'),claimLinks('en'))
+for(const lang of ['ru','en']){
+  const comparison=data.articles.evidence[lang].html.split('</table>')[0]
+  const cells=Array.from(comparison.matchAll(/<td><a href="#claim\/([^"]+)">([^<]+)<\/a><\/td>/g))
+  assert.equal(cells.length,9)
+  for(const [,id,label] of cells){
+    const value=claims.find(c=>c.id===id).value
+    if(id.startsWith('co-'))assert.ok(label.includes(id==='co-revised'?'10²³':'10²¹'),label)
+    else assert.equal(parseFloat(label.replace(',','.')),value,id)
+  }
+}
 for(const chapter of Object.values(data.articles)) for(const lang of ['ru','en']) {
   const {title,html} = chapter[lang]
   assert.ok(title && html.length>250,chapter.id)
   assert.ok(!/<script\b/i.test(html))
   for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if(url.startsWith('#read/')) assert.ok(data.articles[url.slice(6)],url)
+    else if(url.startsWith('#claim/')) assert.ok(claims.some(c=>c.id===url.slice(7)),url)
     else if(url.startsWith('#paper/')) assert.ok(archive.sources.some(r=>r.id===url.slice(7)),url)
     else if(!url.startsWith('#')&&!url.startsWith('https:')) assert.ok(existsSync('../'+url.split('#')[0]),url)
   }

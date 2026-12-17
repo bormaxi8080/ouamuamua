@@ -57,6 +57,11 @@ try{
  await p.waitForSelector('main[data-route="read/evidence"]')
  const evidence=await p.evaluate(async()=>Promise.all([...document.querySelectorAll('article a[href$=".csv"]')].map(async a=>(await fetch(a.href)).ok)))
  assert.ok(evidence.length>=6 && evidence.every(Boolean))
+ await p.goto(base+'index.html#claim/residual-sheet')
+ await p.waitForSelector('[data-claim="residual-sheet"] details[open]')
+ for(const file of ['data/astrometry/residuals.csv','research/claims.json','scripts/claims.py','research/fulltext.csv']){
+  assert.ok(await p.evaluate(async file=>(await fetch(file)).ok,file),file)
+ }
  await p.goto(base+'index.html#lab/spin')
  await p.frameLocator('iframe').locator('#advanced').check()
  await p.goto(base+'index.html#downloads')

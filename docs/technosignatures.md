@@ -2,7 +2,7 @@
 
 [Главная](../README.ru.md) · [English](../README.md) · [Механизмы ускорения](hypotheses.md) · [История обсуждения](media.md)
 
-**Scope.** A small mass-to-area ratio is a physical requirement for strong photon pressure. It does not establish manufacture or intent. Searches in two radio windows found no persuasive signal associated with the object. Each search tested a limited family of signals.
+**Scope.** A small mass-to-area ratio is a physical requirement for strong photon pressure. It does not establish manufacture or intent. Several independent radio searches found no persuasive signal associated with the object. Each search tested a limited family of signals.
 
 ## Какие утверждения действительно связаны
 
@@ -20,6 +20,9 @@
 |---|---|---|
 | [Enriquez et al., Green Bank Telescope](https://doi.org/10.3847/2515-5172/aaa6c9) · [авторская версия](https://arxiv.org/abs/1801.02814) | Узкополосные сигналы в данных на частотах от 1,1 до 11,6 ГГц | Подходящих сигналов не нашли. Для интерпретации чувствительности существенны ширина линии, дрейф частоты и попадание в окно наблюдения. |
 | [Tingay et al., Murchison Widefield Array](https://doi.org/10.3847/1538-4357/aab359) · [описание анализа](https://arxiv.org/abs/1802.09276) | Объект случайно попал в поле обзора 28 ноября 2017 года. В данных 72–102 МГц искали устойчивые узкополосные и импульсные сигналы. | Значимого внеземного сигнала не выявлено. Временное разрешение 0,5 с и частотное 10 кГц определяют, какие импульсы и линии могли выделиться. |
+| [Harp et al., Allen Telescope Array](https://arxiv.org/pdf/1808.09355v2#page=9) | 1–10 ГГц, каналы 100 кГц. Наблюдали восемь дней между 23 ноября и 5 декабря 2017 года. | В чистых областях спектра предел мощности изотропного передатчика составляет около 10 Вт на 1 ГГц и 100 Вт на 7 ГГц. |
+
+**Почему в старых обзорах встречаются милливатты?** В [исправлении на с. 11](https://arxiv.org/pdf/1808.09355v2#page=11) авторы увеличили шкалу мощности в √100000 ≈ 316 раз. Умножив прежние 30 мВт на этот коэффициент, получим около 9,5 Вт. В аннотации это округлено до 10 Вт. Поток на рисунке 2 не изменился. В машинной выгрузке текста зачёркнутые числа могут сохраниться рядом с новыми.
 
 При обнаружении кандидата пришлось бы отделить земные помехи, подтвердить совместное движение источника с 1I и повторить наблюдение независимым инструментом. Отсутствие зарегистрированного сигнала не исключает произвольное молчащее тело. Само это логическое ограничение не даёт аргумента в пользу аппарата.
 

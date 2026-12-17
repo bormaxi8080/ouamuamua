@@ -1,4 +1,6 @@
 import DOMPurify from 'dompurify'
+import {evidence} from './evidence'
+import claims from '../../research/claims.json'
 import {supportLink, supportPanel} from './support'
 import type {Chapter, Lang, Paper} from './types'
 
@@ -15,6 +17,7 @@ function store(key:string, value?:string) {
 }
 let lang:Lang = store('lang')==='en'?'en':'ru'
 const tr=(ru:string,en:string)=>lang==='ru'?ru:en
+const facts=()=>evidence(lang,escape)
 const docs=collection.articles
 const all=Object.values(docs)
 const papers=archive.sources
@@ -92,7 +95,7 @@ function home(){
  ${metric(tr('1,201','1.201'),'',tr('Эксцентриситет','Eccentricity'))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr('Межзвёздные гости','Interstellar visitors')}</h2>${chapter('comparison',tr('Сравнить объекты','Compare objects')+icon('next'))}</div>
  ${objects()}
- <div class="actions shortcuts">${link('#gallery',tr('Галерея','Gallery')+icon('next'))}${link('#graph',tr('Граф цитирования','Citation graph')+icon('next'))}${link('#faq',tr('Вопросы и заблуждения','Questions and misconceptions')+icon('next'))}${link('#downloads',tr('PDF и EPUB','PDF and EPUB')+icon('next'))}</div>
+ <div class="actions shortcuts">${link('#claims',tr('Проверка чисел','Evidence explorer')+icon('next'))}${link('#gallery',tr('Галерея','Gallery')+icon('next'))}${link('#graph',tr('Граф цитирования','Citation graph')+icon('next'))}${link('#faq',tr('Вопросы и заблуждения','Questions and misconceptions')+icon('next'))}${link('#downloads',tr('PDF и EPUB','PDF and EPUB')+icon('next'))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr('С чего начать','Where to start')}</h2>${link('#chapters',tr('Все главы','All chapters')+icon('next'))}</div>
  ${['evidence','acceleration','hypotheses','origins','mission'].map(id=>row('#read/'+id,escape(docs[id][lang].title))).join('')}</div>`
@@ -119,7 +122,7 @@ function read(c:Chapter){
  const siblings=all.filter(d=>d.group===c.group)
  const n=siblings.indexOf(c)
  return `<article><div class="crumb">${link('#chapters',tr('Исследования','Research'))} / ${tr(...groups[c.group])}</div>
- <h1>${escape(doc.title)}</h1>${saveButton('read/'+c.id)}${DOMPurify.sanitize(doc.html)}
+ <h1>${escape(doc.title)}</h1>${saveButton('read/'+c.id)}${DOMPurify.sanitize(doc.html)}${facts().refs(c.id,true)}
  <div class="actions">${chapter(siblings[(n+1)%siblings.length].id,undefined,'secondary')}</div></article>`
 }
 function laboratory(id:string){
@@ -179,6 +182,7 @@ function paper(id:string){
  ${id==='H18'?chapter('physical-properties',tr('Проверка импульса','Momentum test')):''}
  ${id==='C86'?chapter('atlas',tr('Версии оценки D/H','Compare D/H versions')):''}
  <div class="actions">${link(r.url,tr('Источник','Source')+icon('up'),'primary')}${r.additional_url?link(r.additional_url,tr('Открытая версия','Open version'),'secondary'):''}${saveButton('paper/'+id)}</div>
+ ${facts().refs(id)}${facts().changes(id)}
  ${meta[id]?`<h2>${tr('Связи в каталоге','Within this catalogue')}</h2><p>${tr('Ссылается на','References')} · ${cites.length}</p>${refs(cites)}
  <p>${tr('Цитируют','Cited by')} · ${citedBy.length}</p>${refs(citedBy.map(p=>p.id))}
  <p>${link('#graph/'+id,tr('Открыть граф','Show graph'))}</p><p class="muted">${tr('Только связи DOI из Crossref внутри этой подборки.','Only Crossref DOI matches within this collection.')}</p>`:''}</article>`
@@ -191,7 +195,7 @@ function filterField(key:string,label:string,values:string[]){
 function library(){
  const distinct=(values:string[])=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,lang))
  return title(papers.length+' · '+tr('Источников','Records'),tr('Библиотека','Library'))+`
- <div class="actions">${link('#graph','↗ '+tr('Граф цитирования','Citation graph'))} ${link('#authors',tr('Авторы','Authors'))} ${link('#bookmarks',icon('bookmark')+tr('Закладки','Saved'),'secondary')}
+ <div class="actions">${link('#claims',tr('Проверка чисел','Evidence explorer'))} ${link('#graph','↗ '+tr('Граф цитирования','Citation graph'))} ${link('#authors',tr('Авторы','Authors'))} ${link('#bookmarks',icon('bookmark')+tr('Закладки','Saved'),'secondary')}
  ${link('research/library.bib','BibTeX')} ${link('research/library.ris','RIS')} ${link('research/library.csl.json','CSL JSON')}</div>
  <div class="filters"><input id="filter" type="search" aria-label="${tr('Поиск работ','Find works')}" placeholder="${tr('Название, аннотация, DOI, автор…','Title, annotation, DOI, author…')}">
  ${filterField('object',tr('Объект','Visitor'),['1I','2I','3I'])}
@@ -241,6 +245,8 @@ function catalogue(){
  }
  init()
 }
+const claimIndex=claims.map(c=>fold([c.id,c.source,c.version,c.object,c.quantity,c.value,
+ String(c.value).replace('.',','),c.unit,c.instrument,c.ru.title,c.en.title,c.ru.note,c.en.note].join(' ')))
 function search(){
  dialog.innerHTML=`<div class="line"><h2 id="dialogTitle">${tr('Поиск','Search')}</h2>${tool('close',tr('Закрыть','Close'))}</div>
  <input id="query" type="search" autofocus placeholder="Gaia, 2I, Hubble…" aria-labelledby="dialogTitle"><div id="hits"></div>`
@@ -250,7 +256,9 @@ function search(){
    const v=q.value.trim()
    const hits=all.filter(c=>match(contents[c.id],v)).sort((a,b)=>Number(match(fold(b[lang].title),v))-Number(match(fold(a[lang].title),v)))
    const found=papers.filter(p=>match(corpus[p.id],v))
+   const numbers=claims.filter((_,i)=>match(claimIndex[i],v))
    $('hits').innerHTML=`<small>${tr('Главы','Chapters')} · ${hits.length}</small>${hits.map(c=>row('#read/'+c.id,escape(c[lang].title))).join('')}
+     <small>${tr('Проверка чисел','Evidence explorer')} · ${numbers.length}</small>${numbers.map(c=>row('#claim/'+c.id,escape(c[lang].title),c.source)).join('')}
      <small>${tr('Библиотека','Library')} · ${found.length}</small>${found.map(p=>row('#paper/'+p.id,escape(p.label_en),p.id)).join('')}`
  }
  q.dispatchEvent(new Event('input'))
@@ -264,6 +272,10 @@ function downloads(){
  '<p role="status" id="offline"></p>'+books+supportPanel(lang,'downloads')+'<h2>'+tr('Материалы','Resources')+'</h2>'+
  row(repo+'/archive/refs/tags/v'+archive.version+'.zip',tr('Полный репозиторий','Complete source archive'),'ZIP')+
  row('data/physics/recoil.csv',tr('Проверка отдачи газа','Gas recoil scenarios'),'CSV')+
+ row('research/claims.json',tr('Реестр чисел','Numerical claims'),'JSON')+
+ row('research/relations.json',tr('Версии и поправки','Versions and corrections'),'JSON')+
+ row('research/fulltext.csv',tr('Указатель текстов','Full-text index'),'CSV')+
+ row('research/candidate-review.csv',tr('Проверка кандидатов','Candidate review'),'CSV')+
  row('research/doi-status.csv','OpenAlex','CSV')+row('research/crossref-status.csv','Crossref','CSV')+
  row('output/pdf/SHA256SUMS',tr('Контрольные суммы книг','Book checksums'),'SHA-256')+
  row('research/sources.csv',tr('Каталог','Catalogue'),'CSV')+row('research/library.csl.json','CSL JSON')+
@@ -288,7 +300,7 @@ function about(){
 function explore(){
  return title('ʻOumuamua',tr('Все разделы','Explore the archive'))+
  [
- ['read/evidence','Проверка источников','Source review'],['timeline','Хронология наблюдений','Timeline'],['gallery','Снимки и реконструкции','Image gallery'],['graph','Граф цитирования','Citation graph'],
+ ['claims','Проверка чисел','Evidence explorer'],['read/evidence','Проверка источников','Source review'],['timeline','Хронология наблюдений','Timeline'],['gallery','Снимки и реконструкции','Image gallery'],['graph','Граф цитирования','Citation graph'],
  ['authors','Каталог исследователей','Researcher index'],['stations','Обсерватории и измерения','Observatories and measurements'],
  ['read/glossary','Словарь','Glossary'],['faq','Вопросы и заблуждения','Questions and misconceptions'],
  ['downloads','Скачать книги и данные','Download books and data'],['bookmarks','Закладки','Bookmarks'],['about','О проекте','About']
@@ -420,7 +432,7 @@ function graph(id:string){
  const root=Object.hasOwn(meta,id)?id:'O05'
  const input=papers.filter(p=>meta[p.id])
  return title('Crossref · '+input.length+' DOI',tr('Граф цитирования','Citation graph'),tr('Бирюзовые линии ведут к источникам выбранной работы. Золотые показывают, кто на неё ссылается. На схеме до 12 узлов с каждой стороны. Полные списки доступны в карточке.','Teal links lead to references. Gold links show papers citing the selection. The graph shows up to 12 on each side. Open the record for all links.'))+
- `<select aria-label="DOI" id="focus">${input.map(p=>`<option ${p.id===root?'selected':''} value="${p.id}">${p.id} · ${escape(p.label_en)}</option>`).join('')}</select><div id="network"></div>`
+ `<select aria-label="DOI" id="focus">${input.map(p=>`<option ${p.id===root?'selected':''} value="${p.id}">${p.id} · ${escape(p.label_en)}</option>`).join('')}</select>${facts().changes(root,true)}<div id="network"></div>`
 }
 function graphControls(id:string){
  const field=$<HTMLSelectElement>('focus')
@@ -473,6 +485,7 @@ function render(){
  if(['pass','atlas','guide'].includes(key)){location.replace('explorer.html#'+key);return}
  const views:Record<string,()=>string>={downloads,bookmarks,explore,gallery,authors,timeline,stations,faq,graph:()=>graph(id),
    home,top:home,objects:()=>title('1I / 2I / 3I',tr('Межзвёздные гости','Interstellar visitors'))+objects()+row('#read/comparison',tr('Сравнение','Comparison'))+row('#read/meteors',tr('Метеоры-кандидаты','Meteor candidates')),
+   claims:()=>facts().list(id),claim:()=>facts().single(id)||missing(),
    chapters:index,lab:()=>laboratory(id),library,read:()=>read(docs[id]),paper:()=>paper(id),about
  }
  const content=Object.hasOwn(views,key)?views[key]():missing()

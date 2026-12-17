@@ -184,3 +184,38 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 .motion #move:hover{background:#205067}
 .motion :focus-visible{outline-color:#75dec9}
 .scroll:focus-visible{outline-offset:-2px}
+
+/* Evidence register and non-citation links */
+.fact-tabs,.fact-links,.stamp,.fact-ref{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.fact-tabs{margin-bottom:26px;gap:8px}
+.fact-tabs a{padding:10px 16px;border:1px solid var(--rule);border-radius:24px;color:var(--ink);font-size:15px}
+.fact-tabs [aria-current]{background:var(--mint);color:var(--bg);border-color:var(--mint)}
+.fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.fact,.history{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(18px,2.2vw,32px);overflow-wrap:anywhere}
+.stamp,.fact-ref{justify-content:space-between}
+.stamp strong{color:var(--gold);font-size:14px;font-weight:500}
+.fact h2{font-size:clamp(24px,2.25vw,36px);margin:24px 0 12px}
+.fact h2 a{color:inherit}
+.number{color:var(--mint);font-size:clamp(24px,2.65vw,38px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.number sup,.fact-ref sup{line-height:0}
+.fact details{border-top:1px solid var(--rule);margin-top:24px}
+.fact summary,.history summary{font-weight:550;cursor:pointer}
+.fact summary{padding-top:16px}
+.fact p,.history p{margin:12px 0}
+.fact .formula{padding:16px;border-left:3px solid var(--mint);background:var(--bg);font-variant-numeric:tabular-nums}
+.fact dl{font-size:15px;margin-block:22px}
+.fact dl div{display:grid;grid-template-columns:minmax(105px,30%) 1fr;gap:12px;border-bottom:1px solid var(--rule);padding-block:8px}
+.fact dt{color:var(--dim)}
+.fact dd{margin:0}
+.fact code{display:block;white-space:pre-wrap;margin:16px 0;font-size:14px;color:var(--ink)}
+.fact h3{font-size:24px;margin:26px 0 12px}
+.fact-ref{padding:14px 0;border-top:1px solid var(--rule);font-size:16px}
+.fact-ref b{font-weight:550;color:var(--ink)}
+.fact-single{max-width:800px;margin:auto}
+.fact p a,.fact-links a,.references a,.history a{text-decoration:underline;text-underline-offset:3px}
+.fact-links{font-size:15px}
+.history,.references{margin-top:26px}
+.revision{border-top:1px solid var(--rule);padding:16px 0}
+.revision small{margin-bottom:6px;color:var(--gold)}
+@media(max-width:800px){.fact-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.fact dl div{display:block}.fact-tabs a{padding:9px 12px}.fact-ref{gap:4px}}

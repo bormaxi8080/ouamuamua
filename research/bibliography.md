@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Русский](../README.ru.md) · [CSV](sources.csv) · [Exports and selection / Экспорт и отбор](README.md) · [Link audit / Проверка адресов](link-review.md)
 
-191 records · 164 article DOI records · Last review 2026-12-15
+191 records · 164 article DOI records · Last review 2026-12-17
 
 Begin with D03 and D06, then read O03, O05, O06 and the CO revision in H18. For the hydrogen debate read H01–H05 together.
 
@@ -414,9 +414,9 @@ The direction of the extra acceleration constrains possible pole orientations fo
 
 **Harp и др. · Radio SETI observations of the interstellar object ′OUMUAMUA** · DOI `10.1016/j.actaastro.2018.10.046`
 
-Для оценки радиопоиска важны частотный диапазон, дрейф линии и время наблюдений. Выводы распространяются только на исследованные сигналы.
+В исправлении на с. 11 arXiv v2 шкала мощности увеличена примерно в 316 раз. В чистых участках приведены ориентиры 10 Вт на 1 ГГц и 100 Вт на 7 ГГц. Потоки сохранились.
 
-This radio search is bounded by frequency coverage, drift rate and observing time. Its constraints apply to the signal classes tested.
+The page 11 erratum in arXiv v2 raises the power scale by about 316, to roughly 10 W at 1 GHz and 100 W at 7 GHz in clean spectral regions. Fluxes are unchanged.
 
 [Open version / Открытая версия](https://arxiv.org/abs/1808.09355)
 
@@ -2520,9 +2520,9 @@ Accounting for a cold interior increases the active area needed to sustain the s
 
 **Cordiner и др. · Изотопы в воде, CO и CO₂** · DOI `10.1038/s41586-026-10771-6`
 
-В воде D/H = (0,98 ± 0,06)%. Диапазоны изотопных отношений углерода зависят от выбора базовой линии спектра.
+Для воды D/H в препринте v1 (0,95 ± 0,06)%, в журнале (0,98 ± 0,06)%. Оценки изотопов углерода зависят от модели фона.
 
-Water D/H is (0.98 ± 0.06)%. Plausible carbon isotope ratios depend on the spectral baseline.
+Water D/H is (0.95 ± 0.06)% in v1 and (0.98 ± 0.06)% in the journal. Carbon isotope ratios depend on the spectral baseline.
 
 [Open version / Открытая версия](https://arxiv.org/abs/2603.06911)
 
