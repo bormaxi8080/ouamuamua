@@ -122,3 +122,40 @@
 Положите таблицы Draine для [силиката](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_silD03), [графита ∥](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_CpaD03_0.10) и [графита ⊥](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_CpeD03_0.10) в work под именами sil, pa и pe. Команда `python analysis/dust_intervals.py --work work` проверяет хеши и выполняет полный расчёт. Команда `python analysis/dust_intervals.py` строит сводки по сохранённым интенсивностям.
 
 **English.** Four independently scrambled sets of 1,024 orientations probe numerical scatter at 18.06°. We compare discrete area weights with trapezoidal integration over 0.08–0.28 μm, two four-sphere shapes and two compositions. The same orientation sets are paired across sizes and filters. For the 50% silicate chain with slope 2.5, the R mean moves from −0.009% to −0.919%, while V moves from −4.718% to −5.612%. No paired realisation matches both VLT intervals. The order-eight, two-wavelength calculation is conditional on the adopted optical constants and size grid.
+
+## 3I · Как сетка куба и шум влияют на выход воды?
+
+[Статья C03](https://doi.org/10.3847/2041-8213/ae7443) · [Архив данных](https://doi.org/10.17909/0ek5-h758) · [Исходные экспозиции и SHA-256](../calibration/ramps.csv) · [CubeBuildStep](https://jwst-pipeline.readthedocs.io/en/stable/jwst/cube_build/main.html) · [Построение](../../analysis/cube_kernels.py) · [Распространение ошибок](../../analysis/kernel_errors.py)
+
+В визите 005 от 22 декабря 2025 года повторно обрабатываем восемь исходных экспозиций до уровня cal. Полоса воды попадает на NRS2. Для четырёх положений этого детектора строим отдельные кубы G235H/F170LP с одним и тем же контекстом jwst_1464.pmap. Drizzle учитывает перекрытие с ячейками выходной сетки. EMSM и MSM усредняют облако точек с разными весами по расстоянию. Оставляем для каждого метода его штатные параметры. Интервал 2,45–2,77 мкм, шаг на небе 0,1″. Не объединяем положения. Здесь нет отбраковки по другим экспозициям.
+
+1. [Центры и корреляции](kernels.csv). На медианном изображении 2,48–2,52 мкм подгоняем [радиальный профиль](../../analysis/dithers.py). В круге радиуса 1″ и полосе 2,48–2,56 мкм выбираем ячейки с полным покрытием. Вычитаем квадратичный полином отдельно в каждой ячейке, делим остатки на ERR, центрируем по медиане, нормируем по 1,4826 MAD и ограничиваем интервалом от −4 до +4. Считаем коэффициенты Пирсона rₓ, rᵧ, rλ соседних отсчётов по каждой из трёх осей.
+2. [Спектры](spectra.csv). Оставляем 474 канала внутри 2,571–2,759 мкм. Исключаем DO_NOT_USE, пропуски и неположительные ошибки. Доля площадки каждой ячейки рассчитана по сетке 16 × 16 и нормирована по доступной площади в канале. Поле coverage хранит минимальную долю покрытия. Jy — средняя яркость в пересчёте на луч PSG радиусом 0,75″. Радиус области усреднения остаётся равным 1″.
+3. [Недиагональные члены](lags.csv). В модели AR(1) корреляция пары равна произведению rₓ^|Δx| · rᵧ^|Δy| · rλ^|Δi|. Домножаем на ошибки двух ячеек и суммируем с апертурными весами обоих каналов. Для независимых направлений оставляем только совпадающие индексы. Столбцы sigma и sigma_xy дают стандартные отклонения без пространственных корреляций и с ними. В файле лагов start — индекс с нуля, lag — расстояние до второго канала, corr — нормированная корреляция. Нижний треугольник симметричен, диагональ единичная. Отбрасываем лаги начиная с band, где |rλ|^band ≤ 10⁻⁷.
+4. [Подгонки](uncertainty.csv). Для каждого положения генерируем одну матрицу из 128 наборов независимых нормальных чисел с seed = 20251222 + номер положения. Умножаем на фактор Холецкого и на стандартные отклонения. Поочерёдно берём независимые ошибки, только пространственные, только спектральные и обе связи. Сохраняем одни веса подгонки 1/sigma², свободный сдвиг длины волны и [ту же сетку флуоресценции](../../analysis/water_columns.py). Выход Q27 дан в 10²⁷ молекул/с для скорости 0,310 км/с. OPR — отношение орто- и пара-воды. sdT, sdOPR и sdQ — выборочный разброс, corrTO, corrTQ, corrOQ — корреляции параметров. chi2 — приведённое χ² исходной подгонки с диагональными весами. boundary и flags показывают число исходных и повторных подгонок на границе или без сходимости.
+
+### Медианы по четырём положениям телескопа
+
+| Метод | T, K | OPR | Q27 | σQ / σQ₀ | σOPR / σOPR₀ | χ² приведённое |
+|---|---:|---:|---:|---:|---:|---:|
+| Drizzle | 19,82 | 2,760 | 0,965 | 2,36 | 2,46 | 88,9 |
+| EMSM | 19,54 | 2,790 | 0,933 | 3,28 | 3,50 | 147,9 |
+| MSM | 18,44 | 2,907 | 0,787 | 5,24 | 5,58 | 741,8 |
+
+Множители получаем как медиану четырёх отношений разброса с обеими связями к разбросу без них. Из 6 144 повторных подгонок ни одна не достигла границы параметров и не сообщила о несходимости. Для Drizzle медианный разброс Q27 вырос с 0,00157 до 0,00378. Разница медиан Q27 между Drizzle и MSM достигает 0,178. Этот сдвиг намного больше разброса от добавления шума. Меньшая формальная ошибка у MSM сама по себе не делает метод точнее.
+
+Корреляции континуума могут включать сигнал комы. Переносим их в полосу воды как стационарную модель с разделимыми осями. Сравнение не охватывает общую калибровку, форму комы и ошибки сетки PSG. Большое приведённое χ² ограничивает интерпретацию формальных ошибок. На 17 декабря 2026 года в проверенных [метаданных C03](https://api.crossref.org/works/10.3847/2041-8213/ae7443) и приложенных данных нет разъяснения расхождения 1,03 и 0,955 за **23** декабря. Сохраняем [оба значения](../audit/README.md).
+
+### Повторение от исходных кадров
+
+Подготовьте пустой каталог work, два тёмных кадра, кэш CRDS и два окружения по [протоколу калибровки](../calibration/README.md). Сначала выполните в окружении JWST 1.20.2 следующие команды. При повторе с изменёнными настройками используйте новый каталог, поскольку существующие кубы пропускаются.
+
+```sh
+python analysis/reduce_g235.py work --download --stage rate
+python analysis/reduce_g235.py work --stage cal
+python analysis/cube_kernels.py work
+```
+
+В научном окружении `python analysis/kernel_errors.py --work work` извлекает таблицы и повторяет подгонки. Для расчёта из опубликованных спектров и корреляций достаточно `python analysis/kernel_errors.py` без сети.
+
+**English.** The 22 December G235H experiment rebuilds each individual NRS2 pointing with three gridding methods. For every spectrum we carry a separable continuum correlation model through the fractional aperture and 128 repeated fits per covariance choice. We keep the original fit weights. The median within-pointing scatter in Q grows by factors 2.36, 3.28 and 5.24 for Drizzle, EMSM and MSM. The corresponding OPR factors are 2.46, 3.50 and 5.58. Large reduced χ² values caution against interpreting these numbers as a complete uncertainty budget. The correlations can include residual signal. Grid choice, common calibration and the discrepancy between 1.03 and 0.955 on the following day remain separate questions.

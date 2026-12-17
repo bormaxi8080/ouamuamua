@@ -402,6 +402,58 @@ class Publication(unittest.TestCase):
             self.assertEqual(int(r['matches']),good)
             self.assertEqual(good,0)
 
+    def test_water_gridding(self):
+        from itertools import product
+        from statistics import median
+        groups=set(product(('drizzle','emsm','msm'),'1234'))
+        def key(row):return row['kernel'],row['position']
+        settings=read('systematics/kernels.csv')
+        self.assertEqual(len(settings),len(groups))
+        self.assertEqual({key(r) for r in settings},groups)
+        spectra={k:[] for k in groups}
+        for r in read('systematics/spectra.csv'):
+            spectra[key(r)].append(float(r['um']))
+            self.assertTrue(0<float(r['sigma'])<float(r['sigma_xy']))
+            self.assertTrue(math.isfinite(float(r['Jy'])))
+        expected={}
+        for r in settings:
+            w=spectra[key(r)]
+            self.assertEqual(len(w),474)
+            self.assertTrue(2.571<w[0]<w[-1]<2.759)
+            self.assertTrue(all(abs(b-a-.000396)<1e-9 for a,b in zip(w,w[1:])))
+            self.assertTrue(.85<float(r['coverage'])<=1.000001 and int(r['cells'])>=60)
+            self.assertTrue(all(0<float(r[f])<1 for f in ['rx','ry','rl']))
+            decay=float(r['rl'])
+            band=int(r['band'])
+            self.assertTrue(decay**band<=1e-7<decay**(band-1))
+            for lag in range(1,band):
+                for kind in ['spectrum','both']:
+                    expected[key(r),kind,lag]=[0,decay**lag]
+        with (ROOT/'data/systematics/lags.csv').open() as f:
+            for r in csv.DictReader(f):
+                k=key(r),r['kind'],int(r['lag'])
+                index,bound=expected[k]
+                self.assertEqual(int(r['start']),index)
+                self.assertTrue(0<float(r['corr'])<=bound*(1+1e-8))
+                expected[k][0]+=1
+        for (_,_,lag),(n,_) in expected.items():self.assertEqual(n,474-lag)
+        results=read('systematics/uncertainty.csv')
+        self.assertEqual(len(results),48)
+        by={(key(r),r['kind']):r for r in results}
+        for k in groups:
+            cases=[by[k,i] for i in ('diagonal','space','spectrum','both')]
+            for field in ['T_K','opr','Q27','chi2','shift_nm']:
+                self.assertEqual(len({r[field] for r in cases}),1)
+            for r in cases:
+                self.assertEqual((r['channels'],r['draws'],r['boundary'],r['flags']),('474','128','0','0'))
+                self.assertTrue(all(abs(float(r[c]))<1 for c in ('corrTO','corrTQ','corrOQ')))
+                self.assertTrue(all(float(r[c])>0 for c in ('sdT','sdOPR','sdQ')))
+        for mode in ('drizzle','emsm','msm'):
+            for field in ['sdOPR','sdQ']:
+                inflation=median(float(by[k,'both'][field])/float(by[k,'diagonal'][field]) for k in groups if k[0]==mode)
+                reference={'drizzle':(2.458,2.356),'emsm':(3.498,3.278),'msm':(5.582,5.245)}
+                self.assertAlmostEqual(inflation,reference[mode][int(field=='sdQ')],delta=.001)
+
     def test_water_fluorescence(self):
         models=read('repeat/fluorescence.csv')
         spectra=read('repeat/spectrum.csv')
