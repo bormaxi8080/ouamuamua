@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Retrieved the FORS2 night log, matched both detectors for 36 polarimetric exposures and selected two groups of 20 bias frames. Added a reproducible ESO archive query, download checksums and cross-checks against the previous exposure list.
+
 ## 2.21.0 — 2026-12-17
 
 - Published four bilingual interactive comparisons with data export and offline access, four figures, the updated books and portal checks across 990 validation settings per language.

@@ -1046,6 +1046,44 @@ class Publication(unittest.TestCase):
         self.assertFalse(any(r['lo'] for table in ('singles','bounds')
                              for r in read('radii/'+table+'.csv')))
 
+    def test_fors2_night(self):
+        from collections import Counter
+        log=read('fors/night.csv')
+        self.assertEqual(len(log),786)
+        self.assertEqual(len({x['file'] for x in log}),786)
+        selected={x['file'] for x in log if x['run']}
+        self.assertEqual(len(selected),112)
+        self.assertEqual(sum(r['tech']=='POLARIMETRY' and r['type']=='STD' for r in log),80)
+        self.assertEqual(sum(r['run']!='' and r['type']=='STD' for r in log),40)
+        for r in log:
+            if r['tech']=='POLARIMETRY' and r['type']=='STD':
+                self.assertEqual(bool(r['run']),r['filter'] in ('v_HIGH','R_SPECIAL'))
+        manifest=read('fors/manifest.csv')
+        self.assertEqual(len(manifest),113)
+        self.assertEqual({r['file'] for r in manifest},selected|{'night.csv'})
+        for r in manifest:
+            self.assertRegex(r['sha256'],r'^[a-f0-9]{64}$')
+            if r['file']!='night.csv':
+                self.assertRegex(r['fits_sha256'],r'^[a-f0-9]{64}$')
+                self.assertEqual(r['url'],'https://dataportal.eso.org/dataPortal/file/'+r['file'])
+        bias=read('fors/bias.csv')
+        self.assertEqual(Counter(x['run'] for x in bias),{'before':20,'after':20})
+        used={r['file'] for r in bias}
+        pairs=read('fors/frames.csv')
+        self.assertEqual(Counter(r['run'] for r in pairs),
+                         {'2IV':8,'2IR':8,'WDV':4,'WDR':4,'VelaV':4,'VelaR':4,'short1':2,'short2':2})
+        science={(r['band'],r['i']):r for r in read('bands/exposures.csv')}
+        for r in pairs:
+            used.update((r['chip1'],r['chip2']))
+            self.assertTrue(float(r['y1'])<1034<float(r['y2']))
+            self.assertEqual(float(r['angle']),22.5*(int(r['i'])-1))
+            self.assertEqual(r['use']=='0',r['run'].startswith('short'))
+            if r['object']=='2I':
+                s=science.pop((r['band'],r['i']))
+                self.assertEqual((s['utc'],s['chip3'],s['chip6']),(r['utc'],r['chip1'],r['chip2']))
+        self.assertFalse(science)
+        self.assertEqual(used,selected)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations
