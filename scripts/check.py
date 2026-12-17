@@ -10,6 +10,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
+from claims import calculate, validate
 from discover import page_params, parse, screen, identifiers, queries
 from bibliography import ROOT, SECTIONS, render
 from links import verdict
@@ -42,6 +43,34 @@ class Page(HTMLParser):
 
 
 class Publication(unittest.TestCase):
+    def test_claims(self):
+        rows = json.loads(text('research/claims.json'))
+        by_id = {r['id']:r for r in rows}
+        result = calculate(rows)
+        self.assertEqual(result['orbit-sheet'],209)
+        self.assertEqual(result['residual-sheet'],30)
+        self.assertAlmostEqual(result['co-revised']/result['co-original'],100)
+        self.assertAlmostEqual(result['methane-journal'],0.15)
+        self.assertEqual(by_id['water-lines']['kind'],'lower')
+        for field,invalid in [('version',''),('locator',''),('unit',''),('url',''),('kind','measurement'),
+                              ('source','C86'),('value',0),('related',['bad'])]:
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                validate([{**rows[0],field:invalid}]+rows[1:])
+        meta=json.loads(text('research/metadata.json'))
+        links=json.loads(text('research/relations.json'))
+        for item in links:
+            self.assertIn(item['source'],meta)
+            for key in ('first','second'):
+                if item[key]:
+                    self.assertIn(by_id[item[key]]['source'],[item['source'],item['target']])
+            self.assertTrue(item['en'] and item['ru'] and item['url'].startswith('https://'))
+        conversion=next(r for r in links if r['source']=='O06')
+        self.assertEqual((conversion['kind'],conversion['target']),('conversion','H18'))
+        correction=next(r for r in links if r['source']=='C43')
+        self.assertEqual(correction['url'],'https://doi.org/10.1038/s41550-021-01367-3')
+        self.assertEqual(correction['kind'],'correction')
+        self.assertIn('unchanged',correction['en'])
+
     def test_robustness(self):
         cases = read('fit/sensitivity.csv')
         self.assertEqual(len(cases),31)

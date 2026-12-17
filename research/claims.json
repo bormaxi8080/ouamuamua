@@ -1,0 +1,509 @@
+[
+  {
+    "id": "irac-flux",
+    "object": "1I",
+    "chapter": "physical-properties",
+    "epoch": "2017-11-21/22 UT",
+    "instrument": "Spitzer · IRAC CH2 · 4.5 µm",
+    "aperture": "PSF",
+    "model": "Point source · mosaic",
+    "source": "O06",
+    "version": "arXiv:1811.08072v1",
+    "url": "https://arxiv.org/pdf/1811.08072v1#page=4",
+    "locator": "PDF 2, 4, 6 · Fig. 3",
+    "quantity": "Fν",
+    "kind": "upper",
+    "value": 0.3,
+    "unit": "µJy",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": "3σ",
+    "excerpt": "σ ≈ 0.10 µJy per PSF",
+    "calculation": "scripts/claims.py",
+    "formula": "3 × 0.10 = 0.30",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Поток на 4,5 мкм",
+      "note": "По искусственным источникам в мозаике оценили шум. Это порог для точечного источника. На краю поля авторы оценили его в 0,32 мкЯн и для анализа приняли общий предел 0,30."
+    },
+    "en": {
+      "title": "Flux density at 4.5 µm",
+      "note": "Artificial sources in the mosaic give the noise per PSF. The authors adopted a global point-source limit of 0.30 µJy despite a local value of 0.32 at the edge."
+    },
+    "related": [
+      "irac-co2"
+    ]
+  },
+  {
+    "id": "irac-co2",
+    "object": "1I",
+    "chapter": "physical-properties",
+    "epoch": "2017-11-21/22 UT",
+    "instrument": "Spitzer · IRAC CH2 · 4.5 µm",
+    "aperture": "6 px · r = 5.2″ (Afρ)",
+    "model": "IRAC CH2 → Q · fluorescence",
+    "source": "O06",
+    "version": "arXiv:1811.08072v1",
+    "url": "https://arxiv.org/pdf/1811.08072v1#page=8",
+    "locator": "PDF 8 · Afρ, Q(CO₂)",
+    "quantity": "Q(CO₂)",
+    "kind": "upper",
+    "value": 9e+22,
+    "unit": "molecules/s",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": "3σ",
+    "excerpt": "0.30 µJy → 9 × 10²² s⁻¹",
+    "calculation": "scripts/claims.py",
+    "formula": "9 × 10²² / 0.30 = 3 × 10²³ s⁻¹ µJy⁻¹",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Предел выхода углекислого газа",
+      "note": "Эффективный коэффициент получен из двух чисел статьи. Он применим к этой геометрии. Радиус 5,2″ указан для расчёта пыли. Самостоятельную калибровку IRAC этот тест не выполняет."
+    },
+    "en": {
+      "title": "Carbon dioxide production limit",
+      "note": "The coefficient is inferred from two published values for this geometry. The stated radius describes the dust calculation. This check does not independently calibrate IRAC."
+    },
+    "related": [
+      "irac-flux",
+      "co-original",
+      "co-revised"
+    ]
+  },
+  {
+    "id": "co-original",
+    "object": "1I",
+    "chapter": "physical-properties",
+    "epoch": "2017-11-21/22 UT",
+    "instrument": "Spitzer · IRAC CH2 · 4.5 µm",
+    "aperture": "6 px · r = 5.2″ (Afρ)",
+    "model": "IRAC CH2 → Q · fluorescence",
+    "source": "O06",
+    "version": "arXiv:1811.08072v1",
+    "url": "https://arxiv.org/pdf/1811.08072v1#page=8",
+    "locator": "PDF 8 · Q(CO)",
+    "quantity": "Q(CO)",
+    "kind": "upper",
+    "value": 9e+21,
+    "unit": "molecules/s",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": "3σ",
+    "excerpt": "Q(CO₂) < 9 × 10²² s⁻¹",
+    "calculation": "scripts/claims.py",
+    "formula": "9 × 10²² × 0.1 ≈ 9 × 10²¹",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Первоначальный предел CO",
+      "note": "Историческая оценка. В O06 при масштабировании применили отношение эффективностей в прямом направлении. Для физического сравнения используйте пересчёт H18."
+    },
+    "en": {
+      "title": "Original CO limit",
+      "note": "Historical value. O06 scaled by the efficiency ratio in the forward direction. Use the H18 conversion for physical comparisons."
+    },
+    "related": [
+      "co-revised",
+      "irac-co2"
+    ]
+  },
+  {
+    "id": "co-revised",
+    "object": "1I",
+    "chapter": "physical-properties",
+    "epoch": "2017-11-21/22 UT",
+    "instrument": "Spitzer · IRAC CH2 · 4.5 µm",
+    "aperture": "O06 · IRAC CH2",
+    "model": "Haser · g(CO)/g(CO₂) ≈ 0.1",
+    "source": "H18",
+    "version": "arXiv:2107.06834v1",
+    "url": "https://arxiv.org/pdf/2107.06834v1#page=9",
+    "locator": "PDF 9 · §4, Eq. 20, n. 3",
+    "quantity": "Q(CO)",
+    "kind": "upper",
+    "value": 9e+23,
+    "unit": "molecules/s",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": "3σ (O06)",
+    "excerpt": "g(CO) = 2.46 × 10⁻⁴, g(CO₂) = 2.86 × 10⁻³",
+    "calculation": "scripts/claims.py",
+    "formula": "9 × 10²² / 0.1 ≈ 9 × 10²³",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Пересмотренный предел CO",
+      "note": "При той же яркости более слабой флуоресценции соответствует больше молекул. H18 округляют отношение до 0,1. Поэтому предел выше в 100 раз. С точными напечатанными g получилось бы около 1,05 × 10²⁴. Наблюдение одно."
+    },
+    "en": {
+      "title": "Revised CO limit",
+      "note": "Weaker fluorescence requires more molecules for the same flux. H18 round the ratio to 0.1, increasing the limit by a factor of 100. The printed g values would give about 1.05 × 10²⁴. Both estimates use one observation."
+    },
+    "related": [
+      "co-original",
+      "irac-flux",
+      "irac-co2"
+    ]
+  },
+  {
+    "id": "orbit-paper",
+    "object": "1I",
+    "chapter": "acceleration",
+    "epoch": "2017-10 / 2018-01",
+    "instrument": "Ground + HST",
+    "aperture": null,
+    "model": "Micheli et al. · gravity only",
+    "source": "O05",
+    "version": "Nature 559 (2018) · ESO eso1820a",
+    "url": "https://www.eso.org/public/archives/releases/sciencepapers/eso1820/eso1820a.pdf#page=3",
+    "locator": "PDF 3 · dataset",
+    "quantity": "N",
+    "kind": "reported",
+    "value": 207,
+    "unit": "positions",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": null,
+    "excerpt": "177 + 30 · 414 coordinates",
+    "calculation": "scripts/claims.py",
+    "formula": "177 + 30 = 414 / 2",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Позиции в тексте статьи",
+      "note": "Одна позиция даёт две координаты. Из суммы нельзя узнать, какие именно строки приняли авторы."
+    },
+    "en": {
+      "title": "Positions in the paper",
+      "note": "Each position supplies two coordinates. The total cannot identify the individual accepted rows."
+    },
+    "related": [
+      "orbit-sheet",
+      "residual-paper"
+    ]
+  },
+  {
+    "id": "residual-paper",
+    "object": "1I",
+    "chapter": "acceleration",
+    "epoch": "2017-10 / 2018-01",
+    "instrument": "Ground + HST",
+    "aperture": null,
+    "model": "Micheli et al. · gravity only",
+    "source": "O05",
+    "version": "Nature 559 (2018) · ESO eso1820a",
+    "url": "https://www.eso.org/public/archives/releases/sciencepapers/eso1820/eso1820a.pdf#page=4",
+    "locator": "PDF 4 · Fig. 2",
+    "quantity": "N(>3σ)",
+    "kind": "reported",
+    "value": 25,
+    "unit": "positions",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": null,
+    "excerpt": "25 / 207 · N(>5σ) = 10",
+    "calculation": "scripts/claims.py",
+    "formula": "100 × 25 / 207 ≈ 12.08%",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Отклонения за 3σ в статье",
+      "note": "Это число позиций в описании гравитационного решения. Проверяем долю. Для воспроизведения самих 25 нужна авторская маска и обработка."
+    },
+    "en": {
+      "title": "Outliers beyond 3σ in the paper",
+      "note": "This count refers to the authors’ gravitational solution. We check the fraction. Recovering the count itself needs their selection and processing."
+    },
+    "related": [
+      "orbit-paper",
+      "residual-sheet"
+    ]
+  },
+  {
+    "id": "orbit-sheet",
+    "object": "1I",
+    "chapter": "acceleration",
+    "epoch": "2017-10 / 2018-01",
+    "instrument": "Ground + HST",
+    "aperture": null,
+    "model": "MOESM2 · ab · Accept = 1",
+    "data": "data/astrometry/residuals.csv",
+    "source": "O05",
+    "version": "MOESM2 · SHA256 7ce4d594c743e72da805cec0f3f94eca6ad99524fd16a8ff7dd73659864dd91b",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-018-0254-4/MediaObjects/41586_2018_254_MOESM2_ESM.xlsx",
+    "locator": "ab · 2–217 · Accept",
+    "quantity": "N",
+    "kind": "recalculated",
+    "value": 209,
+    "unit": "positions",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": null,
+    "excerpt": "216 − 7 · 179 + 30",
+    "calculation": "scripts/claims.py",
+    "formula": "Σ(Accept = 1) = 209",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Позиции по флагу приложения",
+      "note": "Сохраняем все строки с единицей. Разница с текстом составляет две наземные позиции по числу. Их идентичность неизвестна."
+    },
+    "en": {
+      "title": "Positions flagged in the supplement",
+      "note": "Keep every row flagged 1. The ground-based count differs by two. The identities of the discrepant rows are unknown."
+    },
+    "related": [
+      "orbit-paper",
+      "residual-sheet"
+    ]
+  },
+  {
+    "id": "residual-sheet",
+    "object": "1I",
+    "chapter": "acceleration",
+    "epoch": "2017-10 / 2018-01",
+    "instrument": "Ground + HST",
+    "aperture": null,
+    "model": "MOESM2 · ab · Accept = 1",
+    "data": "data/astrometry/residuals.csv",
+    "source": "O05",
+    "version": "MOESM2 · SHA256 7ce4d594c743e72da805cec0f3f94eca6ad99524fd16a8ff7dd73659864dd91b",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-018-0254-4/MediaObjects/41586_2018_254_MOESM2_ESM.xlsx",
+    "locator": "ab · 2–217 · RA, Dec",
+    "quantity": "N(>3σ)",
+    "kind": "recalculated",
+    "value": 30,
+    "unit": "positions",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": null,
+    "excerpt": "19 + 11 · 30 / 209",
+    "calculation": "scripts/claims.py",
+    "formula": "max(|Δα* / σα|, |Δδ / σδ|) > 3",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Отклонения за 3σ по приложению",
+      "note": "Позицию учитываем один раз, даже если порог превысили обе компоненты. Исключив любые две строки при фиксированных остатках, можно получить минимум 28. Повторная подгонка меняет и другие остатки."
+    },
+    "en": {
+      "title": "Outliers beyond 3σ in the supplement",
+      "note": "Count a position once even if both components exceed the threshold. Removing any two rows at fixed residuals leaves at least 28. Refitting can move other residuals."
+    },
+    "related": [
+      "residual-paper",
+      "orbit-sheet"
+    ]
+  },
+  {
+    "id": "methane-v3",
+    "object": "3I",
+    "chapter": "atlas",
+    "epoch": "2025-12-23 UT",
+    "instrument": "JWST · NIRSpec IFU",
+    "aperture": "Ø 1.5″",
+    "model": "CH₃D / CH₄ · PSG",
+    "source": "C86",
+    "version": "arXiv:2603.20445v3 · 2026-10-25",
+    "url": "https://arxiv.org/pdf/2603.20445v3#page=6",
+    "locator": "PDF 6 · Table 1 + text, PDF 11",
+    "quantity": "D/H (CH₄)",
+    "kind": "measurement",
+    "value": 3.33,
+    "unit": "%",
+    "error_minus": 0.31,
+    "error_plus": 0.31,
+    "confidence": null,
+    "excerpt": "Q(CH₃D) / Q(CH₄) ≈ 0.25 / 1.90",
+    "calculation": "scripts/claims.py",
+    "formula": "100 × 0.25 / (4 × 1.90) ≈ 3.29%",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Метан в препринте v3",
+      "note": "При малой доле тяжёлого изотопа учитываем четыре атома H. Округлённые расходы дают приближение в пределах опубликованной ошибки. Значение в тексте сохраняем без замены."
+    },
+    "en": {
+      "title": "Methane in preprint v3",
+      "note": "Use four hydrogen sites in the dilute approximation. Rounded production rates give an estimate within the quoted uncertainty. The card retains the value in the text."
+    },
+    "related": [
+      "methane-journal"
+    ]
+  },
+  {
+    "id": "methane-journal",
+    "object": "3I",
+    "chapter": "atlas",
+    "epoch": "2025-12 · C86 v3",
+    "instrument": "JWST · NIRSpec IFU",
+    "aperture": "Ø 1.5″ (v3)",
+    "model": "CH₃D / CH₄ · journal abstract",
+    "source": "C86",
+    "version": "Nature Astronomy · 2026-10-23",
+    "url": "https://doi.org/10.1038/s41550-026-03002-5",
+    "locator": "Abstract · D/H",
+    "quantity": "D/H (CH₄)",
+    "kind": "measurement",
+    "value": 3.18,
+    "unit": "%",
+    "error_minus": 0.3,
+    "error_plus": 0.3,
+    "confidence": null,
+    "excerpt": "3.18 ± 0.30%",
+    "calculation": "scripts/claims.py",
+    "formula": "3.33 − 3.18 = 0.15 pp",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Метан в журнале",
+      "note": "В аннотации издателя другое число. Дата v3 позже даты онлайн-публикации. Это одна работа. Причину расхождения по аннотации установить нельзя. Параметры наблюдения взяты из v3."
+    },
+    "en": {
+      "title": "Methane in the journal",
+      "note": "The publisher abstract differs. Version 3 was posted after online publication. These are correlated versions of one study. The abstract does not establish why they differ. Observing details come from v3."
+    },
+    "related": [
+      "methane-v3",
+      "water-journal"
+    ]
+  },
+  {
+    "id": "water-joint",
+    "object": "3I",
+    "chapter": "atlas",
+    "epoch": "2025-11-04 UT",
+    "instrument": "ALMA · ACA",
+    "aperture": "ACA · synthesized beam",
+    "model": "SUBLIME · HDO + H₂O + CH₃OH",
+    "source": "C105",
+    "version": "Nature Astronomy 10 · 2026-04-23",
+    "url": "https://doi.org/10.1038/s41550-026-02850-5",
+    "locator": "Fig. 3 · nominal scenario",
+    "quantity": "D/H (H₂O)",
+    "kind": "lower",
+    "value": 0.46,
+    "unit": "%",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": null,
+    "excerpt": "HDO/H₂O > 9.2 × 10⁻³",
+    "calculation": "scripts/claims.py",
+    "formula": "100 × 0.0092 / 2 = 0.46%",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Вода по совместной модели ALMA",
+      "note": "Возбуждение метанола косвенно ограничивает выход воды. Результат зависит от состава газа. Спектральной регистрации самой H₂O здесь нет."
+    },
+    "en": {
+      "title": "Water from the joint ALMA model",
+      "note": "Methanol excitation indirectly constrains water production. The result depends on gas composition. There is no formal spectroscopic H₂O detection here."
+    },
+    "related": [
+      "water-lines",
+      "water-journal"
+    ]
+  },
+  {
+    "id": "water-lines",
+    "object": "3I",
+    "chapter": "atlas",
+    "epoch": "2025-11-04 UT",
+    "instrument": "ALMA · ACA",
+    "aperture": "ACA · synthesized beam",
+    "model": "SUBLIME · HDO + H₂O",
+    "source": "C105",
+    "version": "Nature Astronomy 10 · 2026-04-23",
+    "url": "https://doi.org/10.1038/s41550-026-02850-5",
+    "locator": "Fig. 3 · conservative scenario",
+    "quantity": "D/H (H₂O)",
+    "kind": "lower",
+    "value": 0.66,
+    "unit": "%",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": null,
+    "excerpt": "Q(H₂O) < 6.5 × 10²⁸ s⁻¹ · P99",
+    "calculation": "scripts/claims.py",
+    "formula": "100 × 6.6 × 10⁻³ = 0.66%",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Вода по двум линиям ALMA",
+      "note": "99-й процентиль относится к верхнему пределу выхода воды. У D/H своя нижняя граница. Два сценария используют общие данные, их нельзя усреднять."
+    },
+    "en": {
+      "title": "Water from two ALMA lines",
+      "note": "The 99th percentile applies to the upper water production limit. D/H has its own lower bound. Both scenarios use overlapping data and must not be averaged."
+    },
+    "related": [
+      "water-joint",
+      "water-journal"
+    ]
+  },
+  {
+    "id": "water-v1",
+    "object": "3I",
+    "chapter": "atlas",
+    "epoch": "2025-12-23 UT",
+    "instrument": "JWST · NIRSpec IFU",
+    "aperture": "Q-curve · 5 outer annuli",
+    "model": "Qₜ(HDO) / Qₜ(H₂O)",
+    "source": "C104",
+    "version": "arXiv:2603.06911v1 · 2026-03-06",
+    "url": "https://arxiv.org/pdf/2603.06911v1#page=13",
+    "locator": "PDF 13 · Methods",
+    "quantity": "D/H (H₂O)",
+    "kind": "measurement",
+    "value": 0.95,
+    "unit": "%",
+    "error_minus": 0.06,
+    "error_plus": 0.06,
+    "confidence": null,
+    "excerpt": "HDO/H₂O = (1.90 ± 0.13) × 10⁻²",
+    "calculation": "scripts/claims.py",
+    "formula": "1.90 / 2 = 0.95%",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Вода в препринте JWST",
+      "note": "Для оценки атомного отношения делим молекулярное на два. Версия измерения совпадает с журнальной по объекту и эпохе."
+    },
+    "en": {
+      "title": "Water in the JWST preprint",
+      "note": "Divide the molecular ratio by two for the atomic estimate. The target and observing epoch are shared with the journal version."
+    },
+    "related": [
+      "water-journal"
+    ]
+  },
+  {
+    "id": "water-journal",
+    "object": "3I",
+    "chapter": "atlas",
+    "epoch": "2025-12-23 UT",
+    "instrument": "JWST · NIRSpec IFU",
+    "aperture": "Q-curve · 5 outer annuli",
+    "model": "Qₜ(HDO) / Qₜ(H₂O)",
+    "source": "C104",
+    "version": "Nature 655 · 2026-06-22",
+    "url": "https://doi.org/10.1038/s41586-026-10771-6",
+    "locator": "Methods · HDO · Extended Data Fig. 1a",
+    "quantity": "D/H (H₂O)",
+    "kind": "measurement",
+    "value": 0.98,
+    "unit": "%",
+    "error_minus": 0.06,
+    "error_plus": 0.06,
+    "confidence": "1σ",
+    "excerpt": "HDO/H₂O = (1.95 ± 0.13) × 10⁻²",
+    "calculation": "scripts/claims.py",
+    "formula": "1.95 / 2 = 0.975% ≈ 0.98%",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Вода в журнале Nature",
+      "note": "Использованы скорости выхода из внешних колец. Сохраняем округление и погрешность авторов. Сравнивать с ALMA можно только с учётом разницы эпох, методов и вида ограничения."
+    },
+    "en": {
+      "title": "Water in Nature",
+      "note": "Production rates come from outer annuli. We retain the authors’ rounding and uncertainty. Comparison with ALMA requires accounting for epoch, method and the type of bound."
+    },
+    "related": [
+      "water-v1",
+      "water-joint",
+      "water-lines",
+      "methane-journal"
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "conversion",
+    "source": "O06",
+    "target": "H18",
+    "first": "co-original",
+    "second": "co-revised",
+    "url": "https://arxiv.org/pdf/2107.06834v1#page=9",
+    "ru": "Изменено направление пересчёта по эффективности флуоресценции. Предел CO вырос в 100 раз при том же сигнале IRAC.",
+    "en": "The conversion inverts the fluorescence efficiency ratio. The CO limit increases a hundredfold for the same IRAC signal."
+  },
+  {
+    "kind": "correction",
+    "source": "C43",
+    "target": null,
+    "first": null,
+    "second": null,
+    "url": "https://doi.org/10.1038/s41550-021-01367-3",
+    "ru": "Издатель дополнил сведения об аффилиации Эрика Виллара. Вывод о размерах частиц не изменился.",
+    "en": "The publisher added an affiliation for Eric Villard. The grain-size inference is unchanged."
+  },
+  {
+    "kind": "versions",
+    "source": "C86",
+    "target": null,
+    "first": "methane-v3",
+    "second": "methane-journal",
+    "url": "https://doi.org/10.1038/s41550-026-03002-5",
+    "ru": "В журнале D/H метана ниже на 0,15 процентного пункта. Версия arXiv v3 датирована двумя днями позже.",
+    "en": "The journal methane D/H is 0.15 percentage points lower. The arXiv v3 posting came two days later."
+  },
+  {
+    "kind": "versions",
+    "source": "C104",
+    "target": null,
+    "first": "water-v1",
+    "second": "water-journal",
+    "url": "https://doi.org/10.1038/s41586-026-10771-6",
+    "ru": "В журнале D/H воды выше на 0,03 процентного пункта. Это две оценки одной серии наблюдений.",
+    "en": "The journal water D/H is 0.03 percentage points higher. Both estimates use the same observing series."
+  },
+  {
+    "kind": "sample",
+    "source": "O05",
+    "target": null,
+    "first": "orbit-paper",
+    "second": "orbit-sheet",
+    "url": "https://doi.org/10.1038/s41586-018-0254-4",
+    "ru": "Текст и флаг приложения дают разные выборки. Набор из статьи пока нельзя однозначно восстановить.",
+    "en": "The paper and supplement flags give different counts. The published sample cannot yet be uniquely identified."
+  },
+  {
+    "kind": "model",
+    "source": "C105",
+    "target": null,
+    "first": "water-joint",
+    "second": "water-lines",
+    "url": "https://doi.org/10.1038/s41550-026-02850-5",
+    "ru": "Два сценария анализа общего спектра ALMA дают разные нижние границы D/H.",
+    "en": "Two analyses of the same ALMA data yield different lower bounds on D/H."
+  }
+]
