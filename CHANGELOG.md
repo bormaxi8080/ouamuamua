@@ -4,6 +4,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Read the release date for the exact VERSION in citation and EPUB metadata, even when the changelog starts with work in progress.
 - Recovered NIRI stack membership and compared the two GD 246 zero points. Reprocessed the GMOS target chip from raw frames with the recorded bias and flats. Tested narrow tails at eight orientations.
 - Registered all 53 ACAM images against Pan-STARRS, combined seven runs and tested three apertures and four simulated brightness levels on held-out sky positions.
 - Matched 30 astrometric positions to 45 Hubble F350LP exposures. Preserved 15 unmatched frames, measured background scatter and recorded byte ranges and hashes of the science and quality arrays.

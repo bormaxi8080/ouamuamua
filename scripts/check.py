@@ -18,7 +18,7 @@ from events import closest
 from assist import patch, GM, R
 from measurements import read
 from index_doi import updates
-from webdata import payload, versioned_index
+from webdata import payload, versioned_index, release_date
 
 
 def text(path):
@@ -506,6 +506,10 @@ class Publication(unittest.TestCase):
             return (int(a),int(b),int(c),{'alpha':0,'beta':1,None:2}[stage],int(n or 0))
         releases = re.findall(r'^## (\S+) — \d{4}-\d\d-\d\d$', text('CHANGELOG.md'), re.M)
         self.assertEqual(version, releases[0])
+        day = release_date('## Unreleased\n'+text('CHANGELOG.md'),version)
+        self.assertIn(f'date-released: "{day}"',text('CITATION.cff'))
+        with self.assertRaises(ValueError):
+            release_date('## Unreleased',version)
         self.assertEqual(len(releases), len(set(releases)))
         self.assertEqual(releases, sorted(releases, key=order, reverse=True))
 

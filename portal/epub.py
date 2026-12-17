@@ -6,6 +6,9 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from html import escape
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from webdata import release_date
+
 def pack(source,target):
     book=json.loads(source.read_text(encoding='utf-8'))
     lang=book['lang']
@@ -33,7 +36,7 @@ def pack(source,target):
     for n,(name,(typ,_)) in enumerate(assets.items()):
         props=' properties="nav"' if name=='nav.xhtml' else ' properties="cover-image"' if name=='img/eso1737a.jpg' else ''
         items+=f'<item id="item{n}" href="{name}" media-type="{typ}"{props}/>'
-    date=Path('../CHANGELOG.md').read_text().split('## ',1)[1].splitlines()[0].split()[-1]
+    date=release_date(Path('../CHANGELOG.md').read_text(),book['version'])
     package=f'''<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="{lang}">
     <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:identifier id="uid">{uid}</dc:identifier><dc:title>{title}</dc:title>

@@ -27,11 +27,18 @@ def versioned_index():
                   lambda match: match[1] + '?v=' + version, data)
 
 
+def release_date(log, version):
+    from datetime import date
+    matches = re.findall(r'^## '+re.escape(version)+r' — (\d{4}-\d{2}-\d{2})$', log, re.M)
+    if len(matches)!=1:
+        raise ValueError(f'Expected one dated entry for {version}')
+    return date.fromisoformat(matches[0]).isoformat()
+
+
 if __name__ == '__main__':
     cff = ROOT / 'CITATION.cff'
     version = (ROOT / 'VERSION').read_text().strip()
-    latest = (ROOT / 'CHANGELOG.md').read_text().split('## ',1)[1].splitlines()[0]
-    date = latest.split()[-1]
+    date = release_date((ROOT / 'CHANGELOG.md').read_text(),version)
     content = re.sub('^version: .*$',f'version: "{version}"',cff.read_text(),flags=re.M)
     cff.write_text(re.sub('^date-released: .*$',f'date-released: "{date}"',content,flags=re.M))
     (ROOT / 'explorer.html').write_text(versioned_index(), encoding='utf-8')
