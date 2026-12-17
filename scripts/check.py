@@ -402,6 +402,36 @@ class Publication(unittest.TestCase):
             self.assertEqual(int(r['matches']),good)
             self.assertEqual(good,0)
 
+    def test_validation_water(self):
+        from statistics import median
+        from itertools import combinations
+        profiles=read('validation/channels.csv')
+        cov=read('validation/covariance.csv')
+        self.assertEqual(len(profiles),4*(88+89+474))
+        self.assertTrue(all(float(r['coverage'])>.95 for r in profiles))
+        self.assertEqual(len(cov),4*((88+89+474)*9-3*36))
+        bounds={'train':(2.48,2.515,88),'test':(2.525,2.56,89),'water':(2.571,2.759,474)}
+        for r in profiles:
+            lo,hi,n=bounds[r['part']]
+            self.assertTrue(lo<float(r['um'])<hi and int(r['i'])<n)
+        for r in cov:
+            self.assertLess(int(r['start'])+int(r['lag']),bounds[r['part']][2])
+            if r['lag']=='0':self.assertTrue(min(float(r[k]) for k in ('joint','separable'))>0)
+        fits=read('validation/gls.csv')
+        self.assertEqual(len(fits),12)
+        self.assertTrue(all(r['flags']=='0' and r['channels']=='474' for r in fits))
+        pairs=read('validation/differences.csv')
+        self.assertEqual(len(pairs),36)
+        for model,ratio in [('diagonal',2.126),('separable',1.114),('joint',.819)]:
+            test=[r for r in pairs if r['method']==model and r['part']=='test']
+            self.assertEqual({(r['a'],r['b']) for r in test},set(combinations('1234',2)))
+            self.assertAlmostEqual(median(float(r['scatter']) for r in test),ratio,delta=.001)
+            for r in test:
+                old,=[p for p in pairs if p['part']=='train' and all(p[k]==r[k] for k in ('method','a','b'))]
+                self.assertAlmostEqual(float(r['scatter'])/float(old['scatter']),float(r['calibrated']))
+        for r in read('validation/prediction.csv'):
+            self.assertAlmostEqual(float(r['raw']),float(r['observed_uJy'])/float(r['predicted_uJy']))
+
     def test_water_gridding(self):
         from itertools import product
         from statistics import median

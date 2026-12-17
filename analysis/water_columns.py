@@ -73,15 +73,18 @@ class Grid:
         k=pos.astype(int)
         return self.f[:,:,k,:]+(self.f[:,:,k+1,:]-self.f[:,:,k,:])*(pos-k)[None,None,:,None]
 
-    def fit(self,spectrum,sigma,shift_nm=0,degree=2,thin=False,free=False,residuals=None):
+    def fit(self,spectrum,sigma,shift_nm=0,degree=2,thin=False,free=False,residuals=None,whiten=None):
         a,b=spectrum[self.channels],sigma[self.channels]
         ok=np.isfinite(a)&np.isfinite(b)&(b>0)
         if ok.mean()<.9:return None
         y,e=a[ok],b[ok]
         pol=np.polynomial.legendre.legvander((self.x[self.channels][ok]-2.665)/.095,degree)
-        q=np.linalg.qr(pol/e[:,None],mode='reduced')[0]
+        # GLS must apply the same whitening transform to the continuum and to the lines.
+        if whiten is not None and not ok.all():raise ValueError('Mask the covariance before fitting')
+        design=pol/e[:,None] if whiten is None else whiten(pol)
+        q=np.linalg.qr(design,mode='reduced')[0]
         def remove(v):
-            z=v/e
+            z=v/e if whiten is None else whiten(v)
             return z-q@(q.T@z)
         target=remove(y)
         cache=self.sample(shift_nm)[:,:,ok,:]

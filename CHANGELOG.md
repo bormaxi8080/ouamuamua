@@ -2,6 +2,9 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Tested three error models on held-out G235H wavelengths and six exposure differences. Propagated the full covariance through water GLS fits.
 ## 2.13.0 — 2026-12-17
 
 - Published six studies with direct URLs, three interactive plots, JSON exports, 18 CSV files and six new figures in both languages. Rebuilt the PDF and EPUB editions.
