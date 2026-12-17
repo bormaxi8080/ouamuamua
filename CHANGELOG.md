@@ -2,7 +2,9 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.19.0 — 2026-12-17
+
+- Published four bilingual FORS2 and dust comparisons, four print figures and fourteen CSV tables. Rebuilt the offline site and both PDF and EPUB editions.
 
 - Integrated separate polarisation channels at 129 wavelengths for 36 dust mixtures, with four independent Sobol scrambles. Added exposure-level airmass checks and exact area-fraction intervals for the two measured bands.
 

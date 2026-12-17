@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330">
+<title>2I · 9 → 129 · max |ΔP|</title>
+<rect width="900" height="330" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="38" >2I   ·   max |ΔP|   ·   %</text>
+<text x="636" y="38" fill="#6edcc8">●   V</text>
+<text x="772" y="38" fill="#fec47f">■   R</text>
+<text x="112" y="269.0" text-anchor="end">0.0001</text>
+<path stroke="#415665" d="M128 263.0H856"/><text x="112" y="220.0" text-anchor="end">0.001</text>
+<path stroke="#415665" d="M128 214.0H856"/><text x="112" y="171.0" text-anchor="end">0.01</text>
+<path stroke="#415665" d="M128 165.0H856"/><text x="112" y="122.0" text-anchor="end">0.1</text>
+<path stroke="#415665" d="M128 116.0H856"/><text x="112" y="73.0" text-anchor="end">1</text>
+<path stroke="#415665" d="M128 67.0H856"/><circle cx="205" cy="98.761" r="6" fill="#6edcc8"/><text x="213" y="303" text-anchor="middle">9 → 17</text>
+<circle cx="393" cy="145.413" r="6" fill="#6edcc8"/><text x="401" y="303" text-anchor="middle">17 → 33</text>
+<circle cx="581" cy="179.076" r="6" fill="#6edcc8"/><text x="589" y="303" text-anchor="middle">33 → 65</text>
+<circle cx="769" cy="205.832" r="6" fill="#6edcc8"/><text x="777" y="303" text-anchor="middle">65 → 129</text>
+<polyline points="205,98.761 393,145.413 581,179.076 769,205.832" stroke="#6edcc8" stroke-dasharray="none" stroke-width="2" fill="none"/><rect x="215" y="108.699" width="12" height="12" fill="#fec47f"/><rect x="403" y="177.932" width="12" height="12" fill="#fec47f"/><rect x="591" y="200.220" width="12" height="12" fill="#fec47f"/><rect x="779" y="230.357" width="12" height="12" fill="#fec47f"/><polyline points="221,114.699 409,183.932 597,206.220 785,236.357" stroke="#fec47f" stroke-dasharray="9 5" stroke-width="2" fill="none"/>
+</g></svg>

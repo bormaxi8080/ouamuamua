@@ -62,9 +62,9 @@ for(const lang of ['ru','en']){
  for(const id of ['aug-ratio','dec-ratio','miri-water1','swan-15'])assert.ok(text.includes('href="#claim/'+id+'"'),id)
  const views=new Set(Array.from(text.matchAll(/href="#compare\/([a-z]+)"/g),m=>m[1]))
  assert.deepEqual([...views].sort(),['audit','calibration','chemistry','dust','orbits','profiles','questions','reduction','repeat','retrieval','systematics','validation'])
- for(const study of ['gls','lines','standards','exposures','filters','footprint','response','excitation','crossvisit','masking','precision23','ethane','dispersion','methane17','uvfield','swanfit','swanhistory','lyalpha'])assert.ok(text.includes('href="#compare/validation/'+study+'"'),study)
+ for(const study of ['gls','lines','standards','exposures','filters','footprint','response','excitation','crossvisit','masking','precision23','ethane','dispersion','methane17','uvfield','swanfit','swanhistory','lyalpha','fors2','wavelengths','orientations','admixture'])assert.ok(text.includes('href="#compare/validation/'+study+'"'),study)
  for(const study of ['shifts','seasons','transport','neighbors','sampling'])assert.ok(text.includes('href="#compare/systematics/'+study+'"'),study)
- for(const plot of ['flybys','borisov-dust','miri','co-audit','carbon','miri-rings','swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters','paired-blocks','channel-shifts','water-depth','scan-clock','dust-orders','dither-water','mask-edge','stellar-clock','fluor-rings','polar-grid','cube-errors','blend-offsets','swan-decade','expanding-water','nearby-lines','dust-weights','noise-transfer','water-gls','line-registration','swan-colour','miri-positions','vlt-bands','miri-shared','miri-predict','miri-quench'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
+ for(const plot of ['flybys','borisov-dust','miri','co-audit','carbon','miri-rings','swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters','paired-blocks','channel-shifts','water-depth','scan-clock','dust-orders','dither-water','mask-edge','stellar-clock','fluor-rings','polar-grid','cube-errors','blend-offsets','swan-decade','expanding-water','nearby-lines','dust-weights','noise-transfer','water-gls','line-registration','swan-colour','miri-positions','vlt-bands','dust-response','dust-resolution','dust-rotations','dust-fractions','miri-shared','miri-predict','miri-quench'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
 }
 for(const r of data.comparison.atlas){
  assert.ok(archive.sources.some(source=>source.id===r.source),r.id)
@@ -89,6 +89,10 @@ assert.deepEqual(Object.keys(data.comparison).filter(k=>k.startsWith('val_')).so
 for(const [key,n] of Object.entries(experiments))assert.equal(data.comparison['val_'+key].length,n,key)
 assert.ok(data.comparison.val_exposures.every(r=>+r.f_ring>0&&+r.f_ring<=1))
 
+for(const [key,n] of Object.entries({models:792,weights:16,replicas:360,allowed:120})){
+ assert.equal(data.comparison['d19_'+key].length,n,key)
+ assert.ok(read('sw.js').includes('data/bands/'+key+'.csv'))
+}
 for(const [key,n] of Object.entries({td1:408,rings:40,examples:3611,comparison:720,history:66,scenarios:624,errors:117})){
  assert.equal(data.comparison['s18_'+key].length,n,key)
  assert.ok(read('sw.js').includes('data/swan/'+key+'.csv'))

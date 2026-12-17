@@ -105,6 +105,53 @@ At a single wavelength the chain appears to match the measured R value (−0.82 
 
 The [calculation](../../data/validation/polarisation.csv) uses three nodes per band. Finer size, orientation and wavelength sampling can change the result. Laboratory filter curves omit some losses between the atmosphere and the detector.
 
+### Which photons set the result?
+
+The [observations on 20 March 2020](https://www.nature.com/articles/s41467-021-22000-x#Tab1) give us a way to test the required spectral resolution. Each wavelength contributes light polarised perpendicular and parallel to the scattering plane. A detector counts photons. We sum the two channels separately with their spectral weights, then divide the difference by the sum.
+
+[Compare the FORS2 response terms](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fors2) for any of the 36 dust mixtures. The [ESO log](../../data/bands/exposures.csv) has eight exposures in each filter. Airmass fell from 1.568 to 1.474 as the comet rose. We use the [mean Paranal extinction curve](https://arxiv.org/pdf/1011.6156#page=15) at the recorded airmasses, two idealised aluminium reflections and [laboratory quantum efficiency for Thor](https://www.eso.org/sci/php/optdet/instruments/fors2/qeu.html), the primary chip.
+
+| Photon weights | Mean V wavelength, nm | Mean R wavelength, nm |
+|---|---:|---:|
+| Solar spectrum and filter | 556.60 | 651.68 |
+| Adding only the atmosphere | 557.37 | 653.30 |
+| Only the mirrors | 556.38 | 650.96 |
+| Only the detector | 558.84 | 653.96 |
+| All three factors | 559.30 | 654.82 |
+
+![Difference in cumulative photon fractions between the combined response and filter alone. The largest short-wavelength deficit is about three percentage points in both bands.](../plots/dust-response.svg)
+
+At each wavelength we compare the fraction of photons arriving shortward of it. In V, for instance, the share below 553 nm falls by 2.89 percentage points. Both curves return to zero on the right because each band is normalised to its own photon count. This graph cannot give the absolute light loss.
+
+### What limits the precision?
+
+The [129-wavelength calculation](https://bormaxi8080.github.io/ouamuamua/#compare/validation/wavelengths) has a spacing of 4.22 nm. We change one grid at a time and record the largest absolute change in polarisation across 36 mixtures. The numbers below are percentage points for the combined response.
+
+| Grid change | V | R |
+|---|---:|---:|
+| 9 → 17 wavelengths | 0.22481 | 0.10630 |
+| 33 → 65 wavelengths | 0.00516 | 0.00144 |
+| 65 → 129 wavelengths | 0.00147 | 0.00035 |
+| 5 → 9 radii | 1.01949 | 0.72270 |
+
+![Maximum change in polarisation over four wavelength refinements. Each step on the vertical scale represents a factor of ten.](../plots/dust-resolution.svg)
+
+The reported observational errors are 0.15 and 0.13 percentage points. The last spectral refinement changes each result by less than one hundredth of its observational error. Size sampling remains a large source of uncertainty. Switching from the filter alone to the combined response moves V by up to 0.118 points and R by 0.104. Varying only the airmass over the eight exposures in either band gives a [range](../../data/bands/exposure_effects.csv) of at most 0.0014 points.
+
+[Rotate the grains](https://bormaxi8080.github.io/ouamuamua/#compare/validation/orientations) in a chain of four silicate spheres. Set the size exponent q to 2.5 and let chains account for 20% of the geometric area. The first run gives −1.045% in V, almost exactly the measured value. The second run with the same physical parameters gives −0.009%. A single favourable run can be misleading.
+
+![Polarisation of silicate chains for four independent sets of 256 orientations. The fifth row pools intensities across all 1024 orientations.](../plots/dust-rotations.svg)
+
+Pooling 1024 orientations gives −0.6344% in V and +1.1894% in R. Even the sign disagrees in R. The standard deviations across runs are 0.526 and 0.375 percentage points respectively. This spread comes from sampling rotations in the model. It gives no evidence for changes in the comet.
+
+### Can the aggregate fraction reconcile both bands?
+
+[Allow any area fraction](https://bormaxi8080.github.io/ouamuamua/#compare/validation/admixture) from 0 to 100%. For this example V permits 21.91–24.16%, while R needs 51.76–57.49%. These intervals do not overlap. Each intensity is linear in area fraction, so the bounds can be solved exactly given the intensities.
+
+![Predicted polarisation against the area fraction of chains. The V curve reaches its observed value at a lower fraction than the R curve.](../plots/dust-fractions.svg)
+
+We tested two shapes, two compositions and three size exponents. [None of the twelve combinations](../../data/bands/allowed.csv) admitted a common fraction for V and R in the pooled calculation. The same held in each individual run. This finding is conditional on the selected aggregates, a Fresnel model for large grains and a shared composition for the two components. A physical interpretation needs denser size sampling, other morphologies and calibration of both polarimeter beams. [Methods and limitations](../../data/bands/README.md).
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

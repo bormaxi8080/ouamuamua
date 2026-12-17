@@ -2,6 +2,50 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Пыль 2I и отклик FORS2 · 2.19
+
+[Отклик FORS2](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fors2) · [Сетка длин волн](https://bormaxi8080.github.io/ouamuamua/#compare/validation/wavelengths) · [Ориентации](https://bormaxi8080.github.io/ouamuamua/#compare/validation/orientations) · [Доля агрегатов](https://bormaxi8080.github.io/ouamuamua/#compare/validation/admixture)
+
+[Методика, формулы и манифесты](../data/bands/README.md). Из корня проекта в Python 3.12 с NumPy 2.2.6 пересчитайте результаты из сохранённых интенсивностей. Проверка границ включает пример, в котором сетка 5%, 20%, 50% пропускает допустимое решение.
+
+```sh
+python analysis/test_dust_integral.py
+python analysis/dust_integral.py
+python scripts/dust_plots.py
+git diff --exit-code -- data/bands docs/plots
+```
+
+Для обновления исходных данных используйте отдельное окружение с [закреплёнными зависимостями](requirements.txt). В новый каталог WORK загрузите входы в соответствии с тремя манифестами. Размер и содержимое ответов архивов могут меняться. При несовпадении хеша потребуется сопоставить версии. Скрипт не перезаписывает изменившиеся входные файлы.
+
+```sh
+python -m pip install -r analysis/requirements.txt h5py==3.16.0 treams==0.4.7 miepython==3.0.2 pypdf==7.4.1
+python - <<'PY'
+from pathlib import Path
+import subprocess,sys
+sys.path.insert(0,'analysis')
+from calibration_io import rows,check
+from aggregate import URL,SHA
+from dust_precision import GRAPHITE
+folder=Path('WORK')
+folder.mkdir(exist_ok=True)
+inputs=[(r['file'],r['url'],r['sha256']) for source in ('validation/filters','bands/sources','bands/headers') for r in rows(source+'.csv')]
+inputs.append(('sil',URL,SHA))
+for key,digest in GRAPHITE.items():
+    inputs.append((key,URL.replace('silD03','C'+key+'D03_0.10'),digest))
+for name,url,digest in inputs:
+    path=folder/name
+    if not path.exists():
+        subprocess.run(['curl','-fsSL','--retry','2',url,'-o',str(path)],check=True)
+    check(path,digest)
+PY
+python analysis/dust_response.py --work WORK
+python analysis/dust_control.py --work WORK
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 python analysis/dust_spectrum.py --work WORK --cache CACHE --jobs 4
+python analysis/dust_integral.py
+```
+
+**English.** The short path uses the saved intensities without network access. For a fresh run, download the manifest inputs and optical constants, verify file hashes, replay the direct comparison and rebuild the coupled scattering grid. Each completed wavelength is cached. The low-order comparison uses 17 wavelengths. Tiny differences in matrix arithmetic across platforms can affect the last digits.
+
 ## Отклик SWAN 2.18 · SWAN response
 
 [Таблицы и формулы](../data/swan/README.md) · [Поля звёзд](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield) · [Ошибка прогноза](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit) · [Отклик](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) · [Выход воды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha)
@@ -224,7 +268,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.18.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.19.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|
