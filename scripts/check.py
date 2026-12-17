@@ -261,6 +261,57 @@ class Publication(unittest.TestCase):
             self.assertEqual(newer[param],expected)
             self.assertNotIn(param,opt)
 
+    def test_swan_moving_apertures(self):
+        from datetime import datetime
+        from statistics import median
+        maps={r['file']:r for r in read('reduction/maps.csv')}
+        self.assertEqual(len(maps),48)
+        sample=read('reduction/signal.csv')
+        self.assertEqual(len(sample),48)
+        for r in sample:
+            m=maps[r['file']]
+            start,stop=map(datetime.fromisoformat,[m['start'],m['stop']])
+            mid=start+(stop-start)/2
+            self.assertEqual(r['mid_utc'],mid.isoformat(timespec='seconds'))
+            self.assertEqual(r['date'],mid.date().isoformat())
+            self.assertTrue(0.75<=float(r['coverage'])<=1.00001)
+            if r['radius_km']=='5000000':
+                self.assertGreater(float(r['signal']),max(float(r[k]) for k in 'm9 m6 m3 p3 p6 p9'.split()))
+        rates=read('reduction/recovery.csv')
+        self.assertEqual(len(rates),96)
+        for history,expected in [('steady',1.129),('power',.583)]:
+            rows=[r for r in rates if r['history']==history and r['radius_km']=='5000000']
+            training=[float(r['published'])/float(r['scaled_Q']) for r in rows if r['train']=='1']
+            self.assertEqual(len(training),7)
+            self.assertAlmostEqual(median(training),1)
+            held=[abs(float(r['scaled_Q'])/float(r['published'])-1) for r in rows if r['date']>='2025-12']
+            self.assertEqual(len(held),9)
+            self.assertAlmostEqual(median(held),expected,delta=.0006)
+
+    def test_transfer_and_dust_predictions(self):
+        from audit import annuli
+        transfer=read('reduction/transfer.csv')
+        self.assertEqual(len(transfer),80)
+        for r in transfer:
+            self.assertTrue(0<float(r['ratio'])<1.1)
+            if r['psf']=='0' and r['tau']=='0':
+                rh,d=(2.202,1.799) if r['visit']=='6' else (2.541,1.826)
+                self.assertAlmostEqual(float(r['ratio']),annuli(rh,d,int(r['length_km']),50000)[-1],delta=.00003)
+        mixtures=read('reduction/mixtures.csv')
+        self.assertEqual(len(mixtures),60)
+        self.assertEqual(sum(float(r['PV18_06'])<0 for r in mixtures),13)
+        for r in mixtures:
+            chi=0.
+            for obs in read('comparison/polarimetry.csv'):
+                if obs['flag']=='b' or float(obs['phase_deg'])<=20:
+                    continue
+                value=float(r['P'+obs['band']+obs['phase_deg'].replace('.','_')])
+                chi+=((value-float(obs['Pr_pct']))/float(obs['error_pct']))**2
+            self.assertTrue(math.isclose(chi+float(r['chi_mm']),float(r['score']),rel_tol=1e-7))
+        best=min(mixtures,key=lambda r:float(r['score']))
+        self.assertAlmostEqual(float(best['flux106']),10.18,places=2)
+        self.assertTrue(float(best['PV18_06'])>0 and float(best['PR18_06'])>0)
+
     def test_visit_clock_and_methane_masks(self):
         from datetime import time
         clocks = read('reduction/clocks.csv')
