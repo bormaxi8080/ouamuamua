@@ -254,6 +254,45 @@ class Publication(unittest.TestCase):
             self.assertEqual(newer[param],expected)
             self.assertNotIn(param,opt)
 
+    def test_synchronised_orbits(self):
+        from compare_orbits import KM_S
+        rows=read('comparison/orbits.csv')
+        events=read('flyby/events.csv')
+        self.assertEqual(len(rows),1077)
+        for key in ('1I','2I','3I'):
+            series=[r for r in rows if r['object']==key]
+            self.assertEqual([int(r['day']) for r in series],list(range(-179,180)))
+            event=next(r for r in events if r['object']==key.lower() and r['centre']=='sun')
+            self.assertEqual(series[179]['sun_au'],event['au'])
+            self.assertEqual(min(series,key=lambda r:float(r['sun_au']))['day'],'0')
+            self.assertEqual(max(series,key=lambda r:float(r['speed_km_s']))['day'],'0')
+            # Check the analytic derivative with a centred numerical difference on every segment.
+            from events import position
+            vectors=[[float(r[k]) for k in 'x y z vx vy vz'.split()] for r in read('flyby/vectors.csv')
+                     if r['series']==key.lower()]
+            for point in series:
+                t=float(event['offset_days'])+int(point['day'])
+                i=int(t)
+                h=1e-4
+                left,right=(position(vectors[i],vectors[i+1],t-i+dt) for dt in (-h,h))
+                self.assertAlmostEqual(math.dist(left,right)*KM_S/(2*h),float(point['speed_km_s']),places=5)
+        self.assertAlmostEqual(KM_S,1731.45684,places=4)
+
+    def test_borisov_dust(self):
+        from compare_orbits import same_phase
+        pol=read('comparison/polarimetry.csv')
+        self.assertEqual(len(pol),11)
+        self.assertFalse(list(same_phase(pol,33)))
+        self.assertEqual([r[1] for r in same_phase(pol,18.06)],['V','R'])
+        for r in read('comparison/phase.csv'):
+            self.assertLessEqual(float(r['from_deg']),28.2)
+            self.assertGreaterEqual(float(r['to_deg']),28.2)
+        for mode in (100,1000):
+            rows=[r for r in read('comparison/dust.csv') if int(r['mode_um'])==mode]
+            for name,target in [('count',mode),('area',1+3.5*(mode-1)/1.5)]:
+                peak=max(rows,key=lambda r:float(r[name+'_relative']))
+                self.assertAlmostEqual(float(peak['radius_um']),target,places=4)
+
     def test_approaches(self):
         states = [[x-1.25,2,0,1,0,0] for x in range(3)]
         t,d = closest(states)

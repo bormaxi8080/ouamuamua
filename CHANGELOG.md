@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Aligned heliocentric distance and speed for all three visitors on a common perihelion clock. Matched the 2I polarimetry by phase and reproduced two dust distributions.
+
 ## 2.5.0 — 2026-12-17
 
 - Published [four bilingual experiments](https://bormaxi8080.github.io/ouamuamua/#physics) with plots, model controls, versioned JSON exports, offline CSV files and links to the methods. Rebuilt the PDF and EPUB editions with the [physical comparisons](data/physics/README.md) and [astrometric predictions](data/fit/README.md).
