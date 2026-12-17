@@ -1194,6 +1194,42 @@ class Publication(unittest.TestCase):
             for k in ('pr','ur','nq','nu'):
                 self.assertEqual(bool(r[k]),valid)
 
+    def test_tetra_orbits(self):
+        from itertools import permutations
+        rules=read('tetra/rule.csv')
+        for degree,n,reps in [(11,50,6),(17,110,10),(23,194,15),(29,302,21),(41,590,36),(59,1202,66)]:
+            rows=[r for r in rules if int(r['degree'])==degree]
+            self.assertEqual(len(rows),reps)
+            samples={}
+            for r in rows:
+                x,y,z=(float(r[k]) for k in 'xyz')
+                self.assertTrue(x>=y>=abs(z))
+                self.assertAlmostEqual(x*x+y*y+z*z,1.,9)
+                orbit={(a*i,b*j,c*i*j) for a,b,c in permutations((x,y,z))
+                       for i in (-1,1) for j in (-1,1)}
+                self.assertEqual(len(orbit),int(r['count']))
+                self.assertFalse(orbit.intersection(samples))
+                self.assertGreater(float(r['weight']),0)
+                samples.update(dict.fromkeys(orbit,float(r['weight'])/len(orbit)))
+            self.assertEqual(len(samples),n)
+            for p in range(degree+1):
+                self.assertAlmostEqual(sum(w*x**p for (x,y,z),w in samples.items()),
+                                       0 if p%2 else 1/(p+1),9)
+            for p,q,t,expected in [(1,1,1,0),(2,2,0,1/15),(2,2,2,1/105),(4,4,2,1/1155)]:
+                self.assertAlmostEqual(sum(w*x**p*y**q*z**t for (x,y,z),w in samples.items()),expected,10)
+
+    def test_tetra_frames(self):
+        controls=read('tetra/controls.csv')
+        self.assertEqual(len(controls),12)
+        self.assertEqual(len({(r['a'],r['um'],r['carbon']) for r in controls}),12)
+        for r in controls:
+            self.assertEqual((r['samples'],r['seed']),('16','5011'))
+            for key in ('direct','mirror'):
+                self.assertTrue(0<=float(r[key])<1e-6)
+            for key in 'sp':
+                self.assertTrue(0<float(r[key+'41'])<math.inf)
+                self.assertTrue(0<float(r[key+'59'])<math.inf)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations

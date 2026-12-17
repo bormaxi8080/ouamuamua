@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Implemented a deterministic orientation integral for tetrahedral 2I dust with Lebedev directions and a periodic spin grid. Checked the symmetry reduction, detector channels and a finer rule at twelve material and size combinations.
+
 ## 2.22.0 — 2026-12-17
 
 - Published paired detector maps, standard-star measurements, aperture curves and a sky-window comparison in Russian and English. Updated the offline atlas, both PDF and EPUB editions, and the validation sweep to 1,084 parameter combinations per language.
