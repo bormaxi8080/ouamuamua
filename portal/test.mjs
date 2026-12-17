@@ -56,13 +56,13 @@ assert.ok(data.stations.every(s=>s.name && s.count>0))
 assert.equal(data.stations.reduce((n,r)=>n+r.count,0),209)
 assert.ok(data.positions.every(p=>p.length===361 && p.every(x=>x.every(Number.isFinite))))
 
-// Printed chapters and the two site languages must expose the same eight views.
+// Printed chapters and the two site languages must expose the same nine views.
 for(const lang of ['ru','en']){
  const text=['comparison','borisov','atlas'].map(key=>data.articles[key][lang].html).join('')
  for(const id of ['aug-ratio','dec-ratio','miri-water1','swan-15'])assert.ok(text.includes('href="#claim/'+id+'"'),id)
  const views=new Set(Array.from(text.matchAll(/href="#compare\/([a-z]+)"/g),m=>m[1]))
- assert.deepEqual([...views].sort(),['audit','chemistry','dust','orbits','profiles','questions','reduction','retrieval'])
- for(const plot of ['flybys','borisov-dust','miri','co-audit','carbon','miri-rings','swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
+ assert.deepEqual([...views].sort(),['audit','calibration','chemistry','dust','orbits','profiles','questions','reduction','retrieval'])
+ for(const plot of ['flybys','borisov-dust','miri','co-audit','carbon','miri-rings','swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters','paired-blocks','channel-shifts','water-depth','scan-clock','dust-orders'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
 }
 for(const r of data.comparison.atlas){
  assert.ok(archive.sources.some(source=>source.id===r.source),r.id)

@@ -58,6 +58,16 @@ The [aggregate experiment](https://bormaxi8080.github.io/ouamuamua/#compare/retr
 
 Of [150 mixtures](../../data/retrieval/aggregate.csv), 60 include multiple scattering. With 256 orientations ten give negative polarisation in both bands at 18.06°. [Quadrupling the sample](../../data/retrieval/orientations.csv) leaves eight. On the original grid the best coupled case is a tetrahedron with 0.28 μm spheres and a 5% area fraction. It predicts 8.22 μJy at 106 GHz. Both optical predictions remain positive in the figure. Even this case has a sum of squared normalised residuals of 1,759 over ten fitted points. Other materials and size distributions should face the same withheld tests.
 
+## How many orientations are enough?
+
+Negative optical polarisation is a stringent test of Borisov dust models. [Compare chains and tetrahedra](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) made of silicate with either zero or 25% graphite by volume. Each mixture includes four monomer radii between 0.08 and 0.20 μm. A steeper size law favours smaller particles.
+
+![Each band ranks 36 mixtures by polarisation at 512 orientations. All of these predictions lie above the negative VLT measurement](../plots/dust-orders.svg)
+
+*Each triplet shows multipole order and orientation count from left to right. Each filter has its own ranking. The white dashed line marks the VLT observation.*
+
+Raising the order from 5 to 8 changes polarisation by a median absolute 0.008 percentage points. Increasing the number of orientations from 128 to 512 changes it by 0.105 points, reaching 0.814 in one case. All [72 denser-grid values](../../data/calibration/precision.csv) are positive. VLT measured −1.05 ± 0.15% in V and −0.82 ± 0.13% in R. These mixtures miss the sign. The new grid excludes the previous 0.28 μm radius. That case and near-zero predictions especially need further convergence checks.
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

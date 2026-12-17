@@ -22,7 +22,7 @@ for(let i=1;i<=12;i++) filenames.set('models/'+String(i).padStart(2,'0'),'models
 
 function rewrite(href,src) {
   const site = 'https://bormaxi8080.github.io/ouamuamua/'
-  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|compare(?:\/(?:orbits|chemistry|dust|profiles|questions|audit|reduction|retrieval))?|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
+  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|compare(?:\/(?:orbits|chemistry|dust|profiles|questions|audit|reduction|retrieval|calibration))?|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
   if (href.startsWith("https://") || href.startsWith("#")) return href
   if (/^[a-z]+:/i.test(href)) throw new Error('Unexpected protocol in '+src)
   const [file,fragment] = href.split('#')
@@ -82,6 +82,7 @@ function tables(files){
 const comparison=tables(['orbits','atlas','miri','phase','dust','polarimetry'].map(name=>'comparison/'+name))
 Object.assign(comparison,tables(['flyby/events','audit/co','audit/carbon','audit/methane','audit/water','audit/emission','audit/reflection']))
 Object.assign(comparison,tables(['weights','signal','recovery','mixtures','transfer','clocks','fields','ring'].map(name=>'reduction/'+name)))
+Object.assign(comparison,tables(['blocks','lags','visits','blends','influence','depth','background','scan','precision'].map(name=>'calibration/'+name)))
 Object.assign(comparison,tables(['spaxels','zones','quotient','joint','hydrogen','sensors','blur','aggregate','orientations'].map(name=>'retrieval/'+name)))
 // Keep a compact coverage mask per visit, degree and shift. Full fits are a separate download.
 const pairs=new Set(records('reduction/pixels').map(row=>row.slice(0,4).join(',')))
@@ -111,6 +112,9 @@ const assets=['scripts/claims.py','data/astrometry/residuals.csv','research/clai
  'research/doi-status.csv','research/crossref-status.csv','data/flyby/events.csv','data/galaxy/encounters.csv',
  'research/sources.csv','research/citations.dot','research/library.csl.json','research/library.ris','research/library.bib',
  'data/mission/transfers.csv','data/mission/assists.csv','data/orbital/distances.csv']
+for(const f of fs.readdirSync('../data/calibration').sort()){
+  if(f.endsWith('.csv'))assets.push('data/calibration/'+f)
+}
 for(const f of fs.readdirSync('../data/retrieval').sort()){
   if(f.endsWith('.csv')&&!['water_grid.csv','bands.csv','methane_grid.csv'].includes(f))assets.push('data/retrieval/'+f)
 }

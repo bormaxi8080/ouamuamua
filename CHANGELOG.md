@@ -2,12 +2,12 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.10.0 — 2026-12-17
 
+- Published [six interactive calibration checks](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) with offline downloads, [reproduction notes](data/calibration/README.md), five new figures and updated Russian and English PDF and EPUB editions.
+- Extended offline, browser and accessibility tests. Added an optional touch and EPUB rendering check in WebKit and Chromium. Physical device and screen reader testing remains open.
 - Recalibrated all eight G235H ramps with JWST 1.20.2 and compared 1,001 matched cells against 3.0.0. Added spectral and spatial residual correlations, block uncertainty estimates and all 3,125 paired resamples for each of 12 CO₂/H₂O fits.
-
 - Reconstructed SWAN passage times and detector gains, compared two solar records and checked time integration. Tested 72 dust mixtures at three numerical resolutions.
-
 - Reconstructed methane contaminant subtraction, refit 276 channel omissions and checked 180 MIRI background and coverage choices. Published conditional line-centre depths for ten H₂O windows.
 
 ## 2.9.0 — 2026-12-17

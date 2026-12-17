@@ -76,6 +76,20 @@ In the ratio of total outputs, a visit with twice as much water has twice the we
 
 We count each channel once and add 0, 2 or 5% of the CH₄ template in quadrature to the error to downweight bright lines. With a quadratic baseline, the fitted temperature rises from 40.3 to 47.5 K and D/H falls from 4.61 to 3.92%. The [covariances](../../data/retrieval/covariance.csv) show that even the sign of the temperature correlation depends on the weights. Reduced χ² is at least 13 in [all nine fits](../../data/retrieval/joint.csv). The residuals are too large to replace the journal estimate.
 
+## How neighbouring cells affect uncertainty
+
+The [eight raw exposures](../../data/calibration/ramps.csv) from 22 December combine two detectors and four telescope positions. We repeat the reduction under 1.20.2 and register it to the 3.0.0 archive at the brightness peaks. The wavelength grids agree. Both cubes have sufficient data for [1,001 pairs of spectra](../../data/calibration/paired.csv).
+
+![Similar radial temperature profiles above and standard errors of their paired differences for three block sizes below](../plots/paired-blocks.svg)
+
+*Top, mean temperature in six annuli. Bottom, standard error of the paired difference. Points mark annulus midpoints. Each cell spans 0.1″. Lines connect separate estimates.*
+
+Within 1″ the mean temperature of 305 cells increases from 19.630 to 19.764 K. In the same model water production falls from 0.986 to 0.966 × 10²⁷ s⁻¹. Median residual correlation is about 0.45 between horizontal neighbours and 0.36 between adjacent spectral channels. Processing and shared model errors can both contribute.
+
+[Change the block size](https://bormaxi8080.github.io/ouamuamua/#compare/calibration). Within 1″ the standard error of the temperature difference rises from 0.018 K for single cells to 0.042 K for 6 × 6 blocks. The corresponding error on the ortho to para ratio barely changes. This measures scatter across the field. An error common to all cells would escape this test.
+
+On the following day we can group two molecular measurements into five pairs. At 13 K the central 68% of [3,125 paired resamples](../../data/calibration/visits.csv) give CO₂/H₂O between 0.747 and 0.935. The paired standard error of the ratio of means is 0.111. Resolving the discrepancy in the [paper](https://doi.org/10.3847/2041-8213/ae7443) still requires the authors’ joint fitting procedure.
+
 ## A Solar System comparison
 
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.

@@ -2,6 +2,14 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Калибровка 2.10 · Calibration
+
+[Методика и команды](../data/calibration/README.md) · [Шесть проверок](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) · [Контрольные суммы](../data/SHA256SUMS)
+
+[Калибровка G235H](reduce_g235.py) требует отдельного окружения и двух тёмных кадров. [Парный расчёт](paired_water.py) без аргументов восстанавливает зональные ошибки и распределение отношения CO₂/H₂O из сохранённых данных. [Влияние каналов и глубина линий](line_checks.py), [геометрия сканирования](swan_pointing.py) и [сходимость для пыли](dust_precision.py) требуют исходных файлов. [Расчёт водорода](scan_response.py) можно повторить с сохранёнными рядами.
+
+**English.** Run the JWST replay in its own environment. The [input guide](../data/calibration/README.md) specifies reference data and checksums. Running paired_water.py and scan_response.py without options reuses the archived tables. Regenerating the site uses only the final CSV files.
+
 ## Физика комы 2.9 · Coma physics
 
 [Методика и команды](../data/retrieval/README.md) · [Шесть опытов](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval)
@@ -57,7 +65,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.9.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.10.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

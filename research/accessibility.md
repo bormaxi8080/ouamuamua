@@ -1,4 +1,4 @@
-# Сайт и книги · Проверка выпуска 2.9.0
+# Сайт и книги · Проверка выпуска 2.10.0
 
 [Повторный анализ](https://bormaxi8080.github.io/ouamuamua/#compare/reduction) · [Установка](../portal/README.md) · [Следующие проверки](../TODO.md)
 
@@ -6,11 +6,15 @@
 
 | Проверка | Результат | Граница проверки |
 |---|---|---|
-| [axe-core 4.14.1](../portal/accessibility.mjs) в Chromium 159 | 102 состояния, 0 зарегистрированных нарушений | 1280 × 880 и 320 × 880 CSS-пикселей, два языка и две темы. В каждом профиле один язык и одна тема |
-| [Контраст отрисованного текста](../portal/contrast.mjs) | 45 дополнительных измерений, минимум 4,91 к 1 на главной при ширине 320 | Первый целевой элемент каждого неопределённого результата в данном состоянии. Это выборочная проверка |
+| [axe-core 4.14.1](../portal/accessibility.mjs) в Chromium 159 | 114 состояний, 0 зарегистрированных нарушений | 1280 × 880 и 320 × 880 CSS-пикселей, два языка и две темы. В каждом профиле один язык и одна тема |
+| [Контраст отрисованного текста](../portal/contrast.mjs) | 52 дополнительных измерений, минимум 4,91 к 1 на главной при ширине 320 | Первый целевой элемент каждого неопределённого результата в данном состоянии. Это выборочная проверка |
 | [Клавиатура и прокрутка](../portal/browser.mjs) | Tab переводит фокус к полям и таблице. Стрелка вправо сдвигает таблицу. Название строки и заголовок UTC остаются видны | При одновременной прокрутке вправо и вниз соседняя ячейка закрывала UTC. Увеличен приоритет угловой ячейки, добавлена проверка видимого элемента |
 | [Книги](../portal/epub.py) | Обе проходят EPUBCheck 5.3.0 в режиме EPUB 3.3 без ошибок и предупреждений | Проверяются структура, ссылки и разметка. Удобство чтения оценено отдельно на выборке |
-| [Связность](../scripts/check.py) | 35 глав в каждой электронной книге. Все восемь адресов раздела сравнения одинаковы в PDF и EPUB обоих языков | Наличие альтернативного текста ещё не подтверждает полноту каждого описания |
+| [Связность](../scripts/check.py) | 35 глав в каждой электронной книге. Все девять адресов раздела сравнения одинаковы в PDF и EPUB обоих языков | Наличие альтернативного текста ещё не подтверждает полноту каждого описания |
+
+В [новом разделе](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) проверены все шесть режимов в двух профилях axe. Для каждого режима без сети загружены JSON и все связанные таблицы. На ширине 320 пикселей проверена прокрутка и положение закреплённого столбца. Для проверки крайних ячеек вручную прокрутите таблицу «Две обработки JWST» вправо до SE max и сверьте строку 0–1″.
+
+[Сценарий касаний](../portal/touch.mjs) открывает карту в WebKit с профилем iPhone 13 и Chromium с профилем Pixel 5. Касания в точках (3, −2) и (−4, 5) меняют координаты в подписи. Затем проверены переход в «Калибровку», доступ к правому краю таблиц и отображение обеих книг из распакованного XHTML. Все иллюстрации загрузились, остались в границах экрана и имеют текстовую альтернативу. Проверялись движки браузеров и разметка книг. Физические устройства, жесты дикторов и отдельные программы чтения требуют самостоятельной проверки.
 
 На [карте воды](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) проверены переход по Tab, выбор ячейки клавишей ← и щелчком, а также доступные имена двух ползунков и текст OPR в дереве доступности Chromium. В каждом из шести режимов проверена загрузка JSON и всех предложенных CSV при отключённой сети. Для проверки с диктором перейдите от настройки зон к ползункам x и y. Сверьте озвучивание координат, температуры и отношения орто- и пара-воды. Проверьте сообщение о пропуске при x = y = 17.
 
@@ -26,6 +30,8 @@
 npm --prefix portal run build
 npm --prefix portal test
 npm --prefix portal run offline
+# Дополнительный сценарий требует WebKit из Playwright
+npm --prefix portal run touch
 CONTRAST=1 npm --prefix portal run accessibility
 python3 scripts/check.py Publication.test_books
 java -jar "$EPUBCHECK" output/pdf/oumuamua-ru.epub
@@ -36,4 +42,4 @@ java -jar "$EPUBCHECK" output/pdf/oumuamua-en.epub
 
 Проверка с реальными пользователями VoiceOver и NVDA, установка на iOS и Android, разные устройства для чтения EPUB и инструментальный аудит доступности PDF остаются открыты. Полное соответствие WCAG и PDF/UA не заявляется.
 
-**English.** Both EPUBs pass EPUBCheck 5.3.0. Automated browser tests cover 102 states, with 45 rendered contrast samples. To check the pinned corner, scroll the SWAN table to the bottom right and confirm that UTC and the last date remain readable. Screen reader sessions, physical devices and a PDF accessibility audit are still outstanding.
+**English.** Both EPUBs pass EPUBCheck 5.3.0. Automated browser tests cover 114 states, with 52 rendered contrast samples. Touch input and both EPUB documents were also tested with emulated iPhone 13 and Pixel 5 profiles. To check the pinned corner, scroll the SWAN table to the bottom right and confirm that UTC and the last date remain readable. Screen reader sessions, physical devices and a PDF accessibility audit are still outstanding.

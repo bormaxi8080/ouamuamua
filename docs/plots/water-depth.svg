@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 372" width="900" height="372">
+<title>MIRI · logarithmic line-centre optical depth, ordered by window</title>
+<rect width="900" height="372" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="30" y="39" >3I   ·   MIRI   ·   log₁₀ τ₀</text>
+<text x="862" y="39" text-anchor="end">ρ = 0.25″    b = 0.30 km/s</text>
+<text x="60" y="286" text-anchor="end">-10</text>
+<path stroke="#53687a" d="M76 280H862"/><text x="60" y="246" text-anchor="end">-8</text>
+<path stroke="#53687a" d="M76 240H862"/><text x="60" y="206" text-anchor="end">-6</text>
+<path stroke="#53687a" d="M76 200H862"/><text x="60" y="166" text-anchor="end">-4</text>
+<path stroke="#53687a" d="M76 160H862"/><text x="60" y="126" text-anchor="end">-2</text>
+<path stroke="#53687a" d="M76 120H862"/><text x="60" y="86" text-anchor="end">0</text>
+<path stroke="#53687a" d="M76 80H862"/><rect x="101" y="103.2920240488777" width="30" height="176.7079759511223" fill="#6edcc8"/><text x="116" y="309" text-anchor="middle">6.049</text>
+<rect x="179" y="86.68902027881518" width="30" height="193.31097972118482" fill="#6edcc8"/><text x="194" y="309" text-anchor="middle">6.117</text>
+<rect x="257" y="103.42570826905681" width="30" height="176.57429173094317" fill="#6edcc8"/><text x="272" y="309" text-anchor="middle">6.185</text>
+<rect x="335" y="124.73208777401528" width="30" height="155.26791222598473" fill="#6edcc8"/><text x="350" y="309" text-anchor="middle">6.345</text>
+<rect x="413" y="176.21262142778798" width="30" height="103.78737857221202" fill="#6edcc8"/><text x="428" y="309" text-anchor="middle">6.391</text>
+<rect x="491" y="242.52325603430702" width="30" height="37.476743965692975" fill="#6edcc8"/><text x="506" y="309" text-anchor="middle">6.492</text>
+<rect x="569" y="165.19113294473058" width="30" height="114.80886705526942" fill="#fec47f"/><text x="584" y="309" text-anchor="middle">6.642</text>
+<rect x="647" y="176.98879860928287" width="30" height="103.01120139071713" fill="#fec47f"/><text x="662" y="309" text-anchor="middle">6.672</text>
+<rect x="725" y="225.57339104552295" width="30" height="54.42660895447705" fill="#fec47f"/><text x="740" y="309" text-anchor="middle">6.827</text>
+<rect x="803" y="271.0519888186791" width="30" height="8.948011181320908" fill="#fec47f"/><text x="818" y="309" text-anchor="middle">6.865</text>
+<text x="120" y="349" fill="#6edcc8">T = 10 K</text>
+<text x="398" y="349" text-anchor="middle">λ (μm)</text>
+<text x="820" y="349" text-anchor="end" fill="#fec47f">T = 16.9 K</text>
+
+</g></svg>

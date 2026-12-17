@@ -142,3 +142,18 @@ python3 portal/support_qr.py
 Загрузки JSON фиксируют настройки и строки расчёта. Карта целиком доступна в spaxels.csv. После первой полной загрузки все предложенные в меню CSV доступны автономно. Три большие сетки PSG хранятся в [репозитории](../data/retrieval/README.md) и не попадают в кэш сайта. См. [результаты проверки](../research/accessibility.md).
 
 **English.** All six studies and their downloadable tables work offline. Choose a pixel with the sliders or by tapping the map. The zone selector updates the annular fits independently. The three forward grids are separate repository downloads.
+
+## Калибровка · 2.10.0
+
+[Шесть проверок](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) · [Методика, входные файлы и ограничения](../data/calibration/README.md)
+
+1. Для воды выберите T, OPR или Q и сторону квадратного блока. Сравните ошибку разности при одной ячейке и при объединении соседей. Вторая таблица показывает корреляции остатков.
+2. Для CO₂/H₂O смените фон или поглощение и сопоставьте отношение средних с разбросом парных выборок.
+3. Для метана упорядочьте каналы по вкладу в χ² либо сдвигу D/H. На экране десять строк. В JSON остаются все 92 строки в выбранном порядке.
+4. В MIRI сравните расчётную толщину в окнах для разных прицельных расстояний и ширин. Внизу виден эффект смены фона.
+5. Для SWAN сравните спутники, солнечную долготу и κ. График и таблица показывают 16 дат при 16 шагах интегрирования.
+6. Для пыли 2I сравните форму, состав, долю площади и устойчивость результата при увеличении числа ориентаций.
+
+JSON сохраняет параметры и основные строки. Ссылки на CSV открывают полные таблицы, в том числе дополнительные данные для вспомогательных таблиц. Их загрузка проверяется в автономном режиме. Для дополнительного теста установите WebKit командой `npx playwright-core install webkit`, укажите CHROME и запустите `npm run touch` из каталога portal после сборки сайта и книг. Тест использует профили устройств и не запускает экранный диктор.
+
+**English.** The six experiments test paired reductions, repeated visits, methane influence, water line depths, SWAN scan timing and polarisation convergence. The JSON export keeps selected settings and primary rows. Complete CSV tables are cached for offline use. The optional touch test uses Chromium and WebKit profiles and opens the actual XHTML from both EPUB files.

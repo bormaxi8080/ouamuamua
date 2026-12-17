@@ -36,6 +36,16 @@ We fit a baseline and a scale factor to each [archived line shape](https://doi.o
 
 The [18 fits](../../data/reduction/weights.csv) leave substantial residuals. They test the effect of the window with fixed spectral templates. [Preprint v3, pp. 13–14](https://arxiv.org/pdf/2603.20445v3#page=13) already accounts for model uncertainties. The dashed lines therefore cannot explain why D/H changed during review.
 
+### Which methane channel matters most?
+
+Subtracting methanol, formaldehyde and OH from the [archived flux](https://doi.org/10.5281/zenodo.23246274) recovers the residual within 0.0008 μJy in 98 channels. We refit the 92 retained samples, leaving out one at a time.
+
+![The highest χ² share is at 3.260421 μm. The largest change in methane D/H comes from 3.314951 μm](../plots/channel-shifts.svg)
+
+*Top, percentage of total χ². Bottom, change in D/H in percentage points. Gaps follow the mask. Both panels use the original weights.*
+
+One channel contributes 19.3% of χ². Omitting a different sample near the mask edge lowers the fitted D/H from 4.61 to 2.89%. Adding a 5% methane template term to the errors still gives a change of 0.80 percentage points. [Switch rankings](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) or inspect the [contaminant tests](../../data/calibration/blends.csv). Influence by itself does not justify removing a point. The [journal result](https://doi.org/10.1038/s41550-026-03002-5) remains 3.18 ± 0.30%.
+
 ### How stable is the carbon isotope ratio?
 
 ![Fifteen carbon isotope fits for CO₂ and CO with statistical errors](../plots/carbon.svg)
@@ -117,6 +127,16 @@ Fitting [six zone spectra](../../data/retrieval/zones.csv) gives 30.8 K near the
 
 With the [measured stellar response](../../data/retrieval/psf.csv), optically thin water gives an annular brightness of 0.232–0.234 times the central value. At 6.642 μm the observed ratio is 0.463. An effective depth of 2.02 at 0.25″ reproduces this for nuclear release. A 500 km release scale needs only 0.88. At 6.391 μm the annulus is brighter than the core. The [model](../../data/retrieval/blur.csv) misses this feature. Background and line blending deserve further tests.
 
+### A weak line or a baseline error?
+
+![Estimated line-centre optical depths on a logarithmic scale. The strongest absorption occurs in the 6.117 μm window](../plots/water-depth.svg)
+
+*Each bar gives log₁₀ of the central optical depth of the strongest transition in that window. Two units represent a factor of 100. The first group is from 27 December and the second from 16 December.*
+
+Assuming thermal populations, the [published temperatures](https://doi.org/10.3847/2041-8213/ae5700) and steady expansion, the [line list calculation](../../data/calibration/depth.csv) gives τ ≈ 0.46 at 6.117 μm and 0.0000155 at 6.391 μm for 0.25″ and a Doppler width of 0.30 km/s. Comparing a cold absorbing layer to an effective optical depth fitted to the full window requires solar pumping and radiative transfer in moving gas.
+
+At 6.391 μm, [223 of 236 annular cells](../../data/calibration/background.csv) have full coverage. Keeping those same cells and replacing a linear baseline with a quadratic one reduces the central integral from 40.34 to 7.30 MJy/sr × nm. The annulus to core ratio rises from 1.086 to 1.730. Its sensitivity limits what it can tell us about the water source.
+
 ### From hydrogen light to water production
 
 ![Published production rates and two SWAN calibrations using simulated hydrogen trajectories](../plots/swan-scale.svg)
@@ -126,6 +146,16 @@ With the [measured stellar response](../../data/retrieval/psf.csv), optically th
 The [trajectory calculation](../../data/retrieval/hydrogen.csv) uses no November scale fit. It follows both hydrogen atoms released by the water and OH dissociations. Doppler shifts let atoms moving at different speeds sample different parts of the solar Lyα line, the Swings effect. Scattering also pushes atoms away from the Sun, changing their residence time.
 
 For a power-law production history, the median absolute relative difference from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) is 30.9% before division by 1.28 in their equation 1 and 46.0% afterwards. Agreement alone cannot select a calibration. We used [separate sensor files](../../data/retrieval/sensors.csv) for timing, merged maps for brightness and a 1 nm GOES band as a solar proxy. Independent absolute calibration remains open.
+
+### When did SWAN cross the comet?
+
+On 15 December 2025 the map midpoint was nearly eleven hours after the [estimated crossing](../../data/calibration/rays.csv) around 00:33 UTC. The comet moves against a changing background. Motor readouts and two detector offset tables let us identify ray centres within five million km of the nucleus.
+
+![November SU−Z crossings fall late in the observation and December SU+Z crossings early. Two choices of calibration are compared with the published production rates](../plots/scan-clock.svg)
+
+*Top, time relative to map midpoint in hours. Bottom, water production from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) and two calculations. Days since 1 November. Lines only connect observed dates.*
+
+Across 16 dates with updated pointing and 16 integration steps the median absolute fractional discrepancy is 21.1% at κ = 1 and 36.9% at κ = 1.28. [L2 maps](https://swan.projet.latmos.ipsl.fr/SWAN_l2.html) already give rayleighs. We treat κ separately. [Switching from GOES-18 to GOES-19](../../data/calibration/scan.csv) changes inferred rates by a median 0.19%. A rigid solar rotation shift changes them by 5.83%. Active region evolution remains a limitation.
 
 ## Motion
 

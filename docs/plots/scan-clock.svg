@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>3I · SWAN scan offsets and water production rates</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >3I   ·   SWAN + GOES-18   ·   Δλ☉ = 0</text>
+<text x="32" y="73" >Δt (h)</text>
+<text x="472" y="73" fill="#6edcc8">SU−Z</text>
+<text x="616" y="73" fill="#fec47f">SU+Z</text>
+<text x="72" y="262.0" text-anchor="end">-12</text>
+<path stroke="#415665" d="M86 256.0H848"/><text x="72" y="223.0" text-anchor="end">-6</text>
+<path stroke="#415665" d="M86 217.0H848"/><text x="72" y="184.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 178.0H848"/><text x="72" y="145.0" text-anchor="end">6</text>
+<path stroke="#415665" d="M86 139.0H848"/><text x="72" y="106.0" text-anchor="end">12</text>
+<path stroke="#415665" d="M86 100.0H848"/><text x="86.0" y="286" text-anchor="middle">10</text>
+<text x="181.25" y="286" text-anchor="middle">15</text>
+<text x="276.5" y="286" text-anchor="middle">20</text>
+<text x="371.75" y="286" text-anchor="middle">25</text>
+<text x="467.0" y="286" text-anchor="middle">30</text>
+<text x="562.25" y="286" text-anchor="middle">35</text>
+<text x="657.5" y="286" text-anchor="middle">40</text>
+<text x="752.75" y="286" text-anchor="middle">45</text>
+<text x="848.0" y="286" text-anchor="middle">50</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="124.10,100.79 162.20,100.76 181.25,100.75 200.30,100.75 219.35,100.70 352.70,101.71 371.75,101.74"/><circle cx="124.10" cy="100.79" r="4" fill="#6edcc8"/><circle cx="162.20" cy="100.76" r="4" fill="#6edcc8"/><circle cx="181.25" cy="100.75" r="4" fill="#6edcc8"/><circle cx="200.30" cy="100.75" r="4" fill="#6edcc8"/><circle cx="219.35" cy="100.70" r="4" fill="#6edcc8"/><circle cx="352.70" cy="101.71" r="4" fill="#6edcc8"/><circle cx="371.75" cy="101.74" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="505.10,249.37 524.15,249.33 543.20,249.29 562.25,248.40 581.30,249.23 600.35,249.21 733.70,249.03 752.75,247.75 771.80,248.38"/><circle cx="505.10" cy="249.37" r="4" fill="#fec47f"/><circle cx="524.15" cy="249.33" r="4" fill="#fec47f"/><circle cx="543.20" cy="249.29" r="4" fill="#fec47f"/><circle cx="562.25" cy="248.40" r="4" fill="#fec47f"/><circle cx="581.30" cy="249.23" r="4" fill="#fec47f"/><circle cx="600.35" cy="249.21" r="4" fill="#fec47f"/><circle cx="733.70" cy="249.03" r="4" fill="#fec47f"/><circle cx="752.75" cy="247.75" r="4" fill="#fec47f"/><circle cx="771.80" cy="248.38" r="4" fill="#fec47f"/><text x="32" y="337" >Q (10²⁸ s⁻¹)</text>
+<text x="472" y="337" fill="#6edcc8">Tan et al.</text>
+<text x="616" y="337" fill="#fec47f">κ = 1</text>
+<text x="760" y="337" fill="#99bbfe">κ = 1.28</text>
+<text x="72" y="526.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 520.0H848"/><text x="72" y="474.0" text-anchor="end">2</text>
+<path stroke="#415665" d="M86 468.0H848"/><text x="72" y="422.0" text-anchor="end">4</text>
+<path stroke="#415665" d="M86 416.0H848"/><text x="72" y="370.0" text-anchor="end">6</text>
+<path stroke="#415665" d="M86 364.0H848"/><text x="86.0" y="550" text-anchor="middle">10</text>
+<text x="181.25" y="550" text-anchor="middle">15</text>
+<text x="276.5" y="550" text-anchor="middle">20</text>
+<text x="371.75" y="550" text-anchor="middle">25</text>
+<text x="467.0" y="550" text-anchor="middle">30</text>
+<text x="562.25" y="550" text-anchor="middle">35</text>
+<text x="657.5" y="550" text-anchor="middle">40</text>
+<text x="752.75" y="550" text-anchor="middle">45</text>
+<text x="848.0" y="550" text-anchor="middle">50</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="124.10,417.56 162.20,386.10 181.25,410.02 200.30,433.16 219.35,418.08 352.70,453.70 371.75,472.42 505.10,456.04 524.15,479.70 543.20,471.12 562.25,486.20 581.30,487.24 600.35,481.00 733.70,490.62 752.75,490.62 771.80,486.72"/><circle cx="505.10" cy="456.04" r="4" fill="#6edcc8"/><circle cx="524.15" cy="479.70" r="4" fill="#6edcc8"/><circle cx="543.20" cy="471.12" r="4" fill="#6edcc8"/><circle cx="562.25" cy="486.20" r="4" fill="#6edcc8"/><circle cx="581.30" cy="487.24" r="4" fill="#6edcc8"/><circle cx="600.35" cy="481.00" r="4" fill="#6edcc8"/><circle cx="733.70" cy="490.62" r="4" fill="#6edcc8"/><circle cx="752.75" cy="490.62" r="4" fill="#6edcc8"/><circle cx="771.80" cy="486.72" r="4" fill="#6edcc8"/><circle cx="124.10" cy="417.56" r="4" fill="#6edcc8"/><circle cx="162.20" cy="386.10" r="4" fill="#6edcc8"/><circle cx="181.25" cy="410.02" r="4" fill="#6edcc8"/><circle cx="200.30" cy="433.16" r="4" fill="#6edcc8"/><circle cx="219.35" cy="418.08" r="4" fill="#6edcc8"/><circle cx="352.70" cy="453.70" r="4" fill="#6edcc8"/><circle cx="371.75" cy="472.42" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="124.10,471.61 162.20,468.44 181.25,456.53 200.30,462.48 219.35,458.51 352.70,463.23 371.75,474.59 505.10,481.47 524.15,489.42 543.20,474.52 562.25,482.51 581.30,481.31 600.35,484.73 733.70,490.56 752.75,493.13 771.80,500.76"/><circle cx="505.10" cy="481.47" r="4" fill="#fec47f"/><circle cx="524.15" cy="489.42" r="4" fill="#fec47f"/><circle cx="543.20" cy="474.52" r="4" fill="#fec47f"/><circle cx="562.25" cy="482.51" r="4" fill="#fec47f"/><circle cx="581.30" cy="481.31" r="4" fill="#fec47f"/><circle cx="600.35" cy="484.73" r="4" fill="#fec47f"/><circle cx="733.70" cy="490.56" r="4" fill="#fec47f"/><circle cx="752.75" cy="493.13" r="4" fill="#fec47f"/><circle cx="771.80" cy="500.76" r="4" fill="#fec47f"/><circle cx="124.10" cy="471.61" r="4" fill="#fec47f"/><circle cx="162.20" cy="468.44" r="4" fill="#fec47f"/><circle cx="181.25" cy="456.53" r="4" fill="#fec47f"/><circle cx="200.30" cy="462.48" r="4" fill="#fec47f"/><circle cx="219.35" cy="458.51" r="4" fill="#fec47f"/><circle cx="352.70" cy="463.23" r="4" fill="#fec47f"/><circle cx="371.75" cy="474.59" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="124.10,482.20 162.20,479.72 181.25,470.42 200.30,475.06 219.35,471.96 352.70,475.64 371.75,484.52 505.10,489.90 524.15,496.11 543.20,484.47 562.25,490.71 581.30,489.78 600.35,492.44 733.70,497.00 752.75,499.01 771.80,504.97"/><circle cx="505.10" cy="489.90" r="4" fill="#99bbfe"/><circle cx="524.15" cy="496.11" r="4" fill="#99bbfe"/><circle cx="543.20" cy="484.47" r="4" fill="#99bbfe"/><circle cx="562.25" cy="490.71" r="4" fill="#99bbfe"/><circle cx="581.30" cy="489.78" r="4" fill="#99bbfe"/><circle cx="600.35" cy="492.44" r="4" fill="#99bbfe"/><circle cx="733.70" cy="497.00" r="4" fill="#99bbfe"/><circle cx="752.75" cy="499.01" r="4" fill="#99bbfe"/><circle cx="771.80" cy="504.97" r="4" fill="#99bbfe"/><circle cx="124.10" cy="482.20" r="4" fill="#99bbfe"/><circle cx="162.20" cy="479.72" r="4" fill="#99bbfe"/><circle cx="181.25" cy="470.42" r="4" fill="#99bbfe"/><circle cx="200.30" cy="475.06" r="4" fill="#99bbfe"/><circle cx="219.35" cy="471.96" r="4" fill="#99bbfe"/><circle cx="352.70" cy="475.64" r="4" fill="#99bbfe"/><circle cx="371.75" cy="484.52" r="4" fill="#99bbfe"/><text x="467" y="587" text-anchor="middle">t − 2025-11-01 (d)</text>
+
+</g></svg>

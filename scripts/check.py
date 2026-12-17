@@ -46,7 +46,7 @@ class Publication(unittest.TestCase):
     def test_print_plots_are_valid_svg(self):
         plots = {f.stem:f for f in (ROOT/'docs/plots').glob('*.svg')}
         self.assertTrue({'co-audit', 'carbon', 'miri-rings', 'swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage',
-                         'spin-water','joint-dh','star-blur','swan-scale','dust-clusters'} <= plots.keys())
+                         'spin-water','joint-dh','star-blur','swan-scale','dust-clusters','paired-blocks','channel-shifts','dust-orders','water-depth','scan-clock'} <= plots.keys())
         for name, path in plots.items():
             with self.subTest(name=name):
                 self.assertEqual(ET.parse(path).getroot().tag, '{http://www.w3.org/2000/svg}svg')
@@ -1165,11 +1165,13 @@ class Publication(unittest.TestCase):
                 self.assertTrue(all(t.get('scope')=='col' for t in document.findall('.//{*}th')))
                 self.assertTrue(all(t.get('alt','').strip() for t in document.findall('.//{*}img')))
                 self.assertIn(b'.align-right',book.read('OPS/book.css'))
-                for name in ['nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters']:
+                for name in ['nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters',
+                             'paired-blocks','channel-shifts','dust-orders','water-depth','scan-clock']:
                     self.assertIn('OPS/docs/plots/'+name+'.svg',book.namelist())
-                route='https://bormaxi8080.github.io/ouamuamua/#compare/retrieval'
-                self.assertIn(route.encode(),pdf)
-                self.assertTrue(any(el.get('href')==route for el in document.iter()))
+                for view in ('retrieval','calibration'):
+                    route='https://bormaxi8080.github.io/ouamuamua/#compare/'+view
+                    self.assertIn(route.encode(),pdf)
+                    self.assertTrue(any(el.get('href')==route for el in document.iter()))
                 sections = document.findall('.//{*}section')
                 self.assertEqual(len(sections),37)  # cover, 35 chapters and support
                 end = sections[-1]
@@ -1201,6 +1203,8 @@ class Publication(unittest.TestCase):
             self.assertFalse(asset.startswith(('/', 'http')))
         for file in (ROOT/'lab').glob('*.html'):
             self.assertIn('lab/'+file.name,assets)
+        for file in (ROOT/'data/calibration').glob('*.csv'):
+            self.assertIn('data/calibration/'+file.name,assets)
         for asset in (ROOT/'docs/plots').glob('*.svg'):
             self.assertIn('docs/plots/'+asset.name,assets,'Rebuild the portal after adding a plot')
         self.assertEqual(json.loads(text('manifest.webmanifest'))['scope'],'./')
