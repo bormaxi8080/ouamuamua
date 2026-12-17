@@ -254,6 +254,38 @@ class Publication(unittest.TestCase):
             self.assertEqual(newer[param],expected)
             self.assertNotIn(param,opt)
 
+    def test_jwst_extraction(self):
+        from statistics import correlation,median
+        products=read('audit/products.csv')
+        self.assertEqual(len(products),10)
+        self.assertTrue(all(re.fullmatch('[a-f0-9]{64}',r['sha256']) for r in products))
+        log={r['visit']:r for r in read('audit/log.csv')}
+        self.assertEqual(len(log),9)
+        for r in read('audit/zenodo.csv'):
+            self.assertEqual((r['start'],r['end']),(log['7']['start'],log['74']['end']))
+            self.assertEqual(float(r['diameter_arcsec']),1.5)
+        co=read('audit/co.csv')
+        self.assertEqual(len(co),376)
+        for r in co:
+            self.assertEqual(float(r['median_mJy']),median(float(r[k]) for k in ('o007','o071','o072','o073','o074')))
+        self.assertAlmostEqual(correlation([float(r['author_mJy']) for r in co],
+                                           [float(r['median_mJy']) for r in co]),.99992043,places=7)
+        annulus=read('audit/annulus.csv')
+        self.assertEqual(len(annulus),6353)
+        self.assertTrue(all(.5<=float(r['coverage'])<=1 for r in annulus))
+        self.assertEqual({r['visit'] for r in annulus},{'7','71','72','73','74'})
+        miri=read('audit/miri.csv')
+        self.assertEqual(len(miri),30)
+        self.assertTrue(all(abs(float(r['peak_um'])-float(r['centre_um']))<.003 and
+                            float(r['min_coverage'])>.9 for r in miri))
+        ch4=next(r for r in read('comparison/observations.csv') if r['id']=='miri-ch41')
+        self.assertEqual((ch4['start'],ch4['r_min']),(log['6']['start'][:10],'2.202'))
+        versions=read('audit/methane.csv')
+        self.assertEqual(len(versions),12)
+        for r in versions:
+            if r['version']=='journal':
+                self.assertAlmostEqual(25*float(r['ch3d_1e25'])/float(r['ch4_1e25']),float(r['dh_pct']),places=2)
+
     def test_atlas(self):
         from visitors import combined,verify
         rows=read('comparison/atlas.csv')

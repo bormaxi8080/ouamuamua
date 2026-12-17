@@ -35,7 +35,7 @@ miri-water1,3I,2025-12-16,2025-12-16,2.202,2.202,JWST/MIRI,Ø 2–3″,Q,H2O,,s�
 miri-water2,3I,2025-12-27,2025-12-27,2.541,2.541,JWST/MIRI,Ø 2–3″,Q,H2O,,s⁻¹,estimate,1.05e27,0.02e27,C106,2601.22034v2,4,PSG-OPR3,miri2,primary
 miri-co21,3I,2025-12-15,2025-12-15,2.189,2.189,JWST/MIRI,Ø 2–3″,Q,CO2,,s⁻¹,estimate,8.7e27,0.09e27,C106,2601.22034v2,5,PSG,miri1,primary
 miri-co22,3I,2025-12-27,2025-12-27,2.541,2.541,JWST/MIRI,Ø 2–3″,Q,CO2,,s⁻¹,estimate,5.42e27,0.06e27,C106,2601.22034v2,5,PSG,miri2,primary
-miri-ch41,3I,2025-12-16,2025-12-16,2.195,2.195,JWST/MIRI,Ø 3″,Q,CH4,,s⁻¹,estimate,4.2e26,0.2e26,C106,2601.22034v2,7,PSG,miri1,primary
+miri-ch41,3I,2025-12-16,2025-12-16,2.202,2.202,JWST/MIRI,Ø 3″,Q,CH4,,s⁻¹,estimate,4.2e26,0.2e26,C106,2601.22034v2,7,PSG,miri1,primary
 miri-ch42,3I,2025-12-27,2025-12-27,2.530,2.530,JWST/MIRI,Ø 3″,Q,CH4,,s⁻¹,estimate,2.3e26,0.1e26,C106,2601.22034v2,7,PSG,miri2,primary
 miri-ratio1,3I,2025-12-15,2025-12-16,2.189,2.202,JWST/MIRI,Ø 2–3″,ratio,CO2,H2O,1,estimate,2.30,0.03,C106,2601.22034v2,10,PSG,miri1,primary
 miri-ratio2,3I,2025-12-27,2025-12-27,2.541,2.541,JWST/MIRI,Ø 2–3″,ratio,CO2,H2O,1,estimate,5.16,0.13,C106,2601.22034v2,10,PSG,miri2,primary
@@ -69,4 +69,4 @@ dec-text-co2,3I,2025-12-23,2025-12-23,2.4,2.41,JWST/NIRSpec,r 1.6–1.8″,ratio
 water-v1,3I,2025-12-23,2025-12-23,2.4,2.41,JWST/NIRSpec,Q-curve ×5,D/H,H2O,,%,estimate,0.95,0.06,C104,2603.06911v1,13,HDO,dec23,alternative
 water-journal,3I,2025-12-23,2025-12-23,2.4,2.41,JWST/NIRSpec,Q-curve ×5,D/H,H2O,,%,estimate,0.98,0.06,C104,journal,Methods,HDO,dec23,primary
 methane-v3,3I,2025-12-23,2025-12-23,2.4,2.41,JWST/NIRSpec,Ø 1.5″,D/H,CH4,,%,estimate,3.33,0.31,C86,2603.20445v3,6,CH3D,dec23,alternative
-methane-journal,3I,2025-12-23,2025-12-23,2.4,2.41,JWST/NIRSpec,Ø 1.5″ (v3),D/H,CH4,,%,estimate,3.18,0.30,C86,journal,Abstract,CH3D,dec23,primary
+methane-journal,3I,2025-12-23,2025-12-23,2.4,2.41,JWST/NIRSpec,Ø 1.5″,D/H,CH4,,%,estimate,3.18,0.30,C86,journal,Suppl.2,CH3D,dec23,primary

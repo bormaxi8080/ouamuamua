@@ -1,0 +1,11 @@
+file,sha256,url
+jw05094-o007_t003_nirspec_g395h-f290lp_s3d.fits,0a3d99b097104ceaaaee434843ef59f519c9970c5e6f6db924dccde44829c3c1,https://stpubdata.s3.amazonaws.com/jwst/public/jw05094/L3/t/o007/jw05094-o007_t003_nirspec_g395h-f290lp_s3d.fits
+jw05094-o071_t003_nirspec_g395h-f290lp_s3d.fits,1aa09190fe404c3e6c30ff8560691eb15c06d86883aef375d01142bb3a919e5e,https://stpubdata.s3.amazonaws.com/jwst/public/jw05094/L3/t/o071/jw05094-o071_t003_nirspec_g395h-f290lp_s3d.fits
+jw05094-o072_t003_nirspec_g395h-f290lp_s3d.fits,16b3429f2a6fb3cfb8cbddc1a82fa23879644e867c5b747801c8d9f7f6b96de1,https://stpubdata.s3.amazonaws.com/jwst/public/jw05094/L3/t/o072/jw05094-o072_t003_nirspec_g395h-f290lp_s3d.fits
+jw05094-o073_t003_nirspec_g395h-f290lp_s3d.fits,aeae53596a6eee0de00ee7748e916e663625a23106546f00489159251ff40181,https://stpubdata.s3.amazonaws.com/jwst/public/jw05094/L3/t/o073/jw05094-o073_t003_nirspec_g395h-f290lp_s3d.fits
+jw05094-o074_t003_nirspec_g395h-f290lp_s3d.fits,5d2a397f52a03f84a95f3403c9eec9902e39d612c21642c86b7035b42b5a056a,https://stpubdata.s3.amazonaws.com/jwst/public/jw05094/L3/t/o074/jw05094-o074_t003_nirspec_g395h-f290lp_s3d.fits
+jw09442-o006_t001_miri_ch1-long_s3d.fits,0db0a4e34c9df3d4187f47f8a12d839fc1ae0c7b0417074b44baa7c8ff4459d1,https://stpubdata.s3.amazonaws.com/jwst/public/jw09442/L3/t/o006/jw09442-o006_t001_miri_ch1-long_s3d.fits
+jw09442-o012_t002_miri_ch1-long_s3d.fits,eb0c692aff0718761ae2321c5d7257f337188bb20bc3d072d01102ba96e7c194,https://stpubdata.s3.amazonaws.com/jwst/public/jw09442/L3/t/o012/jw09442-o012_t002_miri_ch1-long_s3d.fits
+jw09442-o015_t003_miri_ch1-medium_s3d.fits,1492a8cf8b6b7b51f428c3abd00120569a9050ec8b2898d5335f619b6d0b37de,https://stpubdata.s3.amazonaws.com/jwst/public/jw09442/L3/t/o015/jw09442-o015_t003_miri_ch1-medium_s3d.fits
+jw09442-o016_t004_miri_ch1-medium_s3d.fits,6e6605c63e9454a394380ebbf33b2ba51ca4111e735041c5cbb57fad72b1b613,https://stpubdata.s3.amazonaws.com/jwst/public/jw09442/L3/t/o016/jw09442-o016_t004_miri_ch1-medium_s3d.fits
+zen86.zip,ad8ccdd334e91473ca1820fc9c580443f838bbeb5e1825e115a9f50ede5abe4a,https://zenodo.org/api/records/23246274/files/data.zip/content

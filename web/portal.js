@@ -3196,14 +3196,14 @@
       id: "methane-journal",
       object: "3I",
       chapter: "atlas",
-      epoch: "2025-12 · C86 v3",
+      epoch: "2025-12-23 09:32–15:06 UT · Zenodo 23246274",
       instrument: "JWST · NIRSpec IFU",
-      aperture: "Ø 1.5″ (v3)",
-      model: "CH₃D / CH₄ · journal abstract",
+      aperture: "Ø 1.5″",
+      model: "CH₃D / CH₄ · PSG · Zenodo 23246274",
       source: "C86",
       version: "Nature Astronomy · 2026-10-23",
       url: "https://doi.org/10.1038/s41550-026-03002-5",
-      locator: "Abstract · D/H",
+      locator: "Supplementary Data Table 2 · p. 5 · order 2",
       quantity: "D/H (CH₄)",
       kind: "measurement",
       value: 3.18,
@@ -3213,15 +3213,15 @@
       confidence: null,
       excerpt: "3.18 ± 0.30%",
       calculation: "scripts/claims.py",
-      formula: "3.33 − 3.18 = 0.15 pp",
+      formula: "100 × 2.36 / (4 × 18.56) ≈ 3.18% · Δ(v3) = 0.15 pp",
       checked: "2026-12-17",
       ru: {
         title: "Метан в журнале",
-        note: "В аннотации издателя другое число. Дата v3 позже даты онлайн-публикации. Это одна работа. Причину расхождения по аннотации установить нельзя. Параметры наблюдения взяты из v3."
+        note: "Спектры автора подтверждают дату и диаметр апертуры. Таблица 2 приложения даёт темпы выделения в 10²⁵ с⁻¹, у v3 единица в десять раз больше. В журнале при смене порядка полинома получено 3,18–3,26%. Это одна серия."
       },
       en: {
         title: "Methane in the journal",
-        note: "The publisher abstract differs. Version 3 was posted after online publication. These are correlated versions of one study. The abstract does not establish why they differ. Observing details come from v3."
+        note: "The archived spectra confirm date and aperture. Supplementary Table 2 uses 10²⁵ s⁻¹, a tenth of the v3 unit. The journal results span 3.18–3.26% across baseline orders applied to the same series."
       },
       related: [
         "methane-v3",

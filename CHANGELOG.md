@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Extracted five NIRSpec and two MIRI target cubes with two MIRI backgrounds. Matched the CO spectrum and observing times to the Zenodo deposit, checked four methane editions against the journal supplement and corrected the 16 December methane geometry to observation 6.
+
 ## 2.6.0 — 2026-12-17
 
 - Released the [three-visitor atlas](https://bormaxi8080.github.io/ouamuamua/#compare) and updated the Russian and English PDF and EPUB editions with three reproducible illustrations. Documented why Table 1 gives CO₂/H₂O = 1.03 ± 0.08 on 23 December and why the prose quotient is kept separately. Matched MIRI methane to the short settings in Fig. 2.
