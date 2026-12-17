@@ -198,6 +198,54 @@ For chains with q = 2.5 and 41 radii we find **23.43–25.88% in V and 70.62–7
 
 This constrains the selected family of models at one phase angle. Other morphologies, distinct materials for fine and coarse components and the relative response of the two polarimeter beams require separate tests. [Methods, tables and code](../../data/radii/README.md).
 
+## What do the original FORS2 frames show?
+
+Could unequal transmission in the polarimeter explain the discrepancy between dust models and observations? The [night of 19–20 March 2020](../../data/fors/README.md) includes eight comet exposures per band and two standard stars. Each exposure produces two files, one per detector.
+
+[Inspect both images](https://bormaxi8080.github.io/ouamuamua/#compare/validation/strips). The Wollaston prism separates light into two beams with orthogonal polarisation. Both images of the comet land on the first detector, Thor. Field stars move across the images as the telescope tracks the comet. The mean vertical separation is 91.79 pixels in V and 90.68 in R.
+
+![Two crops from the first V exposure on Thor. Eight-pixel circles enclose the central coma. Field stars are visible above and to the right.](../plots/fors-pair.svg)
+
+ESO programme 104.20TY.004. Two sets of 20 zero-second exposures provide the electronic bias estimate. The sky signal is retained. Both beams use the same nonlinear scale with brighter cells indicating a larger signal.
+
+### How different are the responses?
+
+Turn the half-wave plate by 45°. Polarisation now increases the signal in the beam where it previously reduced it. A constant imbalance remains unchanged. The geometric mean of flux ratios at these two angles estimates the relative response g. We use two angle pairs and [two ESO standards](https://bormaxi8080.github.io/ouamuamua/#compare/validation/throughput).
+
+| Standard, eight-pixel radius | g in V | g in R |
+|---|---:|---:|
+| WD 1620-391 | 1.00578 ± 0.00095 | 1.00401 ± 0.00096 |
+| Vela1 95 | 1.01047 ± 0.00085 | 1.00772 ± 0.00068 |
+
+![Excess response of the upper beam in per cent. WD varies little with radius. Vela shows a sharp decline in V as the aperture expands.](../plots/fors-standards.svg)
+
+In the first frame of the complete Vela V cycle a bright patch lies 13.69 pixels from the lower beam centre. The maximum count between 9 and 16 pixels is 5,149 ADU, compared with 410 in the other beam. Its origin is unknown. Vela polarisation drops from 8.07% at eight pixels to 6.76% at sixteen. Two earlier incomplete saturated sequences were excluded.
+
+We adopt g from the low-polarisation WD standard and estimate an angle correction from Vela using the [ESO table](https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/pola.html). Both stars were observed later than the comet and give different ratios. Detector response and the light captured by the aperture also contribute to g.
+
+### Can we reproduce the published observation?
+
+[Vary the aperture radius](https://bormaxi8080.github.io/ouamuamua/#compare/validation/aperture) from 4 to 36 pixels, roughly 1 to 9 arcseconds. The reference sky region is on the left, where the scatter is smaller. Four retarder angles yield one pair of Stokes parameters. Eight yield two cycles. In the scattering frame, their mean gives Pᵣ and their half-difference gives the null NQ. The latter reveals disagreements between cycles.
+
+![Comet polarisation and null in V and R with the left sky window. The horizontal line marks the published value. The R null departs substantially from zero around eight pixels.](../plots/fors-growth.svg)
+
+| Band | [Published](https://www.nature.com/articles/s41467-021-22000-x#Tab1) Pᵣ | Eight-pixel replay Pᵣ | NQ |
+|---|---:|---:|---:|
+| V | −1.05 ± 0.15% | −0.752 ± 0.070% | +0.117% |
+| R | −0.82 ± 0.13% | −0.507 ± 0.051% | +0.316% |
+
+The replay errors cover read noise, photon statistics and the sky estimate within the selected region. In R the null reaches six times this formal error. Removing the gain correction at this radius changes the result by less than 0.00002 percentage points. Beam swapping already cancels nearly all the constant imbalance.
+
+### How much does the sky region matter?
+
+[Compare 54 boxes](https://bormaxi8080.github.io/ouamuamua/#compare/validation/skyboxes) of 17 × 17 pixels near each beam. In each band we select the eleven boxes with the lowest worst-case scatter across the images. The selection uses no comet polarisation measurements.
+
+![Polarisation for eleven low-scatter sky positions ranked from lower to higher scatter in each band. In R the result spans −0.512% to −0.198%.](../plots/fors-sky.svg)
+
+At eight pixels the estimates range from −0.796 to −0.529% in V and from −0.512 to −0.198% in R. Even switching between two larger rectangles on opposite sides shifts R by 0.260 percentage points. Faint stars, coma light and pixel sensitivity all matter in this field.
+
+**This replay has yet to reproduce the published values.** The authors selected a growth-curve plateau. Eight pixels is a common reference radius for this comparison. The original masks and precise plateau selection remain unknown. We retain the published values for the model tests above. [Code, inputs and controls](../../data/fors/README.md).
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

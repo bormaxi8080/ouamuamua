@@ -1,3 +1,4 @@
+import {forsChoices,forsStudy} from './fors'
 import {dustChoices,dustStudy} from './dust-bands'
 import type {Lang} from './types'
 
@@ -221,6 +222,8 @@ function profiles(){
   crossvisit:tr('Перенос между визитами','Across visits'),masking:tr('Линии в полосе воды','Water band masks'),
   uvfield:tr('Поля и лучи SWAN','SWAN fields and rays'),swanfit:tr('Соседи и прогноз SWAN','SWAN field prediction'),
   swanhistory:tr('Отклик SWAN по годам','SWAN response over time'),lyalpha:tr('Вода и шкала Lyα','Water and the Lyα scale'),
+  strips:tr('Два луча 2I','2I beam pair'),throughput:tr('Стандарты FORS2','FORS2 standards'),
+  aperture:tr('Апертура кометы 2I','2I comet aperture'),skyboxes:tr('Фон кометы 2I','2I sky selection'),
   fors2:tr('Отклик FORS2','FORS2 response'),wavelengths:tr('Сетка длин волн 2I','2I wavelength grid'),
   radii:tr('Радиусы пыли 2I','2I dust radii'),scrambles:tr('Восемь серий 2I','Eight runs for 2I'),
   axis:tr('Ось цепочки 2I','2I chain axis'),fractions:tr('Доли в двух полосах 2I','2I fractions in both bands'),
@@ -252,6 +255,7 @@ function profiles(){
   const trials=[['aperture/0',tr('Апертура 2°','2° aperture')],...['flat','raw'].flatMap(k=>widths.map(w=>[k+'/'+w,
    (k==='raw'?tr('Исходные','Raw'):tr('С выравниванием','Pixel corrected'))+' · σ '+num(+w)+'°']))]
   const choices:Row={
+   ...forsChoices(tr,select),
    ...dustChoices(tr,num,select),
    crossvisit:select('target',tr('Визиты','Visits'),[['71','007 → 071'],['72','007 → 072'],['73','007 → 073'],['74','007 → 074'],['6',tr('005 → 006 · фон','005 → 006 · sky')]])+
     select('part',tr('Диапазон','Band'),[['test',tr('Контрольный','Test')],['train',tr('Как при обучении','Training wavelengths')],['lines',tr('Полоса линий','Line band')]])+
@@ -357,7 +361,7 @@ function profiles(){
  }
  function audit(){
   const study=val('study')
-  const folder=['radii','scrambles','axis','fractions'].includes(study)?'radii':['fors2','wavelengths','orientations','admixture'].includes(study)?'bands':['uvfield','swanfit','swanhistory','lyalpha'].includes(study)?'swan':['ethane','dispersion','methane17'].includes(study)?'methane':['crossvisit','masking','precision23'].includes(study)?'transfer':['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
+  const folder=['strips','throughput','aperture','skyboxes'].includes(study)?'fors':['radii','scrambles','axis','fractions'].includes(study)?'radii':['fors2','wavelengths','orientations','admixture'].includes(study)?'bands':['uvfield','swanfit','swanhistory','lyalpha'].includes(study)?'swan':['ethane','dispersion','methane17'].includes(study)?'methane':['crossvisit','masking','precision23'].includes(study)?'transfer':['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
   const refs='https://github.com/bormaxi8080/ouamuamua/blob/main/data/'+folder+'/README.md'
   const options=Object.fromEntries([...elem('settings').querySelectorAll('select')].map(el=>[el.id.slice(4),el.value]))
   const metric=(name:string,value:string)=>`<div><span>${name}</span><strong>${value}</strong></div>`
@@ -421,6 +425,7 @@ function profiles(){
     points:rows.map((r,i):Point=>[i+1,+r[field],'',(labels[i]??pointing+' '+(i+1))+' · '+label+' '+num(+r[field],4)]).filter((_,i)=>valid(rows[i],field))}))
    return '<div class="phys-key">'+key.join('')+'</div>'+plot(title,caption,rows.map((_,i)=>i+1),levels,curves)
   }
+  if(folder==='fors')return forsStudy(study,options,{tr,num,table,dots,plot,legend,report})
   if(folder==='bands'||folder==='radii')return dustStudy(study,options,{tr,num,table,dots,plot,legend,report})
   const swanLinks='<a href="https://swan.projet.latmos.ipsl.fr/data/">SWAN ↗</a>'
   const uvLink='<a href="#compare/validation/swanfit">'+tr('Проверить модель','Test the fit')+' →</a>'

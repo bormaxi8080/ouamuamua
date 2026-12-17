@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 588" width="900" height="588">
+<title>FORS2 · 2I · P / NQ</title>
+<rect width="900" height="588" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="40" >2I   /   V   ·   %</text>
+<text x="472" y="40" fill="#6edcc8">Pᵣ</text>
+<text x="616" y="40" fill="#fec47f">NQ</text>
+<text x="760" y="40" fill="#99bbfe">Tab. 1</text>
+<text x="72" y="229.0" text-anchor="end">-1.2</text>
+<path stroke="#415665" d="M86 223.0H848"/><text x="72" y="190.0" text-anchor="end">-0.8</text>
+<path stroke="#415665" d="M86 184.0H848"/><text x="72" y="151.0" text-anchor="end">-0.4</text>
+<path stroke="#415665" d="M86 145.0H848"/><text x="72" y="112.00000000000001" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 106.00000000000001H848"/><text x="72" y="73.0" text-anchor="end">0.4</text>
+<path stroke="#415665" d="M86 67.0H848"/><text x="86.0" y="253" text-anchor="middle">4</text>
+<text x="181.25" y="253" text-anchor="middle">8</text>
+<text x="276.5" y="253" text-anchor="middle">12</text>
+<text x="371.75" y="253" text-anchor="middle">16</text>
+<text x="467.0" y="253" text-anchor="middle">20</text>
+<text x="562.25" y="253" text-anchor="middle">24</text>
+<text x="657.5" y="253" text-anchor="middle">28</text>
+<text x="752.75" y="253" text-anchor="middle">32</text>
+<text x="848.0" y="253" text-anchor="middle">36</text>
+<path stroke="white" d="M181.25 62v166" stroke-dasharray="4 4"/><polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,188.20 133.62,181.57 181.25,179.35 228.88,178.60 276.50,177.13 324.12,178.96 371.75,179.79 419.38,174.51 467.00,163.62 514.62,154.31 562.25,143.12 609.88,136.65 657.50,134.73 705.12,133.63 752.75,133.59 800.38,128.40 848.00,124.40"/><circle cx="86.00" cy="188.20" r="4" fill="#6edcc8"/><circle cx="133.62" cy="181.57" r="4" fill="#6edcc8"/><circle cx="181.25" cy="179.35" r="4" fill="#6edcc8"/><circle cx="228.88" cy="178.60" r="4" fill="#6edcc8"/><circle cx="276.50" cy="177.13" r="4" fill="#6edcc8"/><circle cx="324.12" cy="178.96" r="4" fill="#6edcc8"/><circle cx="371.75" cy="179.79" r="4" fill="#6edcc8"/><circle cx="419.38" cy="174.51" r="4" fill="#6edcc8"/><circle cx="467.00" cy="163.62" r="4" fill="#6edcc8"/><circle cx="514.62" cy="154.31" r="4" fill="#6edcc8"/><circle cx="562.25" cy="143.12" r="4" fill="#6edcc8"/><circle cx="609.88" cy="136.65" r="4" fill="#6edcc8"/><circle cx="657.50" cy="134.73" r="4" fill="#6edcc8"/><circle cx="705.12" cy="133.63" r="4" fill="#6edcc8"/><circle cx="752.75" cy="133.59" r="4" fill="#6edcc8"/><circle cx="800.38" cy="128.40" r="4" fill="#6edcc8"/><circle cx="848.00" cy="124.40" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,104.57 133.62,96.23 181.25,94.62 228.88,91.60 276.50,97.70 324.12,105.77 371.75,111.27 419.38,111.55 467.00,108.88 514.62,125.16 562.25,127.76 609.88,124.58 657.50,122.97 705.12,123.76 752.75,124.44 800.38,123.32 848.00,123.08"/><circle cx="86.00" cy="104.57" r="4" fill="#fec47f"/><circle cx="133.62" cy="96.23" r="4" fill="#fec47f"/><circle cx="181.25" cy="94.62" r="4" fill="#fec47f"/><circle cx="228.88" cy="91.60" r="4" fill="#fec47f"/><circle cx="276.50" cy="97.70" r="4" fill="#fec47f"/><circle cx="324.12" cy="105.77" r="4" fill="#fec47f"/><circle cx="371.75" cy="111.27" r="4" fill="#fec47f"/><circle cx="419.38" cy="111.55" r="4" fill="#fec47f"/><circle cx="467.00" cy="108.88" r="4" fill="#fec47f"/><circle cx="514.62" cy="125.16" r="4" fill="#fec47f"/><circle cx="562.25" cy="127.76" r="4" fill="#fec47f"/><circle cx="609.88" cy="124.58" r="4" fill="#fec47f"/><circle cx="657.50" cy="122.97" r="4" fill="#fec47f"/><circle cx="705.12" cy="123.76" r="4" fill="#fec47f"/><circle cx="752.75" cy="124.44" r="4" fill="#fec47f"/><circle cx="800.38" cy="123.32" r="4" fill="#fec47f"/><circle cx="848.00" cy="123.08" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,208.38 848.00,208.38"/><circle cx="86.00" cy="208.38" r="4" fill="#99bbfe"/><circle cx="848.00" cy="208.38" r="4" fill="#99bbfe"/><text x="32" y="300" >2I   /   R   ·   %</text>
+<text x="472" y="300" fill="#6edcc8">Pᵣ</text>
+<text x="616" y="300" fill="#fec47f">NQ</text>
+<text x="760" y="300" fill="#99bbfe">Tab. 1</text>
+<text x="72" y="489.0" text-anchor="end">-1.2</text>
+<path stroke="#415665" d="M86 483.0H848"/><text x="72" y="450.0" text-anchor="end">-0.8</text>
+<path stroke="#415665" d="M86 444.0H848"/><text x="72" y="411.0" text-anchor="end">-0.4</text>
+<path stroke="#415665" d="M86 405.0H848"/><text x="72" y="372.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 366.0H848"/><text x="72" y="333.0" text-anchor="end">0.4</text>
+<path stroke="#415665" d="M86 327.0H848"/><text x="86.0" y="513" text-anchor="middle">4</text>
+<text x="181.25" y="513" text-anchor="middle">8</text>
+<text x="276.5" y="513" text-anchor="middle">12</text>
+<text x="371.75" y="513" text-anchor="middle">16</text>
+<text x="467.0" y="513" text-anchor="middle">20</text>
+<text x="562.25" y="513" text-anchor="middle">24</text>
+<text x="657.5" y="513" text-anchor="middle">28</text>
+<text x="752.75" y="513" text-anchor="middle">32</text>
+<text x="848.0" y="513" text-anchor="middle">36</text>
+<path stroke="white" d="M181.25 322v166" stroke-dasharray="4 4"/><polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,422.78 133.62,415.19 181.25,415.44 228.88,413.45 276.50,410.01 324.12,407.10 371.75,406.58 419.38,407.87 467.00,408.86 514.62,412.08 562.25,413.37 609.88,419.47 657.50,424.57 705.12,426.27 752.75,420.86 800.38,413.29 848.00,403.16"/><circle cx="86.00" cy="422.78" r="4" fill="#6edcc8"/><circle cx="133.62" cy="415.19" r="4" fill="#6edcc8"/><circle cx="181.25" cy="415.44" r="4" fill="#6edcc8"/><circle cx="228.88" cy="413.45" r="4" fill="#6edcc8"/><circle cx="276.50" cy="410.01" r="4" fill="#6edcc8"/><circle cx="324.12" cy="407.10" r="4" fill="#6edcc8"/><circle cx="371.75" cy="406.58" r="4" fill="#6edcc8"/><circle cx="419.38" cy="407.87" r="4" fill="#6edcc8"/><circle cx="467.00" cy="408.86" r="4" fill="#6edcc8"/><circle cx="514.62" cy="412.08" r="4" fill="#6edcc8"/><circle cx="562.25" cy="413.37" r="4" fill="#6edcc8"/><circle cx="609.88" cy="419.47" r="4" fill="#6edcc8"/><circle cx="657.50" cy="424.57" r="4" fill="#6edcc8"/><circle cx="705.12" cy="426.27" r="4" fill="#6edcc8"/><circle cx="752.75" cy="420.86" r="4" fill="#6edcc8"/><circle cx="800.38" cy="413.29" r="4" fill="#6edcc8"/><circle cx="848.00" cy="403.16" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,341.84 133.62,339.11 181.25,335.17 228.88,333.70 276.50,330.72 324.12,329.21 371.75,335.70 419.38,341.35 467.00,347.12 514.62,353.95 562.25,360.01 609.88,363.54 657.50,366.38 705.12,363.16 752.75,360.25 800.38,359.32 848.00,362.39"/><circle cx="86.00" cy="341.84" r="4" fill="#fec47f"/><circle cx="133.62" cy="339.11" r="4" fill="#fec47f"/><circle cx="181.25" cy="335.17" r="4" fill="#fec47f"/><circle cx="228.88" cy="333.70" r="4" fill="#fec47f"/><circle cx="276.50" cy="330.72" r="4" fill="#fec47f"/><circle cx="324.12" cy="329.21" r="4" fill="#fec47f"/><circle cx="371.75" cy="335.70" r="4" fill="#fec47f"/><circle cx="419.38" cy="341.35" r="4" fill="#fec47f"/><circle cx="467.00" cy="347.12" r="4" fill="#fec47f"/><circle cx="514.62" cy="353.95" r="4" fill="#fec47f"/><circle cx="562.25" cy="360.01" r="4" fill="#fec47f"/><circle cx="609.88" cy="363.54" r="4" fill="#fec47f"/><circle cx="657.50" cy="366.38" r="4" fill="#fec47f"/><circle cx="705.12" cy="363.16" r="4" fill="#fec47f"/><circle cx="752.75" cy="360.25" r="4" fill="#fec47f"/><circle cx="800.38" cy="359.32" r="4" fill="#fec47f"/><circle cx="848.00" cy="362.39" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,445.95 848.00,445.95"/><circle cx="86.00" cy="445.95" r="4" fill="#99bbfe"/><circle cx="848.00" cy="445.95" r="4" fill="#99bbfe"/><text x="450" y="562" text-anchor="middle">r   /   px</text>
+
+</g></svg>

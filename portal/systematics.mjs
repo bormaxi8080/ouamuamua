@@ -5,7 +5,7 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 
 const validation=process.argv.includes('--validation')
-const counts=validation?{noise:2,gls:3,lines:18,standards:18,exposures:120,filters:18,footprint:48,response:80,excitation:6,crossvisit:90,masking:12,precision23:2,ethane:11,dispersion:4,methane17:36,uvfield:24,swanfit:40,swanhistory:11,lyalpha:39,fors2:36,wavelengths:72,orientations:72,admixture:24,radii:72,scrambles:72,axis:36,fractions:24}:{kernels:12,shifts:8,seasons:300,transport:9,neighbors:18,sampling:12}
+const counts=validation?{noise:2,gls:3,lines:18,standards:18,exposures:120,filters:18,footprint:48,response:80,excitation:6,crossvisit:90,masking:12,precision23:2,ethane:11,dispersion:4,methane17:36,uvfield:24,swanfit:40,swanhistory:11,lyalpha:39,fors2:36,wavelengths:72,orientations:72,admixture:24,radii:72,scrambles:72,axis:36,fractions:24,strips:16,throughput:4,aperture:40,skyboxes:34}:{kernels:12,shifts:8,seasons:300,transport:9,neighbors:18,sampling:12}
 const url=pathToFileURL(path.resolve('../index.html')).href+'#compare/'+(validation?'validation':'systematics')
 const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true})
 
@@ -25,7 +25,7 @@ async function sweep(study){
   const panel=document.querySelector('#cmp-result')
   const data=await (await fetch(panel.querySelector('#cmp-json').href)).json()
   const selected=Object.fromEntries(settings.map(s=>[s.id.slice(4),s.value]))
-  const expected={noise:18,gls:4,lines:3,standards:5,exposures:4,filters:12,footprint:8,response:4,excitation:9,crossvisit:12,masking:8,precision23:3,ethane:10,dispersion:13,methane17:6,uvfield:5,swanfit:6,swanhistory:6,lyalpha:16,fors2:8,wavelengths:5,orientations:5,admixture:5,radii:5,scrambles:11,axis:6,fractions:selected.shape==='chain'?7:5,kernels:4,shifts:15,seasons:selected.year==='2015'?33:41,transport:10,neighbors:10,sampling:6}
+  const expected={noise:18,gls:4,lines:3,standards:5,exposures:4,filters:12,footprint:8,response:4,excitation:9,crossvisit:12,masking:8,precision23:3,ethane:10,dispersion:13,methane17:6,uvfield:5,swanfit:6,swanhistory:6,lyalpha:16,fors2:8,wavelengths:5,orientations:5,admixture:5,radii:5,scrambles:11,axis:6,fractions:selected.shape==='chain'?7:5,strips:1,throughput:6,aperture:17,skyboxes:54,kernels:4,shifts:15,seasons:selected.year==='2015'?33:41,transport:10,neighbors:10,sampling:6}
   const valid=data.study===study&&data.rows.length===expected[study]&&
    Object.entries(selected).every(([key,value])=>data.options[key]===value)&&
    !/Infinity|undefined|NaN/.test(panel.innerText)&&document.documentElement.scrollWidth<=innerWidth+1&&
@@ -47,6 +47,20 @@ async function sweep(study){
        r[({feature:'line',blank:'sky',temp:'T',lsf:'mode'})[k]||k]===v)))throw Error('Wrong selection '+study)
     if([...panel.querySelectorAll('svg')].some(t=>/NaN|Infinity|undefined/.test(t.outerHTML)))throw Error('Invalid geometry')
     if(study==='footprint'&&panel.querySelectorAll('.mrs-maps svg').length!==4)throw Error('Missing sky coverage')
+   }
+   if(['strips','throughput','aperture','skyboxes'].includes(study)){
+    if(data.folder!=='fors'||data.rows.some(r=>Object.entries(selected).some(([k,v])=>r[k]!==v)))throw Error('FORS2 selection')
+    if(study==='strips'){
+     if(panel.querySelectorAll('.fors-pair svg circle').length!==4||!panel.querySelector('a[href$="'+data.rows[0].file+'"]'))throw Error('Beam pair')
+    }else{
+     const ticks=[...svg.querySelectorAll('text[text-anchor="end"]')].map(t=>t.getBBox()).sort((a,b)=>a.y-b.y)
+     if(ticks.some((t,i)=>i&&ticks[i-1].y+ticks[i-1].height>=t.y))throw Error('FORS2 axis labels')
+    }
+    if(study==='aperture'&&data.rows.some((r,i)=>+r.radius!==4+2*i))throw Error('Growth grid')
+    if(study==='skyboxes'){
+     if(svg.querySelectorAll('circle').length!==11||data.rows.filter(r=>r.quiet==='1'&&r.valid==='1').length!==11)throw Error('Sky window selection')
+     if(data.rows.filter(r=>r.valid==='0').length*4!==(panel.innerText.match(/—/g)||[]).length)throw Error('Sky invalids')
+    }
    }
    if(['radii','scrambles','axis','fractions'].includes(study)){
     if(data.folder!=='radii'||data.rows.some(r=>Object.entries(selected).some(([k,v])=>r[k]!==v)))

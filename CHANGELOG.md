@@ -2,7 +2,9 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.22.0 — 2026-12-17
+
+- Published paired detector maps, standard-star measurements, aperture curves and a sky-window comparison in Russian and English. Updated the offline atlas, both PDF and EPUB editions, and the validation sweep to 1,084 parameter combinations per language.
 
 - Measured paired FORS2 centroids, stellar throughput ratios and comet aperture polarimetry. Tested 54 sky positions, five background estimates, four beam treatments and signed nulls. Documented the residual disagreement with the published measurements and added offline replay and synthetic tests.
 

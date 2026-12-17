@@ -8,7 +8,8 @@
 
 ```sh
 python3 analysis/fors_stokes.py
-git diff --exit-code -- data/fors
+python3 scripts/fors_plots.py
+git diff --exit-code -- data/fors docs/plots
 ```
 
 Для повторного измерения пикселей нужны Python 3.12, [зависимости](requirements.txt), curl и gzip с поддержкой Unix compress. WORK обозначает каталог кэша вне проекта. Для повторных запусков при наличии файлов пропустите --download.
@@ -320,7 +321,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.21.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.22.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

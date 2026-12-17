@@ -580,7 +580,7 @@ try {
   assert.ok((await validate('noise',18)).every(r=>r.part==='test'))
   await p.selectOption('#cmp-sample','train')
   assert.ok((await validate('noise',18)).every(r=>r.calibrated==='1'))
-  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3],['ethane',10],['dispersion',13],['methane17',6],['uvfield',5],['swanfit',6],['swanhistory',6],['lyalpha',16],['fors2',8],['wavelengths',5],['orientations',5],['admixture',5],['radii',5],['scrambles',11],['axis',6],['fractions',7]]){
+  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3],['ethane',10],['dispersion',13],['methane17',6],['uvfield',5],['swanfit',6],['swanhistory',6],['lyalpha',16],['fors2',8],['wavelengths',5],['orientations',5],['admixture',5],['radii',5],['scrambles',11],['axis',6],['fractions',7],['strips',1],['throughput',6],['aperture',17],['skyboxes',54]]){
    await p.selectOption('#cmp-study',study)
    const rows=await validate(study,count)
    if(study==='crossvisit'){
@@ -630,6 +630,30 @@ try {
    if(study==='wavelengths'){
     assert.deepEqual(rows.map(r=>+r.nodes),[9,17,33,65,129])
     assert.equal(+rows[4].dR,0)
+   }
+   if(study==='strips'){
+    assert.ok(Math.abs(+rows[0].separation-91.82)<.01)
+    await p.selectOption('#cmp-band','R')
+    await p.selectOption('#cmp-i','8')
+    assert.equal((await validate(study,1))[0].angle,'157.5')
+    assert.equal(await p.locator('.fors-pair svg').count(),2)
+   }
+   if(study==='throughput'){
+    assert.ok(Math.abs(+rows[1].g-1.005784)<1e-6)
+    await p.selectOption('#cmp-star','Vela')
+    assert.ok((await validate(study,6)).every(r=>r.theta!==''))
+   }
+   if(study==='aperture'){
+    assert.ok(Math.abs(+rows[2].pr+.752283)<1e-6)
+    await p.selectOption('#cmp-sky','right')
+    await p.selectOption('#cmp-method','ratio')
+    assert.ok((await validate(study,17)).every(r=>r.method==='ratio'&&r.sky==='right'))
+   }
+   if(study==='skyboxes'){
+    assert.equal(rows.filter(r=>r.valid==='1').length,49)
+    await p.selectOption('#cmp-band','R')
+    await p.selectOption('#cmp-radius','36')
+    assert.equal((await validate(study,54)).filter(r=>r.valid==='1').length,40)
    }
    if(study==='radii'){
     assert.deepEqual(rows.map(r=>+r.radii),[5,9,11,17,21])

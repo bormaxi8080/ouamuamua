@@ -3,12 +3,12 @@ type Row=Record<string,string>
 type Translate=(ru:string,en:string)=>string
 type NumberText=(v:number,d?:number)=>string
 type Point=[number,number,string?,string?]
-interface UI{
+export interface UI{
  tr:Translate
  num:NumberText
  table:(title:string,cols:string[],cells:string[][])=>string
  dots:(title:string,rows:Row[],labels:string[],series:[string,string][],step:number)=>string
- plot:(title:string,axis:string,x:number[],y:number[],lines:{label:string,points:Point[]}[])=>string
+ plot:(title:string,axis:string,x:number[],y:number[],lines:{label:string,points:Point[],scatter?:boolean}[])=>string
  legend:(names:string[])=>string
  report:(title:string,html:string,rows:Row[],files:string[],links:string)=>string
 }
