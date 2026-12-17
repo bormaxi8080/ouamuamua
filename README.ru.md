@@ -38,7 +38,9 @@
 
 [Шкала наблюдений](https://bormaxi8080.github.io/ouamuamua/#observations) · [Проверка архивных кадров](data/observations/README.md) · [Проверить 19 чисел](https://bormaxi8080.github.io/ouamuamua/#claims) · [Протокол сверки](research/review.md) · [Код расчётов](scripts/claims.py)
 
-**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.19.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.19.0.zip)
+[Проверка зависимостей портала](research/portal-dependencies.md) · [Состав сборки и контрольные суммы](web/dependencies.json)
+
+**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.20.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.20.0.zip)
 
 [Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 

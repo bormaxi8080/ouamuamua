@@ -38,7 +38,9 @@
 
 [Observation timeline](https://bormaxi8080.github.io/ouamuamua/#observations) · [Archive data](data/observations/README.md) · [Check 19 numerical claims](https://bormaxi8080.github.io/ouamuamua/#claims) · [Source review](research/review.md) · [Run the calculations](scripts/claims.py)
 
-**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.19.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.19.0.zip)
+[Portal dependency audit](research/portal-dependencies.md) · [Browser bundle and checksums](web/dependencies.json)
+
+**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.20.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.20.0.zip)
 
 [Interactive guide](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline. The original `explorer.html` covers 617 epochs.
 
