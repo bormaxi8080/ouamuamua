@@ -779,6 +779,17 @@ class Publication(unittest.TestCase):
             self.assertAlmostEqual(num/den,float(models['system']['nm']),6)
             self.assertAlmostEqual(num/den,559.14926 if band=='V' else 654.89526,5)
 
+    def test_fors_translation(self):
+        controls=read('bands/control.csv')
+        self.assertEqual(len(controls),8)
+        self.assertEqual({r['seed'] for r in controls},{'2019','2027','3037','4079'})
+        self.assertEqual({r['carbon'] for r in controls},{'0','0.25'})
+        for r in controls:
+            for k in 'sp':
+                mae=float(r['mae_'+k])
+                self.assertLessEqual(abs(float(r[k])/float(r['direct_'+k])-1),mae+1.e-9)
+                self.assertLess(mae,.0001)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations
