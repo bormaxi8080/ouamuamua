@@ -432,6 +432,27 @@ class Publication(unittest.TestCase):
         for r in read('validation/prediction.csv'):
             self.assertAlmostEqual(float(r['raw']),float(r['observed_uJy'])/float(r['predicted_uJy']))
 
+    def test_validation_offsets(self):
+        self.assertEqual(len(read('validation/control.csv')),226)
+        self.assertEqual(len(read('validation/responses.csv')),8)
+        fits=read('validation/offsets.csv')
+        self.assertEqual(len(fits),54)
+        for r in fits:
+            self.assertEqual(int(r['dof']),226-int(r['degree'])-7)
+            self.assertLessEqual(abs(float(r['delta_nm'])),.9)
+            if r['gas']=='CH3OH':
+                self.assertTrue(.422<float(r['delta_nm'])<.450)
+        transfer=read('validation/isotope.csv')
+        self.assertEqual(len(transfer),14)
+        for r in transfer:
+            self.assertEqual(r['n'],'89')
+            self.assertTrue(abs(float(r['DH_pct'])-(3.95 if float(r['floor']) else 4.60))<.02)
+            if r['case'].startswith('split'):
+                for gas in ('OH','CH3OH','H2CO'):
+                    m,=[x for x in fits if x['width_nm']=='1.32' and x['degree']=='3'
+                        and x['gas']==gas and x['T']==r['case'][5:]]
+                    self.assertEqual(r[gas],m['delta_nm'])
+
     def test_water_gridding(self):
         from itertools import product
         from statistics import median

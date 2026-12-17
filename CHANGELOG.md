@@ -4,6 +4,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Measure nuisance-line shifts outside the methane band, archive eight PSG runs and test isotope sensitivity on a common mask.
 - Tested three error models on held-out G235H wavelengths and six exposure differences. Propagated the full covariance through water GLS fits.
 ## 2.13.0 — 2026-12-17
 
