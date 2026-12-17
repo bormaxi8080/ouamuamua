@@ -4,6 +4,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Integrated silicate scattering over photon-weighted FORS2 passbands and tested 216 mixtures across size grids and expansion orders.
 - Extract six MIRI windows at four positions with two blank fields. Withhold 6.391 µm from the fluorescence and response fit.
 - Test SWAN across three epochs on five held-out CALSPEC stars and distinguish the PHEBUS epoch from the launch reference.
 - Measure nuisance-line shifts outside the methane band, archive eight PSG runs and test isotope sensitivity on a common mask.

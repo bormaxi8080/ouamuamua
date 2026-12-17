@@ -492,6 +492,42 @@ class Publication(unittest.TestCase):
             self.assertAlmostEqual(float(r['measured']),float(control[r['position']][r['region']]))
             self.assertAlmostEqual(float(r['measured'])-float(r['predicted']),float(r['residual']))
 
+    def test_validation_passbands(self):
+        inputs=read('validation/nodes.csv')
+        self.assertEqual(len(inputs),8)
+        for band in 'VR':
+            nodes=[r for r in inputs if r['band']==band and r['filter']=='band']
+            self.assertAlmostEqual(sum(float(r['weight']) for r in nodes),1)
+            self.assertTrue(all(0<float(r['weight'])<1 for r in nodes))
+        weights={(r['band'],r['filter'],r['node']):float(r['weight']) for r in inputs}
+        raw=read('validation/scattering.csv')
+        self.assertEqual(len(raw),448)
+        groups={}
+        for r in raw:
+            k=tuple(r[t] for t in ('shape','order','rotations','filter','band','radius'))
+            groups.setdefault(k,[]).append(r)
+        grid=read('validation/polarisation.csv')
+        self.assertEqual(len(grid),216)
+        for case in grid:
+            f=float(case['fraction'])
+            radii=[.08,.12,.16,.20,.28]
+            if case['radii']=='9':
+                self.assertEqual(case['order'],'10')
+                radii=sorted(radii+[.10,.14,.18,.24])
+            for band in 'VR':
+                num=den=0.
+                for i,a in enumerate(radii):
+                    da=(radii[min(i+1,len(radii)-1)]-radii[max(i-1,0)])/2
+                    k=tuple(case[t] for t in ('shape','order','rotations','filter'))+(band,str(a))
+                    self.assertEqual(len(groups[k]),3 if case['filter']=='band' else 1)
+                    for r in groups[k]:
+                        w=weights[band,r['filter'],r['node']]*da*a**(2-float(case['slope']))
+                        s,p=[f*float(r[key])+(1-f)*float(r[key.upper()]) for key in 'sp']
+                        num+=w*(s-p)
+                        den+=w*(s+p)
+                self.assertAlmostEqual(100*num/den,float(case[band]),places=7)
+            self.assertEqual(int(case['match']),int(abs(float(case['V'])+1.05)<=.15 and abs(float(case['R'])+.82)<=.13))
+
     def test_water_gridding(self):
         from itertools import product
         from statistics import median

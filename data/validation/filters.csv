@@ -1,0 +1,4 @@
+file,sha256,url
+v_HIGH+114COLL_SR.ascii,f866c9fdbbeeba9814006e3c4f8f30ea5f16e766d49beff64f470c3b1c13f668,https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/v_HIGH+114COLL_SR.ascii
+R_SPECIAL+76COLL_SR.ascii,0179bed8041ab89ef993e03da02cd0aa1fa9f6aa7918c00e150ca11010266492,https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/R_SPECIAL+76COLL_SR.ascii
+sun_reference_stis_002.fits,a50b70a5c6515322cee14a3fe8060d9e4d7260912ae8d3e85b7fa88302130ab3,https://ssb.stsci.edu/trds/calspec/sun_reference_stis_002.fits
