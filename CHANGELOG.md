@@ -4,6 +4,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Resolved line-of-sight velocities for ten MIRI features, checked numerical convergence and screened 610 neighbouring transitions across ten isotopologues.
 - Tested SWAN against 30 additional L1/L2 pairs in 2015 and 2025. Published 50 detector profiles per year and a two-star CALSPEC transfer with three throughput assumptions.
 - Refit the methane isotope ratio for 120 template shifts, interpolation choices and error assumptions on a common 91-channel support.
 

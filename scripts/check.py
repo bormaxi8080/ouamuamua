@@ -329,6 +329,34 @@ class Publication(unittest.TestCase):
                 self.assertAlmostEqual(flux/value,float(row['gain'+yr]),places=7)
             self.assertAlmostEqual(float(row['ratio']),float(row['signal25'])/float(row['signal15']),places=8)
 
+    def test_velocity_transfer(self):
+        fits=read('systematics/transfer.csv')
+        self.assertEqual(len(fits),180)
+        keys=('visit','um','km','b_kms')
+        grids=[{tuple(r[k] for k in keys):r for r in fits if r['nodes']==n} for n in ('96','192')]
+        self.assertEqual(len(grids[1]),90)
+        self.assertEqual(grids[0].keys(),grids[1].keys())
+        for key,p in grids[1].items():
+            self.assertLess(abs(float(p['ratio'])-float(grids[0][key]['ratio'])),.000066)
+            self.assertTrue(0<float(p['thin'])<=float(p['ratio'])+1e-9)
+            if p['um']=='6.391':
+                self.assertLess(float(p['ratio']),.55)
+                self.assertGreater(float(p['observed']),1)
+        self.assertAlmostEqual(float(grids[1]['15','6.117','0','0.3']['ratio']),.261663,places=5)
+
+    def test_neighbor_screen(self):
+        inputs=read('systematics/molecules.csv')
+        data=read('systematics/neighbors.csv')
+        self.assertEqual((len(inputs),len(data)),(20,180))
+        counts={}
+        for r in data:
+            self.assertTrue(0<=float(r['outside'])<=float(r['strength']))
+            self.assertGreaterEqual(int(r['total']),int(r['inside']))
+            self.assertEqual(counts.setdefault(r['gas'],int(r['inside'])),int(r['inside']))
+        self.assertEqual((len(counts),sum(counts.values()),counts['CH4']),(10,610,151))
+        self.assertEqual({r['response'] for r in data},{'G','wings'})
+        self.assertEqual(len({(r['gas'],r['T_K'],r['width_nm'],r['response']) for r in data}),180)
+
     def test_water_fluorescence(self):
         models=read('repeat/fluorescence.csv')
         spectra=read('repeat/spectrum.csv')
