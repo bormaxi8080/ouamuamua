@@ -60,7 +60,7 @@ def integrate(visit,dx,dy,weights,step):
             density=(density-np.exp(-r/length))*decay/(decay-length)
         col=(density@w)/(2*b)
         profile=col/np.interp(.25,b,col)
-        def ratio(tau):
+        def ratio(tau,profile=profile):
             flux=b*(-np.expm1(-tau*profile)/tau if tau else profile)
             return (flux@outer)/(5*(flux@inner))
         yield length,ratio

@@ -102,3 +102,50 @@ python3 analysis/solar_repeat.py --work work
 ```
 
 **English.** The 2.10 scanner reconstruction used solar north as the roll reference. With the same ROLL keyword, ecliptic north yields 2,485 instead of 79 bright-ray coincidences within one degree of selected TD-1 stars. The December footprints include both sensors. The updated mean crossing of the 15 December map lies just before midnight on 14 December. LYRA provides a different instrument with a degraded channel. Neither the stellar comparison nor solar rescaling supplies an independent absolute Lyα calibration.
+
+## MIRI · Что попадает в спектральное окно
+
+[Статья C106](https://doi.org/10.3847/2041-8213/ae5700) · [Таблица 1](https://arxiv.org/pdf/2601.22034v2#page=12) · [Геометрия JPL Horizons](https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%273I%3B%27&CENTER=%27%40-170%27&TLIST=%272025-12-16+06%3A22%3A11%27+%272025-12-27+20%3A20%3A30%27&QUANTITIES=%2719%2C20%27&CSV_FORMAT=%27YES%27) · [Модели NASA PSG](https://psg.gsfc.nasa.gov/helpatm.php) · [Сценарий](../../analysis/miri_repeat.py)
+
+Берём изменённую конфигурацию воды из [архива N. Roth, CC BY 4.0](https://doi.org/10.5281/zenodo.23246274). Удаляем блоки восстановления параметров и данные наблюдений. Для визитов 6 и 15 используем соответственно 16,9 и 10 К, Q = 3,78 и 1,05 × 10²⁷ с⁻¹, скорость истечения 800/√rₕ м/с. Расстояния и лучевые скорости для JWST взяты на середину каждого наблюдения. Повторяем расчёт при 1% от Q. Параметры задают два пробных состояния комы. Для обоих сохраняем диаметр поля 1,5″ из шаблона.
+
+[Четыре пары контрольных сумм](fluorescence.csv) относятся к конфигурациям и исходным ответам сервера. Служебные поля PSG при новом запросе могут меняться. В [спектрах](spectrum.csv) сохранены 71 646 отсчётов с ненулевым вкладом хотя бы одной формы воды. Шаг 0,01 нм, исходная ширина 0,10 нм. Смесь 0,75 орто + 0,25 пара задаём после моделирования. Это приближение для разделённых компонент.
+
+Для [каждого окна](windows.csv) ±4 нм интегрируем нормированную гауссиану с полной шириной на половине высоты 1,8, 2,0 или 2,2 нм, вычитая исходную ширину в квадратуре. Jy_nm — сумма взвешенного потока, умноженная на шаг. До итогового размытия считаем локальные максимумы взвешенного спектра выше 1% сильнейшего. Несколько переходов могут составить один пик. central показывает долю в пределах 0,25 нм от максимума, leak — вклад отсчётов из-за границ окна. В районе 6,391 мкм при ширине 2 нм они равны 99,766% и 0,0037%.
+
+Отношение интегралов response = I(Q) / [100 I(0,01 Q)] переводим в условную τ из (1 − exp(−τ)) / [100 (1 − exp(−0,01τ))]. Далее задаём эту τ при радиусе 0,25″ в [модели профиля](../../analysis/observed_psf.py). Это гипотеза о пространственном распределении. Из интегрального спектра такой радиус не следует. Для каждого масштаба высвобождения воды вычисляем собственный профиль и сворачиваем его с [изображением HD 163466](../retrieval/psf.csv). thin соответствует прозрачной коме с источником у ядра.
+
+На 6,391 мкм [измеренное отношение яркостей кольца 1–1,5″ и круга до 0,5″](../calibration/background.csv) равно 1,086. При τ = 0,052 прогноз равен 0,245 у ядра, 0,369 при 500 км и 0,552 при 2 000 км. Ни один из этих вариантов не описывает избыток. Проверка охватывает только воду. Нужны другие молекулы, измеренная спектральная функция прибора и совместная модель переноса в каждом направлении.
+
+## 2I · Когда меняется знак поляризации
+
+[Измерения VLT](../comparison/polarimetry.csv) · [Оптические постоянные силиката Draine](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_silD03) · [Алгоритм](../../analysis/dust_repeat.py) · [132 пары интенсивностей с крупной компонентой](scattering.csv) · [540 расчётов](polar.csv)
+
+При фазовом угле 18,06° повторяем [расчёт матрицы рассеяния](../retrieval/README.md) для четырёх касающихся шаров в цепочке и тетраэдре. Только астрономический силикат. Длины волн 0,55 и 0,65 мкм представляют V и R. Для каждого радиуса и порядка берём первые 512, 1 024 и 2 048 поворотов одной последовательности Соболя с seed 2019. Разности вложенных оценок характеризуют чувствительность к дискретизации. Это зависимые выборки.
+
+Сетки previous и extended содержат радиусы 0,08, 0,12, 0,16, 0,20 мкм, ко второй добавлено 0,28 мкм. Используем дискретные веса a^(2−slope), без множителя ширины интервала. single_size содержит только 0,28 мкм и формальную метку slope = 0. При доле площади f получаем Iₛ = f⟨s⟩ + (1−f)S, аналогично для p. Заглавные S, P обозначают крупную компоненту. Поляризация в процентах равна 100 (Iₛ−Iₚ)/(Iₛ+Iₚ).
+
+| Силикат, порядок 10, наклон 2,5, f = 0,5 | V при 512 | V при 1 024 | V при 2 048 | R при 2 048 |
+|---|---:|---:|---:|---:|
+| Цепочка до 0,20 мкм | +0,060 | −0,168 | +0,037 | +1,386 |
+| Цепочка до 0,28 мкм | −4,622 | −5,114 | −4,752 | −0,001 |
+| Тетраэдр до 0,28 мкм | −0,933 | −1,160 | −1,188 | +2,574 |
+| VLT | | | −1,05 ± 0,15 | −0,82 ± 0,13 |
+
+На расширенной сетке при 2 048 поворотах увеличение порядка с 8 до 10 меняет результат максимум на 0,0103 п.п. При порядке 10 переход от 1 024 к 2 048 поворотам даёт до 0,363 п.п. Для отдельного радиуса 0,28 мкм увеличение порядка с 10 до 12 на плотной сетке меняет результат до 0,014 п.п. Ни один из 42 вариантов при порядке 10 и 2 048 поворотах не попадает в обе наблюдаемые полосы ±1σ. Вывод ограничен выбранными формами, весами, фазой и материалом.
+
+### Повторный расчёт MIRI и 2I
+
+```sh
+python3 analysis/miri_repeat.py
+python3 analysis/dust_repeat.py
+```
+
+Эти команды используют сохранённые спектры и интенсивности. Чтобы повторить исходное моделирование, положите в каталог work файлы zen86.zip из [манифеста](../audit/products.csv) и sil из ссылки Draine выше. Для изменённой модели создайте свежий каталог, чтобы не использовать сохранённые матрицы поворотов.
+
+```sh
+python3 analysis/miri_repeat.py --archive work/zen86.zip --work work --request
+python3 analysis/dust_repeat.py --work work
+```
+
+**English.** Four PSG runs compare water fluorescence at the trial production rate and one hundredth of it. We use their integrated response as a saturation proxy at an assumed radius, convolve three release profiles with the measured PSF and test three spectral widths. The 6.391 μm ring remains brighter than all three predictions. This water-only test cannot rule out other species. For 2I, averaging the intensities of four-sphere silicate clusters over up to 2,048 nested orientations exposes unstable signs near zero. Of the 42 two-band cases at order 10 and 2,048 rotations, none agrees with both VLT measurements to within one quoted uncertainty.

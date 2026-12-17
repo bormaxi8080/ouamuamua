@@ -36,7 +36,7 @@ def directions(power):
     return Rotation.from_quat(quat).as_matrix().transpose(2,0,1)
 
 
-def optics(shape,radius,m,lam,phases,order,power):
+def optics(shape,radius,m,lam,phases,order,power,individual=False):
     xyz=np.array(SHAPES[shape],float)
     xyz-=xyz.mean(axis=0)
     k=2*np.pi/lam
@@ -58,8 +58,10 @@ def optics(shape,radius,m,lam,phases,order,power):
             proj=np.einsum('ijk,ij->ik',fields,pol)
             for incoming in scatter:
                 amp=np.einsum('ij,jik->ik',proj,incoming)
-                pair.append((np.abs(amp)**2).mean()*dist**2/area)
+                if individual:pair.append((np.abs(amp)**2).mean(axis=1)*dist**2/area)
+                else:pair.append((np.abs(amp)**2).mean()*dist**2/area)
         values.append(pair)
+    if individual:return np.array(values).transpose(1,0,2)
     return np.array(values).T
 
 

@@ -283,6 +283,63 @@ class Publication(unittest.TestCase):
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
 
+    def test_water_fluorescence(self):
+        models=read('repeat/fluorescence.csv')
+        spectra=read('repeat/spectrum.csv')
+        windows=read('repeat/windows.csv')
+        self.assertEqual((len(models),len(spectra),len(windows)),(4,71646,30))
+        reference={(r['visit'],r['um']):float(r['thin']) for r in read('retrieval/blur.csv') if r['length_km']=='0'}
+        for m in models:
+            for k in ('config_sha256','response_sha256'):
+                self.assertRegex(m[k],r'^[a-f0-9]{64}$')
+        for r in windows:
+            tau=float(r['tau'])
+            self.assertAlmostEqual(float(r['response']),math.expm1(-tau)/(100*math.expm1(-tau/100)),places=8)
+            self.assertAlmostEqual(float(r['thin']),reference[r['visit'],r['um']],places=5)
+            self.assertTrue(0<float(r['central'])<=1 and 0<=float(r['leak'])<1)
+            spatial=[float(r[k]) for k in ['thin','nucleus','km500','km2000']]
+            self.assertTrue(all(a<b for a,b in zip(spatial,spatial[1:])))
+        # Integrate the 6.391 μm blend directly, including the wings outside the window.
+        r,=[r for r in windows if r['um']=='6.391' and r['width_nm']=='2']
+        flux=[]
+        for scale in ('1','0.01'):
+            total=0
+            for p in spectra:
+                if p['visit']!=r['visit'] or p['scale']!=scale:continue
+                d=1000*(float(p['um'])-6.391)
+                a=math.sqrt(4*math.log(2)/(4-.01))
+                weight=(math.erf((4-d)*a)+math.erf((4+d)*a))/2
+                total+=weight*(.75*float(p['ortho_Jy'])+.25*float(p['para_Jy']))
+            flux.append(.01*total)
+        self.assertAlmostEqual(flux[0],float(r['Jy_nm']),places=9)
+        self.assertAlmostEqual(flux[0]/(100*flux[1]),float(r['response']),places=8)
+        self.assertGreater(float(r['measured']),float(r['km2000']))
+
+    def test_polarisation_grid(self):
+        terms=read('repeat/scattering.csv')
+        models=read('repeat/polar.csv')
+        self.assertEqual((len(terms),len(models)),(132,540))
+        keys=('shape','band','order','rotations')
+        previous={tuple(p[k] for k in (*keys,'slope','fraction')):float(p['pol_pct'])
+                  for p in read('calibration/precision.csv') if p['carbon']=='0' and p['order']=='8' and p['rotations']=='512'}
+        results={}
+        for m in models:
+            grid=m['grid']
+            fine=[p for p in terms if all(p[k]==m[k] for k in keys)
+                  and (grid=='extended' or (grid=='single_size')==(p['radius']=='0.28'))]
+            self.assertEqual(len(fine),dict(extended=5,single_size=1,previous=4)[grid])
+            f=float(m['fraction'])
+            weights=[float(p['radius'])**(2-float(m['slope'])) for p in fine]
+            s,t=[sum((f*float(p[k])+(1-f)*float(p[k.upper()]))*w for p,w in zip(fine,weights)) for k in 'sp']
+            value=float(m['pol_pct'])
+            self.assertAlmostEqual(100*(s-t)/(s+t),value,places=7)
+            key=tuple(m[k] for k in (*keys,'slope','fraction'))
+            if grid=='previous' and key in previous:self.assertAlmostEqual(value,previous[key],places=6)
+            if m['order']=='10' and m['rotations']=='2048':
+                results.setdefault((grid,m['shape'],m['slope'],m['fraction']),{})[m['band']]=value
+        self.assertEqual(len(results),42)
+        self.assertFalse(any(abs(p['V']+1.05)<=.15 and abs(p['R']+.82)<=.13 for p in results.values()))
+
     def test_uv_registration(self):
         from statistics import median
         stars=read('repeat/standards.csv')
