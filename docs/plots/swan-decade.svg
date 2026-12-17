@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Normalised central response for each SWAN detector element in two seasons</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >SWAN   ·   TD-1   ·   θ &lt; 0.5°</text>
+<text x="853" y="35" text-anchor="end">N = 25 + 25</text>
+<text x="32" y="76" >SU+Z   ·   I / Iₘₐₓ</text>
+<text x="472" y="76" fill="#6edcc8">2015</text>
+<text x="616" y="76" fill="#fec47f">2025</text>
+<text x="72" y="265.0" text-anchor="end">0.4</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="213.0" text-anchor="end">0.6</text>
+<path stroke="#415665" d="M86 207.0H848"/><text x="72" y="161.0" text-anchor="end">0.8</text>
+<path stroke="#415665" d="M86 155.0H848"/><text x="72" y="109.0" text-anchor="end">1</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">0</text>
+<text x="213.0" y="289" text-anchor="middle">4</text>
+<text x="340.0" y="289" text-anchor="middle">8</text>
+<text x="467.0" y="289" text-anchor="middle">12</text>
+<text x="594.0" y="289" text-anchor="middle">16</text>
+<text x="721.0" y="289" text-anchor="middle">20</text>
+<text x="848.0" y="289" text-anchor="middle">24</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,195.35 117.75,178.34 149.50,195.64 181.25,201.83 213.00,236.40 244.75,181.45 276.50,160.17 308.25,171.47 340.00,203.34 371.75,226.40 403.50,179.93 435.25,172.66 467.00,158.71 498.75,177.25 530.50,215.16 562.25,157.60 594.00,187.43 625.75,179.23 657.50,159.19 689.25,221.13 721.00,225.82 752.75,144.95 784.50,179.47 816.25,217.22 848.00,205.38"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,205.77 117.75,208.61 149.50,199.91 181.25,230.81 213.00,193.94 244.75,164.87 276.50,177.31 308.25,177.59 340.00,196.19 371.75,226.76 403.50,191.41 435.25,172.85 467.00,182.49 498.75,185.06 530.50,196.54 562.25,172.96 594.00,185.69 625.75,163.88 657.50,191.61 689.25,222.59 721.00,170.49 752.75,201.63 784.50,193.39 816.25,219.70 848.00,201.02"/><text x="32" y="340" >SU−Z   ·   I / Iₘₐₓ</text>
+<text x="472" y="340" fill="#6edcc8">2015</text>
+<text x="616" y="340" fill="#fec47f">2025</text>
+<text x="72" y="529.0" text-anchor="end">0.4</text>
+<path stroke="#415665" d="M86 523.0H848"/><text x="72" y="477.0" text-anchor="end">0.6</text>
+<path stroke="#415665" d="M86 471.0H848"/><text x="72" y="425.0" text-anchor="end">0.8</text>
+<path stroke="#415665" d="M86 419.0H848"/><text x="72" y="373.0" text-anchor="end">1</text>
+<path stroke="#415665" d="M86 367.0H848"/><text x="86.0" y="553" text-anchor="middle">0</text>
+<text x="213.0" y="553" text-anchor="middle">4</text>
+<text x="340.0" y="553" text-anchor="middle">8</text>
+<text x="467.0" y="553" text-anchor="middle">12</text>
+<text x="594.0" y="553" text-anchor="middle">16</text>
+<text x="721.0" y="553" text-anchor="middle">20</text>
+<text x="848.0" y="553" text-anchor="middle">24</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,439.73 117.75,443.05 149.50,419.07 181.25,416.54 213.00,426.11 244.75,432.20 276.50,423.41 308.25,440.00 340.00,455.10 371.75,414.92 403.50,428.16 435.25,449.54 467.00,433.18 498.75,414.08 530.50,433.76 562.25,440.28 594.00,411.42 625.75,414.01 657.50,402.35 689.25,413.82 721.00,404.67 752.75,434.31 784.50,404.48 816.25,424.28 848.00,383.27"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,441.74 117.75,440.60 149.50,448.57 181.25,427.54 213.00,388.68 244.75,445.49 276.50,435.07 308.25,451.56 340.00,429.66 371.75,414.53 403.50,418.20 435.25,429.62 467.00,429.98 498.75,431.82 530.50,412.96 562.25,409.24 594.00,411.85 625.75,424.41 657.50,425.74 689.25,425.91 721.00,437.48 752.75,409.99 784.50,404.54 816.25,393.35 848.00,438.80"/><text x="460" y="588" text-anchor="middle">i</text>
+
+</g></svg>

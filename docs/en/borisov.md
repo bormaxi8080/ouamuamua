@@ -78,6 +78,16 @@ For chains of four silicate spheres up to 0.20 μm, the V prediction moves from 
 
 [Extend the grid to 0.28 μm](https://bormaxi8080.github.io/ouamuamua/#compare/repeat). The tetrahedron predicts −1.188% in V, within the measured −1.05 ± 0.15%. In R it gives +2.574% against −0.82 ± 0.13%. None of the 42 cases at order 10 and 2,048 orientations agrees with both bands within one reported uncertainty. This statement applies to the [tested mixtures](../../data/repeat/README.md) at a single phase angle of 18.06°.
 
+### Why does the size spacing matter?
+
+The gap between 0.20 and 0.28 μm is twice that between 0.16 and 0.20 μm. Our discrete mixture weights each radius by the size law and area. To approximate a continuous distribution, [include the interval width](../../data/systematics/ensemble.csv). Combine intensities before calculating polarisation.
+
+![Interval weighting moves the silicate chain towards VLT in R and away in V. Adding graphite gives positive polarisation for both shapes](../plots/dust-weights.svg)
+
+*Points show means and bars span four sets of 1,024 orientations. C means chain and T tetrahedron. Percentages give the graphite volume fraction. Multipliers 1 and Δa distinguish the two weighting rules. The dashed line shows VLT. Aggregate area share 50%, slope 2.5, order 8.*
+
+For a silicate chain the mean R polarisation shifts from −0.009% to −0.919%. The latter is close to the VLT measurement of −0.82 ± 0.13%. Yet in V the mean shifts from −4.718% to −5.612%, far from −1.05 ± 0.15%. [Change composition and weights](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/sampling). None of the four repeats for any of the [72 variants](../../data/systematics/bands.csv) reaches both intervals together. Shared orientations allow paired comparisons. The test probes numerical averaging at one phase angle.
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

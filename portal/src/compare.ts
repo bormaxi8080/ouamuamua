@@ -15,8 +15,9 @@ const repo='https://github.com/bormaxi8080/ouamuamua/blob/main/data/comparison/R
 export function compare(id:string,lang:Lang,esc:(v:unknown)=>string){
  const tr=(a:string,b:string)=>lang==='ru'?a:b
  const tabs:Row={orbits:tr('Пролёты','Flybys'),chemistry:tr('Наблюдения','Observations'),dust:tr('Пыль 2I','2I dust'),
-  repeat:tr('Погрешности','Uncertainties'),calibration:tr('Калибровка','Calibration'),retrieval:tr('Физика комы','Coma physics'),reduction:tr('Повторный анализ','Reanalysis'),profiles:tr('Кома 3I','3I coma'),audit:tr('Проверка данных','Data checks'),questions:tr('Открытые вопросы','Open questions')}
- const mode=Object.hasOwn(tabs,id)?id:'orbits'
+  systematics:tr('Источники ошибок','Systematic errors'),repeat:tr('Погрешности','Uncertainties'),calibration:tr('Калибровка','Calibration'),retrieval:tr('Физика комы','Coma physics'),reduction:tr('Повторный анализ','Reanalysis'),profiles:tr('Кома 3I','3I coma'),audit:tr('Проверка данных','Data checks'),questions:tr('Открытые вопросы','Open questions')}
+ const [section,requestedStudy]=id.split('/')
+ const mode=Object.hasOwn(tabs,section)?section:'orbits'
  const objNames=['1I / ʻOumuamua','2I / Borisov','3I / ATLAS']
  const au=tr('а.е.','au')
  const days=tr('Сутки от перигелия','Days from perihelion')
@@ -35,7 +36,7 @@ export function compare(id:string,lang:Lang,esc:(v:unknown)=>string){
  const link=(r:Row)=>`<a href="${esc(r.url)}">${esc(r.source)} · ${esc(r.page)} ↗</a>`
  const table=(title:string,cols:string[],rows:string[][])=>`<div class="scroll" role="region" aria-label="${title}" tabindex="0"><table>
   <caption>${title}</caption><thead><tr>${cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+  <tbody>${rows.map(row=>`<tr>${row.map((c,i)=>mode==='systematics'&&i===0?`<th scope="row">${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  const select=(name:string,label:string,choices:string[][])=>`<label>${label}<select id="cmp-${name}">${choices.map(([value,text])=>
    `<option value="${esc(value)}">${esc(text)}</option>`).join('')}</select></label>`
  const slider=(name:string,label:string,min:number,max:number,v:number)=>
@@ -215,16 +216,32 @@ function profiles(){
  const calibrations:Row={blocks:tr('Две обработки JWST','Two JWST reductions'),visits:tr('Пять визитов','Five visits'),
   influence:tr('Метан по каналам','Methane channels'),depth:tr('Линии MIRI','MIRI lines'),
   scan:tr('SWAN · архив 2.10','SWAN · 2.10 archive'),precision:tr('Поляризация 2I','2I polarisation')}
+ const systematics:Row={kernels:tr('Построение кубов JWST','JWST cube construction'),shifts:tr('Сдвиг примесей','Contaminant shifts'),
+  seasons:tr('Сезоны и датчики SWAN','SWAN seasons and detectors'),transport:tr('Скорость и поглощение','Velocity and absorption'),
+  neighbors:tr('Соседние линии','Nearby transitions'),sampling:tr('Размеры и состав пыли','Dust sizes and composition')}
  const repeats:Row={timing:tr('Время SWAN и Солнце','SWAN and the Sun'),stars:tr('Опорные звёзды','Reference stars'),
   pointings:tr('Четыре положения JWST','Four JWST pointings'),edge:tr('Край маски метана','Methane mask edge'),
   fluor:tr('Смеси линий MIRI','MIRI blends'),orders:tr('Пыль и ориентация','Dust orientation')}
- const analysisMode=mode==='reduction'||mode==='retrieval'||mode==='calibration'||mode==='repeat'
- const menu=mode==='repeat'?repeats:mode==='calibration'?calibrations:mode==='retrieval'?retrievals:mode==='reduction'?reductions:studies
+ const analysisMode=mode==='reduction'||mode==='retrieval'||mode==='calibration'||mode==='repeat'||mode==='systematics'
+ const menu=mode==='systematics'?systematics:mode==='repeat'?repeats:mode==='calibration'?calibrations:mode==='retrieval'?retrievals:mode==='reduction'?reductions:studies
  const auditFields=()=>select('study',tr('Проверка','Study'),Object.entries(menu))+'<div id="cmp-settings"></div>'
  function configureStudy(){
   const list=(key:string,label:string,values:string[])=>select(key,label,values.map(s=>[s,s]))
   const centering=select('centering',tr('Центр','Centre'),[['profile',tr('По профилю','Fitted profile')],['integer',tr('С округлением','Rounded')],['alternate',tr('Другая полоса','Alternate band')]])
   const choices:Row={
+   kernels:select('kernel',tr('Интерполяция','Interpolation'),[['drizzle','Drizzle'],['emsm','EMSM'],['msm','MSM']])+
+    select('kind',tr('Корреляция','Correlation'),[['both',tr('Пространство и спектр','Spatial and spectral')],['diagonal',tr('Без связи','Independent')],['space',tr('Пространство','Spatial')],['spectrum',tr('Спектр','Spectral')]]),
+   shifts:select('species',tr('Сдвигать','Shift'),[['all',tr('Все примеси','All contaminants')],['CH3OH','CH₃OH'],['H2CO','H₂CO'],['OH','OH']])+
+    select('interpolation',tr('Метод','Method'),[['linear',tr('Линейный','Linear')],['pchip','PCHIP']]),
+   seasons:select('unit',tr('Датчик','Sensor'),[['1','SU+Z'],['-1','SU−Z']])+list('year',tr('Год','Year'),['2025','2015'])+
+    list('detector',tr('Элемент','Pixel'),Array.from({length:25},(_,i)=>String(i)))+
+    select('tilt',tr('Наклон отклика','Response tilt'),[['0','0'],['-0.25','−25%'],['0.25','+25%']]),
+   transport:list('speed','b · km/s',['0.3','0.15','0.6'])+list('birth',tr('Масштаб, км','Scale, km'),['0','500','2000']),
+   neighbors:list('cold','T · K',['10','50','100'])+list('resolution',tr('Ширина, нм','FWHM, nm'),['2','1.8','2.2'])+
+    select('wings',tr('Профиль','Profile'),[['G',tr('Гауссов','Gaussian')],['wings',tr('С крыльями','With wings')]]),
+   sampling:select('carbonvol',tr('Графит','Graphite'),[['0','0%'],['0.25','25%']])+
+    select('quadrature',tr('Веса','Weights'),[['interval',tr('По ширине интервала','Interval width')],['nodes',tr('По узлам','Discrete nodes')]])+
+    select('dustpart',tr('Доля площади','Area share'),[['0.5','50%'],['0.2','20%'],['0.05','5%']]),
    timing:select('solar',tr('Солнечный ряд','Solar series'),[['EXIS','GOES-18'],['LYRA','PROBA2 / LYRA'],['scaled',tr('LYRA с поправкой масштаба','Rescaled LYRA')]])+
     select('kappa','κ',[['adjusted',num(1.28)],['Q28','1']]),
    stars:select('sensor',tr('Датчик','Sensor'),[['both',tr('Оба','Both')],['1','SU+Z'],['-1','SU−Z']]),
@@ -316,6 +333,75 @@ function profiles(){
     <p>${tr('Одна ячейка занимает 1° по долготе вправо и 1° по широте вверх. Круг показывает апертуру в середине наблюдения. Тёплые цвета означают избыток в единицах карты, синие — дефицит. Штрих отмечает пропуск.','Each cell spans 1° in longitude to the right and 1° in latitude upwards. The circle marks the mid-exposure aperture. Warm colours indicate excess in map units, blue tones a deficit. A slash marks missing data.')}</p></figure>`
   }
   const atlasLink='<a href="#read/atlas">3I / ATLAS →</a>'
+  if(study==='kernels'){
+   const fits=data.sys_uncertainty.filter(r=>r.kernel===val('kernel'))
+   const rows:Row[]=fits.filter(r=>r.kind===val('kind')).map(r=>{
+    const base=fits.find(s=>s.position===r.position&&s.kind==='diagonal')!
+    const meta=data.sys_kernels.find(s=>s.kernel===r.kernel&&s.position===r.position)!
+    return {...r,...meta,factorQ:String(+r.sdQ/+base.sdQ),factorO:String(+r.sdOPR/+base.sdOPR)}
+   })
+   const factors=['factorO','factorQ'].map((k,i):Series=>({label:['σOPR','σQ'][i],points:rows.map(r=>[+r.position,+r[k]])}))
+   const limit=Math.max(2,Math.ceil(Math.max(...rows.flatMap(r=>[+r.factorO,+r.factorQ]))))
+   return report(tr('Как связаны ошибки соседних измерений?','How are neighbouring errors related?'),`
+    <p>${tr('Сравните три способа построения куба по одним кадрам JWST. Каждая строка отвечает одному положению телескопа. Меняя модель шума, мы сохраняем веса исходной подгонки и повторяем её 128 раз.','Compare three ways to build cubes from the same JWST frames. Each row is one pointing. Changing the noise model preserves the baseline fit weights and repeats the fit 128 times.')}</p>
+    ${table('G235H · 2025-12-22',['№','T · K','σT','OPR','σOPR','Q · 10²⁷ s⁻¹','σQ','r(OPR,Q)'],rows.map(r=>[r.position,...['T_K','sdT','opr','sdOPR','Q27','sdQ','corrOQ'].map(k=>num(+r[k],5))]))}
+    <p>${tr('OPR — отношение орто- и пара-воды. Множители показывают изменение разброса относительно независимых ошибок. Шкала графика меняется вместе с выбором. Связи по x, y и длине волны оценены на соседних отсчётах континуума. Они могут включать остатки сигнала.','OPR is the ortho-to-para ratio of water. Factors compare scatter against independent errors. The plot scale adapts to the selection. The x, y and wavelength correlations come from adjacent continuum samples and may contain residual signal.')}</p>
+    ${legend(factors.map(s=>s.label))}
+    ${plot(tr('Разброс относительно независимого шума','Scatter relative to independent noise'),tr('Положение телескопа','Pointing'),[1,2,3,4],[0,limit/2,limit],factors)}
+    ${table(tr('Связи и множители','Correlations and factors'),['№','rₓ','rᵧ','rλ','σOPR ×','σQ ×'],rows.map(r=>[r.position,...['rx','ry','rl','factorO','factorQ'].map(k=>num(+r[k]))]))}`,
+    rows,['kernels','uncertainty','spectra','lags'],'<a href="#read/comparison">G235H →</a>')
+  }
+  if(study==='shifts'){
+   const rows=data.sys_shifts.filter(r=>r.species===val('species')&&r.method===val('interpolation'))
+   const names=['0%','2%','5%']
+   const series=['0','0.02','0.05'].map((v,i):Series=>({label:names[i],points:rows.filter(r=>r.floor===v).map(r=>[+r.pixel,+r.DH_pct])}))
+   return report(tr('Как сдвиг шаблонов влияет на D/H?','How does template alignment affect D/H?'),`
+    <p>${tr('Положительный сдвиг перемещает примеси к длинным волнам. Цвет показывает добавочную ошибку в долях шаблона метана. Для всех вариантов оставили 91 канал.','Positive shifts move contaminants to longer wavelengths. Colours denote an extra error term relative to the methane template. All fits use the same 91 channels.')}</p>
+    ${legend(names)}${plot('D/H, %',tr('Сдвиг в долях шага','Shift in samples'),[-.5,-.25,0,.25,.5],[3.6,4,4.4,4.8,5.2],series)}
+    ${table('CH₄ + CH₃D',[tr('Шаги','Samples'),'Δλ, nm',tr('Ошибка','Term'),'T · K','D/H, %','χ²ν'],rows.map(r=>[num(+r.pixel),num(+r.nm,5),num(+r.floor*100)+'%',num(+r.T_K),num(+r.DH_pct,4),num(+r.reduced,2)]))}
+    <p>${tr('Диапазон сдвигов задан для проверки. Причину расхождения с журналом установить пока нельзя.','These trial shifts do not establish the origin of the difference from the published value.')}</p>`,
+    rows,['shifts','templates'],atlasLink)
+  }
+  if(study==='seasons'){
+   const side=val('unit'),year=val('year')
+   const maps=data.sys_seasons.filter(r=>r.date.startsWith(year)&&r.side===side)
+   const count=(e:string)=>String(maps.filter(r=>r.ecliptic===e).reduce((a,r)=>a+ +r.matches,0))
+   const pixels=data.sys_profiles.filter(r=>r.year===year&&r.side===side&&r.pixel===val('detector'))
+   const stars=data.sys_standards.filter(r=>r.side===side&&r.tilt===val('tilt'))
+   const rows=[...maps.map(r=>({...r,source:'seasons'})),...pixels.map(r=>({...r,source:'profiles'})),...stars.map(r=>({...r,source:'standards'}))]
+   const profiles=['p25','median','p75'].map((k,i):Series=>({label:['p25','p50','p75'][i],points:pixels.map(r=>[(+r.lo+ +r.hi)/2,+r[k]])}))
+   return report(tr('Звёзды в двух сезонах SWAN','Stellar checks in two SWAN seasons'),`
+    <p>${tr('Из 200 ярчайших направлений каждой карты считаем совпадения со звёздами TD-1 в пределах 1°. Результат зависит от начала отсчёта поворота.','Count matches to TD-1 stars within 1° among the 200 brightest rays per map. The result depends on the roll reference.')}</p>
+    <div class="phys-metrics">${metric(tr('Солнечный север','Solar north'),count('0'))+metric(tr('Север эклиптики','Ecliptic north'),count('1'))}</div>
+    ${legend(profiles.map(s=>s.label))}
+    ${plot(tr('Доля пика звезды по интервалам','Fraction of the stellar peak by bin'),tr('Расстояние до звезды, °','Separation from star, °'),[0,.5,1,1.5,2,2.5],[-.2,0,.5,1],profiles)}
+    ${table(tr('Элемент ','Pixel ')+val('detector'),[tr('Угол, °','Angle, °'),'n','p25','p50','p75'],pixels.map(r=>[num(+r.lo)+'–'+num(+r.hi),r.n,...['p25','median','p75'].map(k=>num(+r[k],Math.abs(+r[k])<.001?5:3))]))}
+    <p>${tr('Выше — доля пика звезды по расстоянию до центра. Ниже — отдельная проверка целого датчика. Наклон меняет пробный отклик на каждые 50 нм от Lyα. Сравните сигнал 2025/2015 и перевод отсчётов в рэлеи для обеих эпох.','Above, a fraction of the stellar peak by separation. Below, an independent check of the entire sensor. The tilt changes trial response per 50 nm from Lyα. Compare the 2025/2015 count ratio and the two conversions into rayleighs.')}</p>
+    ${table('CALSPEC · R / (count s⁻¹)',[tr('Звезда','Star'),'2025/2015','2015','2025'],stars.map(r=>[r.star,...['ratio','gain15','gain25'].map(k=>num(+r[k]))]))}`,
+    rows,['seasons','profiles','photometry','standards','response','sky_files'],atlasLink)
+  }
+  if(study==='transport'){
+   const rows=data.sys_transfer.filter(r=>r.nodes==='192'&&r.km===val('birth')&&r.b_kms===val('speed'))
+   return report(tr('Насколько ярким должно быть кольцо?','How bright should the ring be?'),`
+    <p>${tr('Сравните отношение яркости кольца 1–1,5″ к центру до 0,5″. Учитываем проекцию скорости на луч зрения и поглощение в одной линии воды. b задаёт ширину линии на уровне 1/e.','Compare brightness in the 1–1.5″ ring to the central 0.5″. We account for projected expansion and absorption in one water line. The parameter b gives the line half-width at 1/e.')}</p>
+    ${table('MIRI · H₂O',['λ · μm',tr('Прозрачная','Thin'),tr('Перенос','Transfer'),tr('Оценка 2.11','2.11 proxy'),tr('Измерено','Observed')],rows.map(r=>['um','thin','ratio','proxy','observed'].map(k=>num(+r[k],5))))}
+    <p>${tr('Функция источника считается постоянной. Распределение возбуждённых молекул и вычитание фона остаются неопределёнными.','We assume a constant source function. Excitation and background subtraction remain uncertain.')}</p>`,rows,['transfer'],atlasLink)
+  }
+  if(study==='neighbors'){
+   const rows=data.sys_neighbors.filter(r=>r.T_K===val('cold')&&r.width_nm===val('resolution')&&r.response===val('wings'))
+   return report(tr('Что попадает в окно 6,391 мкм?','What falls in the 6.391 μm window?'),`
+    <p>${tr('В окне ±4 нм считаем центры переходов, суммируем силы поглощения с учётом размытия и указываем длину волны наибольшего вклада. Для крыльев заменяем 10% площади профилем Лоренца.','Within ±4 nm count line centres, sum absorption strengths after blurring and locate the strongest weighted line. The wings option assigns 10% of the area to a Lorentzian.')}</p>
+    ${table('HITRAN · 6.391 μm',[tr('Форма','Species'),'n','λ · μm',tr('см/молекулу','cm/molecule'),tr('Извне, %','Outside, %')],rows.map(r=>[r.gas==='H218O'?'H₂¹⁸O':species(r.gas),r.inside,num(+r.peak_um,6),(+r.strength).toExponential(3),num(100* +r.outside/+r.strength,3)]))}
+    <p>${tr('Наличие перехода в каталоге не доказывает присутствия газа в коме. Для прогноза излучения нужны данные о количестве и возбуждении молекул.','A catalogue line does not establish a detection. Emission depends on abundances and excitation.')}</p>`,rows,['neighbors','molecules'],atlasLink)
+  }
+  if(study==='sampling'){
+   const rows=data.sys_bands.filter(r=>r.carbon===val('carbonvol')&&r.weight===val('quadrature')&&r.fraction===val('dustpart'))
+   return report(tr('Как влияют размеры и состав пыли 2I?','How do size and composition affect 2I dust?'),`
+    <p>${tr('Усредняем по четырём независимым последовательностям поворотов. Сравните среднюю поляризацию и разброс в V и R с VLT при фазе 18,06°. Наклон задаёт распределение радиусов от 0,08 до 0,28 мкм.','We average four independently scrambled orientation sets. Compare the mean and scatter in V and R with VLT at 18.06°. The slope describes the radius distribution from 0.08 to 0.28 μm.')}</p>
+    ${table('P · %',[tr('Форма','Shape'),tr('Наклон','Slope'),'V','SD V','R','SD R'],rows.map(r=>[r.shape==='chain'?tr('Цепочка','Chain'):tr('Тетраэдр','Tetrahedron'),...['slope','V','sdV','R','sdR'].map(k=>num(+r[k],4))]))}
+    <p>VLT · V = −${num(1.05)} ± ${num(.15)}% · R = −${num(.82)} ± ${num(.13)}%</p>`,
+    rows,['bands','ensemble','intensity'],'<a href="#read/borisov">2I / Borisov →</a>')
+  }
   if(study==='timing'){
    const key=val('kappa')
    const rows:Row[]=data.repeat_rates.filter(r=>r.source===val('solar')).map(r=>({...r,...data.repeat_schedule.find(s=>s.date===r.date)}))
@@ -675,7 +761,7 @@ function profiles(){
  function panel(){
   const controls:Record<string,()=>string>={orbits:flybyFields,chemistry:search,
    dust:()=>select('weight',tr('Взвешивание по','Weight by'),[['count',tr('Числу частиц','Particle count')],['area',tr('Площади','Area')]]),
-   audit:auditFields,reduction:auditFields,retrieval:auditFields,calibration:auditFields,repeat:auditFields,profiles:()=>slider('sector',tr('Центр сектора','Sector centre'),0,23,8),questions:()=>''}
+   audit:auditFields,reduction:auditFields,retrieval:auditFields,calibration:auditFields,repeat:auditFields,systematics:auditFields,profiles:()=>slider('sector',tr('Центр сектора','Sector centre'),0,23,8),questions:()=>''}
   return `<div class="phys cmp" data-view="${mode}"><div class="heading"><small>1I / 2I / 3I</small><h1>${tr('Сравнительный атлас','Comparison atlas')}</h1></div>
    <div class="phys-tabs">${Object.entries(tabs).map(([key,name])=>`<a href="#compare/${key}" ${mode===key?'aria-current="page"':''}>${name}</a>`).join('')}</div>
    ${mode==='chemistry'?`<p>${tr('12C/13C — диапазон по моделям фона или отдельная подгонка. Q — молекул в секунду, ratio — отношение темпов, D/H — атомное отношение, Pr — поляризация, flux — плотность потока. Чтобы увидеть прежние редакции и другие обработки, выберите «Все версии».','12C/13C shows a baseline envelope or an individual fit. Q is molecules per second, ratio compares rates, D/H is atomic, Pr is polarisation and flux is flux density. Select “All versions” for previous editions and alternative reductions.')}</p>`:''}
@@ -712,10 +798,19 @@ function profiles(){
    else elem('result').onclick=null
   }
   form.oninput=e=>{
-   if(e.target===elem('study'))configureStudy()
+   if(e.target===elem('study')){
+    configureStudy()
+    if(mode==='systematics'){
+     const route='compare/systematics/'+val('study')
+     history.replaceState(null,'','#'+route)
+     const main=document.querySelector('main')
+     if(main)main.dataset.route=route
+    }
+   }
    if((e.target===elem('version')&&val('version')||e.target===elem('error_basis')&&val('error_basis')==='statistical')&&val('role')==='primary')elem('role').value=''
    update()
   }
+  if(mode==='systematics'&&requestedStudy&&Object.hasOwn(systematics,requestedStudy))elem('study').value=requestedStudy
   if(mode==='audit'||analysisMode)configureStudy()
   form.onsubmit=e=>e.preventDefault()
   form.onreset=()=>queueMicrotask(update)

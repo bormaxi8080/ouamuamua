@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 578" width="900" height="578">
+<title>Two size weighting rules and ranges across four independent orientation sequences</title>
+<rect width="900" height="578" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >2I   ·   18.06°   ·   s = 2.5   ·   f = 0.50</text>
+<text x="853" y="35" text-anchor="end">4 × 1 024</text>
+<text x="32" y="76" >V   ·   P (%)</text>
+<text x="472" y="76" fill="#6edcc8">1</text>
+<text x="616" y="76" fill="#fec47f">Δa</text>
+<text x="760" y="76" fill="#99bbfe">VLT</text>
+<text x="74" y="265.0" text-anchor="end">-7</text>
+<path stroke="#53687a" d="M86 259.0H852"/><text x="74" y="226.0" text-anchor="end">-3.5</text>
+<path stroke="#53687a" d="M86 220.0H852"/><text x="74" y="187.0" text-anchor="end">0</text>
+<path stroke="#53687a" d="M86 181.0H852"/><text x="74" y="148.0" text-anchor="end">3.5</text>
+<path stroke="#53687a" d="M86 142.0H852"/><text x="74" y="109.0" text-anchor="end">7</text>
+<path stroke="#53687a" d="M86 103.0H852"/><path stroke="#99bbfe" stroke-dasharray="7 5" stroke-width="2" d="M86 192.7H852"/><text x="167" y="289" text-anchor="middle">C 0%</text>
+<path stroke="#6edcc8" stroke-width="3" d="M151 241.2722445586857V226.24829918885715"/><circle cx="151" cy="233.57183702457144" r="5" fill="#6edcc8"/><text x="361" y="289" text-anchor="middle">C 25%</text>
+<path stroke="#6edcc8" stroke-width="3" d="M345 132.89987150465714V128.69927083025715"/><circle cx="345" cy="130.67380100345716" r="5" fill="#6edcc8"/><text x="555" y="289" text-anchor="middle">T 0%</text>
+<path stroke="#6edcc8" stroke-width="3" d="M539 197.50266139822855V189.59466528911713"/><circle cx="539" cy="194.62488170791428" r="5" fill="#6edcc8"/><text x="749" y="289" text-anchor="middle">T 25%</text>
+<path stroke="#6edcc8" stroke-width="3" d="M733 112.87960614940002V110.39945269625713"/><circle cx="733" cy="111.6960964168" r="5" fill="#6edcc8"/><path stroke="#fec47f" stroke-width="3" d="M183 252.22829062514285V234.7162558972"/><circle cx="183" cy="243.53833734014285" r="5" fill="#fec47f"/><path stroke="#fec47f" stroke-width="3" d="M377 130.14735126442855V125.04903866285716"/><circle cx="377" cy="127.35876265977143" r="5" fill="#fec47f"/><path stroke="#fec47f" stroke-width="3" d="M571 210.21979384257145V200.6884725009143"/><circle cx="571" cy="207.13923330682857" r="5" fill="#fec47f"/><path stroke="#fec47f" stroke-width="3" d="M765 110.28761259682855V107.71542972382855"/><circle cx="765" cy="109.04443371888573" r="5" fill="#fec47f"/><text x="32" y="340" >R   ·   P (%)</text>
+<text x="472" y="340" fill="#6edcc8">1</text>
+<text x="616" y="340" fill="#fec47f">Δa</text>
+<text x="760" y="340" fill="#99bbfe">VLT</text>
+<text x="74" y="529.0" text-anchor="end">-2</text>
+<path stroke="#53687a" d="M86 523.0H852"/><text x="74" y="490.0" text-anchor="end">-0.5</text>
+<path stroke="#53687a" d="M86 484.0H852"/><text x="74" y="451.0" text-anchor="end">1</text>
+<path stroke="#53687a" d="M86 445.0H852"/><text x="74" y="412.0" text-anchor="end">2.5</text>
+<path stroke="#53687a" d="M86 406.0H852"/><text x="74" y="373.0" text-anchor="end">4</text>
+<path stroke="#53687a" d="M86 367.0H852"/><path stroke="#99bbfe" stroke-dasharray="7 5" stroke-width="2" d="M86 492.32H852"/><text x="167" y="553" text-anchor="middle">C 0%</text>
+<path stroke="#6edcc8" stroke-width="3" d="M151 482.04558587132V459.79661234688"/><circle cx="151" cy="471.242944312728" r="5" fill="#6edcc8"/><text x="361" y="553" text-anchor="middle">C 25%</text>
+<path stroke="#6edcc8" stroke-width="3" d="M345 412.6139227336V406.7847374106"/><circle cx="345" cy="409.5603920118" r="5" fill="#6edcc8"/><text x="555" y="553" text-anchor="middle">T 0%</text>
+<path stroke="#6edcc8" stroke-width="3" d="M539 412.7957821126V399.55174580839997"/><circle cx="539" cy="407.5004042924" r="5" fill="#6edcc8"/><text x="749" y="553" text-anchor="middle">T 25%</text>
+<path stroke="#6edcc8" stroke-width="3" d="M733 388.150550122V381.0430379778"/><circle cx="733" cy="384.7132474532" r="5" fill="#6edcc8"/><path stroke="#fec47f" stroke-width="3" d="M183 509.7844710006V479.33462330168"/><circle cx="183" cy="494.89212334756" r="5" fill="#fec47f"/><path stroke="#fec47f" stroke-width="3" d="M377 421.8123557124V412.822051457"/><circle cx="377" cy="417.5111969622" r="5" fill="#fec47f"/><path stroke="#fec47f" stroke-width="3" d="M571 426.813106717V412.8692658476"/><circle cx="571" cy="421.77937718239997" r="5" fill="#fec47f"/><path stroke="#fec47f" stroke-width="3" d="M765 392.0378076858V384.23785932960004"/><circle cx="765" cy="388.30957335" r="5" fill="#fec47f"/>
+</g></svg>

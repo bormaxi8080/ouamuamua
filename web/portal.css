@@ -369,6 +369,10 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 .cmp td:has(input){text-align:center}
 @media(max-width:420px){#cmp-fields:has(#cmp-role){grid-template-columns:repeat(2,minmax(0,1fr))}#cmp-fields :is(select,input){padding:6px;font-size:15px}}
 
+.cmp[data-view="systematics"] #cmp-fields{display:flex;flex-wrap:wrap}
+.cmp[data-view="systematics"] #cmp-fields label{flex:1 1 172px}
+.cmp[data-view="systematics"] #cmp-fields label:has(#cmp-study){flex-basis:265px}
+.cmp[data-view="systematics"] #cmp-fields label:has(#cmp-kind,#cmp-quadrature){flex-basis:240px}
 #cmp-settings{display:contents}
 #cmp-result>h2{font-size:clamp(24px,3vw,34px)}
 #cmp-result .phys-metrics{padding:14px 0}
@@ -377,11 +381,12 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 #cmp-result th{z-index:1}
 
 /* Keep dates and row identifiers in view during keyboard and touch scrolling. */
-.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"]) .scroll{scroll-padding-inline-start:7em;isolation:isolate}
-.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"]) table{border-collapse:separate;border-spacing:0}
-.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"]) tr>:first-child{position:sticky;left:0;background:var(--panel);box-shadow:1px 0 var(--rule);max-width:8em;overflow-wrap:anywhere}
-.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"]) #cmp-result th:first-child{z-index:2}
-.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"]) .scroll:focus-visible{outline-offset:3px}
+.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"],[data-view="systematics"]) .scroll{scroll-padding-inline-start:7em;isolation:isolate}
+.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"],[data-view="systematics"]) table{border-collapse:separate;border-spacing:0}
+.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"],[data-view="systematics"]) tr>:first-child{position:sticky;left:0;background:var(--panel);box-shadow:1px 0 var(--rule);max-width:8em;overflow-wrap:anywhere}
+.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"],[data-view="systematics"]) #cmp-result th:first-child{z-index:2}
+.cmp:is([data-view="reduction"],[data-view="retrieval"],[data-view="calibration"],[data-view="repeat"],[data-view="systematics"]) .scroll:focus-visible{outline-offset:3px}
+#cmp-result tbody th[scope="row"]{top:auto;z-index:1;line-height:1.55}
 .cmp-scroll-note{font-size:.9em}
 
 .cmp-rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
@@ -399,6 +404,6 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 .cmp .cmp-water{margin-inline:auto}
 .cmp .cmp-water svg{max-height:465px}
 @media(min-width:801px){
- .cmp:is([data-view="retrieval"],[data-view="calibration"],[data-view="repeat"]) .phys-metrics:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cmp:is([data-view="retrieval"],[data-view="calibration"],[data-view="repeat"],[data-view="systematics"]) .phys-metrics:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
  .cmp[data-view="retrieval"] .cmp-flight{grid-template-columns:1fr 1fr;align-items:center}
 }

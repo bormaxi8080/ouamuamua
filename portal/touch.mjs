@@ -29,6 +29,7 @@ try{
    assert.match(await p.innerText('#cmp-pixel'),/x = -4, y = 5/)
    for(const [view,first,studies] of [
     ['calibration','block',['blocks','visits','influence','depth','scan','precision']],
+    ['systematics','kernel',['kernels','shifts','seasons','transport','neighbors','sampling']],
     ['repeat','solar',['timing','stars','pointings','edge','fluor','orders']]
    ]){
     await p.locator('main a[href="#compare/'+view+'"]').first().tap()
@@ -41,6 +42,8 @@ try{
        el.scrollLeft=el.scrollWidth
        const rect=el.getBoundingClientRect()
        const last=el.querySelector('tr:last-child td:last-child').getBoundingClientRect()
+       const first=el.querySelector('tbody th[scope="row"]')
+       if(first&&Math.abs(first.getBoundingClientRect().left-rect.left)>4)return false
        return Math.abs(last.right-rect.right)<4 || el.scrollWidth<=el.clientWidth
       }),mode)
      }
@@ -55,14 +58,14 @@ try{
      sections:document.querySelectorAll('section').length,
      missing:[...document.images].filter(img=>!img.naturalWidth||!img.alt).map(img=>img.alt),
      wide:[...document.images].filter(img=>img.getBoundingClientRect().right>innerWidth+1).length,
-     links:['calibration','repeat'].map(view=>document.querySelectorAll('a[href$="#compare/'+view+'"]').length)
+     links:['calibration','repeat','systematics'].map(view=>document.querySelectorAll('a[href*="#compare/'+view+'"]').length)
     }))
     assert.equal(state.sections,37)
     assert.deepEqual(state.missing,[])
     assert.equal(state.wide,0)
     assert.ok(state.links.every(n=>n>=3))
    }
-   console.log(engine.name(),profile,'touch map, twelve experiments, RU and EN EPUB markup OK')
+   console.log(engine.name(),profile,'touch map, eighteen experiments, RU and EN EPUB markup OK')
   }finally{await browser.close()}
  }
 }finally{rmSync(root,{recursive:true,force:true})}

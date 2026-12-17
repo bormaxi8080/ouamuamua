@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Measured ratios, saturation proxy and velocity-resolved model by release scale</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >3I   ·   MIRI   ·   1–1.5″ / 0–0.5″</text>
+<text x="853" y="35" text-anchor="end">b = 0.30 km/s</text>
+<text x="32" y="76" >6.117 μm   ·   I₂ / I₁</text>
+<text x="472" y="76" fill="#6edcc8">MIRI</text>
+<text x="616" y="76" fill="#fec47f">2.11</text>
+<text x="760" y="76" fill="#99bbfe">2.13</text>
+<text x="72" y="265.0" text-anchor="end">0.2</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="226.0" text-anchor="end">0.3</text>
+<path stroke="#415665" d="M86 220.0H848"/><text x="72" y="187.0" text-anchor="end">0.4</text>
+<path stroke="#415665" d="M86 181.0H848"/><text x="72" y="148.0" text-anchor="end">0.5</text>
+<path stroke="#415665" d="M86 142.0H848"/><text x="72" y="109.0" text-anchor="end">0.6</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">0</text>
+<text x="276.5" y="289" text-anchor="middle">500</text>
+<text x="467.0" y="289" text-anchor="middle">1000</text>
+<text x="657.5" y="289" text-anchor="middle">1500</text>
+<text x="848.0" y="289" text-anchor="middle">2000</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,195.76 276.50,195.76 848.00,195.76"/><circle cx="86.00" cy="195.76" r="4" fill="#6edcc8"/><circle cx="276.50" cy="195.76" r="4" fill="#6edcc8"/><circle cx="848.00" cy="195.76" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,241.73 276.50,193.53 848.00,121.92"/><circle cx="86.00" cy="241.73" r="4" fill="#fec47f"/><circle cx="276.50" cy="193.53" r="4" fill="#fec47f"/><circle cx="848.00" cy="121.92" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,234.95 276.50,191.90 848.00,122.97"/><circle cx="86.00" cy="234.95" r="4" fill="#99bbfe"/><circle cx="276.50" cy="191.90" r="4" fill="#99bbfe"/><circle cx="848.00" cy="122.97" r="4" fill="#99bbfe"/><text x="32" y="340" >6.391 μm   ·   I₂ / I₁</text>
+<text x="472" y="340" fill="#6edcc8">MIRI</text>
+<text x="616" y="340" fill="#fec47f">2.11</text>
+<text x="760" y="340" fill="#99bbfe">2.13</text>
+<text x="72" y="529.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 523.0H848"/><text x="72" y="490.0" text-anchor="end">0.3</text>
+<path stroke="#415665" d="M86 484.0H848"/><text x="72" y="451.0" text-anchor="end">0.6</text>
+<path stroke="#415665" d="M86 445.0H848"/><text x="72" y="412.0" text-anchor="end">0.9</text>
+<path stroke="#415665" d="M86 406.0H848"/><text x="72" y="373.0" text-anchor="end">1.2</text>
+<path stroke="#415665" d="M86 367.0H848"/><text x="86.0" y="553" text-anchor="middle">0</text>
+<text x="276.5" y="553" text-anchor="middle">500</text>
+<text x="467.0" y="553" text-anchor="middle">1000</text>
+<text x="657.5" y="553" text-anchor="middle">1500</text>
+<text x="848.0" y="553" text-anchor="middle">2000</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,381.81 276.50,381.81 848.00,381.81"/><circle cx="86.00" cy="381.81" r="4" fill="#6edcc8"/><circle cx="276.50" cy="381.81" r="4" fill="#6edcc8"/><circle cx="848.00" cy="381.81" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,491.10 276.50,475.06 848.00,451.20"/><circle cx="86.00" cy="491.10" r="4" fill="#fec47f"/><circle cx="276.50" cy="475.06" r="4" fill="#fec47f"/><circle cx="848.00" cy="451.20" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,492.97 276.50,476.07 848.00,452.29"/><circle cx="86.00" cy="492.97" r="4" fill="#99bbfe"/><circle cx="276.50" cy="476.07" r="4" fill="#99bbfe"/><circle cx="848.00" cy="452.29" r="4" fill="#99bbfe"/><text x="460" y="588" text-anchor="middle">ℓ (km)</text>
+
+</g></svg>

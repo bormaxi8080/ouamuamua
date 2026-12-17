@@ -2,8 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.13.0 — 2026-12-17
 
+- Published six studies with direct URLs, three interactive plots, JSON exports, 18 CSV files and six new figures in both languages. Rebuilt the PDF and EPUB editions.
+- Added row headers and regression checks for all 359 filter combinations per language, offline downloads and PDF structure compared with EPUB.
 - Reprocessed eight G235H ramps, built 12 individual NRS2 cubes and propagated spatial and spectral covariance in 6,144 water fits. Published the spectra and banded correlation matrices.
 - Compared two grain compositions and two size-weighting rules for 2I with four independent sets of 1,024 orientations. None of the 288 paired trials matches both VLT bands within one reported uncertainty.
 - Resolved line-of-sight velocities for ten MIRI features, checked numerical convergence and screened 610 neighbouring transitions across ten isotopologues.

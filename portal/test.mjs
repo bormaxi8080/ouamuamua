@@ -56,13 +56,14 @@ assert.ok(data.stations.every(s=>s.name && s.count>0))
 assert.equal(data.stations.reduce((n,r)=>n+r.count,0),209)
 assert.ok(data.positions.every(p=>p.length===361 && p.every(x=>x.every(Number.isFinite))))
 
-// Printed chapters and the two site languages must expose the same ten views.
+// Printed chapters and the two site languages must expose the same eleven views.
 for(const lang of ['ru','en']){
  const text=['comparison','borisov','atlas'].map(key=>data.articles[key][lang].html).join('')
  for(const id of ['aug-ratio','dec-ratio','miri-water1','swan-15'])assert.ok(text.includes('href="#claim/'+id+'"'),id)
  const views=new Set(Array.from(text.matchAll(/href="#compare\/([a-z]+)"/g),m=>m[1]))
- assert.deepEqual([...views].sort(),['audit','calibration','chemistry','dust','orbits','profiles','questions','reduction','repeat','retrieval'])
- for(const plot of ['flybys','borisov-dust','miri','co-audit','carbon','miri-rings','swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters','paired-blocks','channel-shifts','water-depth','scan-clock','dust-orders','dither-water','mask-edge','stellar-clock','fluor-rings','polar-grid'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
+ assert.deepEqual([...views].sort(),['audit','calibration','chemistry','dust','orbits','profiles','questions','reduction','repeat','retrieval','systematics'])
+ for(const study of ['shifts','seasons','transport','neighbors','sampling'])assert.ok(text.includes('href="#compare/systematics/'+study+'"'),study)
+ for(const plot of ['flybys','borisov-dust','miri','co-audit','carbon','miri-rings','swan-recovery','swan-fields','miri-transfer','methane-window','mixtures','nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters','paired-blocks','channel-shifts','water-depth','scan-clock','dust-orders','dither-water','mask-edge','stellar-clock','fluor-rings','polar-grid','cube-errors','blend-offsets','swan-decade','expanding-water','nearby-lines','dust-weights'])assert.ok(text.includes('docs/plots/'+plot+'.svg'))
 }
 for(const r of data.comparison.atlas){
  assert.ok(archive.sources.some(source=>source.id===r.source),r.id)
@@ -70,4 +71,14 @@ for(const r of data.comparison.atlas){
 }
 for(const table of ['orbits','atlas','miri','dust','phase','polarimetry']){
  assert.ok(read('sw.js').includes('data/comparison/'+table+'.csv'))
+}
+
+// Keep spectra and covariance diagonals out of the JS payload. The offline cache holds the CSV files.
+const counts={kernels:12,uncertainty:48,shifts:120,profiles:500,seasons:120,standards:12,neighbors:180,transfer:180,bands:72}
+const systematics=Object.keys(data.comparison).filter(n=>n.startsWith('sys_')).map(n=>n.slice(4))
+assert.deepEqual(systematics.sort(),Object.keys(counts).sort())
+for(const [key,n] of Object.entries(counts))assert.equal(data.comparison['sys_'+key].length,n,key)
+for(const name of [...systematics,'intensity','ensemble','sky_files','photometry','response','templates','molecules','spectra','lags']){
+ const path='data/systematics/'+name+'.csv'
+ assert.ok(existsSync('../'+path)&&read('sw.js').includes(path),path)
 }

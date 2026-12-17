@@ -83,28 +83,26 @@ try{
   const links=await p.locator('#cmp-result a[download]').evaluateAll(items=>Promise.all(items.map(async a=>(await fetch(a.href)).ok)))
   assert.ok(links.length>=3&&links.every(Boolean),study)
  }
- await p.goto(base+'index.html#compare/calibration')
- await p.waitForSelector('#cmp-block')
- for(const study of ['blocks','visits','influence','depth','scan','precision']){
-  await p.selectOption('#cmp-study',study)
-  const links=await p.locator('#cmp-result a[download]').evaluateAll(items=>Promise.all(items.map(async a=>{
-   const res=await fetch(a.href)
-   if(!res.ok)return false
-   return a.id==='cmp-json'?(await res.json()).study===document.querySelector('#cmp-study').value:(await res.text()).split('\n').length>2
-  })))
-  assert.ok(links.length>=2&&links.every(Boolean),study)
+ for(const [view,first,studies] of [
+  ['calibration','block',['blocks','visits','influence','depth','scan','precision']],
+  ['repeat','solar',['timing','stars','pointings','edge','fluor','orders']],
+  ['systematics','kernel',['kernels','shifts','seasons','transport','neighbors','sampling']]
+ ]){
+  await p.goto(base+'index.html#compare/'+view)
+  await p.waitForSelector('#cmp-'+first)
+  for(const study of studies){
+   await p.selectOption('#cmp-study',study)
+   const links=await p.locator('#cmp-result a[download]').evaluateAll(items=>Promise.all(items.map(async a=>{
+    const res=await fetch(a.href)
+    if(!res.ok)return false
+    return a.id==='cmp-json'?(await res.json()).study===document.querySelector('#cmp-study').value:(await res.text()).split('\n').length>2
+   })))
+   assert.ok(links.length>=2&&links.every(Boolean),study)
+  }
  }
- await p.goto(base+'index.html#compare/repeat')
- await p.waitForSelector('#cmp-solar')
- for(const study of ['timing','stars','pointings','edge','fluor','orders']){
-  await p.selectOption('#cmp-study',study)
-  const links=await p.locator('#cmp-result a[download]').evaluateAll(items=>Promise.all(items.map(async a=>{
-   const res=await fetch(a.href)
-   if(!res.ok)return false
-   return a.id==='cmp-json'?(await res.json()).study===document.querySelector('#cmp-study').value:(await res.text()).split('\n').length>2
-  })))
-  assert.ok(links.length>=2&&links.every(Boolean),study)
- }
+ await p.goto(base+'index.html#compare/systematics/transport')
+ await p.waitForSelector('#cmp-birth')
+ assert.equal(await p.inputValue('#cmp-study'),'transport')
  for(const name of ['ring','cube_centers','pixels','fields','clocks','dark','detector','weights','channels','signal','maps','soho','transfer','recovery','mixtures']){
   assert.ok(await p.evaluate(async name=>(await fetch('data/reduction/'+name+'.csv')).ok,name))
  }

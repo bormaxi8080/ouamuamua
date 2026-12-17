@@ -54,6 +54,16 @@ One channel contributes 19.3% of χ². Omitting a different sample near the mask
 
 In [all 20 exposures](../../data/repeat/methane.csv) the left neighbour is brighter than the 3.31495139 μm sample and the right neighbour fainter. The median is 484.30 μJy against 490.50 μJy in the combined archive. This repeated slope does not identify its carrier or justify discarding the channel. The [public archive](https://doi.org/10.5281/zenodo.23246274) still lacks a separate input set for the 3.33% result.
 
+### What if contaminant lines are slightly displaced?
+
+The spectrum used for methane contains contributions from methanol, formaldehyde and OH. [Shift their templates](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/shifts) together or separately. Half a sample corresponds to 0.3325 nm. All trial fits use the same 91 channels to avoid extrapolation. A positive displacement moves template peaks to longer wavelengths.
+
+![Joint contaminant shifts raise D/H at the original weights and lower it with a five percent methane model term. Both interpolation methods show the reversal](../plots/blend-offsets.svg)
+
+*The upper panel uses linear interpolation. The lower uses shape-preserving cubic interpolation. Colours indicate the error term relative to the methane template. The horizontal axis is displacement in samples.*
+
+At the original weights the [joint linear shift](../../data/systematics/shifts.csv) spans 4.49–4.75% D/H. Moving only methanol produces almost the same effect. With a 5% model term the slope reverses. This sensitivity test leaves the difference between published versions unresolved.
+
 ### How stable is the carbon isotope ratio?
 
 ![Fifteen carbon isotope fits for CO₂ and CO with statistical errors](../plots/carbon.svg)
@@ -153,6 +163,22 @@ At 6.391 μm, [223 of 236 annular cells](../../data/calibration/background.csv) 
 
 We modelled fluorescence outside local thermal equilibrium with [NASA PSG](https://psg.gsfc.nasa.gov/helpatm.php). In the [6.391 μm window](../../data/repeat/windows.csv) only 0.0037% of the calculated water signal leaks in from outside. Using two production rates to assign an effective optical depth at 0.25″, the measured stellar blur gives ratios of 0.245, 0.369 and 0.552 for release scales of 0, 500 and 2,000 km. The observed ratio is 1.086. A beam average cannot fix the spatial opacity. Other molecules and the instrumental spectral profile still need testing.
 
+### How much does the expansion speed matter?
+
+Gas along a single ray moves at different projected speeds. A photon emitted on the far side may pass through the near side at a frequency that the gas barely absorbs. For each radius, [integrate opacity over position and velocity](../../data/systematics/transfer.csv), assume a constant source function and blur the result with the measured stellar image.
+
+![The 6.117 μm ratio approaches the observed value at 500 km. At 6.391 μm even the 2,000 km model falls far short](../plots/expanding-water.svg)
+
+*Horizontal axis, scale of water release in kilometres. Zero means release at the nucleus. The vertical axes differ. Compare the measured ratio to the 2.11 proxy and the 2.13 velocity model.*
+
+[Compare water release scales](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/transport) with the line width b set to 0.30 km/s. At 6.117 μm a 500 km scale gives 0.372 against 0.362 measured. At 6.391 μm even 2,000 km gives only 0.544 against 1.086. The new calculation treats a single transition in local thermal equilibrium. A real blend may include fluorescent lines with different excitation.
+
+![Integrated absorption strengths for five species on a logarithmic scale. Ammonia is especially sensitive to the assumed temperature](../plots/nearby-lines.svg)
+
+*Each group shows 10, 50 and 100 K. The bars represent absorption per molecule at 2 nm spectral width. The abundances in the coma are unknown here.*
+
+The [HITRAN screen](../../data/systematics/neighbors.csv) counts 610 transitions for ten isotopologues in the ±4 nm window. Methane has a candidate near 6.38781 μm. The calculated ammonia strength increases sharply between 10 and 50 K. [Change the temperature and instrumental profile](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/neighbors). None of these coincidences establishes a detection.
+
 ### From hydrogen light to water production
 
 ![Published production rates and two SWAN calibrations using simulated hydrogen trajectories](../plots/swan-scale.svg)
@@ -174,6 +200,18 @@ For a power-law production history, the median absolute relative difference from
 In the [revised geometry](../../data/repeat/alignment.csv), 566 footprints overlap the five-million-kilometre aperture and 224 ray centres fall inside. SU+Z contributes in November and both sensors in December. On the map dated 15 December, the [area-weighted crossing](../../data/repeat/schedule.csv) occurred around 23:59 UTC on **14 December**. Alternative sensor weights can move some times by about five minutes.
 
 [Change solar input and κ](https://bormaxi8080.github.io/ouamuamua/#compare/repeat). With GOES-18 the median absolute fractional discrepancy from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) is 21.41% at κ = 1 and 36.81% after dividing by 1.28. Changing the geometry with GOES-18 held fixed shifts production by a median absolute 0.43%. [PROBA2/LYRA](https://proba2.sidc.be/data/LYRA/level3) has a different bandpass and substantial degradation. Its [production estimates](../../data/repeat/rates.csv) differ from GOES-18 by 50.87% in the same statistic. Tying the scales reduces this to 4.87%. Neither comparison establishes the absolute SWAN sensitivity.
+
+### Does the correction work in another season?
+
+We repeated the test on [30 spring and summer maps](../../data/systematics/seasons.csv) from 2015 and 2025. Using ecliptic north raised the 2015 match count from 90 to 2,082 among 5,200 rays. In 2025 the count rose from 71 to 2,598 among 6,800 rays.
+
+![Central response relative to the peak varies among 25 elements of each SWAN sensor and between years](../plots/swan-decade.svg)
+
+*The horizontal axis indexes detector elements. Each value is the median fraction of the background-subtracted stellar peak inside 0.5°. Pointing and sampling affect this statistic.*
+
+For Vega and Sirius the [raw SU+Z signal](../../data/systematics/standards.csv) in 2025 is about 89% of its 2015 level. On SU−Z the figures are 62% and 53%. Folding their CALSPEC spectra through an approximate ground response gives different conversions as the assumed spectral slope changes. [Pryor et al.](https://doi.org/10.3847/PSJ/ad7502) distinguish a 2020 cross-calibration from an inferred initial sensitivity. Our data cannot separate ageing and gain or determine the initial sensitivity independently.
+
+[Compare detector elements](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/seasons)
 
 ### Archived comparison from 2.10
 

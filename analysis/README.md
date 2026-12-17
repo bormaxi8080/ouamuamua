@@ -2,6 +2,14 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Систематические ошибки 2.13 · Systematic uncertainties
+
+[Методы и ограничения](../data/systematics/README.md) · [Сравнить шесть проверок](https://bormaxi8080.github.io/ouamuamua/#compare/systematics)
+
+В отдельном окружении JWST запускают reduce_g235.py и cube_kernels.py. Для остальных расчётов используется научное окружение с NumPy, SciPy и Astropy. Для рассеяния нужны также miepython и treams. Скрипты kernel_errors.py, template_shifts.py, transport.py и dust_intervals.py без аргументов воспроизводят итоговые таблицы из сохранённых промежуточных данных. Код seasonal_swan.py сверяет исходные файлы с манифестом.
+
+**English.** Keep the JWST reduction environment isolated. The [reproduction guide](../data/systematics/README.md) lists the CRDS context, fixed masks, file checksums, exposures and uncertainties. The four scripts above can rerun the final fits offline. Detector replay and stellar profiles require the original public inputs.
+
 ## Проверка погрешностей 2.11 · Uncertainties
 
 [Команды и входные данные](../data/repeat/README.md) · [Шесть интерактивных сравнений](https://bormaxi8080.github.io/ouamuamua/#compare/repeat)
@@ -73,7 +81,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.11.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.13.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

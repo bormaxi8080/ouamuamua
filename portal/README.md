@@ -167,3 +167,35 @@ JSON сохраняет параметры и основные строки. С�
 В сборке восемь таблиц получают префикс repeat_ для разделения одноимённых наборов. Полные спектры доступны как CSV. Сервис-воркер сохраняет все 18 таблиц. JSON включает текущий выбор, строки, источники и ссылку на методику. После изменения таблиц пересоберите графики, сайт и обе книги по командам выше. Проверки test, offline, touch и accessibility проходят по всем шести режимам.
 
 **English.** The Uncertainties view opens at the revised SWAN clock. The study selector switches between six tests. Downloads include the active selection as JSON and full source CSVs. The old pointing model is labelled as archived.
+
+## Систематические ошибки · 2.13.0
+
+[Методика и исходные таблицы](../data/systematics/README.md) · [Открыть сравнение](https://bormaxi8080.github.io/ouamuamua/#compare/systematics)
+
+| Раздел | Что меняет читатель |
+|---|---|
+| [Кубы JWST](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/kernels) | Интерполяцию и модель корреляции ошибок |
+| [Примеси](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/shifts) | Набор сдвигаемых молекул и способ интерполяции |
+| [SWAN](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/seasons) | Год, сенсор, элемент и наклон отклика |
+| [Перенос](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/transport) | Ширину линии и масштаб рождения воды |
+| [Соседние линии](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/neighbors) | Температуру, ширину и крылья профиля |
+| [Пыль](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/sampling) | Долю графита, веса интервалов и долю площади |
+
+При выборе проверки меняется адрес. При открытии ссылки параметры возвращаются к исходным значениям. Для сохранения конкретных настроек скачайте JSON. Он содержит строки выбора, параметры, версию и имена исходных таблиц. Полные CSV доступны отдельно и кэшируются для автономной работы. В сборку web/collection.js входят только девять таблиц с префиксом sys_.
+
+**English.** Each study has its own address, including offline. Share the URL for the study and the JSON download for a particular set of options. The CSV links provide complete tables.
+
+Проверить все 359 сочетаний параметров на каждом языке можно командой `npm --prefix portal run systematics` из корневой папки. Тест открывает локальную сборку, сверяет фильтры и число строк при экспорте JSON и повторно открывает адрес каждого опыта. Используются экраны шириной 320 и 1 280 CSS-пикселей.
+
+### Сопоставление PDF и EPUB
+
+Для дополнительной [проверки структуры PDF](../scripts/check_pdf.py) запустите команды в корне репозитория в отдельном окружении Python. Для основной сборки pypdf не нужен.
+
+```sh
+python -m pip install pypdf==6.21.4
+python scripts/check_pdf.py
+```
+
+Скрипт проверяет язык, признак размеченного документа, порядок и описания иллюстраций, количество таблиц, заголовков и ячеек данных. Он сравнивает адреса интерактивных проверок во всех четырёх книгах и отклоняет ссылки на локальные файлы в PDF. Остаётся проверить навигацию по таблицам в программах чтения с экранными дикторами.
+
+**English.** Run the optional commands above from the repository root after rebuilding both formats. They compare tagged PDF structure, alternative text and comparison links with the EPUB markup. Screen reader navigation still needs testing in actual readers.

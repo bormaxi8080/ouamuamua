@@ -100,6 +100,18 @@ On the following day we can group two molecular measurements into five pairs. At
 
 [Change the registration method](https://bormaxi8080.github.io/ouamuamua/#compare/repeat). Among 305 common cells, fractional shifts reduce the pairwise temperature RMS from 2.55 to 1.77 K. Interpolation also smooths noise. For the ortho-to-para ratio and production rate, [scatter across map means](../../data/repeat/scatter.csv) exceeds the standard error of the difference between reductions of the same observations. These statistics answer different questions. The 1.03 versus 0.955 discrepancy on the following day remains unresolved.
 
+## How much does correlated noise matter?
+
+A detector pixel can contribute to several cells of a spectral cube. This also shares noise between cells. We reprocessed the raw frames from 22 December 2025 and built three cubes for [each of four pointings](../../data/systematics/kernels.csv). Adjacent continuum channels have correlations of 0.36–0.37 for Drizzle, 0.49–0.51 for EMSM and 0.67–0.70 for MSM.
+
+![Allowing both spatial and spectral correlations increases the scatter most for MSM. Panels show water production Q and the ortho-to-para ratio OPR](../plots/cube-errors.svg)
+
+*From left to right, the four noise models assume independent samples, spatial correlations, spectral correlations and both. The vertical axis gives scatter relative to independent noise. We repeat each fit 128 times per pointing and take the median of four ratios.*
+
+Allowing both correlations increases the estimated scatter in water production Q by factors of 2.36 for Drizzle, 3.28 for EMSM and 5.24 for MSM. For the ortho-to-para ratio the factors are 2.46, 3.50 and 5.58 respectively. The fit weights remain fixed throughout.
+
+[Change the gridding method](https://bormaxi8080.github.io/ouamuamua/#compare/systematics). Within a radius of 1″ the median water production across the four pointings changes from 0.965 for Drizzle to 0.787 for MSM in units of 10²⁷ molecules per second. All three methods use the same exposures. Continuum correlations can contain residual signal. Even the lowest reduced χ² with diagonal weights exceeds 80. The [noise experiment](../../data/systematics/uncertainty.csv) covers only part of the uncertainty.
+
 ## A Solar System comparison
 
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.

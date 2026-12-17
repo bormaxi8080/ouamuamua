@@ -20,6 +20,7 @@
     "test": "node browser.mjs",
     "books": "node book.mjs",
     "offline": "node offline.mjs",
+    "systematics": "node systematics.mjs",
     "touch": "node touch.mjs",
     "accessibility": "node accessibility.mjs"
   },

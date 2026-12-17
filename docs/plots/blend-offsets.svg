@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Methane D/H for shifted contaminants at three model error levels</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >3I   ·   CH₄ + CH₃D   ·   91 λ</text>
+<text x="853" y="35" text-anchor="end">Δλ = 0.665 nm</text>
+<text x="32" y="76" >Linear   ·   D/H (%)</text>
+<text x="472" y="76" fill="#6edcc8">0%</text>
+<text x="616" y="76" fill="#fec47f">2%</text>
+<text x="760" y="76" fill="#99bbfe">5%</text>
+<text x="72" y="265.0" text-anchor="end">3.6</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="226.0" text-anchor="end">4</text>
+<path stroke="#415665" d="M86 220.0H848"/><text x="72" y="187.0" text-anchor="end">4.4</text>
+<path stroke="#415665" d="M86 181.0H848"/><text x="72" y="148.00000000000003" text-anchor="end">4.8</text>
+<path stroke="#415665" d="M86 142.00000000000003H848"/><text x="72" y="109.0" text-anchor="end">5.2</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">-0.5</text>
+<text x="276.5" y="289" text-anchor="middle">-0.25</text>
+<text x="467.0" y="289" text-anchor="middle">0</text>
+<text x="657.5" y="289" text-anchor="middle">0.25</text>
+<text x="848.0" y="289" text-anchor="middle">0.5</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,172.24 276.50,166.29 467.00,160.35 657.50,153.73 848.00,147.12"/><circle cx="86.00" cy="172.24" r="4" fill="#6edcc8"/><circle cx="276.50" cy="166.29" r="4" fill="#6edcc8"/><circle cx="467.00" cy="160.35" r="4" fill="#6edcc8"/><circle cx="657.50" cy="153.73" r="4" fill="#6edcc8"/><circle cx="848.00" cy="147.12" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,186.25 276.50,182.68 467.00,179.12 657.50,174.57 848.00,170.00"/><circle cx="86.00" cy="186.25" r="4" fill="#fec47f"/><circle cx="276.50" cy="182.68" r="4" fill="#fec47f"/><circle cx="467.00" cy="179.12" r="4" fill="#fec47f"/><circle cx="657.50" cy="174.57" r="4" fill="#fec47f"/><circle cx="848.00" cy="170.00" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,218.92 276.50,223.36 467.00,227.79 657.50,230.28 848.00,232.68"/><circle cx="86.00" cy="218.92" r="4" fill="#99bbfe"/><circle cx="276.50" cy="223.36" r="4" fill="#99bbfe"/><circle cx="467.00" cy="227.79" r="4" fill="#99bbfe"/><circle cx="657.50" cy="230.28" r="4" fill="#99bbfe"/><circle cx="848.00" cy="232.68" r="4" fill="#99bbfe"/><text x="32" y="340" >PCHIP   ·   D/H (%)</text>
+<text x="472" y="340" fill="#6edcc8">0%</text>
+<text x="616" y="340" fill="#fec47f">2%</text>
+<text x="760" y="340" fill="#99bbfe">5%</text>
+<text x="72" y="529.0" text-anchor="end">3.6</text>
+<path stroke="#415665" d="M86 523.0H848"/><text x="72" y="490.0" text-anchor="end">4</text>
+<path stroke="#415665" d="M86 484.0H848"/><text x="72" y="451.0" text-anchor="end">4.4</text>
+<path stroke="#415665" d="M86 445.0H848"/><text x="72" y="412.0" text-anchor="end">4.8</text>
+<path stroke="#415665" d="M86 406.0H848"/><text x="72" y="373.0" text-anchor="end">5.2</text>
+<path stroke="#415665" d="M86 367.0H848"/><text x="86.0" y="553" text-anchor="middle">-0.5</text>
+<text x="276.5" y="553" text-anchor="middle">-0.25</text>
+<text x="467.0" y="553" text-anchor="middle">0</text>
+<text x="657.5" y="553" text-anchor="middle">0.25</text>
+<text x="848.0" y="553" text-anchor="middle">0.5</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,442.81 276.50,432.91 467.00,424.35 657.50,416.43 848.00,407.36"/><circle cx="86.00" cy="442.81" r="4" fill="#6edcc8"/><circle cx="276.50" cy="432.91" r="4" fill="#6edcc8"/><circle cx="467.00" cy="424.35" r="4" fill="#6edcc8"/><circle cx="657.50" cy="416.43" r="4" fill="#6edcc8"/><circle cx="848.00" cy="407.36" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,456.09 276.50,449.04 467.00,443.12 657.50,437.65 848.00,431.02"/><circle cx="86.00" cy="456.09" r="4" fill="#fec47f"/><circle cx="276.50" cy="449.04" r="4" fill="#fec47f"/><circle cx="467.00" cy="443.12" r="4" fill="#fec47f"/><circle cx="657.50" cy="437.65" r="4" fill="#fec47f"/><circle cx="848.00" cy="431.02" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,485.61 276.50,488.67 467.00,491.79 657.50,494.63 848.00,496.48"/><circle cx="86.00" cy="485.61" r="4" fill="#99bbfe"/><circle cx="276.50" cy="488.67" r="4" fill="#99bbfe"/><circle cx="467.00" cy="491.79" r="4" fill="#99bbfe"/><circle cx="657.50" cy="494.63" r="4" fill="#99bbfe"/><circle cx="848.00" cy="496.48" r="4" fill="#99bbfe"/><text x="460" y="588" text-anchor="middle">δλ / Δλ</text>
+
+</g></svg>
