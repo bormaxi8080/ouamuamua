@@ -3,6 +3,7 @@ import path from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import axe from 'axe-core'
+import {sampleContrast} from './contrast.mjs'
 
 const b=await chromium.launch({executablePath:process.env.CHROME})
 const violations=[]
@@ -15,9 +16,16 @@ async function audit(p,id){
    runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},
    resultTypes:['violations','incomplete']
   })
-  return {issues:violations.map(v=>[v.id,v.nodes.length,v.nodes[0].target,v.nodes[0].failureSummary]),manual:incomplete.map(v=>v.id+" "+v.nodes[0].target.join("/"))}
+  return {issues:violations.map(v=>[v.id,v.nodes.length,v.nodes[0].target,v.nodes[0].failureSummary]),targets:incomplete.filter(v=>v.id==='color-contrast').map(v=>v.nodes[0].target[0]),manual:incomplete.map(v=>v.id+" "+v.nodes[0].target.join("/"))}
  })
  for(const issue of result.issues)violations.push([id,...issue])
+ if(process.env.CONTRAST==='1'){
+  for(const target of result.targets){
+   const sample=await sampleContrast(p,target)
+   console.log('Contrast',id,target,JSON.stringify(sample))
+   if(!sample || sample.min<4.5)violations.push([id,'review text background',target,sample])
+  }
+ }
  manual+=result.manual.length
  for(const id of result.manual)review.add(id)
  checked++
@@ -31,7 +39,7 @@ try{
    await p.click('#theme')
   }
   await p.addScriptTag({content:axe.source})
-  for(const route of ['home','chapters','read/archives','read/evidence','read/physical-properties','library','paper/O06','graph/O05','claims','claim/co-revised','claim/orbit-sheet','observations/acam','observations/niri','observations/gmos','observations/hst','physics/gas','physics/ice','physics/spin','physics/orbit','compare/orbits','compare/chemistry','compare/dust','compare/profiles','compare/questions','stations','downloads','about','lab']){
+  for(const route of ['home','chapters','read/archives','read/evidence','read/physical-properties','library','paper/O06','graph/O05','claims','claim/co-revised','claim/orbit-sheet','observations/acam','observations/niri','observations/gmos','observations/hst','physics/gas','physics/ice','physics/spin','physics/orbit','compare/orbits','compare/chemistry','compare/dust','compare/profiles','compare/audit','compare/questions','stations','downloads','about','lab']){
    await p.evaluate(s=>location.hash=s,route)
    await p.waitForFunction(s=>document.querySelector('main').dataset.route===s,route)
    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))violations.push([width,route,'page overflow'])
@@ -46,6 +54,14 @@ try{
     }
    }
    await audit(p,width+' #'+route)
+   if(process.env.CONTRAST==='1')await p.evaluate(()=>scrollTo(0,0))
+   if(route==='compare/audit'){
+    for(const study of ['methane','co','water','dust']){
+     await p.selectOption('#cmp-study',study)
+     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))violations.push([width,study,'page overflow'])
+     await audit(p,width+' #'+route+' '+study)
+    }
+   }
   }
   await p.keyboard.press('/')
   await p.waitForSelector('#query:focus')

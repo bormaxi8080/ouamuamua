@@ -316,17 +316,24 @@ class Publication(unittest.TestCase):
     def test_atlas(self):
         from visitors import combined,verify
         rows=read('comparison/atlas.csv')
-        self.assertEqual(len(rows),82)
+        self.assertEqual(len(rows),101)
         self.assertEqual([r['id'] for r in rows],[r['id'] for r in combined()])
         obs={r['id']:r for r in rows}
         claims=json.loads((ROOT/'research/claims.json').read_text())
         common=[c for c in claims if c['id'] in obs]
-        self.assertEqual(len(common),10)
+        self.assertEqual(len(common),14)
         for c in common:
             r=obs[c['id']]
             self.assertEqual((r['url'],float(r['value'])),(c['url'],c['value']))
             self.assertEqual(float(r['sigma'] or 0),c['error_plus'] or 0)
-        for name,change in [('irac-water',dict(value='0')),('co-revised',dict(sigma='1')),
+        self.assertEqual((obs['carbon-co']['low'],obs['carbon-co']['high']),('123','172'))
+        self.assertEqual(obs['carbon-co2']['sigma'],'')
+        self.assertEqual(obs['carbon-co2-full-1']['sigma_stat'],'3')
+        self.assertAlmostEqual(float(obs['swan-15']['sigma_systematic'])/float(obs['swan-15']['value']),.25)
+        self.assertFalse(obs['swan-15']['sigma_stat'])
+        self.assertEqual(obs['miri-water1']['sigma_stat'],'0.03e27')
+        for name,change in [('carbon-co',dict(value='147')),('carbon-co2',dict(high='0')),
+                            ('irac-water',dict(value='0')),('co-revised',dict(sigma='1')),
                             ('aug-ratio',dict(denominator='')),('aug-water',dict(unit='%')),
                             ('dec-ratio',dict(value='nan')),('water-journal',dict(sigma='-1'))]:
             with self.assertRaises(ValueError):

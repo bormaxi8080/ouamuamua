@@ -7,7 +7,7 @@ const claims = JSON.parse(read('research/claims.json'))
 const archive = vm.runInNewContext(read('web/data.js')+';archive')
 assert.equal(archive.version,read('VERSION').trim())
 assert.equal(Object.keys(data.articles).length,35)
-assert.equal(claims.length,15)
+assert.equal(claims.length,19)
 for(const c of claims){
   assert.ok(data.articles[c.chapter],c.chapter)
   assert.ok(archive.sources.some(p=>p.id===c.source),c.source)

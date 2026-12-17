@@ -7,6 +7,7 @@ const groups=[
  ['physical-properties','Spitzer · CO','Spitzer · CO'],
  ['acceleration','Орбита','Orbit'],
  ['atlas','Изотопы','Isotopes'],
+ ['comparison','Газ и вода','Gas and water'],
  ['technosignatures','Радиопоиск','Radio search']
 ]
 const kinds:Record<string,string[]>={
@@ -28,11 +29,11 @@ export function evidence(lang:Lang, esc:(v:unknown)=>string){
  const format=(x:number)=>x.toLocaleString(lang,{maximumFractionDigits:5,useGrouping:false})
  function result(c:Claim){
    const prefix=c.kind==='upper'?'&lt; ':c.kind==='lower'?'&gt; ':''
-   const value=c.value>=1e6?c.value.toExponential().split('e+').map((s,i)=>i?' × 10<sup>'+s+'</sup>':format(Number(s))).join(''):format(c.value)
    const plus=c.error_plus, minus=c.error_minus
-   const errors=plus===null||minus===null?'':plus===minus?' ± '+format(plus):' +'+format(plus)+' / −'+format(minus)
-   const unit=c.unit==='positions'?tr('позиций','positions'):c.unit==='molecules/s'?tr('молекул/с','molecules/s'):c.unit
-   return prefix+value+errors+' '+esc(unit)
+   const scientific=(x:number)=>x>=1e6?x.toExponential().split('e+').map((s,i)=>i?' × 10<sup>'+s+'</sup>':format(Number(s))).join(''):format(x)
+   const errors=plus===null||minus===null?'':plus===minus?' ± '+scientific(plus):' +'+format(plus)+' / −'+format(minus)
+   const unit=c.unit==='1'?'':c.unit==='positions'?tr('позиций','positions'):c.unit==='molecules/s'?tr('молекул/с','molecules/s'):c.unit
+   return prefix+scientific(c.value)+errors+' '+esc(unit)
  }
  function ref(c:Claim){
    return `<a class="fact-ref" href="#claim/${c.id}">${esc(c[lang].title)} <b>${result(c)}</b></a>`
@@ -60,6 +61,8 @@ export function evidence(lang:Lang, esc:(v:unknown)=>string){
      <div class="fact-links"><a href="${esc(c.url)}">${tr('Первоисточник','Original source')} ↗</a>
        <a href="#paper/${c.source}">${tr('Статья','Paper')} ${c.source}</a>
        <a href="#read/${c.chapter}">${tr('Глава','Chapter')}</a>
+       ${c.chapter==='comparison'?'<a href="#compare/audit">'+tr('Проверка данных','Data checks')+'</a>':''}
+       ${c.id==='methane-journal'?'<a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM1_ESM.pdf#page=5">'+tr('Таблица 2','Table 2')+' ↗</a><a href="https://doi.org/10.5281/zenodo.23246274">Zenodo ↗</a>':''}
        ${c.data?`<a href="${esc(c.data)}">CSV</a>`:''}
      </div>
      <p>${tr('Выполните команду из корня распакованного','Run from the root of the extracted')} <a href="#downloads">${tr('архива проекта','project archive')} (ZIP)</a></p>

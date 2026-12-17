@@ -73,10 +73,13 @@ try{
   const ok=await p.evaluate(async()=>Promise.all([...document.querySelectorAll('.phys-links a[download]')].map(async a=>(await fetch(a.href)).ok)))
   assert.ok(ok.length>=2 && ok.every(Boolean))
  }
- for(const mode of ['orbits','chemistry','dust','profiles']){
+ for(const mode of ['orbits','chemistry','dust','profiles','audit']){
   await p.goto(base+'index.html#compare/'+mode)
   await p.waitForSelector('#cmp-json')
   assert.ok(await p.evaluate(async()=> (await (await fetch(document.querySelector('#cmp-json').href)).json()).version))
+ }
+ for(const name of ['co','annulus','carbon','log','products','water','miri','methane','zenodo','alma','reflection','emission']){
+  assert.ok(await p.evaluate(async name=>(await fetch('data/audit/'+name+'.csv')).ok,name))
  }
  for(const name of ['orbits','atlas','miri','dust','phase','polarimetry','observations']){
   assert.ok(await p.evaluate(async name=>(await fetch('data/comparison/'+name+'.csv')).ok,name))

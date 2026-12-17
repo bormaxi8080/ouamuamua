@@ -2188,6 +2188,7 @@
       chemistry: tr2("Наблюдения", "Observations"),
       dust: tr2("Пыль 2I", "2I dust"),
       profiles: tr2("Кома 3I", "3I coma"),
+      audit: tr2("Проверка данных", "Data checks"),
       questions: tr2("Открытые вопросы", "Open questions")
     };
     const mode = Object.hasOwn(tabs, id) ? id : "orbits";
@@ -2202,9 +2203,9 @@
       return `${num2(+m)} × 10<sup>${Number(e)}</sup>`;
     };
     const species = (s) => s === "dust" ? tr2("пыль", "dust") : esc(s).replace(/[234]/g, (x) => "₀₁₂₃₄"[+x]);
-    const measure = (r) => r.quantity === "ratio" ? species(r.species) + "/" + species(r.denominator) : esc(r.quantity) + " · " + species(r.species);
-    const kinds2 = { missing: tr2("Нет данных", "No data"), estimate: tr2("Оценка", "Estimate"), upper: tr2("Предел сверху", "Upper bound"), lower: tr2("Предел снизу", "Lower bound") };
-    const amount = (r) => r.kind === "missing" ? kinds2.missing : (r.kind === "upper" ? "&lt; " : r.kind === "lower" ? "&gt; " : "") + fmt(r.value) + (r.sigma ? " ± " + fmt(r.sigma) : "") + (r.unit === "1" ? "" : " " + esc(r.unit));
+    const measure = (r) => r.quantity === "12C/13C" ? "¹²C/¹³C · " + species(r.species) : r.quantity === "ratio" ? species(r.species) + "/" + species(r.denominator) : esc(r.quantity) + " · " + species(r.species);
+    const kinds2 = { interval: tr2("Диапазон", "Range"), missing: tr2("Нет данных", "No data"), estimate: tr2("Оценка", "Estimate"), upper: tr2("Предел сверху", "Upper bound"), lower: tr2("Предел снизу", "Lower bound") };
+    const amount = (r) => r.kind === "interval" ? interval(r.low, r.high) : r.kind === "missing" ? kinds2.missing : (r.kind === "upper" ? "&lt; " : r.kind === "lower" ? "&gt; " : "") + fmt(r.value) + (r.sigma ? " ± " + fmt(r.sigma) : "") + (r.unit === "1" ? "" : " " + esc(r.unit));
     const link2 = (r) => `<a href="${esc(r.url)}">${esc(r.source)} · ${esc(r.page)} ↗</a>`;
     const table = (title2, cols, rows) => `<div class="scroll" role="region" aria-label="${title2}" tabindex="0"><table>
   <caption>${title2}</caption><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead>
@@ -2265,6 +2266,15 @@
    <p>${tr2("Векторы JPL Horizons · интерполяция Эрмита", "JPL Horizons vectors · Hermite interpolation")} · <a href="#compare/chemistry">${tr2("Проверить измерения", "Inspect measurements")} →</a></p>
    <div class="phys-links">${json({ day: day2, gas, method: "JPL Horizons · cubic Hermite · TDB", atDay, earthMinima: earth, windowDays: 3, nearby: nearby.flat(), activity: points })}${files("orbits", "atlas")}</div>`;
     }
+    const basis = {
+      "none": tr2("Без ±", "No ±"),
+      "statistical": tr2("Статистическая", "Statistical"),
+      "baseline+1σ": tr2("Фон и 1σ", "Baseline and 1σ"),
+      "total;calibration25": tr2("Суммарная · SWAN", "Total · SWAN"),
+      "reported": tr2("По статье", "As published"),
+      "PSG-fit": tr2("Подгонка PSG · 1σ", "PSG fit · 1σ")
+    };
+    const budget = (r) => r.error_basis === "none" ? "" : "<br><small>" + basis[r.error_basis] + (r.sigma_systematic ? "<br>" + tr2("В том числе калибровка", "Includes calibration") + " · " + fmt(r.sigma_systematic) : "") + "</small>";
     const filters = {
       object: tr2("Объект", "Object"),
       quantity: tr2("Величина", "Quantity"),
@@ -2272,17 +2282,21 @@
       denominator: tr2("Знаменатель", "Denominator"),
       instrument: tr2("Прибор", "Instrument"),
       aperture: tr2("Апертура / луч", "Aperture / beam"),
+      error_basis: tr2("Погрешность", "Uncertainty"),
       version: tr2("Версия работы", "Study version"),
       kind: tr2("Результат", "Result")
     };
     const fields = [...Object.keys(filters), "role", "from", "to", "min", "max"];
     const search2 = () => Object.entries(filters).map(([key, label]) => select(key, label, [
       ["", tr2("Все", "All")],
-      ...[...new Set(data.atlas.map((r) => r[key]).filter(Boolean))].sort().map((v) => [v, key === "kind" ? kinds2[v] : key === "species" ? species(v) : v])
+      ...[...new Set(data.atlas.map((r) => r[key]).filter(Boolean))].sort().map((v) => [v, key === "kind" ? kinds2[v] : key === "error_basis" ? basis[v] : key === "species" ? species(v) : v === "12C/13C" ? "¹²C/¹³C" : v])
     ])).join("") + select("role", tr2("Варианты", "Variants"), [["primary", tr2("Основные", "Primary")], ["", tr2("Все версии", "All versions")], ["alternative", tr2("Другие", "Alternatives")]]) + [["from", tr2("С даты", "From")], ["to", tr2("По дату", "To")], ["min", tr2("От", "Min") + ", " + au], ["max", tr2("До", "Max") + ", " + au]].map(([key, label], i) => `<label>${label}<input id="cmp-${key}" ${i < 2 ? 'type="date"' : 'type="number" step="any" min="0"'}></label>`).join("") + `<button type="reset">${tr2("Сбросить", "Reset")}</button>`;
     function cautions([a, b]) {
       const notes = [];
       if (!b) return tr2("Отметьте две строки для проверки сопоставимости. При смене фильтра выбор сбрасывается.", "Select two rows to check comparability. Changing filters clears the pair.");
+      if (a.kind === "interval" || b.kind === "interval") notes.push(tr2("Диапазон уже охватывает варианты фона и их статистические ошибки. У него нет единой σ.", "The envelope includes the baseline choices and their statistical errors. It has no single σ."));
+      if ([a, b].some((r) => r.error_basis === "PSG-fit")) notes.push(tr2("У MIRI погрешность подгонки не включает неопределённость скорости газа.", "MIRI fit errors exclude gas speed uncertainty."));
+      if (a.source === "C89" && b.source === "C89") notes.push(tr2("Общая абсолютная калибровка SWAN. Её вклад нельзя считать независимым.", "SWAN shares an absolute calibration. Its contribution is correlated."));
       if (a.kind === "missing" || b.kind === "missing") notes.push(tr2("Измерение отсутствует. Подставлять ноль нельзя.", "An observation is missing. Do not fill with zero."));
       if ([a, b].some((r) => ["upper", "lower"].includes(r.kind))) notes.push(tr2("Граница не даёт точного значения. Сохраните направление неравенства.", "A bound has no point estimate. Keep the inequality direction."));
       if (a.quantity !== b.quantity || a.unit !== b.unit) notes.push(tr2("Согласуйте величины и единицы. Проценты делят на 100 для перехода к доле. Для пересчёта потока в Q нужна модель.", "Match quantities and units. Divide percent by 100 for a fraction. Converting flux to Q requires a model."));
@@ -2327,7 +2341,7 @@
           `<input type="checkbox" value="${esc(r.id)}" aria-label="${tr2("Сравнить", "Compare")} ${esc(r.id)}">`,
           `<b>${r.object}</b> · ${interval(r.r_min, r.r_max)} ${au}<br>${interval(r.start, r.end)}${r.ut ? " " + r.ut : ""}`,
           measure(r),
-          amount(r),
+          amount(r) + budget(r),
           `${esc(r.instrument)}<br>${esc(r.aperture)}`,
           `${esc(r.method)} ${r.phase_deg ? r.phase_deg + "° " + r.flag : ""}<br>${esc(r.version)}${r.role === "alternative" ? " · " + tr2("вариант", "alternative") : ""}`,
           link2(r)
@@ -2408,17 +2422,129 @@
         "read/comparison"
       ]
     ];
+    const studies = {
+      carbon: tr2("Изотопы углерода", "Carbon isotopes"),
+      methane: tr2("Метан · четыре редакции", "Methane · four editions"),
+      co: tr2("Спектр CO", "CO spectrum"),
+      water: tr2("Вода · MIRI и SWAN", "Water · MIRI and SWAN"),
+      dust: tr2("Пыль · ALMA и VLT", "Dust · ALMA and VLT")
+    };
+    const auditFields = () => select("study", tr2("Проверка", "Study"), Object.entries(studies)) + '<div id="cmp-settings"></div>';
+    function configureStudy() {
+      const choices = {
+        carbon: select("carrier", tr2("Молекула", "Carrier"), [["CO2", "CO₂"], ["CO", "CO"]]),
+        methane: select("degree", tr2("Порядок полинома", "Polynomial order"), ["2", "3", "4"].map((s) => [s, s])),
+        co: select("co-source", tr2("Извлечение", "Extraction"), [["median_mJy", tr2("Медиана пяти", "Median of five")], ...["o007", "o071", "o072", "o073", "o074"].map((s) => [s, s])]),
+        water: select("visit", tr2("Наблюдение", "Observation"), [["6", "2025-12-16 · 1C"], ["15", "2025-12-27 · 1B"]]) + select("length", tr2("Длина источника", "Release scale") + " · km", ["0", "500", "2000", "10000", "50000"].map((s) => [s, s])),
+        dust: select("radius", tr2("Мода", "Mode") + " · μm", [["1000", "1000"], ["100", "100"]]) + select("k", "k", ["0.1", "0.03", "0.3"].map((s) => [s, s]))
+      };
+      elem("settings").innerHTML = choices[val("study")];
+    }
+    function audit() {
+      const study = val("study");
+      const refs = "https://github.com/bormaxi8080/ouamuamua/blob/main/data/audit/README.md";
+      const options = Object.fromEntries([...elem("settings").querySelectorAll("select")].map((el) => [el.id.slice(4), el.value]));
+      const metric = (name, value2) => `<div><span>${name}</span><strong>${value2}</strong></div>`;
+      const report2 = (title2, body, rows, sources, links) => {
+        const labels2 = [...elem("settings").querySelectorAll("select")].map((el) => el.selectedOptions[0].text);
+        status(studies[study] + " · " + labels2.join(" · "));
+        return `<h2>${title2}</h2>${body}<div class="phys-links">${links}<a href="${refs}">${tr2("Методика", "Methods")} ↗</a>
+    ${json({ study, options, rows, sources, methods: refs })}
+    ${sources.map((s) => `<a download href="data/audit/${s}.csv">${s}.csv ↓</a>`).join("")}</div>`;
+      };
+      if (study === "carbon") {
+        const gas = val("carrier");
+        const rows = data.carbon.filter((r) => r.carrier === gas);
+        const low = Math.min(...rows.map((r) => +r.ratio - Number(r.stat_sigma)));
+        const high = Math.max(...rows.map((r) => +r.ratio + Number(r.stat_sigma)));
+        const range = rows.map((r) => +r.ratio);
+        return report2(
+          "¹²C/¹³C · " + species(gas),
+          `<div class="phys-metrics">${metric(tr2("Отдельные оценки", "Central estimates"), Math.min(...range) + " – " + Math.max(...range))}
+    ${metric(tr2("С учётом ±1σ", "Including ±1σ"), low + " – " + high)}</div>
+    <p>${tr2("Порядки 1–5 описывают спектральный фон. В каждой строке показана статистическая погрешность. Для общего диапазона берём минимум R − σ и максимум R + σ. Вероятность попадания в этот диапазон не задана.", "Orders 1–5 describe the spectral baseline. Each row has a statistical uncertainty. The envelope uses the smallest R − σ and largest R + σ. No coverage probability is assigned.")}</p>
+    <p>${gas === "CO2" ? tr2("В варианте omit-P исключена полоса 4,380–4,445 мкм.", "The omit-P variant masks 4.380–4.445 μm.") : tr2("В варианте high-J исключены плохо описанные линии CO с высокими J.", "The high-J mask excludes poorly modelled high-J CO lines.")}</p>
+    ${table("JWST/NIRSpec · 2025-12-23", [tr2("Маска", "Mask"), tr2("Порядок", "Order"), "R ± σ", "χ²ᵣ"], rows.map((r) => [r.mask, r.order, r.ratio + " ± " + r.stat_sigma, num2(+r.reduced_chi2)]))}`,
+          rows,
+          ["carbon"],
+          '<a href="https://arxiv.org/pdf/2603.06911v1#page=24">C104 · 24 ↗</a>'
+        );
+      }
+      if (study === "methane") {
+        const rows = data.methane.filter((r) => r.order === val("degree"));
+        return report2(
+          "D/H · CH₄",
+          table(
+            "Q · 10²⁵ s⁻¹",
+            [tr2("Редакция", "Edition"), "Q(CH₄)", "Q(CH₃D)", "D/H (%)", "25 Q₃ᴅ/Q₄ (%)"],
+            rows.map((r) => [r.version, r.ch4_1e25 + " ± " + r.ch4_error, r.ch3d_1e25 + " ± " + r.ch3d_error, r.dh_pct + " ± " + r.dh_error, num2(25 * +r.ch3d_1e25 / +r.ch4_1e25)])
+          ) + `<p>${tr2("Последний столбец рассчитан по округлённым темпам выделения. У метана четыре позиции для замещения водорода. Все редакции используют одну серию. Для проверки аннотации выберите порядок 2.", "The final column uses rounded production rates. Methane has four hydrogen sites. All editions use one series. Choose order 2 to check the abstract.")}</p>`,
+          rows,
+          ["methane", "zenodo"],
+          `<a href="#claim/methane-journal">${tr2("Приложение журнала", "Journal supplement")} →</a>`
+        );
+      }
+      if (study === "co") {
+        const key = val("co-source"), rows = data.co;
+        const a = rows.map((r) => +r.author_mJy), b = rows.map((r) => +r[key]);
+        const avg = (v) => v.reduce((x, y) => x + y, 0) / v.length;
+        const ac = avg(a), bc = avg(b);
+        const rho = avg(a.map((x, i) => (x - ac) * (b[i] - bc))) / Math.sqrt(avg(a.map((x) => (x - ac) ** 2)) * avg(b.map((x) => (x - bc) ** 2)));
+        const names2 = ["Zenodo", key === "median_mJy" ? tr2("Медиана", "Median") : key];
+        const series = [a, b].map((values, i) => ({ label: names2[i], points: values.map((y, j) => [+rows[j].wavelength_um, y]) }));
+        const top = Math.ceil(Math.max(...a, ...b) / 5) * 5;
+        return report2(
+          "NIRSpec · CO · 2025-12-23",
+          legend(names2) + plot("Fν · mJy", "λ · μm", [4.55, 4.6, 4.65, 4.7, 4.75, 4.8], [0, top / 2, top], series) + `<div class="phys-metrics">${metric(tr2("Каналы", "Channels"), String(a.length))}${metric(tr2("Корреляция Пирсона", "Pearson correlation"), num2(rho, 6))}</div>
+    <p>${tr2("Одна серия, две обработки в круге радиусом 0,75″. Сходство формы спектра не определяет абсолютную калибровку или отношение CO₂/H₂O в другом кольце.", "Two reductions of the same data within a 0.75″ radius. A similar spectral shape cannot establish absolute calibration or CO₂/H₂O in a different annulus.")}</p>`,
+          rows,
+          ["co", "annulus", "log", "products"],
+          '<a href="https://doi.org/10.5281/zenodo.23246274">Zenodo ↗</a><a href="#claim/dec-ratio">C03 →</a>'
+        );
+      }
+      if (study === "water") {
+        const rows = data.water.filter((r) => r.visit === val("visit")), m = rows.find((r) => r.length_km === val("length"));
+        return report2(
+          tr2("Внешнее кольцо и центр", "Outer ring and centre"),
+          `<div class="phys-metrics">
+    ${metric(tr2("Линии воды", "Water lines"), num2(+m.line_ratio))}${metric(tr2("Континуум", "Continuum"), num2(+m.continuum_ratio))}
+    ${metric(tr2("Модель · кольцо / центр", "Model · ring / centre"), num2(+m.model_outer))}${metric(tr2("Средняя задержка H, сут", "Mean H delay, days"), num2(+m.mean_days, 2))}</div>
+    <p>${tr2("Сопоставлены средние яркости кольца 1–1,5″ и диска r < 0,5″. Длина L задаёт расстояние до высвобождения воды. Модель игнорирует оптическую толщину и размытие телескопом. Две даты охватывают разные линии.", "Mean brightness at 1–1.5″ is divided by the mean inside 0.5″. L sets the release scale. This model omits optical depth and telescope blur. The dates cover different lines.")}</p>
+    ${table(tr2("Модельный отклик водорода", "Model hydrogen response"), ["L · km", tr2("Кольцо / центр", "Ring / centre"), tr2("За 3 дня", "Within 3 days"), tr2("За 10 дней", "Within 10 days")], rows.map((r) => [r.length_km, num2(+r.model_outer), num2(100 * +r.within3, 1) + "%", num2(100 * +r.within10, 1) + "%"]))}
+    <p>${tr2("Задержка относится к отклику водорода в модели. Опубликованные темпы SWAN уже восстановлены с учётом времени. Для 27 декабря здесь нет измерения SWAN.", "The delay applies to model hydrogen emission. Published SWAN rates already include a time-dependent inversion. No 27 December SWAN measurement is used here.")}</p>`,
+          rows,
+          ["miri", "water"],
+          '<a href="#claim/miri-water1">C106 →</a><a href="#claim/swan-15">C89 →</a>'
+        );
+      }
+      const mm = data.emission.filter((r) => r.mode_um === val("radius") && r.k === val("k"));
+      const opt = data.reflection.filter((r) => r.k === val("k"));
+      return report2(
+        tr2("Одна модель для двух приборов", "One model for two instruments"),
+        table(
+          "ALMA · μJy",
+          ["GHz", tr2("Поток ± шум", "Flux ± noise"), tr2("Модель", "Model"), "Δ / RMS"],
+          mm.map((r) => [r.GHz, r.measured_uJy + " ± " + r.rms_uJy, num2(+r.predicted_uJy, 2), num2(+r.residual_rms, 2)])
+        ) + `<p>${tr2("Точка 106 ГГц с низким отношением сигнала к шуму исключена из подгонки. Изменение размера влияет на тепловое излучение. В приближении внешнего отражения поляризация зависит только от угла и показателя преломления.", "The low-significance 106 GHz point was withheld. Size changes thermal emission. With external reflection alone, polarisation depends only on angle and refractive index.")}</p>
+   ${table("VLT/FORS2 · %", ["UT", "α (°)", tr2("Фильтр", "Band"), "Pᵣ", tr2("Модель", "Model")], opt.map((r) => [r.date, r.angle, r.band, r.measured_pct + " ± " + r.stat_pct, num2(+r.predicted_pct, 2)]))}
+   <p>${tr2("При 18,06° знак расходится во всех вариантах. Крупные зёрна могут присутствовать, но простого отражения от гладкой поверхности недостаточно.", "Every variant misses the sign at 18.06°. Large grains remain possible, but smooth-surface reflection alone is insufficient.")}</p>`,
+        [...mm, ...opt],
+        ["emission", "reflection", "alma"],
+        '<a href="#read/borisov">2I / Borisov →</a>'
+      );
+    }
     function panel() {
       const controls2 = {
         orbits: flybyFields,
         chemistry: search2,
         dust: () => select("weight", tr2("Взвешивание по", "Weight by"), [["count", tr2("Числу частиц", "Particle count")], ["area", tr2("Площади", "Area")]]),
+        audit: auditFields,
         profiles: () => slider("sector", tr2("Центр сектора", "Sector centre"), 0, 23, 8),
         questions: () => ""
       };
       return `<div class="phys cmp"><div class="heading"><small>1I / 2I / 3I</small><h1>${tr2("Сравнительный атлас", "Comparison atlas")}</h1></div>
    <div class="phys-tabs">${Object.entries(tabs).map(([key, name]) => `<a href="#compare/${key}" ${mode === key ? 'aria-current="page"' : ""}>${name}</a>`).join("")}</div>
-   ${mode === "chemistry" ? `<p>${tr2("Q — молекул в секунду, ratio — отношение темпов, D/H — атомное отношение, Pr — поляризация, flux — плотность потока. Чтобы увидеть прежние редакции и другие обработки, выберите «Все версии».", "Q is molecules per second, ratio compares rates, D/H is atomic, Pr is polarisation and flux is flux density. Select “All versions” for previous editions and alternative reductions.")}</p>` : ""}
+   ${mode === "chemistry" ? `<p>${tr2("12C/13C — диапазон по моделям фона или отдельная подгонка. Q — молекул в секунду, ratio — отношение темпов, D/H — атомное отношение, Pr — поляризация, flux — плотность потока. Чтобы увидеть прежние редакции и другие обработки, выберите «Все версии».", "12C/13C shows a baseline envelope or an individual fit. Q is molecules per second, ratio compares rates, D/H is atomic, Pr is polarisation and flux is flux density. Select “All versions” for previous editions and alternative reductions.")}</p>` : ""}
    <form id="cmp-fields">${controls2[mode]()}</form><div role="status" id="cmp-status"></div><div id="cmp-result"></div>
    <div class="phys-links"><a href="#read/comparison">${tr2("Читать главу", "Read chapter")} →</a>
     <a href="${repo}">${tr2("Методика и данные", "Methods and data")} ↗</a></div></div>`;
@@ -2430,12 +2556,14 @@
           observations2();
           return;
         }
-        elem("result").innerHTML = mode === "orbits" ? flyby() : mode === "dust" ? dust() : mode === "profiles" ? profiles() : questions.map(([o, title2, desc, route2]) => `<section><h2>${o} · ${title2}</h2><p>${desc}</p><a href="#${route2}">${tr2("Подробнее", "Read more")} · ${o} →</a></section>`).join("");
+        elem("result").innerHTML = mode === "orbits" ? flyby() : mode === "dust" ? dust() : mode === "profiles" ? profiles() : mode === "audit" ? audit() : questions.map(([o, title2, desc, route2]) => `<section><h2>${o} · ${title2}</h2><p>${desc}</p><a href="#${route2}">${tr2("Подробнее", "Read more")} · ${o} →</a></section>`).join("");
       }
       form.oninput = (e) => {
-        if (e.target === elem("version") && val("version") && val("role") === "primary") elem("role").value = "";
+        if (e.target === elem("study")) configureStudy();
+        if ((e.target === elem("version") && val("version") || e.target === elem("error_basis") && val("error_basis") === "statistical") && val("role") === "primary") elem("role").value = "";
         update();
       };
+      if (mode === "audit") configureStudy();
       form.onsubmit = (e) => e.preventDefault();
       form.onreset = () => queueMicrotask(update);
       update();
@@ -3405,6 +3533,148 @@
         note: "The 11 January 2019 erratum revised the power scale for 100 kHz channels. The 1 GHz value applies to an interference-free region. A null result here cannot constrain signals outside the observed times and frequencies."
       },
       related: []
+    },
+    {
+      id: "aug-ratio",
+      object: "3I",
+      chapter: "comparison",
+      epoch: "2025-08-06 UT",
+      instrument: "JWST/NIRSpec",
+      aperture: "Δr 0.625″",
+      model: "Q-curve",
+      source: "C02",
+      version: "arXiv:2508.18209v3",
+      url: "https://arxiv.org/pdf/2508.18209v3#page=1",
+      locator: "Abstract · p. 1 / Q-curve · p. 5",
+      quantity: "CO₂/H₂O",
+      kind: "measurement",
+      value: 7.6,
+      unit: "1",
+      error_minus: 0.3,
+      error_plus: 0.3,
+      confidence: null,
+      excerpt: "7.6 ± 0.3",
+      calculation: "scripts/claims.py",
+      formula: "17.0 / 2.23 ≈ 7.6",
+      checked: "2026-12-17",
+      ru: {
+        title: "До перигелия · CO₂/H₂O",
+        note: "По радиальным профилям. В центральном круге измерена другая активность воды. Нельзя смешивать эти оценки."
+      },
+      en: {
+        title: "Inbound · CO₂/H₂O",
+        note: "Derived from radial profiles. The central aperture gives a different water rate. Keep the extraction methods matched."
+      },
+      related: [
+        "dec-ratio"
+      ]
+    },
+    {
+      id: "dec-ratio",
+      object: "3I",
+      chapter: "comparison",
+      epoch: "2025-12-23 UT",
+      instrument: "JWST/NIRSpec",
+      aperture: "r 1.6–1.8″",
+      model: "Table1",
+      source: "C03",
+      version: "ApJL · 2026",
+      url: "https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=5",
+      locator: "Table 1 · 23 Dec · p. 5",
+      quantity: "CO₂/H₂O",
+      kind: "measurement",
+      value: 1.03,
+      unit: "1",
+      error_minus: 0.08,
+      error_plus: 0.08,
+      confidence: null,
+      excerpt: "103 ± 8 %",
+      calculation: "scripts/claims.py",
+      formula: "15.9 / 15.5 ≈ 1.03",
+      checked: "2026-12-17",
+      ru: {
+        title: "После перигелия · CO₂/H₂O",
+        note: "Прямое отношение в таблице согласуется с темпами выделения. Доли из §4.1 дают 0,955. Их ковариация неизвестна."
+      },
+      en: {
+        title: "Outbound · CO₂/H₂O",
+        note: "The direct table ratio agrees with the rates. The fractions in §4.1 give 0.955. Their covariance is unavailable."
+      },
+      related: [
+        "aug-ratio",
+        "miri-water1"
+      ]
+    },
+    {
+      id: "miri-water1",
+      object: "3I",
+      chapter: "comparison",
+      epoch: "2025-12-16 UT",
+      instrument: "JWST/MIRI",
+      aperture: "Ø 2–3″",
+      model: "PSG-OPR3",
+      source: "C106",
+      version: "arXiv:2601.22034v2",
+      url: "https://arxiv.org/pdf/2601.22034v2#page=4",
+      locator: "§3.1 · observation 6 · p. 4",
+      quantity: "Q(H₂O)",
+      kind: "measurement",
+      value: 378e25,
+      unit: "molecules/s",
+      error_minus: 3e25,
+      error_plus: 3e25,
+      confidence: null,
+      excerpt: "(3.78 ± 0.03) × 10²⁷ s⁻¹",
+      calculation: "scripts/claims.py",
+      formula: "Q(CO₂) / Q(H₂O) = 8.70 / 3.78 ≈ 2.30",
+      checked: "2026-12-17",
+      ru: {
+        title: "Вода в кольце MIRI",
+        note: "Для проверки отношения взят CO₂ предыдущего вечера. Радиусы кольца 1–1,5″. В модели отношение орто- и параводы фиксировано на 3."
+      },
+      en: {
+        title: "Water in the MIRI annulus",
+        note: "The ratio uses CO₂ from the previous evening. The annulus spans radii 1–1.5″. The water ortho-to-para ratio was fixed at 3."
+      },
+      related: [
+        "swan-15",
+        "dec-ratio"
+      ]
+    },
+    {
+      id: "swan-15",
+      object: "3I",
+      chapter: "comparison",
+      epoch: "2025-12-16 UT",
+      instrument: "SOHO/SWAN",
+      aperture: "≈5e6 km",
+      model: "Lyα",
+      source: "C89",
+      version: "arXiv:2601.15443v2",
+      url: "https://arxiv.org/pdf/2601.15443v2#page=8",
+      locator: "Table 1 · 16.5 Dec · p. 8",
+      quantity: "Q(H₂O)",
+      kind: "measurement",
+      value: 113e26,
+      unit: "molecules/s",
+      error_minus: 48e26,
+      error_plus: 48e26,
+      confidence: null,
+      excerpt: "(1.13 ± 0.48) × 10²⁸ s⁻¹",
+      calculation: "scripts/claims.py",
+      formula: "Q(SWAN) / Q(MIRI) = 11.3 / 3.78 ≈ 2.99",
+      checked: "2026-12-17",
+      ru: {
+        title: "Вода по водороду SWAN",
+        note: "Средняя эпоха 16,5 декабря. Ошибка суммарная и включает 25% калибровки. По частному нельзя определить долю воды от зёрен."
+      },
+      en: {
+        title: "Water from SWAN hydrogen",
+        note: "Mean epoch 16.5 December. The total uncertainty includes 25% calibration. The quotient cannot determine the grain share."
+      },
+      related: [
+        "miri-water1"
+      ]
     }
   ];
 
@@ -3487,6 +3757,7 @@
     ["physical-properties", "Spitzer · CO", "Spitzer · CO"],
     ["acceleration", "Орбита", "Orbit"],
     ["atlas", "Изотопы", "Isotopes"],
+    ["comparison", "Газ и вода", "Gas and water"],
     ["technosignatures", "Радиопоиск", "Radio search"]
   ];
   var kinds = {
@@ -3512,11 +3783,11 @@
     const format = (x) => x.toLocaleString(lang2, { maximumFractionDigits: 5, useGrouping: false });
     function result(c) {
       const prefix = c.kind === "upper" ? "&lt; " : c.kind === "lower" ? "&gt; " : "";
-      const value2 = c.value >= 1e6 ? c.value.toExponential().split("e+").map((s, i) => i ? " × 10<sup>" + s + "</sup>" : format(Number(s))).join("") : format(c.value);
       const plus = c.error_plus, minus = c.error_minus;
-      const errors = plus === null || minus === null ? "" : plus === minus ? " ± " + format(plus) : " +" + format(plus) + " / −" + format(minus);
-      const unit = c.unit === "positions" ? tr2("позиций", "positions") : c.unit === "molecules/s" ? tr2("молекул/с", "molecules/s") : c.unit;
-      return prefix + value2 + errors + " " + esc(unit);
+      const scientific = (x) => x >= 1e6 ? x.toExponential().split("e+").map((s, i) => i ? " × 10<sup>" + s + "</sup>" : format(Number(s))).join("") : format(x);
+      const errors = plus === null || minus === null ? "" : plus === minus ? " ± " + scientific(plus) : " +" + format(plus) + " / −" + format(minus);
+      const unit = c.unit === "1" ? "" : c.unit === "positions" ? tr2("позиций", "positions") : c.unit === "molecules/s" ? tr2("молекул/с", "molecules/s") : c.unit;
+      return prefix + scientific(c.value) + errors + " " + esc(unit);
     }
     function ref(c) {
       return `<a class="fact-ref" href="#claim/${c.id}">${esc(c[lang2].title)} <b>${result(c)}</b></a>`;
@@ -3544,6 +3815,8 @@
      <div class="fact-links"><a href="${esc(c.url)}">${tr2("Первоисточник", "Original source")} ↗</a>
        <a href="#paper/${c.source}">${tr2("Статья", "Paper")} ${c.source}</a>
        <a href="#read/${c.chapter}">${tr2("Глава", "Chapter")}</a>
+       ${c.chapter === "comparison" ? '<a href="#compare/audit">' + tr2("Проверка данных", "Data checks") + "</a>" : ""}
+       ${c.id === "methane-journal" ? '<a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM1_ESM.pdf#page=5">' + tr2("Таблица 2", "Table 2") + ' ↗</a><a href="https://doi.org/10.5281/zenodo.23246274">Zenodo ↗</a>' : ""}
        ${c.data ? `<a href="${esc(c.data)}">CSV</a>` : ""}
      </div>
      <p>${tr2("Выполните команду из корня распакованного", "Run from the root of the extracted")} <a href="#downloads">${tr2("архива проекта", "project archive")} (ZIP)</a></p>

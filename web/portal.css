@@ -271,8 +271,8 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 .obs-clock em{border-radius:0;background:var(--gold);transform:translate(-50%,-7px) rotate(45deg);width:10px;height:10px}
 .obs-key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:13px}
 .obs-key span{color:var(--mint)}.obs-key b{color:var(--gold);font-weight:500}
-.obs-body .scroll{margin-bottom:18px}.obs-body td{white-space:nowrap}
-.obs-body caption{font-weight:600;margin-bottom:12px;text-align:left}
+.obs-body .scroll{margin-bottom:18px;container-type:inline-size}.obs-body td{white-space:nowrap}
+.obs-body caption{font-weight:600;margin-bottom:12px;text-align:left;position:sticky;left:0;width:100cqi;max-width:100cqi;white-space:normal}
 
 /* Physical models */
 .phys{max-width:1080px;margin:auto;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
@@ -368,3 +368,10 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 .cmp td:first-child:has(input),.cmp th:first-child{min-width:4em}
 .cmp td:has(input){text-align:center}
 @media(max-width:420px){#cmp-fields:has(#cmp-role){grid-template-columns:repeat(2,minmax(0,1fr))}#cmp-fields :is(select,input){padding:6px;font-size:15px}}
+
+#cmp-settings{display:contents}
+#cmp-result>h2{font-size:clamp(24px,3vw,34px)}
+#cmp-result .phys-metrics{padding:14px 0}
+#cmp-result td small{display:inline-block;line-height:1.4;color:var(--dim)}
+#cmp-result td:has(input){position:sticky;left:0;background:var(--bg)}
+#cmp-result th{z-index:1}

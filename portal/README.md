@@ -39,7 +39,7 @@ git diff --exit-code
 
 [Четыре опыта](https://bormaxi8080.github.io/ouamuamua/#physics) находятся в [physics.ts](src/physics.ts). Прямые ссылки оканчиваются на `#physics/gas`, `#physics/ice`, `#physics/spin` и `#physics/orbit`. Параметры хранятся до перехода на другую страницу. Сохранить конфигурацию вместе с результатом можно через JSON. Ссылки CSV ведут к полной таблице. В кэш входят 12 CSV двух разделов, включая исходные ориентиры. Внешние статьи и страницы GitHub требуют сети.
 
-В автоматической проверке axe 22 результата требуют уточнения контраста. В четырёх случаях это текст внутри SVG блеска и нагрева. Подписи на фоне панели имеют контраст 8,00 к 1 в тёмной теме и 6,94 к 1 в светлой. Для линий и точек контраст с фоном панели не меньше 5,53 к 1. Проверка цветов не заменяет проверку каждого участка пересечения кривых.
+В автоматической проверке axe для v2.6.0 22 результата требуют уточнения контраста. В четырёх случаях это текст внутри SVG блеска и нагрева. Подписи на фоне панели имеют контраст 8,00 к 1 в тёмной теме и 6,94 к 1 в светлой. Для линий и точек контраст с фоном панели не меньше 5,53 к 1. Проверка цветов не заменяет проверку каждого участка пересечения кривых.
 
 **English.** All four views support offline CSV and versioned JSON exports. Changing the aperture option updates the speed scaling. Choose each observation date pair by instrument and band. The browser tests exercise controls, keyboard changes, downloads and local cache retrieval.
 
@@ -98,11 +98,11 @@ python3 portal/support_qr.py
 
 Из корня после установки зависимостей выполните `npm --prefix portal run accessibility` с заданным CHROME. [Тест axe-core](accessibility.mjs) открывает главную страницу, список глав, архивы, физические свойства, библиотеку, статью O06, граф O05, обсерватории, загрузки, раздел о проекте, список моделей, окно поиска, главу о проверке источников, список чисел, две раскрытые карточки, четыре прибора с раскрытой строкой и пять отдельных инструментов. Это 25 состояний для каждого из двух профилей. Профили — русский в тёмной теме при ширине 1280 и английский в светлой теме при 320 пикселях CSS. Модели имеют собственную тему. Тест проверяет правила WCAG A и AA, поддерживаемые движком, горизонтальную прокрутку таблицы с клавиатуры и ширину страниц портала. Любое автоматическое нарушение прерывает CI.
 
-В v2.6.0 тест охватывает 68 состояний. Контраст текста кнопки `#16212b` на фоне `#ffdd00` составляет 12,1 к 1. В двух темах высота ссылки составляет не менее 44 пикселей CSS. Браузерный тест проверяет возврат фокуса по Tab и активацию клавишей Enter. Ссылка на профиль перехватывается локально без подключения к платёжному сервису.
+В v2.7.0 тест охватывает 78 состояний. Контраст текста кнопки `#16212b` на фоне `#ffdd00` составляет 12,1 к 1. В двух темах высота ссылки составляет не менее 44 пикселей CSS. Браузерный тест проверяет возврат фокуса по Tab и активацию клавишей Enter. Ссылка на профиль перехватывается локально без подключения к платёжному сервису.
 
 До исправлений шесть сочетаний правила и страницы давали нарушения. Ссылки внутри текста получили подчёркивание, кнопка пуска на тёмном поле орбиты — отдельные цвета, прокручиваемая таблица — фокус клавиатуры. В версии 2.3.0 ссылки из карточек на архив тоже получили подчёркивание. При повторном запуске axe-core 4.14.1 на Chrome 159 нарушений не обнаружено, осталось 14 сочетаний страницы и правила с неопределённым контрастом, включая текст на иллюстрации и подписи графа. Их нужно оценить вручную. Результаты incomplete выводятся отдельно. В автономный тест также входит переход по ссылкам на CSV из главы проверки источников. Один селектор в отчёте иллюстрирует правило, за которым могут стоять несколько элементов. Это выборочный тест, без сертификации соответствия [WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/). [Ограничения автоматизации](https://www.w3.org/WAI/test-evaluate/tools/selecting/).
 
-**English.** Run `npm --prefix portal run accessibility` after installation. Two viewport and language profiles cover 68 states. The test reports incomplete checks separately for manual review. Real screen readers, other browsers and every combination of themes and languages require further testing.
+**English.** Run `npm --prefix portal run accessibility` after installation. Two viewport and language profiles cover 78 states. The test reports incomplete checks separately for manual review. Real screen readers, other browsers and every combination of themes and languages require further testing.
 
 ## Атлас 1I, 2I, 3I · v2.6.0
 
@@ -114,3 +114,13 @@ python3 portal/support_qr.py
 4. В «Пыли 2I» переключите число и площадь, в «Коме 3I» переместите указатель в последний сектор. Проверьте 172,5°. Исходные CSV скачиваются целиком, JSON хранит текущее состояние. В «Открытых вопросах» ссылки ведут к разбору измерений.
 
 **English.** The comparison loads from the static collection. Filter bounds include overlapping ranges. The initial table uses primary reductions. Pick all variants for version comparisons. A two-row check warns about shared observations and denominators without estimating a joint uncertainty. CSV and JSON include the full filtered set, the chosen pair and release metadata. No external service is required for calculations.
+
+## Проверка спектров · 2.7.0
+
+[Проверка данных](https://bormaxi8080.github.io/ouamuamua/#compare/audit) читает [таблицы](../data/audit/README.md) из автономного архива. Выберите один из пяти расчётов. Для углерода сопоставьте полиномы с исключением полосы и без него. Для D/H метана меняйте порядок фона при общей нормировке Q. Для CO сравните отдельные извлечения и медиану с авторским спектром. В сценариях воды меняются дата и длина высвобождения, в опыте с пылью — мода размера и мнимая часть показателя преломления. JSON сохраняет настройки и данные опыта. Отдельные CSV скачиваются полностью.
+
+В фильтрах наблюдений выберите ¹²C/¹³C для двух огибающих или «Статистическая» для 15 вариантов расчёта. Сравнение двух обработок выводит предупреждение об общей серии. В разделе проверки чисел откройте категорию [«Газ и вода»](https://bormaxi8080.github.io/ouamuamua/#claims/comparison).
+
+`CONTRAST=1 npm --prefix portal run accessibility` дополнительно проверяет первый образец каждого незавершённого правила контраста в каждом состоянии. Скрипт сравнивает два снимка одного участка, с текстом и без него. На пикселях с изменением хотя бы одного канала на 12 уровней берёт цвет фона со второго снимка и вычисленный цвет текста. Разметка и таблицы сохраняют размеры. В двух профилях Chromium проверено 28 таких образцов. Минимум выше 4,9 к 1. Это выборка, полная проверка всех символов, положений прокрутки, тем и вспомогательных технологий остаётся отдельной задачей.
+
+**English.** Five offline checks use matching data in both languages. The optional CONTRAST run measures rendered background samples under labels where axe requested review. One target per incomplete rule per state is sampled. It does not certify page-wide compliance.

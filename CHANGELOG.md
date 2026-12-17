@@ -8,6 +8,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 - Tested ten water-release scenarios in projected annuli and time, compared a smooth-grain model with independent ALMA and VLT data, and reproduced carbon envelopes from 15 baseline fits.
 
+- Added five interactive data checks and four evidence cards. The observation table now holds 101 records with carbon intervals and explicit uncertainty fields. Added offline downloads and a rendered contrast diagnostic across 78 interface states.
+
 ## 2.6.0 — 2026-12-17
 
 - Released the [three-visitor atlas](https://bormaxi8080.github.io/ouamuamua/#compare) and updated the Russian and English PDF and EPUB editions with three reproducible illustrations. Documented why Table 1 gives CO₂/H₂O = 1.03 ± 0.08 on 23 December and why the prose quotient is kept separately. Matched MIRI methane to the short settings in Fig. 2.

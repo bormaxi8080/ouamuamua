@@ -538,5 +538,147 @@
       "note": "The 11 January 2019 erratum revised the power scale for 100 kHz channels. The 1 GHz value applies to an interference-free region. A null result here cannot constrain signals outside the observed times and frequencies."
     },
     "related": []
+  },
+  {
+    "id": "aug-ratio",
+    "object": "3I",
+    "chapter": "comparison",
+    "epoch": "2025-08-06 UT",
+    "instrument": "JWST/NIRSpec",
+    "aperture": "Δr 0.625″",
+    "model": "Q-curve",
+    "source": "C02",
+    "version": "arXiv:2508.18209v3",
+    "url": "https://arxiv.org/pdf/2508.18209v3#page=1",
+    "locator": "Abstract · p. 1 / Q-curve · p. 5",
+    "quantity": "CO₂/H₂O",
+    "kind": "measurement",
+    "value": 7.6,
+    "unit": "1",
+    "error_minus": 0.3,
+    "error_plus": 0.3,
+    "confidence": null,
+    "excerpt": "7.6 ± 0.3",
+    "calculation": "scripts/claims.py",
+    "formula": "17.0 / 2.23 ≈ 7.6",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "До перигелия · CO₂/H₂O",
+      "note": "По радиальным профилям. В центральном круге измерена другая активность воды. Нельзя смешивать эти оценки."
+    },
+    "en": {
+      "title": "Inbound · CO₂/H₂O",
+      "note": "Derived from radial profiles. The central aperture gives a different water rate. Keep the extraction methods matched."
+    },
+    "related": [
+      "dec-ratio"
+    ]
+  },
+  {
+    "id": "dec-ratio",
+    "object": "3I",
+    "chapter": "comparison",
+    "epoch": "2025-12-23 UT",
+    "instrument": "JWST/NIRSpec",
+    "aperture": "r 1.6–1.8″",
+    "model": "Table1",
+    "source": "C03",
+    "version": "ApJL · 2026",
+    "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=5",
+    "locator": "Table 1 · 23 Dec · p. 5",
+    "quantity": "CO₂/H₂O",
+    "kind": "measurement",
+    "value": 1.03,
+    "unit": "1",
+    "error_minus": 0.08,
+    "error_plus": 0.08,
+    "confidence": null,
+    "excerpt": "103 ± 8 %",
+    "calculation": "scripts/claims.py",
+    "formula": "15.9 / 15.5 ≈ 1.03",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "После перигелия · CO₂/H₂O",
+      "note": "Прямое отношение в таблице согласуется с темпами выделения. Доли из §4.1 дают 0,955. Их ковариация неизвестна."
+    },
+    "en": {
+      "title": "Outbound · CO₂/H₂O",
+      "note": "The direct table ratio agrees with the rates. The fractions in §4.1 give 0.955. Their covariance is unavailable."
+    },
+    "related": [
+      "aug-ratio",
+      "miri-water1"
+    ]
+  },
+  {
+    "id": "miri-water1",
+    "object": "3I",
+    "chapter": "comparison",
+    "epoch": "2025-12-16 UT",
+    "instrument": "JWST/MIRI",
+    "aperture": "Ø 2–3″",
+    "model": "PSG-OPR3",
+    "source": "C106",
+    "version": "arXiv:2601.22034v2",
+    "url": "https://arxiv.org/pdf/2601.22034v2#page=4",
+    "locator": "§3.1 · observation 6 · p. 4",
+    "quantity": "Q(H₂O)",
+    "kind": "measurement",
+    "value": 3.78e+27,
+    "unit": "molecules/s",
+    "error_minus": 3e+25,
+    "error_plus": 3e+25,
+    "confidence": null,
+    "excerpt": "(3.78 ± 0.03) × 10²⁷ s⁻¹",
+    "calculation": "scripts/claims.py",
+    "formula": "Q(CO₂) / Q(H₂O) = 8.70 / 3.78 ≈ 2.30",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Вода в кольце MIRI",
+      "note": "Для проверки отношения взят CO₂ предыдущего вечера. Радиусы кольца 1–1,5″. В модели отношение орто- и параводы фиксировано на 3."
+    },
+    "en": {
+      "title": "Water in the MIRI annulus",
+      "note": "The ratio uses CO₂ from the previous evening. The annulus spans radii 1–1.5″. The water ortho-to-para ratio was fixed at 3."
+    },
+    "related": [
+      "swan-15",
+      "dec-ratio"
+    ]
+  },
+  {
+    "id": "swan-15",
+    "object": "3I",
+    "chapter": "comparison",
+    "epoch": "2025-12-16 UT",
+    "instrument": "SOHO/SWAN",
+    "aperture": "≈5e6 km",
+    "model": "Lyα",
+    "source": "C89",
+    "version": "arXiv:2601.15443v2",
+    "url": "https://arxiv.org/pdf/2601.15443v2#page=8",
+    "locator": "Table 1 · 16.5 Dec · p. 8",
+    "quantity": "Q(H₂O)",
+    "kind": "measurement",
+    "value": 1.13e+28,
+    "unit": "molecules/s",
+    "error_minus": 4.8e+27,
+    "error_plus": 4.8e+27,
+    "confidence": null,
+    "excerpt": "(1.13 ± 0.48) × 10²⁸ s⁻¹",
+    "calculation": "scripts/claims.py",
+    "formula": "Q(SWAN) / Q(MIRI) = 11.3 / 3.78 ≈ 2.99",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Вода по водороду SWAN",
+      "note": "Средняя эпоха 16,5 декабря. Ошибка суммарная и включает 25% калибровки. По частному нельзя определить долю воды от зёрен."
+    },
+    "en": {
+      "title": "Water from SWAN hydrogen",
+      "note": "Mean epoch 16.5 December. The total uncertainty includes 25% calibration. The quotient cannot determine the grain share."
+    },
+    "related": [
+      "miri-water1"
+    ]
   }
 ]
