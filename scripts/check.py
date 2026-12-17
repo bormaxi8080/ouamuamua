@@ -470,6 +470,28 @@ class Publication(unittest.TestCase):
             self.assertAlmostEqual(gain,float(r['gain']))
             self.assertAlmostEqual(median(sample)/float(r['prediction']),float(r['ratio']))
 
+    def test_validation_miri(self):
+        files=read('validation/miri_files.csv')
+        self.assertEqual([r['visit'] for r in files],['015']*4+['016']*2)
+        for r in read('validation/miri_pixels.csv'):
+            for key in ('f_core','f_ring'):
+                self.assertTrue(0<float(r[key])<=1)
+        trials=read('validation/exposures.csv')
+        self.assertEqual(len(trials),4*5*6*4)
+        for r in trials:
+            a,b=float(r['core']),float(r['ring'])
+            self.assertAlmostEqual(b/a,float(r['ratio']),places=6)
+            self.assertEqual(int(r['positive']),int(min(a,b)>0))
+        control={r['position']:r for r in trials if r['centre']=='base' and r['sky']=='both' and r['line']=='6.391'}
+        self.assertEqual(sum(float(r['ratio'])>1 for r in control.values()),1)
+        self.assertLess(float(control['4']['ring']),0)
+        models=read('validation/effective.csv')
+        self.assertEqual(len(models),40)
+        for r in models:
+            self.assertTrue(1<=float(r['width_nm'])<=4)
+            self.assertAlmostEqual(float(r['measured']),float(control[r['position']][r['region']]))
+            self.assertAlmostEqual(float(r['measured'])-float(r['predicted']),float(r['residual']))
+
     def test_water_gridding(self):
         from itertools import product
         from statistics import median
