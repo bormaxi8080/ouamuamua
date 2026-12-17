@@ -48,3 +48,11 @@ git diff --no-index research/crossref-status.csv ../crossref-new.csv
 ```
 
 Просмотрите новые флаги, непривязанные записи, даты и исходящие ссылки. После проверки для обновления графа запустите `python3 scripts/audit_crossref.py ../crossref-approved.csv --refresh-citations`. Обновите оба среза в research вместе с каталогом, затем пересоберите сайт. Проверка согласованности снимков с каталогом входит в CI. Механическое подтверждение прежних аннотаций по совпадению DOI недопустимо. Описание полей — [OpenAlex](https://developers.openalex.org/api-reference/works) и [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/).
+
+## Срез 17 декабря 2026 года
+
+[Сверка кандидатов и полных текстов](review.md) · [Статус](runs/2026-12-17/status.json) · [Кандидаты](runs/2026-12-17/candidates.json) · [Сигналы](runs/2026-12-17/signals.json)
+
+До объединения по заголовку или DOI поиск сохраняет отдельный signals.json. Метка check-version означает, что получена запись с номером версии arXiv. Сравните её с [указателем](fulltext.csv). Она могла уже присутствовать в предыдущем выпуске. Метка check-other-doi отмечает ещё один DOI у совпадения по идентификатору или названию. Метка check-notice предупреждает о возможной поправке. Для проверки нужен текст уведомления. Номер версии arXiv не заменяет дату выхода статьи. Пустой день в датах ADS сохраняется как точность до месяца.
+
+Чтобы повторить проверку, выполните `python3 scripts/discover.py --since 2026-10-16 --pages 2 --out ../review-new`. Конечная дата определяется днём запуска UTC. Для отдельной проверки с настроенным доступом используйте `python3 scripts/discover.py --sources ads --pages 1 --out ../ads-new`. Не вставляйте секреты в командную строку и отчёты.

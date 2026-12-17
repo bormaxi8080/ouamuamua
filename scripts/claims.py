@@ -11,6 +11,7 @@ DATA = ROOT / 'research/claims.json'
 
 # Independent expectations keep a limit from silently becoming a measurement.
 CONTRACT = {
+    'ata-power': ('O19', 'upper', 'W', 10),
     'irac-flux': ('O06', 'upper', 'µJy', 0.30),
     'irac-co2': ('O06', 'upper', 'molecules/s', 9e22),
     'co-original': ('O06', 'upper', 'molecules/s', 9e21),
@@ -78,6 +79,7 @@ def calculate(rows):
     hits = [r for r in selected if max(abs(float(r[k])) for k in ('ab_ra','ab_dec'))>3]
     ratio = 2.46e-4 / 2.86e-3
     checks = {
+        'ata-power': 0.030 * math.sqrt(100_000),
         'irac-flux': 3 * 0.10,
         'irac-co2': values['irac-co2']/values['irac-flux'],
         'co-original': values['irac-co2']*0.1,
@@ -97,7 +99,7 @@ def calculate(rows):
     # version difference. They do not reconstruct the spectral or orbital fits.
     expected = dict(values, **{'irac-co2': 3e23, 'residual-paper':12.077294685990337,
                               'methane-journal':0.15,'methane-v3':3.289473684210526,
-                              'water-journal':0.975})
+                              'water-journal':0.975,'ata-power':9.486832980505138})
     for key, value in checks.items():
         if not math.isclose(value,expected[key],rel_tol=1e-10):
             raise ValueError(f'{key}: {value} != {expected[key]}')

@@ -1,0 +1,22 @@
+{
+  "since": "2026-10-16",
+  "until": "2026-12-17",
+  "queries": {
+    "crossref Oumuamua p1": 0,
+    "crossref 2I/Borisov p1": 7,
+    "crossref 3I/ATLAS p1": 60,
+    "crossref 3I/ATLAS p2": 60,
+    "openalex Oumuamua p1": 2,
+    "openalex 2I/Borisov p1": 1,
+    "openalex 3I/ATLAS p1": 32,
+    "arxiv Oumuamua p1": 40,
+    "arxiv Oumuamua p2": 40,
+    "arxiv 2I/Borisov p1": 40,
+    "arxiv 2I/Borisov p2": 0,
+    "arxiv 3I/ATLAS p1": 40,
+    "arxiv 3I/ATLAS p2": 40,
+    "ads": "skipped: missing ADS_TOKEN"
+  },
+  "candidates": 23,
+  "signals": 113
+}

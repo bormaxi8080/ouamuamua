@@ -1,0 +1,1473 @@
+[
+  {
+    "source": "arxiv",
+    "date": "2026-09-21",
+    "title": "1I/'Oumuamua-like objects's SFDs with older, current and future surveys",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2609.25488v1",
+    "related_ids": [
+      "C07"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2025-02-05",
+    "title": "Configuration of Single Giant Planet Systems Generating `Oumuamua-Like Interstellar Asteroids",
+    "doi": "10.1093/mnras/staf234",
+    "url": "https://arxiv.org/abs/2502.03336v1",
+    "related_ids": [
+      "H15"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2024-08-05",
+    "title": "Galactic Trajectories of Interstellar Objects 1I/'Oumuamua, 2I/Borisov, and 3I/Atlas",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2408.02739v5",
+    "related_ids": [
+      "C04"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2023-09-04",
+    "title": "Fitting the Light Curve of 1I/`Oumuamua with a Nonprincipal Axis Rotational Model and Outgassing Torques",
+    "doi": "10.3847/psj/acf617",
+    "url": "https://arxiv.org/abs/2309.01820v1",
+    "related_ids": [
+      "O10"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2023-03-24",
+    "title": "Implications of evaporative cooling by H$_2$ for 1I/`Oumuamua",
+    "doi": "10.3847/2041-8213/acdf57",
+    "url": "https://arxiv.org/abs/2303.13861v2",
+    "related_ids": [
+      "H04"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2023-03-23",
+    "title": "Acceleration of 1I/`Oumuamua from radiolytically produced H$_2$ in H$_2$O ice",
+    "doi": "10.1038/s41586-022-05687-w",
+    "url": "https://arxiv.org/abs/2303.13698v1",
+    "related_ids": [
+      "H01"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2022-11-03",
+    "title": "Physical Considerations for an Intercept Mission to a 1I/'Oumuamua-like Interstellar Object",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2211.02120v1",
+    "related_ids": [
+      "C21"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2022-09-29",
+    "title": "Numerical Simulations of Tidal Deformation and Resulting Light Curves of Small Bodies: Material Constraints of 99942 Apophis and 1I/`Oumuamua",
+    "doi": "10.3847/psj/acccef",
+    "url": "https://arxiv.org/abs/2209.15074v2",
+    "related_ids": [
+      "H48"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2022-05-10",
+    "title": "Project Lyra: Another Possible Trajectory to 1I/'Oumuamua",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2205.04693v2",
+    "related_ids": [
+      "C18"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2022-01-25",
+    "title": "Discerning between different 'Oumuamua models by optical and infrared observations",
+    "doi": "10.3847/2041-8213/ac4b62",
+    "url": "https://arxiv.org/abs/2201.10327v1",
+    "related_ids": [
+      "H51"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2022-01-11",
+    "title": "Project Lyra: A Mission to 1I/'Oumuamua without Solar Oberth Manoeuvre",
+    "doi": "10.1016/j.actaastro.2022.07.032",
+    "url": "https://arxiv.org/abs/2201.04240v1",
+    "related_ids": [
+      "C13"
+    ],
+    "review": [
+      "check-other-doi",
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-08-25",
+    "title": "Constraints on the Occurrence of 'Oumuamua-Like Objects",
+    "doi": "10.3847/1538-4357/ac1fe6",
+    "url": "https://arxiv.org/abs/2108.11194v1",
+    "related_ids": [
+      "C26"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-07-14",
+    "title": "On The Spin Dynamics of Elongated Minor Bodies with Applications to a Possible Solar System Analogue Composition for `Oumuamua",
+    "doi": "10.3847/1538-4357/ac1594",
+    "url": "https://arxiv.org/abs/2107.06834v1",
+    "related_ids": [
+      "H18"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-05-31",
+    "title": "Evidence Suggesting that 'Oumuamua is the ~30 Myr-old product of a Molecular Cloud",
+    "doi": "10.3847/1538-4357/ac0729",
+    "url": "https://arxiv.org/abs/2105.14670v1",
+    "related_ids": [
+      "H36"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-05-19",
+    "title": "'Oumuamua as a light sail -- evidence against artificial origin",
+    "doi": "10.1051/0004-6361/202141283",
+    "url": "https://arxiv.org/abs/2105.09435v1",
+    "related_ids": [
+      "H49"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-03-25",
+    "title": "The Mass Budget Necessary to Explain `Oumuamua as a Nitrogen Iceberg",
+    "doi": "10.1016/j.newast.2021.101730",
+    "url": "https://arxiv.org/abs/2103.14032v4",
+    "related_ids": [
+      "H10"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-03-16",
+    "title": "1I/'Oumuamua as an N2 ice fragment of an exo-pluto surface. II. Generation of N2 ice fragments and the origin of 'Oumuamua",
+    "doi": "10.1029/2020je006807",
+    "url": "https://arxiv.org/abs/2103.08812v1",
+    "related_ids": [
+      "H09"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-03-16",
+    "title": "1I/'Oumuamua as an N2 ice fragment of an exo-Pluto surface: I. size and compositional constraints",
+    "doi": "10.1029/2020je006706",
+    "url": "https://arxiv.org/abs/2103.08788v1",
+    "related_ids": [
+      "H08"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-02-23",
+    "title": "Oumuamua Is Not a Probe Sent to our Solar System by an Alien Civilization",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2103.05559v2",
+    "related_ids": [
+      "H52"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-09-17",
+    "title": "Constraining the orientation of the spin axes of extrasolar minor bodies 1I/2017 U1 (`Oumuamua) and 2I/Borisov",
+    "doi": "10.1051/0004-6361/202037447",
+    "url": "https://arxiv.org/abs/2009.08423v3",
+    "related_ids": [
+      "O18"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-08-23",
+    "title": "'Oumuamua as a Cometary Fractal Aggregate: the \"Dust Bunny\" Model",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2008.10083v1",
+    "related_ids": [
+      "H21"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-08-12",
+    "title": "Project Lyra: Catching 1I/'Oumuamua Using Nuclear Thermal Rockets",
+    "doi": "10.1016/j.actaastro.2020.11.038",
+    "url": "https://arxiv.org/abs/2008.05435v1",
+    "related_ids": [
+      "C19"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-06-15",
+    "title": "Destruction of molecular hydrogen ice and Implications for 1I/2017 U1 (`Oumuamua)",
+    "doi": "10.3847/2041-8213/abab0c",
+    "url": "https://arxiv.org/abs/2006.08088v3",
+    "related_ids": [
+      "H07"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-05-26",
+    "title": "Evidence that 1I/2017 U1 (`Oumuamua) was composed of molecular hydrogen ice",
+    "doi": "10.3847/2041-8213/ab963f",
+    "url": "https://arxiv.org/abs/2005.12932v1",
+    "related_ids": [
+      "H06"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-05-06",
+    "title": "Relaxation of Viscoelastic Tumblers with Application to 1I/2017 (`Oumuamua) and 4179 Toutatis",
+    "doi": "10.1093/mnras/staa1933",
+    "url": "https://arxiv.org/abs/2005.02747v1",
+    "related_ids": [
+      "H43"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-04-15",
+    "title": "Tidal fragmentation as the origin of 1I/2017 U1 ('Oumuamua)",
+    "doi": "10.1038/s41550-020-1065-8",
+    "url": "https://arxiv.org/abs/2004.07218v1",
+    "related_ids": [
+      "H14"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-01-25",
+    "title": "On the aspect ratio of Oumuamua: less elongated shape for irregular surface properties",
+    "doi": "10.1093/mnras/staa252",
+    "url": "https://arxiv.org/abs/2001.09283v1",
+    "related_ids": [
+      "H42"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-11-06",
+    "title": "The Dynamics of Interstellar Asteroids and Comets within the Galaxy: an Assessment of Local Candidate Source Regions for 1I/`Oumuamua and 2I/Borisov",
+    "doi": "10.3847/1538-3881/ab7336",
+    "url": "https://arxiv.org/abs/1911.02473v2",
+    "related_ids": [
+      "H38"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-10-23",
+    "title": "New Insights into Interstellar Object 1I/2017 U1 (`Oumuamua) from SOHO/STEREO Nondetections",
+    "doi": "10.3847/1538-3881/ab50b8",
+    "url": "https://arxiv.org/abs/1910.10303v1",
+    "related_ids": [
+      "O07"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-10-16",
+    "title": "The interstellar object 'Oumuamua as a fractal dust aggregate",
+    "doi": "10.3847/2041-8213/ab4f78",
+    "url": "https://arxiv.org/abs/1910.07135v1",
+    "related_ids": [
+      "H20"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-09-13",
+    "title": "Hidden Planets: Implications from 'Oumuamua and DSHARP",
+    "doi": "10.3847/2041-8213/ab4422",
+    "url": "https://arxiv.org/abs/1909.06387v1",
+    "related_ids": [
+      "H23"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-07-03",
+    "title": "The Natural History of 'Oumuamua",
+    "doi": "10.1038/s41550-019-0816-x",
+    "url": "https://arxiv.org/abs/1907.01910v1",
+    "related_ids": [
+      "O11"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-06-09",
+    "title": "Modeling the light curve of `Oumuamua: evidence for torque and disc-like shape",
+    "doi": "10.1093/mnras/stz2380",
+    "url": "https://arxiv.org/abs/1906.03696v3",
+    "related_ids": [
+      "O08"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-03-29",
+    "title": "Evidence against non-gravitational acceleration of 1I/2017 U1 `Oumuamua",
+    "doi": "10.1007/s10509-019-3542-z",
+    "url": "https://arxiv.org/abs/1904.02218v1",
+    "related_ids": [
+      "H50"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-03-15",
+    "title": "Collisional Elongation: Possible Origin of Extremely Elongated Shape of 1I/`Oumuamua",
+    "doi": "10.1016/j.icarus.2019.03.014",
+    "url": "https://arxiv.org/abs/1903.06373v1",
+    "related_ids": [
+      "H40"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-03-12",
+    "title": "On the Anomalous Acceleration of 1I/2017 U1 `Oumuamua",
+    "doi": "10.3847/2041-8213/ab0bb5",
+    "url": "https://arxiv.org/abs/1903.04723v1",
+    "related_ids": [
+      "H17"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-02-13",
+    "title": "Project Lyra: Catching 1I/'Oumuamua - Mission Opportunities After 2024",
+    "doi": "10.1016/j.actaastro.2020.01.018",
+    "url": "https://arxiv.org/abs/1902.04935v2",
+    "related_ids": [
+      "C20"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-02-11",
+    "title": "Could 1I/'Oumuamua be an icy fractal aggregate?",
+    "doi": "10.3847/2041-8213/ab05df",
+    "url": "https://arxiv.org/abs/1902.04100v2",
+    "related_ids": [
+      "H19"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-01-08",
+    "title": "The fate of planetesimal discs in young open clusters: implications for 1I/'Oumuamua, the Kuiper belt, the Oort cloud and more",
+    "doi": "10.1093/mnras/stz1069",
+    "url": "https://arxiv.org/abs/1901.02465v2",
+    "related_ids": [
+      "H31"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-12-29",
+    "title": "Dust bombardment can explain the extremely elongated shape of 1I/'Oumuamua and the lack of interstellar objects",
+    "doi": "10.1093/mnrasl/sly244",
+    "url": "https://arxiv.org/abs/1812.11334v1",
+    "related_ids": [
+      "H45"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-11-20",
+    "title": "Spitzer Observations of Interstellar Object 1I/`Oumuamua",
+    "doi": "10.3847/1538-3881/aae88f",
+    "url": "https://arxiv.org/abs/1811.08072v1",
+    "related_ids": [
+      "O06"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-10-31",
+    "title": "Origin of 1I/'Oumuamua. II. An ejected exo-Oort cloud object?",
+    "doi": "10.3847/1538-3881/aafda6",
+    "url": "https://arxiv.org/abs/1811.00023v2",
+    "related_ids": [
+      "H26"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-10-26",
+    "title": "Could Solar Radiation Pressure Explain 'Oumuamua's Peculiar Acceleration?",
+    "doi": "10.3847/2041-8213/aaeda8",
+    "url": "https://arxiv.org/abs/1810.11490v4",
+    "related_ids": [
+      "H11"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-10-04",
+    "title": "Origin of 1I/'Oumuamua. I. An ejected protoplanetary disk object?",
+    "doi": "10.3847/1538-4357/aadf34",
+    "url": "https://arxiv.org/abs/1810.02148v2",
+    "related_ids": [
+      "H24"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-09-24",
+    "title": "Plausible home stars of the interstellar object 'Oumuamua found in Gaia DR2",
+    "doi": "10.3847/1538-3881/aae3eb",
+    "url": "https://arxiv.org/abs/1809.09009v1",
+    "related_ids": [
+      "H16"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-09-17",
+    "title": "Spin Evolution and Cometary Interpretation of the Interstellar Minor Object 1I/2017 'Oumuamua",
+    "doi": "10.3847/2041-8213/aae977",
+    "url": "https://arxiv.org/abs/1809.06389v3",
+    "related_ids": [
+      "O09"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-08-28",
+    "title": "Radio SETI Observations of the Interstellar Object 'Oumuamua",
+    "doi": "10.1016/j.actaastro.2018.10.046",
+    "url": "https://arxiv.org/abs/1808.09355v2",
+    "related_ids": [
+      "O19"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-08-10",
+    "title": "A kinematical age for the interstellar object 1I/'Oumuamua",
+    "doi": "10.1093/mnras/sty2202",
+    "url": "https://arxiv.org/abs/1808.03637v1",
+    "related_ids": [
+      "H34"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-04-10",
+    "title": "The Excited Spin State of 1I/2017 U1 `Oumuamua",
+    "doi": "10.3847/2041-8213/aab370",
+    "url": "https://arxiv.org/abs/1804.03471v1",
+    "related_ids": [
+      "O13"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-03-27",
+    "title": "Constraints on the Density and Internal Strength of 1I/'Oumuamua",
+    "doi": "10.3847/2041-8213/aab9ab",
+    "url": "https://arxiv.org/abs/1803.09864v1",
+    "related_ids": [
+      "H41"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-03-19",
+    "title": "The Feasibility and Benefits of In Situ Exploration of `Oumuamua-like objects",
+    "doi": "10.3847/1538-3881/aabd37",
+    "url": "https://arxiv.org/abs/1803.07022v2",
+    "related_ids": [
+      "C22"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-03-07",
+    "title": "Interstellar object 'Oumuamua as an extinct fragment of an ejected cometary planetesimal",
+    "doi": "10.3847/2041-8213/aab4f6",
+    "url": "https://arxiv.org/abs/1803.02840v1",
+    "related_ids": [
+      "H28"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-02-26",
+    "title": "A Serendipitous MWA Search for Narrow-band and Broad-band Low Frequency Radio Transmissions from 1I/2017 U1 'Oumuamua",
+    "doi": "10.3847/1538-4357/aab359",
+    "url": "https://arxiv.org/abs/1802.09276v1",
+    "related_ids": [
+      "H22"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-02-07",
+    "title": "Why is Interstellar Object 1I/2017 U1 (`Oumuamua) Rocky, Tumbling and Very Prolate?",
+    "doi": "10.1093/mnrasl/sly074",
+    "url": "https://arxiv.org/abs/1802.02273v1",
+    "related_ids": [
+      "H44"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-02-05",
+    "title": "Spinup and Disruption of Interstellar Asteroids by Mechanical Torques, and Implications for 1I/2017 U1 (`Oumuamua)",
+    "doi": "10.3847/1538-4357/aac3db",
+    "url": "https://arxiv.org/abs/1802.01335v2",
+    "related_ids": [
+      "H47"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-01-09",
+    "title": "Interstellar Interlopers: Number Density and Origins of 'Oumuamua-like Objects",
+    "doi": "10.3847/2041-8213/aaae67",
+    "url": "https://arxiv.org/abs/1801.02821v2",
+    "related_ids": [
+      "C27"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2018-01-09",
+    "title": "Breakthrough Listen Observations of 1I/'Oumuamua with the GBT",
+    "doi": "",
+    "url": "https://arxiv.org/abs/1801.02814v2",
+    "related_ids": [
+      "H13"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2017-12-21",
+    "title": "Prospects for Backtracing 1I/`Oumuamua and Future Interstellar Objects",
+    "doi": "10.3847/2041-8213/aaa2f7",
+    "url": "https://arxiv.org/abs/1712.08059v1",
+    "related_ids": [
+      "H33"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2017-12-19",
+    "title": "What and Whence 1I/`Oumuamua: A Contact Binary from the Debris of a Young Planetary System?",
+    "doi": "10.1093/mnras/sty1072",
+    "url": "https://arxiv.org/abs/1712.06721v2",
+    "related_ids": [
+      "H46"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2017-12-18",
+    "title": "Spectroscopy and thermal modelling of the first interstellar object 1I/2017 U1 'Oumuamua",
+    "doi": "10.1038/s41550-017-0361-4",
+    "url": "https://arxiv.org/abs/1712.06552v1",
+    "related_ids": [
+      "O04"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2025-07-07",
+    "title": "A portrait throughout perihelion of the NH$_2$-rich interstellar comet 2I/Borisov",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2507.05051v1",
+    "related_ids": [
+      "C57"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2024-08-05",
+    "title": "Galactic Trajectories of Interstellar Objects 1I/'Oumuamua, 2I/Borisov, and 3I/Atlas",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2408.02739v5",
+    "related_ids": [
+      "C04"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2024-02-19",
+    "title": "Pre-perihelion Monitoring of Interstellar Comet 2I/Borisov",
+    "doi": "10.1093/mnras/stae539",
+    "url": "https://arxiv.org/abs/2402.12428v1",
+    "related_ids": [
+      "C36"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2022-10-29",
+    "title": "Probing the Plasma Tail of Interstellar Comet 2I/Borisov",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2210.16633v1",
+    "related_ids": [
+      "C34"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-05-19",
+    "title": "Gaseous atomic nickel in the coma of interstellar comet 2I/Borisov",
+    "doi": "10.1038/s41586-021-03485-4",
+    "url": "https://arxiv.org/abs/2105.09305v1",
+    "related_ids": [
+      "C51"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2021-04-28",
+    "title": "Compact pebbles and the evolution of volatiles in the interstellar comet 2I/Borisov",
+    "doi": "10.1038/s41550-021-01336-w",
+    "url": "https://arxiv.org/abs/2104.13545v1",
+    "related_ids": [
+      "C43"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-09-17",
+    "title": "Constraining the orientation of the spin axes of extrasolar minor bodies 1I/2017 U1 (`Oumuamua) and 2I/Borisov",
+    "doi": "10.1051/0004-6361/202037447",
+    "url": "https://arxiv.org/abs/2009.08423v3",
+    "related_ids": [
+      "O18"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-06-01",
+    "title": "Outburst and Splitting of Interstellar Comet 2I/Borisov",
+    "doi": "10.3847/2041-8213/ab99cb",
+    "url": "https://arxiv.org/abs/2006.01242v1",
+    "related_ids": [
+      "C32"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-05-05",
+    "title": "Coma Anisotropy and the Rotation Pole of Interstellar Comet 2I/Borisov",
+    "doi": "10.3847/2041-8213/ab9228",
+    "url": "https://arxiv.org/abs/2005.02468v2",
+    "related_ids": [
+      "C40"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-05-02",
+    "title": "Visible and near-infrared observations of interstellar comet 2I/Borisov with the 10.4-m GTC and the 3.6-m TNG telescopes",
+    "doi": "10.1093/mnras/staa1190",
+    "url": "https://arxiv.org/abs/2005.00786v1",
+    "related_ids": [
+      "C59"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-04-19",
+    "title": "The carbon monoxide-rich interstellar comet 2I/Borisov",
+    "doi": "10.1038/s41550-020-1095-2",
+    "url": "https://arxiv.org/abs/2004.08972v1",
+    "related_ids": [
+      "C46"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-04-04",
+    "title": "Interstellar Comet 2I/Borisov exhibits a structure similar to native Solar System comets",
+    "doi": "10.1093/mnrasl/slaa061",
+    "url": "https://arxiv.org/abs/2004.02033v1",
+    "related_ids": [
+      "C42"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2020-01-14",
+    "title": "Water production rates and activity of interstellar comet 2I/Borisov",
+    "doi": "10.3847/2041-8213/ab86be",
+    "url": "https://arxiv.org/abs/2001.04865v2",
+    "related_ids": [
+      "C49"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-12-13",
+    "title": "Constraints on the Spin-Pole Orientation, Jet Morphology and Rotation of Interstellar Comet 2I/Borisov with Deep HST Imaging",
+    "doi": "10.1093/mnras/staa2192",
+    "url": "https://arxiv.org/abs/1912.07386v5",
+    "related_ids": [
+      "C44"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-12-12",
+    "title": "Detection of Diatomic Carbon in 2I/Borisov",
+    "doi": "10.3847/2041-8213/ab6bd9",
+    "url": "https://arxiv.org/abs/1912.06161v2",
+    "related_ids": [
+      "C58"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-12-11",
+    "title": "The Nucleus of Interstellar Comet 2I/Borisov",
+    "doi": "10.3847/2041-8213/ab621b",
+    "url": "https://arxiv.org/abs/1912.05422v2",
+    "related_ids": [
+      "C30"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-12-11",
+    "title": "Searching for water ice in the coma of interstellar object 2I/Borisov",
+    "doi": "10.1051/0004-6361/201937129",
+    "url": "https://arxiv.org/abs/1912.05318v1",
+    "related_ids": [
+      "C53"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-11-14",
+    "title": "Pre-discovery Activity of New Interstellar Comet 2I/Borisov Beyond 5 AU",
+    "doi": "10.3847/1538-3881/ab659b",
+    "url": "https://arxiv.org/abs/1911.05902v2",
+    "related_ids": [
+      "C41"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-11-06",
+    "title": "The Dynamics of Interstellar Asteroids and Comets within the Galaxy: an Assessment of Local Candidate Source Regions for 1I/`Oumuamua and 2I/Borisov",
+    "doi": "10.3847/1538-3881/ab7336",
+    "url": "https://arxiv.org/abs/1911.02473v2",
+    "related_ids": [
+      "H38"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-10-30",
+    "title": "Characterization of the Nucleus, Morphology and Activity of Interstellar Comet 2I/Borisov by Optical and Near-Infrared GROWTH, Apache Point, IRTF, ZTF and Keck Observations",
+    "doi": "10.3847/1538-3881/ab9305",
+    "url": "https://arxiv.org/abs/1910.14004v4",
+    "related_ids": [
+      "C45"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-10-28",
+    "title": "Detection of a Water Tracer in Interstellar Comet 2I/Borisov",
+    "doi": "10.3847/2041-8213/ab64ed",
+    "url": "https://arxiv.org/abs/1910.12785v2",
+    "related_ids": [
+      "C48"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-10-20",
+    "title": "2I/Borisov: A C$_2$ depleted interstellar comet",
+    "doi": "10.1051/0004-6361/201936959",
+    "url": "https://arxiv.org/abs/1910.09078v2",
+    "related_ids": [
+      "C50"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-10-08",
+    "title": "Carbon Chain Depletion of 2I/Borisov",
+    "doi": "10.3847/2041-8213/ab6a08",
+    "url": "https://arxiv.org/abs/1910.03222v2",
+    "related_ids": [
+      "C55"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-09-26",
+    "title": "Detection of CN gas in Interstellar Object 2I/Borisov",
+    "doi": "10.3847/2041-8213/ab49fc",
+    "url": "https://arxiv.org/abs/1909.12144v2",
+    "related_ids": [
+      "C47"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-09-13",
+    "title": "Sending a Spacecraft to Interstellar Comet 2I/Borisov",
+    "doi": "",
+    "url": "https://arxiv.org/abs/1909.06348v3",
+    "related_ids": [
+      "C24"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2019-09-12",
+    "title": "Initial characterization of interstellar comet 2I/Borisov",
+    "doi": "10.1038/s41550-019-0931-8",
+    "url": "https://arxiv.org/abs/1909.05851v3",
+    "related_ids": [
+      "C29"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-12-10",
+    "title": "Characterization of the anisotropic dust activity of interstellar comet 3I/ATLAS",
+    "doi": "10.1051/0004-6361/202663204",
+    "url": "https://arxiv.org/abs/2612.16048v1",
+    "related_ids": [
+      "C70"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-10-28",
+    "title": "Nongravitational Motion of 3I/ATLAS Far from the Sun: Robust Detection, Weak Constraints on the Activity Law",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2610.38485v1",
+    "related_ids": [
+      "C100"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-10-15",
+    "title": "Dust Activity Evolution and Constraints on Icy Grains in the Interstellar Comet 3I/ATLAS",
+    "doi": "10.3847/2041-8213/ae9a89",
+    "url": "https://arxiv.org/abs/2610.21206v1",
+    "related_ids": [
+      "C93"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-09-22",
+    "title": "High-resolution optical spectroscopy reveals the distinctive volatile composition of the interstellar comet 3I/ATLAS",
+    "doi": "10.1051/0004-6361/202662346",
+    "url": "https://arxiv.org/abs/2609.26577v1",
+    "related_ids": [
+      "C101"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-09-16",
+    "title": "JWST Reveals Refractory-Rich Water Ice in Interstellar Comet 3I/ATLAS: Evidence for a Continuum of Grain Properties across Protoplanetary Disks",
+    "doi": "10.3847/2041-8213/aea60d",
+    "url": "https://arxiv.org/abs/2609.19286v1",
+    "related_ids": [
+      "C102"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-07-16",
+    "title": "Very Large Telescope observations of interstellar comet 3I/ATLAS III: High-resolution monitoring of CN and forbidden oxygen emission across the perihelion passage with ESPRESSO",
+    "doi": "10.1051/0004-6361/202660647",
+    "url": "https://arxiv.org/abs/2607.15355v2",
+    "related_ids": [
+      "C66"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-06-25",
+    "title": "JWST/MIRI Finds ISM-like Amorphous Silicates in Interstellar Comet 3I/ATLAS",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2606.27535v2",
+    "related_ids": [
+      "C84"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-05-08",
+    "title": "Origin and evolution of NiI and FeI in the coma of the interstellar comet 3I/ATLAS throughout its trajectory",
+    "doi": "10.1051/0004-6361/202660847",
+    "url": "https://arxiv.org/abs/2605.07652v2",
+    "related_ids": [
+      "C99"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-03-24",
+    "title": "Perihelion observations of interstellar comet 3I/ATLAS with the IRAM 30-m telescope",
+    "doi": "10.1051/0004-6361/202659316",
+    "url": "https://arxiv.org/abs/2603.23240v1",
+    "related_ids": [
+      "C91"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-03-20",
+    "title": "Coma Physics of an Interstellar Object: JWST Spatial-Spectral Mapping of 3I/ATLAS",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2603.20460v3",
+    "related_ids": [
+      "C03"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-03-20",
+    "title": "An Enriched Methane D/H Ratio in the Interstellar Object 3I/ATLAS",
+    "doi": "10.1038/s41550-026-03002-5",
+    "url": "https://arxiv.org/abs/2603.20445v3",
+    "related_ids": [
+      "C86"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-03-11",
+    "title": "Interstellar Object 3I/ATLAS Observed from Mars by China's Tianwen-1 Spacecraft",
+    "doi": "10.3847/2041-8213/ae61b3",
+    "url": "https://arxiv.org/abs/2603.10350v3",
+    "related_ids": [
+      "C74"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-03-08",
+    "title": "Post-perihelion Coma Composition of the Interstellar Comet 3I/ATLAS from Optical Spectroscopy",
+    "doi": "10.3847/2041-8213/ae73fe",
+    "url": "https://arxiv.org/abs/2603.07718v3",
+    "related_ids": [
+      "C88"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-03-07",
+    "title": "High nitrogen and carbon isotopic ratios in the interstellar comet 3I/ATLAS",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2603.07187v1",
+    "related_ids": [
+      "C87"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-03-07",
+    "title": "Water D/H in 3I/ATLAS as a Probe of Formation Conditions in Another Planetary System",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2603.07026v2",
+    "related_ids": [
+      "C105"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-03-06",
+    "title": "Isotopic Evidence for a Cold and Distant Origin of the Interstellar Object 3I/ATLAS",
+    "doi": "10.21203/rs.3.rs-8930056/v1",
+    "url": "https://arxiv.org/abs/2603.06911v1",
+    "related_ids": [
+      "C104"
+    ],
+    "review": [
+      "check-other-doi",
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-03-02",
+    "title": "Time-Domain Photometry and Activity Evolution of Interstellar Comet 3I/ATLAS with BHTOM",
+    "doi": "10.1051/0004-6361/202659913",
+    "url": "https://arxiv.org/abs/2603.01383v1",
+    "related_ids": [
+      "C76"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-02-25",
+    "title": "HATPI Pre-Perihelion Time-series Photometry of the Interstellar Comet 3I/ATLAS",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2602.21586v1",
+    "related_ids": [
+      "C73"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-01-29",
+    "title": "The Volatile Inventory of 3I/ATLAS as seen with JWST/MIRI",
+    "doi": "10.3847/2041-8213/ae5700",
+    "url": "https://arxiv.org/abs/2601.22034v2",
+    "related_ids": [
+      "C106"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-01-23",
+    "title": "Post-Perihelion Integral Field Spectroscopy of the Interstellar Comet 3I/ATLAS",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2601.16983v1",
+    "related_ids": [
+      "C82"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2026-01-21",
+    "title": "Perihelion Asymmetry in the Water Production Rate of the Interstellar Object 3I/ATLAS",
+    "doi": "10.3847/2041-8213/ae3c97",
+    "url": "https://arxiv.org/abs/2601.15443v2",
+    "related_ids": [
+      "C89"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2025-12-26",
+    "title": "Water Production of Interstellar Comet 3I/ATLAS from SOHO/SWAN Observations after Perihelion",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2512.22354v2",
+    "related_ids": [
+      "C92"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2025-11-20",
+    "title": "Dynamical simulation of the Interstellar Comet 3I/ATLAS",
+    "doi": "10.3847/2041-8213/ae21cf",
+    "url": "https://arxiv.org/abs/2511.16247v1",
+    "related_ids": [
+      "C62"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2025-10-30",
+    "title": "Interstellar Comet 3I/ATLAS: Evidence for Galactic Cosmic Ray Processing",
+    "doi": "10.3847/2041-8213/ae2fff",
+    "url": "https://arxiv.org/abs/2510.26308v1",
+    "related_ids": [
+      "C81"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2025-10-29",
+    "title": "Potential Thermal Profiles of The Third Interstellar Object 3I/ATLAS",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2510.25945v2",
+    "related_ids": [
+      "C69"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2025-10-21",
+    "title": "Pre-perihelion Development of Interstellar Comet 3I/ATLAS",
+    "doi": "",
+    "url": "https://arxiv.org/abs/2510.18769v3",
+    "related_ids": [
+      "C61"
+    ],
+    "review": [
+      "check-version"
+    ]
+  },
+  {
+    "source": "arxiv",
+    "date": "2025-10-13",
+    "title": "Spatial Profiles of 3I/ATLAS CN and Ni Outgassing from Keck/KCWI Integral Field Spectroscopy",
+    "doi": "10.3847/1538-3881/aeaff7",
+    "url": "https://arxiv.org/abs/2510.11779v4",
+    "related_ids": [
+      "C98"
+    ],
+    "review": [
+      "check-version"
+    ]
+  }
+]

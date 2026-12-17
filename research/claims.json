@@ -505,5 +505,38 @@
       "water-lines",
       "methane-journal"
     ]
+  },
+  {
+    "id": "ata-power",
+    "object": "1I",
+    "chapter": "technosignatures",
+    "epoch": "2017-11-23 / 2017-12-05",
+    "instrument": "Allen Telescope Array · 1–10 GHz",
+    "aperture": "100 kHz · spectral channel",
+    "model": "Isotropic · 1 GHz",
+    "source": "O19",
+    "version": "arXiv:1808.09355v2 · 2019-02-06",
+    "url": "https://arxiv.org/pdf/1808.09355v2#page=11",
+    "locator": "PDF 1, Fig. 3 (9), Erratum (11)",
+    "quantity": "P (1 GHz)",
+    "kind": "upper",
+    "value": 10,
+    "unit": "W",
+    "error_minus": null,
+    "error_plus": null,
+    "confidence": "7.5σ",
+    "excerpt": "1 GHz · 0.01 Jy · 30 mW → 10 W",
+    "calculation": "scripts/claims.py",
+    "formula": "0.030 × √100000 ≈ 9.49 W ≈ 10 W",
+    "checked": "2026-12-17",
+    "ru": {
+      "title": "Мощность изотропного передатчика",
+      "note": "В исправлении от 11 января 2019 года авторы пересчитали шкалу мощности для каналов 100 кГц. Значение при 1 ГГц относится к чистому от помех участку. Отсутствие сигнала в этих данных не говорит об источниках вне обследованных частот и времени."
+    },
+    "en": {
+      "title": "Isotropic transmitter power",
+      "note": "The 11 January 2019 erratum revised the power scale for 100 kHz channels. The 1 GHz value applies to an interference-free region. A null result here cannot constrain signals outside the observed times and frequencies."
+    },
+    "related": []
   }
 ]

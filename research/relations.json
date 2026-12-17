@@ -58,5 +58,15 @@
     "url": "https://doi.org/10.1038/s41550-026-02850-5",
     "ru": "Два сценария анализа общего спектра ALMA дают разные нижние границы D/H.",
     "en": "Two analyses of the same ALMA data yield different lower bounds on D/H."
+  },
+  {
+    "kind": "erratum",
+    "source": "O19",
+    "target": null,
+    "first": "ata-power",
+    "second": null,
+    "url": "https://arxiv.org/pdf/1808.09355v2#page=11",
+    "ru": "Внутри PDF исправлена шкала мощности передатчика в 316 раз. Измерения потока и отсутствие сигнала сохранились.",
+    "en": "The in-document erratum raises the transmitter power scale by about 316. Flux measurements and the null detection stand."
   }
 ]

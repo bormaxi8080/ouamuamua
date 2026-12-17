@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 from claims import calculate, validate
-from discover import page_params, parse, screen, identifiers, queries
+from discover import review_signals, page_params, parse, screen, identifiers, queries
 from bibliography import ROOT, SECTIONS, render
 from links import verdict
 from events import closest
@@ -95,6 +95,28 @@ class Publication(unittest.TestCase):
         for i,n in enumerate((21,36,63,165,244,348)):
             self.assertEqual(sum(int(r['validation']) for r in trials[i::6]),348)
             self.assertEqual(sum(int(r['detections']) for r in trials[i::6]),n)
+
+    def test_review(self):
+        source=list(csv.DictReader(text('research/sources.csv').splitlines()))
+        texts=list(csv.DictReader(text('research/fulltext.csv').splitlines()))
+        self.assertEqual([r['id'] for r in texts],[r['id'] for r in source])
+        self.assertEqual(sum(bool(r['sha256']) for r in texts),157)
+        for r in texts:
+            if not r['sha256']:
+                self.assertFalse(r['pages'])
+                continue
+            self.assertRegex(r['sha256'],r'^[0-9a-f]{64}$')
+            self.assertTrue(0<int(r['text_pages'])<=int(r['pages']))
+            for key in ('methods','conclusions','notices'):
+                self.assertTrue(all(1<=int(p)<=int(r['pages']) for p in r[key].split()))
+        self.assertEqual({r['id'] for r in texts if r['notices']},{'O19','C84'})
+        self.assertIn('11',next(r['notices'] for r in texts if r['id']=='O19'))
+        queue=list(csv.DictReader(text('research/candidate-review.csv').splitlines()))
+        incoming={item['doi'] for day in ('15','17') for item in json.loads(text(
+            'research/runs/2026-12-'+day+'/candidates.json'))}
+        self.assertEqual({r['doi'] for r in queue},incoming)
+        self.assertEqual(len(queue),len(incoming))
+        self.assertTrue(all(r['status'] and r['registry'] for r in queue))
 
     def test_screened(self):
         rows = list(csv.DictReader(text('research/sources.csv').splitlines()))
@@ -511,6 +533,19 @@ class Publication(unittest.TestCase):
         self.assertEqual(best['departure'],'2029-06-19')
         self.assertAlmostEqual(float(best['vinf_kms']),30.08684,places=4)
 
+    def test_version_signals(self):
+        preprint='https://arxiv.org/abs/2603.20445v3'
+        self.assertIn('arxiv:2603.20445',identifiers('','10.48550/arXiv.2603.20445',''))
+        known=[dict(id='C86',label_en='3I/ATLAS methane',doi='10.1234/record',url='',additional_url=preprint)]
+        raw=[('arxiv',('Methane', '2026-10-25','',preprint,'preprint')),
+             ('crossref',('3I/ATLAS methane','2026','10.1234/second',None,'article')),
+             ('crossref',('Author Correction: 2I/Borisov dust','2026','10.1234/corr',None,'article'))]
+        signals=review_signals(raw,known)
+        self.assertEqual([s['review'] for s in signals],[['check-version'],['check-other-doi'],['check-notice']])
+        self.assertEqual(signals[0]['related_ids'],['C86'])
+        records=[('ads',('1I/Oumuamua','2026-12-00','','https://ui.adsabs.harvard.edu/abs/X','article'))]
+        self.assertEqual(screen(records,set(),'2026-12-10','2026-12-17')[0]['date'],'2026-12')
+
     def test_discovery(self):
         self.assertEqual(identifiers("1I/ʻOumuamua",None,''),identifiers("1I/'Oumuamua",None,''))
         records=[]
@@ -537,6 +572,10 @@ class Publication(unittest.TestCase):
                 status=json.loads(text(folder/'status.json'))
                 items=json.loads(text(folder/'candidates.json'))
                 self.assertEqual(status['candidates'],len(items))
+                if 'signals' in status:
+                    signals=json.loads(text(folder/'signals.json'))
+                    self.assertEqual(len(signals),status['signals'])
+                    self.assertTrue(all(row['review'] for row in signals))
                 self.assertTrue(all(item['url'].startswith('https://') for item in items))
 
     def test_labs(self):

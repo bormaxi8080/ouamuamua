@@ -38,7 +38,11 @@ def doi_key(value):
 def identifiers(title, doi, url):
     keys=set()
     if doi:
-        keys.add('doi:'+doi_key(doi))
+        key = doi_key(doi)
+        keys.add('doi:'+key)
+        preprint = re.fullmatch(r'10\.48550/arxiv\.(\d{4}\.\d+)(?:v\d+)?',key)
+        if preprint:
+            keys.add('arxiv:'+preprint[1])
     if title:
         keys.add('title:'+normalize(title))
     match=re.search(r'arxiv.org/(?:abs|pdf)/(\d{4}\.\d+)',url,re.I)
@@ -67,7 +71,7 @@ def queries(source,since):
 
 
 def query(base,params):
-    headers={'User-Agent':'OumuamuaResearch/1.9 (+https://github.com/bormaxi8080/ouamuamua)'}
+    headers={'User-Agent':'OumuamuaResearch/2.3 (+https://github.com/bormaxi8080/ouamuamua)'}
     if base.startswith('https://api.adsabs.'):
         headers['Authorization']='Bearer '+os.environ['ADS_TOKEN']
     if base.startswith('https://api.openalex.') and os.environ.get('OPENALEX_API_KEY'):
@@ -101,12 +105,40 @@ def parse(source,raw):
                    'https://ui.adsabs.harvard.edu/abs/'+row['bibcode'],row.get('doctype'))
 
 
+def review_signals(records, catalogue):
+    """Retain version and correction leads BEFORE title-based deduplication."""
+    by_key = {}
+    for r in catalogue:
+        for key in identifiers(r['label_en'],r['doi'],r['url']) | identifiers('',None,r['additional_url']):
+            by_key.setdefault(key,set()).add(r['id'])
+    leads = []
+    for source,(title,when,doi,url,kind) in records:
+        name = ' '.join(html.unescape(re.sub('<[^>]*>','',title or '')).split())
+        keys = identifiers(name,doi,url or '')
+        matches = sorted({k for key in keys for k in by_key.get(key,[])})
+        flags = []
+        if re.search(r'\b(correction|errata|erratum|corrigendum|retract(?:ed|ion)|expression of concern)\b',name,re.I):
+            if matches or any(normalize(term) in normalize(name) for term in QUERIES):
+                flags.append('check-notice')
+        if matches and doi and 'doi:'+doi_key(doi) not in by_key:
+            flags.append('check-other-doi')
+        if matches and source=='arxiv' and re.search(r'v[1-9]\d*$',url or ''):
+            flags.append('check-version')
+        if flags:
+            leads.append(dict(source=source,date=when,title=name,doi=doi_key(doi),url=url,
+                              related_ids=matches,review=flags))
+    return leads
+
+
 def screen(records,known,since,until):
     result=[]
     for source,(title,when,doi,url,kind) in records:
         title=' '.join(html.unescape(re.sub('<[^>]*>','',title or '')).split())
         if not any(normalize(term) in normalize(title) for term in QUERIES):
             continue
+        # ADS sometimes knows only the month or year. Preserve the actual precision.
+        if source=='ads' and when:
+            when = re.sub(r'(?:-00)+$', '', when)
         if not when or when < since[:len(when)] or when > until:
             continue
         doi=doi_key(doi)
@@ -147,7 +179,8 @@ def main():
         p.error('Choose an existing date range and an output directory outside this repository')
     known=set()
     with (ROOT/'research/sources.csv').open(encoding='utf8') as f:
-        for row in csv.DictReader(f):
+        catalogue=list(csv.DictReader(f))
+        for row in catalogue:
             known.update(identifiers(row['label_en'],row['doi'],row['url']))
             known.update(identifiers('',None,row['additional_url']))
     status={}
@@ -179,10 +212,11 @@ def main():
             except (OSError,ValueError,KeyError,TypeError,IndexError,ET.ParseError) as e:
                 status[key]=type(e).__name__
             time.sleep(3.2 if source=='arxiv' else 1.1)
+    leads=review_signals(raw,catalogue)
     candidates=screen(raw,known,args.since.isoformat(),now.isoformat())
     args.out.mkdir(parents=True,exist_ok=True)
-    report={'since':args.since.isoformat(),'until':now.isoformat(),'queries':status,'candidates':len(candidates)}
-    for name,data in [('candidates',candidates),('status',report)]:
+    report={'since':args.since.isoformat(),'until':now.isoformat(),'queries':status,'candidates':len(candidates),'signals':len(leads)}
+    for name,data in [('candidates',candidates),('signals',leads),('status',report)]:
         (args.out/(name+'.json')).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
     print(json.dumps(report,indent=2))
     return 0 if successes else 1
