@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Compared 216 fixed-template fits varying the CH₃D inputs, masks, background and relative wavelength scale. Separated endpoint selection from template shifts.
+
 - Measured differential dispersion on two SMP LMC 58 spectra with four profile variants. Tested local and broad trends on a withheld hydrogen line.
 
 - Reconciled 208 C86 inputs with archived spectra. Tested the ethane term on held-out channels and checked where PSG applies the wavelength shift.

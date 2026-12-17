@@ -572,6 +572,33 @@ class Publication(unittest.TestCase):
             self.assertAlmostEqual(y['9-5']-pred,float(s['delta_kms']),places=6)
             self.assertLess(abs(y['9-5']-pred),1)
 
+    def test_methane_sensitivity(self):
+        from itertools import product
+        table = read('methane/sensitivity.csv')
+        cases = {(r['mode'],r['mask'],int(r['degree']),r['wave']):r for r in table}
+        self.assertEqual(len(table),216)
+        self.assertEqual(len(cases),216)
+        for mode, mask, degree in product(('archive','flux','sigma','both'),('soft','cut','edge'),(2,3,4)):
+            group = {w:cases[mode,mask,degree,w] for w in ('full','fixed','1125','1492','minus','plus')}
+            for w,r in group.items():
+                a,b = float(r['scale4']),float(r['scale3d'])
+                self.assertAlmostEqual(float(r['dh_pct']),25*2.36*b/(18.56*a),places=8)
+                self.assertEqual(r['scale4'],cases['archive',mask,degree,w]['scale4'])
+                for base,key in [('full','from_full_pp'),('full' if w=='full' else 'fixed','delta_pp')]:
+                    self.assertAlmostEqual(float(r['dh_pct'])-float(group[base]['dh_pct']),float(r[key]),places=8)
+                if w in ('1125','1492'):
+                    self.assertGreater(float(r['delta_pp']),0)
+                    self.assertLess(float(r['delta_pp']),.0009)
+                if w!='full':
+                    self.assertEqual((r['n4'],r['n3d']),(group['fixed']['n4'],group['fixed']['n3d']))
+            self.assertEqual(int(group['full']['n3d']),{'soft':110,'cut':76,'edge':64}[mask])
+        for old in read('reduction/weights.csv'):
+            if old['grid']=='native' and old['weights']=='archive':
+                row = cases['archive','soft',int(old['degree']),'full']
+                self.assertAlmostEqual(float(row['dh_pct']),float(old['dh_pct']),delta=.00001)
+        for mode,mask,value in [('archive','edge',3.37432),('both','soft',3.05212)]:
+            self.assertAlmostEqual(float(cases[mode,mask,2,'full']['dh_pct']),value,places=5)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations
