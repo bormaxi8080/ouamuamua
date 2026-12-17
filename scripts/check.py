@@ -283,6 +283,42 @@ class Publication(unittest.TestCase):
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
 
+    def test_methane_influence(self):
+        fits=read('calibration/blends.csv')
+        points=read('calibration/influence.csv')
+        self.assertEqual((len(fits),len(points)),(21,276))
+        for f in ['0','0.02','0.05']:
+            base,=[r for r in fits if r['floor']==f and r['species']=='all']
+            channels=[r for r in points if r['floor']==f]
+            self.assertEqual(len(set(r['channel'] for r in channels)),92)
+            self.assertAlmostEqual(sum(float(p['share']) for p in channels),1)
+            self.assertAlmostEqual(float(base['reduced'])*86,float(base['chi2']),places=5)
+            self.assertEqual(max(channels,key=lambda p:abs(float(p['delta_pp'])))['um'],'3.31495139')
+            for p in channels:
+                flux=float(p['raw'])-sum(float(p[k]) for k in ('CH3OH','H2CO','OH'))
+                self.assertAlmostEqual(flux,float(p['archive']),delta=.001)
+                self.assertAlmostEqual(float(p['z'])**2/float(base['chi2']),float(p['share']))
+                self.assertAlmostEqual(float(p['omit_DH'])-float(base['DH_pct']),float(p['delta_pp']))
+
+    def test_line_centres_and_sky(self):
+        models=read('calibration/depth.csv')
+        sky=read('calibration/background.csv')
+        self.assertEqual((len(models),len(sky)),(60,180))
+        for p in models:
+            sigma=float(p['strength'])*float(p['rest_um'])*299792.458/(1e4*math.sqrt(math.pi)*float(p['b_kms']))
+            self.assertTrue(math.isclose(sigma*float(p['column_cm2']),float(p['tau']),rel_tol=1e-8))
+            self.assertLess(abs(float(p['um'])-float(p['rest_um'])),.004)
+        signals=read('audit/miri.csv')
+        for r in sky:
+            self.assertAlmostEqual(float(r['ring'])/float(r['core']),float(r['ratio']))
+            if r['um']=='6.391':
+                self.assertGreater(float(r['ratio']),1)
+                self.assertEqual(int(r['n_ring']),223 if r['common']=='1' else 236)
+            if (r['degree'],r['edge_nm'],r['sky'])==('1','6','median'):
+                for k,x in [('core','0'),('ring','1')]:
+                    orig,=[p for p in signals if p['centre_um']==r['um'] and p['r0']==x]
+                    self.assertAlmostEqual(float(r[k]),float(orig['line_MJy_sr_nm']),delta=.000001)
+
     def test_water_retrieval(self):
         from statistics import mean
         models=read('retrieval/models.csv')+read('retrieval/band_models.csv')

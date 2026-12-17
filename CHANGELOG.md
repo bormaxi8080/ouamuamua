@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Reconstructed methane contaminant subtraction, refit 276 channel omissions and checked 180 MIRI background and coverage choices. Published conditional line-centre depths for ten H₂O windows.
+
 ## 2.9.0 — 2026-12-17
 
 - Added six [interactive coma studies](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval), a keyboard-operated water map, downloads and [reproduction notes](data/retrieval/README.md). Updated three chapters in each language and added five shared figures to both PDF and EPUB editions.
