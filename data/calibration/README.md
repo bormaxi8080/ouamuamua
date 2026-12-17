@@ -36,3 +36,41 @@ python3 scripts/check.py Publication.test_methane_influence Publication.test_lin
 ```
 
 **English.** Removing a point and scoring its residual answer different questions. The largest methane D/H shift comes from the sample beside a mask boundary. The brightest fractional residual lies elsewhere. At 6.391 μm the local baseline strongly affects the annulus to core ratio. The HITRAN values are conditional line-centre absorption estimates for a cold equilibrium layer. They do not reproduce a fluorescence retrieval.
+
+## SWAN · Когда прибор смотрел на комету
+
+[Пакеты L1](https://swan.projet.latmos.ipsl.fr/data/L1/fullsky/) · [Карты L2](https://swan.projet.latmos.ipsl.fr/data/L2/FSKMAPS/) · [Описание LATMOS](https://swan.projet.latmos.ipsl.fr/SWAN_l2.html) · [Программа SWAN](https://swan.projet.latmos.ipsl.fr/resources/SWAN_software.html) · [Геометрия swand.pro](https://swan.projet.latmos.ipsl.fr/resources/swand/swand.pro) · [SU+Z](https://swan.projet.latmos.ipsl.fr/resources/swand/idlsave/offset+Zidl.dat) · [SU−Z](https://swan.projet.latmos.ipsl.fr/resources/swand/idlsave/offset-Zidl.dat)
+
+В [расчёте направлений](../../analysis/swan_pointing.py) считаем два отражения каждого луча матрицы 5 × 5 с шагом 1,78 мм и фокусным расстоянием 108 мм. Применяем таблицы поправок приводов и дополнительную поправку ориентации SU−Z из старой программы. Ориентацию задаём по направлению на Солнце, солнечному северу и ROLL в радианах. Долгота SOHO меняется на 0,9856° за сутки. Учитываем признаки качества, допустимые углы и только 13-секундные экспозиции с уникальным временем sec_det. Время считаем от начала файла плюс разность с первым отсчётом часов и 6,5 с. В этих записях длина массива id отличается от sec_det. Индексировать один другим рискованно.
+
+[Лучи](rays.csv) и [сводка](passages.csv) дают время в сутках от 1 октября 2025 UTC. Отбираем центры с положительным сигналом в пределах 5 млн км от эфемериды на момент пакета. Для малых расстояний используем касательную плоскость. Получили 199 попаданий за 16 дат. В ноябре попадает SU−Z, в декабре после разворота аппарата попадает SU+Z. Края полей могут пересекаться и при таком результате. Авторы могли учитывать перекрытие иначе. Медиана по попаданиям приближает время прохода. Мы не воспроизводим все операции отбора и усреднения приводов в IDL, угловую функцию отклика и веса отдельных лучей в конечной карте.
+
+[Чувствительность](gains.csv) оцениваем отдельно для каждого из 50 элементов по медиане L2/отсчёт за пределами 8° от объекта при |β| < 70°, L2 от 100 до 1600 Рл и отсчётах от 0 до 1000. Применяем накопленную медиану за ноябрь. На девяти декабрьских картах медиана дневных медианных относительных отклонений равна 7,00% для SU+Z и 6,65% для SU−Z. Поле nominal из ABSCAL и SUCAL даёт ориентир. Сглаживание карты и неодинаковое покрытие меняют эмпирическое отношение. Проверка на других датах ограничивает стабильность переноса. Обе ступени обработки восходят к тем же детекторам.
+
+В [плане архива 2008 года](https://umbra.nascom.nasa.gov/soho/sr08/soho_map.pdf#page=30) встречаются отсчёты в секунду. Для этих карт принимаем указанную на странице продукта LATMOS калибровку L2 в рэлеях. Повторное умножение на ABSCAL исказило бы сигнал. Поправку κ = 1,28 из [Tan et al., уравнение 1](https://arxiv.org/pdf/2601.15443v2#page=4) показываем отдельно. Абсолютная шкала остаётся условной.
+
+[Расчёт Q](../../analysis/scan_response.py) · [Все 96 вариантов](scan.csv) · [Данные GOES-19](goes19.csv) · [NOAA EXIS](https://www.ncei.noaa.gov/products/goes-r-extreme-ultraviolet-and-xray-irradiance-sensors) · [Файл NOAA](https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes19/l2/data/euvs-l2-avg1d_science/sci_euvs-l2-avg1d_g19_s20240920_e20261212_v1-0-7.nc)
+
+Пересчитываем фон и интеграл по сохранённым полям 11 × 11 для нового центра. Проверка в старом центре воспроизводит прежний результат. Сдвиги времени составляют от −10,98 до +11,89 ч. Для тех же 65 536 точек Соболя на дату интегрируем давление излучения методом средней точки за 1, 4 или 16 шагов после рождения атома. Обновляем расстояние, лучевую скорость и поток. Направление оси фиксировано. Отклик делит измеренный сигнал с поправкой на телесный угол, расстояние и единицы на скорость производства Q = 1 с⁻¹ в модели [предыдущего выпуска](../retrieval/README.md). В scan.csv Q28 выражена в 10²⁸ с⁻¹, adjusted = Q28/1,28. Вариант lag_d сдвигает суточную солнечную серию по разности долгот и периоду 27,2753 суток, без эволюции активных областей.
+
+При 16 шагах на GOES-18 медиана |Q/Qпубл − 1| составляет 21,1% при κ = 1 и 36,9% при κ = 1,28. Сдвиг по долготе меняет Q на 5,83% по медиане и до 10,36%. Замена серии на GOES-19 без сдвига даёт примерно 0,19% по медиане. Различия 4 и 16 шагов не превышают 0,071%. Два аппарата используют одно семейство приборов EXIS и могут иметь общую систематику.
+
+## 2I · Численная устойчивость поляризации
+
+[Оптические постоянные Draine](https://www.astro.princeton.edu/~draine/dust/dust.diel.html) · [Силикат](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_silD03) · [Графит ∥](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_CpaD03_0.10) · [Графит ⊥](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_CpeD03_0.10) · [Амплитуды интенсивностей](terms.csv) · [Поляризация](precision.csv)
+
+В [модели](../../analysis/dust_precision.py) смешиваем силикат с 0 или 25 объёмными процентами графита по Максвеллу — Гарнетту, усредняя поляризуемость с весами ⅓ и ⅔. Используем оптические постоянные графита для 0,10 мкм. Цепочка и тетраэдр состоят из четырёх сфер. Берём радиусы 0,08, 0,12, 0,16 и 0,20 мкм и веса a^(2−s) при s = 2,5, 3,5 и 4,5. Это дискретная смесь по площади. Складываем интенсивности двух поляризаций малых (s,p) и крупных (S,P) частиц при доле малых 5, 20 или 50% прежде, чем вычислять P. Фаза 18,06° одинакова в V и R.
+
+При 128 ориентациях рост порядка с 5 до 8 меняет P по модулю на 0,008 п.п. по медиане и до 0,061 п.п. При порядке 8 рост числа ориентаций до 512 даёт 0,105 и 0,814 п.п. соответственно. Все 72 значения на плотной сетке положительны, а [измерения VLT](../../docs/borisov.md) отрицательны. Для части моделей угловая ошибка существенна. Радиус 0,28 мкм из предыдущей проверки здесь исключён. Обобщать этот результат на весь диапазон размеров нельзя.
+
+### Повторный запуск
+
+Поместите L1 и L2 по [первому](../retrieval/sensors.csv) и [второму](../reduction/maps.csv) манифестам в work. Имена двух таблиц смещений pos и neg, файла GOES-19 s19, файлов оптики sil, pa и pe соответственно. Используйте [окружение расчёта агрегатов](../retrieval/README.md). Без --work второй скрипт использует сохранённые солнечные ряды.
+
+```sh
+python3 analysis/swan_pointing.py work
+python3 analysis/scan_response.py --work work
+python3 analysis/dust_precision.py work
+```
+
+**English.** The SUN-facing reference frame, two motor corrections and individual detector timestamps yield 199 candidate ray centres. Gains trained on November sky reproduce the smoothed December maps to about 7% in typical absolute fractional error. This does not establish an independent absolute scale. The time and solar longitude assumptions affect the inferred production more than switching from GOES-18 to GOES-19. For 2I, increasing the orientation count has a larger typical effect than raising the multipole order. All 72 denser-grid predictions still miss the negative VLT branch.

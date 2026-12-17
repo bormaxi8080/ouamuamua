@@ -283,6 +283,66 @@ class Publication(unittest.TestCase):
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
 
+    def test_dust_precision(self):
+        terms=read('calibration/terms.csv')
+        models=read('calibration/precision.csv')
+        self.assertEqual((len(terms),len(models)),(96,216))
+        for m in models:
+            fine=[p for p in terms if all(p[k]==m[k] for k in ('shape','carbon','band','order','rotations'))]
+            self.assertEqual(len(fine),4)
+            weights=[float(p['radius_um'])**(2-float(m['slope'])) for p in fine]
+            f=float(m['fraction'])
+            s,t=[f*sum(float(p[k])*w for p,w in zip(fine,weights))/sum(weights)
+                 +(1-f)*float(fine[0][k.upper()]) for k in ['s','p']]
+            self.assertAlmostEqual(100*(s-t)/(s+t),float(m['pol_pct']),places=7)
+        dense=[float(m['pol_pct']) for m in models if m['rotations']=='512']
+        self.assertEqual(len(dense),72)
+        self.assertAlmostEqual(min(dense),.06566649,places=7)
+
+    def test_sensor_projection(self):
+        from statistics import median
+        rays=read('calibration/rays.csv')
+        gains=read('calibration/gains.csv')
+        visits=read('calibration/passages.csv')
+        views={v['date'] for v in visits}
+        self.assertEqual((len(views),len(visits),len(gains)),(16,32,800))
+        self.assertEqual(sum(int(v['hits']) for v in visits),len(rays))
+        applied={(r['date'],r['side'],r['pixel']):float(r['applied']) for r in gains}
+        for s in ['1','-1']:
+            for k in range(25):
+                train=[float(r['gain']) for r in gains if r['date']<'2025-12' and r['side']==s and int(r['pixel'])==k]
+                self.assertEqual(len(train),7)
+                for day in views:
+                    if day>='2025-12':self.assertAlmostEqual(applied[day,s,str(k)],median(train))
+        for r in rays:
+            self.assertAlmostEqual(float(r['counts'])*applied[r['date'],r['side'],r['pixel']],
+                                   float(r['predicted_R']),places=5)
+        for v in visits:
+            times=[float(r['day']) for r in rays if (r['date'],r['side'])==(v['date'],v['side'])]
+            self.assertEqual(len(times),int(v['hits']))
+            if times:
+                for k,a in zip(('first','mid','last'),[min(times),median(times),max(times)]):
+                    self.assertAlmostEqual(float(v[k]),a,places=7)
+            else:self.assertEqual(v['mid'],'')
+
+    def test_hydrogen_steps(self):
+        from statistics import median
+        rates=read('calibration/scan.csv')
+        self.assertEqual(len(rates),96)
+        days={r['date'] for r in rates}
+        self.assertEqual(len(days),16)
+        for date in days:
+            group=[r for r in rates if r['date']==date]
+            self.assertEqual(len(group),6)
+            self.assertEqual(len({r['utc'] for r in group}),1)
+            self.assertEqual(len({r['signal'] for r in group}),1)
+            for r in group:
+                self.assertAlmostEqual(float(r['Q28'])/1.28,float(r['adjusted']))
+                self.assertAlmostEqual(float(r['response'])*float(r['adjusted']),
+                                       float(group[0]['response'])*float(group[0]['adjusted']),places=5)
+        best=[r for r in rates if (r['goes'],r['lag_d'],r['steps'])==('18','0','16')]
+        self.assertAlmostEqual(median(abs(float(r['adjusted'])/float(r['published'])-1) for r in best),.369104,places=6)
+
     def test_methane_influence(self):
         fits=read('calibration/blends.csv')
         points=read('calibration/influence.csv')

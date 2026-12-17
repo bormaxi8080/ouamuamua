@@ -40,8 +40,8 @@ def scans(path,r):
                 len(valid),np.diff(valid).max(),*fields,*np.quantile(centres,[1/6,.5,5/6])]
 
 
-def irradiance(file):
-    if digest(file.read_bytes())!=SHA:raise ValueError('Check GOES science file revision')
+def irradiance(file,expected=SHA):
+    if digest(file.read_bytes())!=expected:raise ValueError('Check GOES science file revision')
     table=[]
     with h5py.File(file) as h:
         for sec,irr,flag in zip(h['time'][:],h['irr_1216_1nm'][:],h['irr_1216_flag'][:]):
