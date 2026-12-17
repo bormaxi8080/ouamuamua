@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Reconstructed 16 FORS2 exposures of 2I from ESO metadata. Added eight photon-weight scenarios per filter with extinction, mirror and detector terms on 2,185 native samples.
+
 ## 2.18.0 — 2026-12-17
 
 - Published four bilingual SWAN experiments, four figures and sixteen CSV tables. Rebuilt the offline portal and the PDF and EPUB editions in both languages.

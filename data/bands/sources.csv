@@ -1,0 +1,5 @@
+file,sha256,url
+al,e93b31fe821551836e5b000949c67c633b8a1ca1f2c5549f4db0f1c03b24844d,https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/Al/nk/Rakic.yml
+patat.pdf,fe56a0d2545e6f7d0273b90b238338b28cd814786729711273f674e14f8b23e2,https://arxiv.org/pdf/1011.6156
+qe,ded47774e2a2c94ad8f2d2c80817d79c947cbf21f3a98c7162e31ff237b92776,https://www.eso.org/sci/php/optdet/instruments/fors2/qeu.html
+obs.csv,b4b399383184b03db2ae264bf21c94a0f6d8a3af2acf3106611bdbcf1450bcb4,https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select%20*%20from%20dbo.raw%20where%20instrument%3D%27FORS2%27%20and%20mjd_obs%20between%2058928.11%20and%2058928.18%20order%20by%20mjd_obs

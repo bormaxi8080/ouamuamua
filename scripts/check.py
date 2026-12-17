@@ -754,6 +754,31 @@ class Publication(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reduce([{**example,key:value}])
 
+    def test_fors_weights(self):
+        obs=read('bands/exposures.csv')
+        self.assertEqual(len({r[k] for r in obs for k in ('chip3','chip6')}),32)
+        curves=read('bands/curves.csv')
+        for band,count in [('V',952),('R',1233)]:
+            frames=[r for r in obs if r['band']==band]
+            self.assertEqual([int(r['i']) for r in frames],list(range(1,9)))
+            self.assertTrue(all(r['utc'].startswith('2020-03-20T03:') for r in frames))
+            seq=[r for r in curves if r['band']==band]
+            self.assertEqual(len(seq),count)
+            self.assertAlmostEqual(sum(float(r['base']) for r in seq),1.,9)
+            models={r['model']:r for r in read('bands/weights.csv') if r['band']==band}
+            self.assertEqual(len(models),8)
+            den=num=0.
+            for r in seq:
+                air=sum(10**(-.2*float(r['mag'])*(float(e['start'])+float(e['end'])))*float(e['sec'])
+                        for e in frames)/sum(float(e['sec']) for e in frames)
+                self.assertAlmostEqual(air,float(r['air']),9)
+                self.assertTrue(all(0<float(r[f])<=1 for f in ['al','belenos','thor']))
+                w=float(r['base'])*air*float(r['al'])*float(r['belenos'])
+                den+=w
+                num+=w*float(r['nm'])
+            self.assertAlmostEqual(num/den,float(models['system']['nm']),6)
+            self.assertAlmostEqual(num/den,559.14926 if band=='V' else 654.89526,5)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations
