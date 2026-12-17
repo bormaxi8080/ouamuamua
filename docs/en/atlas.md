@@ -20,6 +20,20 @@ The [ALMA study](https://doi.org/10.1038/s41550-026-02850-5) reports a lower bou
 
 In methane the [v3 preprint](https://arxiv.org/abs/2603.20445v3) gives (3.33 ± 0.31)%, while the [journal version](https://doi.org/10.1038/s41550-026-03002-5) gives (3.18 ± 0.30)%. The 0.15 percentage point difference belongs to two versions of one study. Using the journal value, methane D/H is about 3.24 times water D/H. This describes molecule-dependent enrichment. It does not identify a unique birthplace.
 
+### Tracking methane through review
+
+[Four versions](../../data/audit/methane.csv) use the 23 December 2025 series in a 1.5″ diameter aperture. The first preprint reported 3.31%, the next two 3.33%. [Supplementary Table 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM1_ESM.pdf#page=5) gives 2.36 units of CH₃D for 18.56 of CH₄. With four hydrogen sites, the adopted approximation gives 100 × 2.36 / (4 × 18.56) = 3.179%. Raising the baseline order from two to three and four gives 3.23% and 3.26%.
+
+The [authors’ reply](https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM2_ESM.pdf#page=11) explains how uncertainties in molecular models entered the spectral noise weights. It does not quantify their contribution to the shift. We checked the supplement, [archived data](https://doi.org/10.5281/zenodo.23246274) and review file. The journal main text still needs checking.
+
+### How stable is the carbon isotope ratio?
+
+![Fifteen carbon isotope fits for CO₂ and CO with statistical errors](../plots/carbon.svg)
+
+*Numbers at left give polynomial order. The middle group (−P) excludes 4.380–4.445 μm. Each bar spans ±1σ for one baseline choice.*
+
+Taking the extreme ends of the bars from [Extended Data Tables 1 and 2](https://arxiv.org/pdf/2603.06911v1#page=24) gives 141–191 for CO₂ and 123–172 for CO. Changing the baseline can move the estimate by more than one fit's statistical error. The fits share spectra and cannot be averaged as independent observations. The envelopes have no common confidence level.
+
 ## Water in the MIRI aperture
 
 [Explore the coma](https://bormaxi8080.github.io/ouamuamua/#compare/profiles) · [Choose a carrier and version](https://bormaxi8080.github.io/ouamuamua/#compare/chemistry)
@@ -38,6 +52,16 @@ At a JWST distance of 1.799 au on 16 December the annulus covered about 1300–1
 ![Azimuthal brightness of water, carbon dioxide and dust around 3I](../plots/miri.svg)
 
 *From [Fig. 7](https://arxiv.org/pdf/2601.22034v2#page=14). Position angles increase east of north. At radii 0.8–1.5″, water and dust continuum peak in the sector centred on −52.5°, CO₂ at −82.5°. Water is from 16 December, the other profiles from 27 December. Individual peak normalisation preserves shape and removes absolute flux.*
+
+### How does the signal change outside the centre?
+
+![Mean brightness of the outer ring relative to the central disc in water lines and continuum](../plots/miri-rings.svg)
+
+*Each date compares a 1–1.5″ ring with a disc of radius 0.5″. Bands 1C and 1B sample different lines.*
+
+Across [ten lines](../../data/audit/miri.csv) the two water ratios are 0.470 and 0.478. The neighbouring continuum gives 0.321 and 0.197. Water falls off more slowly on both dates. Quantifying the role of icy grains would require optical depth and instrument blurring.
+
+[Ten scenarios](../../data/audit/water.csv) vary the water release length from zero to 50,000 km. Even instantaneous release yields a mean hydrogen photon delay of about 20 and 25 days in the two fixed geometries. The published SWAN inversion already accounts for delays. Shifting its production rates again would double count the effect. For 27 December the SWAN response is a prediction only.
 
 ## Motion
 

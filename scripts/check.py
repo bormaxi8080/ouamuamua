@@ -43,6 +43,13 @@ class Page(HTMLParser):
 
 
 class Publication(unittest.TestCase):
+    def test_print_plots_are_valid_svg(self):
+        plots = {f.stem:f for f in (ROOT/'docs/plots').glob('*.svg')}
+        self.assertTrue({'co-audit', 'carbon', 'miri-rings'} <= plots.keys())
+        for name, path in plots.items():
+            with self.subTest(name=name):
+                self.assertEqual(ET.parse(path).getroot().tag, '{http://www.w3.org/2000/svg}svg')
+
     def test_gemini_raw(self):
         frames = read('observations/gmos.csv')
         self.assertEqual(len(frames),10)

@@ -2,13 +2,13 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.7.0 — 2026-12-17
 
-- Extracted five NIRSpec and two MIRI target cubes with two MIRI backgrounds. Matched the CO spectrum and observing times to the Zenodo deposit, checked four methane editions against the journal supplement and corrected the 16 December methane geometry to observation 6.
-
-- Tested ten water-release scenarios in projected annuli and time, compared a smooth-grain model with independent ALMA and VLT data, and reproduced carbon envelopes from 15 baseline fits.
-
-- Added five interactive data checks and four evidence cards. The observation table now holds 101 records with carbon intervals and explicit uncertainty fields. Added offline downloads and a rendered contrast diagnostic across 78 interface states.
+- Published [five interactive checks](https://bormaxi8080.github.io/ouamuamua/#compare/audit) with [reproducible data](data/audit/README.md), three new figures and updated Russian and English PDF and EPUB editions.
+- Extracted five NIRSpec and two MIRI target cubes with two MIRI backgrounds. Compared the CO spectrum and observing times with the Zenodo deposit. Documented the unresolved CO₂/H₂O discrepancy in Roth et al.
+- Compared three methane preprints with the journal supplement and peer review file. Corrected the 16 December methane geometry to observation 6.
+- Tested ten water-release scenarios in projected annuli and time, compared a smooth-grain model with ALMA and VLT data, and reproduced carbon isotope ranges from 15 baseline fits.
+- Added [four evidence cards](https://bormaxi8080.github.io/ouamuamua/#claims/comparison). The atlas now holds 101 records with carbon intervals and separate statistical and systematic uncertainty fields. Added offline downloads, tested 78 interface states and sampled rendered contrast in 28 cases.
 
 ## 2.6.0 — 2026-12-17
 

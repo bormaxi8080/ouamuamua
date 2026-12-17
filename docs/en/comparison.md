@@ -34,6 +34,20 @@ For ATLAS on 6 August at 3.32 au the journal result for CO₂/H₂O is 7.6 ± 0.
 
 [Section 4.1](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=4) gives CO₂/CO = (42.4 ± 0.9)% and H₂O/CO = (44.4 ± 0.7)%, implying about 0.955. The table instead gives (41.6 ± 0.3)% and (40.6 ± 3.1)%. The reason is unresolved. We preserve both and use the direct tabulated ratio because it agrees with the rates. Propagating the prose values requires their covariance. Illumination, active area and sublimation from grains vary along an orbit.
 
+## What can we check with the JWST spectra?
+
+[Compare the spectra](https://bormaxi8080.github.io/ouamuamua/#compare/audit) · [Data and methods](../../data/audit/README.md)
+
+![Two extractions of the CO spectrum and flux differences in millijanskys](../plots/co-audit.svg)
+
+*Top, the deposited spectrum and the median of five NIRSpec cubes from 23 December 2025. Bottom, median minus deposited flux. Both reductions use the same observations and a 0.75″ radius.*
+
+The correlation across 376 channels is 0.99992, yet the median flux ratio is 0.945. The peaks agree more closely than the absolute scales. The paper used a different, partially sampled annulus for CO₂/H₂O. Reproducing the rates would require fitting molecular columns in each spatial element with the original calibration and radiative transfer model. The archive now uses a newer pipeline. We found no joint covariance for the two fractions in the available material.
+
+Check the evidence for [August](https://bormaxi8080.github.io/ouamuamua/#claim/aug-ratio), [December](https://bormaxi8080.github.io/ouamuamua/#claim/dec-ratio), [water from MIRI](https://bormaxi8080.github.io/ouamuamua/#claim/miri-water1) and [hydrogen from SWAN](https://bormaxi8080.github.io/ouamuamua/#claim/swan-15).
+
+## A Solar System comparison
+
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.
 
 ## Sources and further reading

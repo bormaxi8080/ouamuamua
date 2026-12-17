@@ -32,6 +32,12 @@ ALMA observed dust on 2 and 3 December 2019. Interpolation of later VLT data to 
 
 In the [Divine distribution](https://arxiv.org/pdf/2104.13545v1#page=7) with a 1 mm mode, area per unit radius peaks at 2.332 mm. Different radii can dominate number and area. Testing the same mixture against polarisation requires scattering calculations for specific porosity and composition. [Equations and data](../../data/comparison/README.md).
 
+## Can one model explain both signals?
+
+For smooth spheres with a size mode of 1 mm and refractive index 1.6 + 0.1i, fit a single scale at 197 K to [ALMA fluxes](../../data/audit/alma.csv) at 350, 236 and 139 GHz. The [prediction](../../data/audit/emission.csv) at the withheld frequency of 106 GHz is 8.43 μJy. The measurement of 8 ± 6 μJy is consistent with it, but too noisy to claim a detection.
+
+[Polarisation](../../data/audit/reflection.csv) gives a sharper test. At a phase angle of 18.06°, external reflection from a smooth surface gives +3.12% in V. The VLT measured −1.05 ± 0.15%. The model misses even the sign. Large particles remain possible. Surface structure and a mixture of sizes deserve testing against both signals.
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

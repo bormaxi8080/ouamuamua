@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def build():
-    for step in ('claims', 'bibliography', 'exports', 'distances', 'orbit', 'measurements', 'stations', 'events', 'compare_orbits', 'visitors', 'comparison_plots', 'audit', 'flyby', 'spindata', 'fitplot', 'gmosplot', 'niriplot', 'observation_plots', 'recoil', 'physical_plots', 'galaxy', 'mission', 'assist', 'webdata', 'localize'):
+    for step in ('claims', 'bibliography', 'exports', 'distances', 'orbit', 'measurements', 'stations', 'events', 'compare_orbits', 'visitors', 'comparison_plots', 'audit', 'audit_plots', 'flyby', 'spindata', 'fitplot', 'gmosplot', 'niriplot', 'observation_plots', 'recoil', 'physical_plots', 'galaxy', 'mission', 'assist', 'webdata', 'localize'):
         subprocess.run([sys.executable, str(ROOT / 'scripts' / f'{step}.py')], check=True, cwd=ROOT)
 
 

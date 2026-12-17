@@ -1,6 +1,7 @@
 """Render language-neutral figures from the verified observation tables."""
 import csv
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,7 +13,7 @@ def rows(name):
 
 def figure(file, title, height, marks):
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {height}" width="900" height="{height}">
-<title>{title}</title>
+<title>{escape(title)}</title>
 <rect width="900" height="{height}" fill="#0d1a25" rx="14"/>
 <g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
 {''.join(marks)}
@@ -22,7 +23,7 @@ def figure(file, title, height, marks):
 
 
 def label(x,y,text,style=''):
-    return f'<text x="{x}" y="{y}" {style}>{text}</text>\n'
+    return f'<text x="{x}" y="{y}" {style}>{escape(str(text))}</text>\n'
 
 
 def acam():

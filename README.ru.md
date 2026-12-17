@@ -8,13 +8,15 @@
 
 [Что изменилось после проверки источников](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [План исследований и развития сайта](research/roadmap.md)
 
-[Сравнить 1I, 2I и 3I](https://bormaxi8080.github.io/ouamuamua/#compare) · [82 записи наблюдений](https://bormaxi8080.github.io/ouamuamua/#compare/chemistry) · [Графики и методика](data/comparison/README.md)
+[Проверить спектры JWST, изотопы и модели пыли](https://bormaxi8080.github.io/ouamuamua/#compare/audit) · [Данные и ограничения](data/audit/README.md)
+
+[Сравнить 1I, 2I и 3I](https://bormaxi8080.github.io/ouamuamua/#compare) · [101 запись атласа](https://bormaxi8080.github.io/ouamuamua/#compare/chemistry) · [Графики и методика](data/comparison/README.md)
 
 [Сравнить физические модели](https://bormaxi8080.github.io/ouamuamua/#physics) · [Нагрев и вращение](data/physics/README.md) · [Прогноз для Hubble](data/fit/README.md)
 
-[Шкала наблюдений](https://bormaxi8080.github.io/ouamuamua/#observations) · [Проверка архивных кадров](data/observations/README.md) · [Проверить 15 чисел](https://bormaxi8080.github.io/ouamuamua/#claims) · [Протокол сверки](research/review.md) · [Код расчётов](scripts/claims.py)
+[Шкала наблюдений](https://bormaxi8080.github.io/ouamuamua/#observations) · [Проверка архивных кадров](data/observations/README.md) · [Проверить 19 чисел](https://bormaxi8080.github.io/ouamuamua/#claims) · [Протокол сверки](research/review.md) · [Код расчётов](scripts/claims.py)
 
-**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.6.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.6.0.zip)
+**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.7.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.7.0.zip)
 
 [Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 
