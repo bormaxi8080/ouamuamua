@@ -487,6 +487,38 @@ class Publication(unittest.TestCase):
         self.assertTrue(all(r['flag']=='0' for r in line))
         self.assertAlmostEqual(median(float(r['width_nm']) for r in line),1.85358436)
 
+    def test_miri_common_sky(self):
+        tiles=read('miri/tiles.csv')
+        for t in tiles:
+            for pos in '1234':
+                self.assertTrue(0<=int(t['common'])<=int(t['p'+pos])<=int(t['total']))
+        results=read('miri/overlap.csv')
+        self.assertEqual(len(results),3*2*2*4*6*4)
+        seen={}
+        for r in results:
+            core,ring=float(r['core']),float(r['ring'])
+            self.assertAlmostEqual(ring-core,float(r['difference']),places=6)
+            self.assertAlmostEqual(ring/core,float(r['ratio']),places=6)
+            self.assertEqual(int(r['positive']),int(min(core,ring)>0))
+            key=tuple(r[k] for k in ('samples','anchor','mask','position','line'))
+            self.assertAlmostEqual(seen.setdefault(key,ring-core),ring-core,places=6)
+            if r['samples']=='16' and r['sky']=='both' and r['line']=='6.391':
+                for zone in ('core','ring'):
+                    cells=[t for t in tiles if t['region']==zone and t['anchor']==r['anchor']]
+                    column='common' if r['mask']=='common' else 'p'+r['position']
+                    total=sum(int(t['total']) for t in cells)
+                    used=sum(int(t[column]) for t in cells)
+                    self.assertEqual(int(r['used_'+zone]),used)
+                    self.assertEqual(int(r['total_'+zone]),total)
+                    self.assertAlmostEqual(float(r['f_'+zone]),used/total)
+        self.assertGreater(seen['16','peak','own','1','6.391'],0)
+        stress=read('miri/stability.csv')
+        self.assertEqual(len(stress),64)
+        for r in stress:
+            self.assertLess(float(r['difference']),0)
+            if r['windows']=='all' and r['samples'] in ('8','16'):
+                self.assertAlmostEqual(float(r['difference']),seen[r['samples'],r['anchor'],'common',r['position'],'6.391'],places=6)
+
     def test_validation_miri(self):
         files=read('validation/miri_files.csv')
         self.assertEqual([r['visit'] for r in files],['015']*4+['016']*2)

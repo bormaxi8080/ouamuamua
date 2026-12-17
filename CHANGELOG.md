@@ -4,6 +4,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Registered MIRI exposures in two comet-centred frames and compared like-for-like solid angles. Corrected the UTC date of the blank exposures in the earlier methods.
 - Measured five independent MRS 1B features in three SMP LMC 058 spectra with four fitting choices.
 
 ## 2.14.0 — 2026-12-17
