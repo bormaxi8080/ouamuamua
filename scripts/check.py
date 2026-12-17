@@ -43,6 +43,59 @@ class Page(HTMLParser):
 
 
 class Publication(unittest.TestCase):
+    def test_gemini_raw(self):
+        frames = read('observations/gmos.csv')
+        self.assertEqual(len(frames),10)
+        self.assertEqual(len(read('observations/gmos-inputs.csv')),23)
+        targets = {r['frame'] for r in frames if r['counts_e']}
+        self.assertEqual(targets,{'0044','0045','0046','0047','0070','0071'})
+        for r in frames:
+            if r['frame'] in targets:
+                change = 100*(float(r['counts_e'])/float(r['canfar_e'])-1)
+                self.assertAlmostEqual(change,float(r['change_pct']),places=3)
+                self.assertLess(abs(change),.5)
+        tails=read('observations/tails.csv')
+        self.assertEqual(len(tails),288)
+        for id_ in targets:
+            by_frame = [r for r in tails if r['frame']==id_]
+            self.assertEqual({(int(r['angle_deg']),float(r['tail_ratio'])) for r in by_frame},
+                             {(i,j) for i in range(0,360,45) for j in (0,.05,.1,.2,.4,.8)})
+            self.assertEqual(len({r['detections'] for r in by_frame if r['tail_ratio']=='0'}),1)
+            for r in by_frame:
+                self.assertTrue(0<=int(r['detections'])<=int(r['validation']))
+                self.assertLess(float(r['target_score']),float(r['threshold']))
+                self.assertEqual(float(r['peak_e_arcsec2'])==0,r['tail_ratio']=='0')
+
+    def test_niri_reduction(self):
+        alternatives=read('observations/niri-combinations.csv')
+        self.assertEqual(len(alternatives),231)
+        self.assertEqual([(r['skip_a'],r['skip_b']) for r in alternatives if int(r['consistent'])],[('48','52')])
+        raw=read('observations/niri.csv')
+        self.assertEqual(len(raw),40)
+        self.assertEqual(len(read('observations/niri-inputs.csv')),66)
+        self.assertEqual([r['frame'] for r in raw if r['status']=='excluded'],['52'])
+        self.assertEqual([r['frame'] for r in raw if r['status']=='outside-series'],['48'])
+        self.assertEqual(sum(r['status']=='standard' for r in raw),18)
+        zp=read('observations/niri-zp.csv')
+        stacks=read('observations/niri-stacks.csv')
+        self.assertEqual(len(stacks),15)
+        for i,m in enumerate(read('photometry/manifest.csv')[:3],1):
+            run=[r for r in raw if r['group']==str(i) and r['status']=='used']
+            n=len(run)
+            self.assertEqual(n,6 if i==3 else 7)
+            self.assertTrue(all(float(r['correlation'])>.30 and int(r['stars'])>0 for r in run))
+            mid=sum(float(r['mjd_header'])+float(r['exptime_s'])/172800 for r in run)/n
+            self.assertLess(abs(mid-float(m['mjd_header']))*86400,.01)
+            self.assertGreater(abs(mid-sum(float(r['mid_ut']) for r in run)/n)*86400,190)
+            for r in stacks:
+                if r['stack']!=str(i):
+                    continue
+                z=[float(v['zp']) for v in zp if v['radius_px']==r['radius_px']]
+                self.assertEqual(len(z),2)
+                mag=sum(z)/2-2.5*math.log10(float(r['counts'])/120.001)
+                self.assertAlmostEqual(mag,float(r['j_mko']),places=3)
+                self.assertGreater(float(r['partial_sigma']),0)
+
     def test_acam_reduction(self):
         for row in read('observations/sky-inputs.csv'):
             self.assertEqual(hashlib.sha256((ROOT/'data/observations'/row['file']).read_bytes()).hexdigest(),row['csv_hash'])
