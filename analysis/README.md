@@ -2,6 +2,30 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Два луча FORS2 · 2.22
+
+[Архив, результаты и допущения](../data/fors/README.md) · [Реестр SHA-256](../data/fors/manifest.csv). Для пересчёта из таблиц интенсивностей и фона достаточно стандартной библиотеки Python 3.12. Из корня репозитория выполните
+
+```sh
+python3 analysis/fors_stokes.py
+git diff --exit-code -- data/fors
+```
+
+Для повторного измерения пикселей нужны Python 3.12, [зависимости](requirements.txt), curl и gzip с поддержкой Unix compress. WORK обозначает каталог кэша вне проекта. Для повторных запусков при наличии файлов пропустите --download.
+
+```sh
+python -m pip install -r analysis/requirements.txt
+python analysis/fors_archive.py WORK --download
+python analysis/test_fors_beams.py
+python analysis/fors_beams.py WORK
+python analysis/fors_stokes.py
+git diff --exit-code -- data/fors
+```
+
+Загрузчик сравнивает SHA-256 ответа архива. Измерительный скрипт проверяет контрольную сумму распакованного FITS. Последние знаки результата подгонки зависят от численных библиотек. При изменении входа сначала сверьте идентификаторы файлов и метаданные, сохраните исходную версию для сравнения.
+
+**English.** Replay from versioned photometry uses only the standard library. For a fresh reduction use the second block, replacing WORK with a cache directory outside the project. The last digits of fitted coordinates may vary across platforms. The ESO night query includes the two detector files per exposure. Only CHIP1 contains the tracked central pair.
+
 ## Радиусы и повороты частиц 2I · 2.21
 
 [Данные, ограничения, проверка симметрий](../data/radii/README.md) · [Границы долей](../data/radii/bounds.csv) · [Изменение поляризации](../data/radii/stability.csv)

@@ -4,6 +4,7 @@
 
 | Вопрос | Источник и уровень обработки | Что можно проверить |
 |---|---|---|
+| Как расходятся два луча FORS2? | [Ночь 19–20 марта, стандарты и апертуры](fors/README.md) | [Координаты](fors/positions.csv), [отклик](fors/standards.csv), [фон](fors/scan.csv), [поляризация](fors/growth.csv), [проверки](fors/controls.csv) |
 | Что меняют радиусы и повороты пыли 2I? | [Две формы и проверка оси цепочки](radii/README.md) | [Размеры](radii/steps.csv), [серии](radii/series.csv), [направления](radii/angles.csv), [доли](radii/bounds.csv), [устойчивость](radii/stability.csv) |
 | Хватает ли длин волн для пыли 2I? | [Оптика FORS2 и рассеяние](bands/README.md) | [Сходимость](bands/stability.csv), [повороты](bands/replicas.csv), [допустимые доли](bands/allowed.csv) |
 | Как изменялся отклик SWAN? | [Наблюдения, архивы и методика](swan/README.md) | [Звёзды](swan/comparison.csv), [эпохи](swan/history.csv), [вода](swan/scenarios.csv) |

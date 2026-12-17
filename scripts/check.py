@@ -1084,6 +1084,116 @@ class Publication(unittest.TestCase):
         self.assertFalse(science)
         self.assertEqual(used,selected)
 
+    def test_fors2_positions(self):
+        frames={(r['run'],r['i']):r for r in read('fors/frames.csv')}
+        locations=read('fors/centres.csv')
+        self.assertEqual(len(locations),72)
+        for r in locations:
+            use=frames[r['run'],r['i']]['use']=='1'
+            self.assertEqual(use,bool(r['x']) and bool(r['y']))
+            self.assertEqual(use,int(r['clipped'])==0)
+            self.assertEqual(use,float(r['peak'])<65535)
+            if use:
+                self.assertLess(abs(float(r['x'])-1023.3),3)
+                self.assertTrue(55<float(r['y'])<200)
+        maps=read('fors/maps.csv')
+        self.assertEqual(len(maps),16*2*41)
+        ps=read('fors/positions.csv')
+        self.assertEqual(len(ps),16)
+        for r in ps:
+            self.assertAlmostEqual(float(r['oy'])-float(r['ey']),float(r['separation']),6)
+            self.assertTrue(90<float(r['separation'])<92)
+            for b in 'oe':
+                grid=[m for m in maps if (m['band'],m['i'],m['beam'])==(r['band'],r['i'],b)]
+                self.assertEqual([int(m['y']) for m in grid],list(range(-20,21)))
+                self.assertTrue(all(len(m)==46 for m in grid))
+                self.assertGreater(int(grid[20]['c20']),float(r[b+'left']))
+        for r in read('fors/pointing.csv'):
+            a,d,a0,d0=[math.radians(float(r[k])) for k in ('ra','dec','sun_ra','sun_dec')]
+            bearing=math.atan2(math.sin(a0-a),math.cos(d)*math.tan(d0)-math.sin(d)*math.cos(a0-a))
+            self.assertAlmostEqual(math.degrees(bearing),float(r['phi']),6)
+
+    def test_fors2_fluxes(self):
+        signal={(r['run'],r['i'],r['trial'],r['radius'],r['beam']):r for r in read('fors/signal.csv')}
+        sky={(r['run'],r['i'],r['trial'],r['sky'],r['beam']):r
+             for name in ('sky','quiet') for r in read('fors/'+name+'.csv')}
+        allflux=read('fors/flux.csv')
+        self.assertEqual((len(signal),len(sky),len(allflux)),(4000,352,3376))
+        for r in allflux:
+            for k in 'oe':
+                a=signal[r['run'],r['i'],r['trial'],r['radius'],k]
+                case=r['trial'] if r['trial'] in ('before','after') else 'base'
+                b=sky[r['run'],r['i'],case,r['sky'],k]
+                area=float(a['area'])
+                self.assertAlmostEqual(area/(math.pi*float(r['radius'])**2),1.,delta=.0005)
+                self.assertGreater(float(r[k]),0)
+                self.assertAlmostEqual(float(a['gross'])-area*float(b['level']),float(r[k]),delta=.002)
+                var=float(a['variance'])+area**2*math.pi/2*float(b['sigma'])**2/int(b['kept'])
+                self.assertAlmostEqual(var/float(r['v'+k]),1.,8)
+
+    def test_fors2_swaps(self):
+        from statistics import mean
+        flux={(r['run'],r['radius'],r['sky'],r['i']):float(r['o'])/float(r['e'])
+              for r in read('fors/flux.csv') if r['trial']=='base'}
+        gains={'V':{'raw':1.,'ratio':1.},'R':{'raw':1.,'ratio':1.}}
+        standards=read('fors/standards.csv')
+        self.assertEqual(len(standards),24)
+        for r in standards:
+            b=r['band']
+            x=[flux[r['star']+b,r['radius'],'both',i] for i in '1234']
+            self.assertAlmostEqual(math.prod(x)**.25,float(r['g']),8)
+            self.assertAlmostEqual(math.hypot(float(r['q']),float(r['u'])),float(r['p']),8)
+            if r['radius']=='8':
+                gains[b][r['star'].lower()]=float(r['g'])
+        geometry={r['band']:r for r in read('fors/geometry.csv')}
+        growth=read('fors/growth.csv')
+        self.assertEqual(len(growth),680)
+        for r in growth:
+            b=r['band']
+            phi=geometry[b]
+            angle=sum(float(phi[k]) for k in ('pa','phi','offset'))+90
+            c,s=math.cos(math.radians(2*angle)),math.sin(math.radians(2*angle))
+            g=gains[b][r['method']]
+            a=[flux['2I'+b,r['radius'],r['sky'],i] for i in '12345678']
+            if r['method']=='ratio':
+                d=[100*math.tanh(.25*math.log(a[i]/a[i+2])) for i in (0,1,4,5)]
+            else:
+                d=[100*g*(a[i]-a[i+2])/((a[i]+g)*(a[i+2]+g)) for i in (0,1,4,5)]
+            q,u=mean(d[::2]),mean(d[1::2])
+            nq,nu=(d[0]-d[2])/2,(d[1]-d[3])/2
+            for k,v in zip(('q','u','pr','ur','nq','nu'),[q,u,c*q+s*u,c*u-s*q,c*nq+s*nu,c*nu-s*nq]):
+                self.assertAlmostEqual(float(r[k]),v,6)
+            self.assertGreater(float(r['sp']),0)
+            self.assertGreater(float(r['su']),0)
+            self.assertAlmostEqual(float(r['pr'])-float(phi['observed']),float(r['delta']),8)
+
+    def test_fors2_background_scan(self):
+        from statistics import median
+        windows=read('fors/windows.csv')
+        levels={(r['band'],r['box'],r['i'],r['beam']):float(r['level']) for r in windows}
+        self.assertEqual(len(levels),1728)
+        gross={(r['band'],r['radius'],r['i'],r['beam']):(float(r['gross']),float(r['area']))
+               for r in read('fors/signal.csv') if r['run'].startswith('2I') and r['trial']=='base'}
+        scan=read('fors/scan.csv')
+        self.assertEqual(len(scan),1836)
+        for b in 'VR':
+            chosen=[r['box'] for r in scan if r['band']==b and r['quiet']=='1' and r['radius']=='8']
+            self.assertEqual(len(chosen),11)
+            for r in read('fors/quiet.csv'):
+                if r['band']==b:
+                    sample=[levels[b,j,r['i'],r['beam']] for j in chosen]
+                    self.assertEqual(median(sample),float(r['level']))
+        for r in scan:
+            self.assertEqual(int(r['rank'])<=11,r['quiet']=='1')
+            valid=True
+            for i in '12345678':
+                for k in 'oe':
+                    z,a=gross[r['band'],r['radius'],i,k]
+                    valid=valid and z>a*levels[r['band'],r['box'],i,k]
+            self.assertEqual(valid,r['valid']=='1')
+            for k in ('pr','ur','nq','nu'):
+                self.assertEqual(bool(r[k]),valid)
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations

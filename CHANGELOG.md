@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Measured paired FORS2 centroids, stellar throughput ratios and comet aperture polarimetry. Tested 54 sky positions, five background estimates, four beam treatments and signed nulls. Documented the residual disagreement with the published measurements and added offline replay and synthetic tests.
+
 - Retrieved the FORS2 night log, matched both detectors for 36 polarimetric exposures and selected two groups of 20 bias frames. Added a reproducible ESO archive query, download checksums and cross-checks against the previous exposure list.
 
 ## 2.21.0 — 2026-12-17
