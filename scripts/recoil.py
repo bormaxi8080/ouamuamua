@@ -19,9 +19,28 @@ def budget(diameter, density, speed, fraction, molecular_mass, limit):
     return mass, need, need/limit, threshold
 
 
+def comparison(diameter, density, speed, fraction, mu, benchmark, residence, arm=0.01):
+    """Relative Haser scaling at fixed aperture and a signed effective lever arm."""
+    if min(diameter,density,speed,mu,benchmark)<=0 or not 0<fraction<=1 or abs(arm)>1:
+        raise ValueError('Unphysical recoil parameters')
+    limit = benchmark*(speed/500 if residence else 1)
+    mass,need,ratio,dcrit = budget(diameter,density,speed,fraction,mu,limit)
+    force = mass*4.92e-6/4
+    torque = force*arm*diameter/2
+    angular = torque*86400
+    return force,need,limit,ratio,dcrit,torque,angular
+
+
 def main():
     folder = ROOT/'data/physics'
     folder.mkdir(exist_ok=True)
+    with (folder/'aperture.csv').open('w',newline='') as f:
+        out = csv.writer(f,lineterminator='\n')
+        out.writerow(('species source D_m rho_kg_m3 v_m_s f residence arm_R force_N required_per_s '
+                      'limit_per_s ratio critical_D_m torque_Nm delta_L_day_Nms').split())
+        for (gas,ref,mu,q),d,v,mode in product(GAS,[20,50,100],[200,500,1000],[0,1]):
+            vals = comparison(d,500,v,1,mu,q,mode)
+            out.writerow([gas,ref,d,500,v,1,mode,.01,*[f'{x:.9g}' for x in vals]])
     with (folder/'recoil.csv').open('w',newline='') as f:
         out = csv.writer(f,lineterminator='\n')
         out.writerow('species source limit_per_s D_m rho_kg_m3 v_m_s f mass_kg required_per_s ratio critical_D_m'.split())

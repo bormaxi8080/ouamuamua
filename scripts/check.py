@@ -306,6 +306,43 @@ class Publication(unittest.TestCase):
         self.assertTrue(all(1.2<=float(r['rp_Rj'])<=100 for r in routes))
         self.assertEqual(routes[0]['jupiter'],'2032-06-03')
 
+    def test_ice_inventory(self):
+        rows = read('physics/heating.csv')
+        self.assertEqual(len(rows),1234)
+        for k in ['0.01','0.1']:
+            series = [r for r in rows if r['k']==k]
+            self.assertEqual(len(series),617)
+            for p in ['25','80','110']:
+                depth = [float(x['front'+p+'_m']) for x in series]
+                self.assertEqual(sorted(depth),depth)
+            _,medium,fine = [r for r in read('physics/resolution.csv') if r['k']==k]
+            self.assertLess(float(fine['energy_residual_W_m2']),1e-6)
+            for p in ['25','80','110']:
+                key = 'bulk'+p+'_kg'
+                self.assertLess(abs(float(medium[key])/float(fine[key])-1),.01)
+            inventory = [r for r in read('physics/inventory.csv') if r['k']==k]
+            self.assertEqual(len(inventory),32)
+            for r in inventory:
+                peaks = ['25','110'] + (['80'] if r['phase']=='amorphous' else [])
+                scale = (float(r['initial'])+float(r['formed']))*float(r['retained'])*float(r['escape'])/18
+                values = [float(fine['bulk'+p+'_kg'])*scale for p in peaks]
+                for key,value in zip(['min_kg','equal_kg','max_kg'],[min(values),sum(values)/len(values),max(values)]):
+                    self.assertTrue(math.isclose(float(r[key]),value,rel_tol=1e-7))
+                self.assertAlmostEqual(float(r['need_kg'])/1e6,5.502904,places=5)
+
+    def test_aperture(self):
+        from recoil import comparison
+        for scaled in [True,False]:
+            low = comparison(100,500,500,1,28,9e23,scaled)
+            high = comparison(100,500,1000,1,28,9e23,scaled,-.01)
+            self.assertAlmostEqual(low[3],15.39054,places=4)
+            self.assertAlmostEqual(low[3]/high[3],4 if scaled else 2)
+            self.assertEqual(low[-1],-high[-1])
+            self.assertEqual(comparison(20,500,200,.5,44,9e22,scaled,0)[-1],0)
+        with self.assertRaises(ValueError):
+            comparison(20,500,200,0,28,9e23,False)
+        self.assertEqual(len(read('physics/aperture.csv')),54)
+
     def test_gas_budget(self):
         rows = read('physics/recoil.csv')
         self.assertEqual(len(rows),180)
