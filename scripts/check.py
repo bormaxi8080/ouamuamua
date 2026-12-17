@@ -862,6 +862,9 @@ class Publication(unittest.TestCase):
             extra=read('radii/'+table+'.csv')
             self.assertEqual(len(extra),count)
             allowed.extend(extra)
+        tetra=read('tetra/bounds.csv')
+        self.assertEqual(len(tetra),96)
+        allowed.extend(tetra)
         for r in allowed:
             def pol(b,f):
                 s,p=[f*float(r[b+k])+(1-f)*float(r[b+k.upper()]) for k in 'sp']
@@ -1229,6 +1232,93 @@ class Publication(unittest.TestCase):
             for key in 'sp':
                 self.assertTrue(0<float(r[key+'41'])<math.inf)
                 self.assertTrue(0<float(r[key+'59'])<math.inf)
+
+    def test_tetra_spectrum(self):
+        from itertools import product
+        for name,radii,fields in [('spectrum',range(32,113,2),'11 17 23 29 41 6 12'),
+                                  ('midpoints',range(33,112,2),'41')]:
+            grid=product(range(0,129,2),radii,(0,.25))
+            for r,(i,a,c) in zip(read('tetra/'+name+'.csv'),grid,strict=True):
+                self.assertEqual((int(r['i']),float(r['a']),float(r['carbon'])),(i,a/400,c))
+                self.assertAlmostEqual(float(r['um']),.34+.54*i/128,10)
+                for field in fields.split():
+                    for b in 'sp':
+                        self.assertTrue(0<float(r[b+field])<math.inf)
+                if name=='spectrum':
+                    self.assertTrue(all(0<float(r[b])<math.inf for b in 'SP'))
+
+    def test_tetra_replay(self):
+        # Integrate the interleaved radii and directly sample both filter curves.
+        small={}
+        big={}
+        for name in ('spectrum','midpoints'):
+            for r in read('tetra/'+name+'.csv'):
+                if r['carbon']!='0':
+                    continue
+                i,a=int(r['i'])//2,round(float(r['a'])*400)
+                small[i,a]=[float(r[b+'41']) for b in 'sp']
+                if name=='spectrum':
+                    big[i]=[float(r[b]) for b in 'SP']
+        for n in (21,41,81):
+            step=80//(n-1)
+            area={a:(.5 if a in (32,112) else 1)*a**(-.5) for a in range(32,113,step)}
+            pairs=[[sum(w*(.2*small[i,a][k]+.8*big[i][k]) for a,w in area.items())
+                    for k in range(2)] for i in range(65)]
+            sample=[r for r in read('tetra/steps.csv') if r['carbon']=='0' and r['model']=='system'
+                    and r['slope']=='2.5' and r['fraction']=='0.2' and int(r['radii'])==n]
+            self.assertEqual(len(sample),1)
+            for band in 'VR':
+                totals=[0.,0.]
+                for r in read('bands/curves.csv'):
+                    if r['band']!=band:
+                        continue
+                    x=(float(r['nm'])-340)*64/540
+                    j=min(int(x),63)
+                    weight=math.prod(float(r[f]) for f in ('base','al','air','thor'))
+                    for i in range(2):
+                        totals[i]+=weight*((1-x+j)*pairs[j][i]+(x-j)*pairs[j+1][i])
+                s,p=totals
+                self.assertAlmostEqual(100*(s-p)/(s+p),float(sample[0][band]),8)
+
+    def test_tetra_convergence(self):
+        from statistics import median
+        def key(r):
+            return tuple(r[k] for k in ('model','carbon','slope','fraction'))
+        data={}
+        old={(key(r),r['run']):r for r in read('radii/series.csv') if r['shape']=='tetra'}
+        for name,count in [('angles',252),('rotations',360),('steps',252)]:
+            table=read('tetra/'+name+'.csv')
+            self.assertEqual(len(table),count)
+            for r in table:
+                self.assertEqual(r['shape'],'tetra')
+                if name=='rotations':
+                    tag=r['run']
+                    if tag!='r21':
+                        for b in 'VR':
+                            self.assertAlmostEqual(float(r[b]),float(old[key(r),tag][b]),8)
+                elif name=='steps':
+                    tag='r'+r['radii']
+                else:
+                    tag='s'+r['spins'] if r['spins']!='24' else 'd'+r['degree']
+                    if tag=='d41':
+                        tag='r41'
+                point=tuple(float(r[b]) for b in 'VR')
+                self.assertEqual(data.setdefault((key(r),tag),point),point)
+                self.assertEqual(int(r['match']),int(abs(point[0]+1.05)<=.15 and abs(point[1]+.82)<=.13))
+        stats=read('tetra/stability.csv')
+        self.assertEqual(len(stats),44)
+        for s in stats:
+            if s['before']=='wave33':
+                continue
+            pairs=[(v,data[k,s['after']]) for (k,t),v in data.items() if k[0]==s['model'] and t==s['before']]
+            self.assertEqual(len(pairs),18)
+            for i,b in enumerate('VR'):
+                diffs=[abs(x[i]-y[i]) for x,y in pairs]
+                self.assertAlmostEqual(float(s['max'+b]),max(diffs),8)
+                self.assertAlmostEqual(float(s['med'+b]),median(diffs),8)
+                self.assertEqual(int(s['flips'+b]),sum(x[i]*y[i]<0 for x,y in pairs))
+            self.assertEqual(int(s['within']),sum(abs(x[0]-y[0])<=.015 and abs(x[1]-y[1])<=.013 for x,y in pairs))
+        self.assertFalse(any(r['lo'] for r in read('tetra/bounds.csv')))
 
     def test_validation_water(self):
         from statistics import median

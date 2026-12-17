@@ -110,40 +110,47 @@ def mean(size,indices,degrees=DEGREES,spins=SPINS,offset=0.,order=10):
 
 
 def node(task):
-    work,cache,i = task
+    work,cache,i,midpoints = task
     lam = .34+.54*i/128
-    path = cache/f'{i:03}.npy'
+    radii = tuple(i/400 for i in range(33,112,2)) if midpoints else RADII
+    path = cache/('mid' if midpoints else 'full')/f'{i:03}.npy'
     if not path.exists():
         indices = [index(work,lam,c) for c in CARBON]
         big = np.array([coarse(m,[ANGLE])[:,0] for m in indices])
-        data = np.stack([np.column_stack([mean(2*np.pi*a/lam,indices),big]) for a in RADII])
+        if midpoints:
+            data = np.stack([mean(2*np.pi*a/lam,indices,(41,))[:,:2] for a in radii])
+        else:
+            data = np.stack([np.column_stack([mean(2*np.pi*a/lam,indices),big]) for a in radii])
         tmp = path.with_suffix('.stage.npy')
         np.save(tmp,data,allow_pickle=False)
         tmp.replace(path)
     data = np.load(path,allow_pickle=False)
-    assert data.shape==(41,2,16) and np.isfinite(data).all() and data.min()>0
-    return i,lam,data
+    assert data.shape==(len(radii),2,2 if midpoints else 16) and np.isfinite(data).all() and data.min()>0
+    return i,lam,radii,data
 
 
-def generate(work,cache,jobs):
+def generate(work,cache,jobs,midpoints=False):
     h = hashlib.sha256()
     for src in ['dust_tetra','dust_symmetry','dust_precision','dust_spectrum','aggregate']:
         h.update((ROOT/'analysis'/(src+'.py')).read_bytes())
     for k in ('sil','pa','pe'):
         h.update((work/k).read_bytes())
     cache = cache/h.hexdigest()
-    cache.mkdir(parents=True,exist_ok=True)
+    (cache/("mid" if midpoints else "full")).mkdir(parents=True,exist_ok=True)
     OUT.mkdir(exist_ok=True)
-    tasks = [(work,cache,i) for i in range(0,129,2)]
+    tasks = [(work,cache,i,midpoints) for i in range(0,129,2)]
     def records(pool):
-        for j,(i,lam,data) in enumerate(pool.map(node,tasks)):
+        for j,(i,lam,radii,data) in enumerate(pool.map(node,tasks)):
             print(j+1,len(tasks),i,lam,flush=True)
-            for (a,c),vals in zip(product(RADII,CARBON),data.reshape(-1,16),strict=True):
+            for (a,c),vals in zip(product(radii,CARBON),data.reshape(-1,data.shape[-1]),strict=True):
                 yield [i,lam,a,c,*vals]
     fields = 'i um a carbon s11 p11 s17 p17 s23 p23 s29 p29 s41 p41 s6 p6 s12 p12 S P'
+    name = 'midpoints.csv' if midpoints else 'spectrum.csv'
+    if midpoints:
+        fields = 'i um a carbon s41 p41'
     with TemporaryDirectory(dir=OUT) as tmp, ProcessPoolExecutor(max_workers=jobs) as pool:
-        save('spectrum.csv',fields,records(pool),Path(tmp))
-        (Path(tmp)/'spectrum.csv').replace(OUT/'spectrum.csv')
+        save(name,fields,records(pool),Path(tmp))
+        (Path(tmp)/name).replace(OUT/name)
 
 
 if __name__=='__main__':
@@ -151,5 +158,6 @@ if __name__=='__main__':
     cli.add_argument('--work',type=Path,required=True)
     cli.add_argument('--cache',type=Path,required=True)
     cli.add_argument('--jobs',type=int,default=1)
+    cli.add_argument('--midpoints',action='store_true',help='Only the 40 new radii for the 81-point check')
     args = cli.parse_args()
-    generate(args.work,args.cache,args.jobs)
+    generate(args.work,args.cache,args.jobs,args.midpoints)
