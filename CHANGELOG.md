@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Extracted seven NIRSpec observations, froze two reference masks and reproduced the earlier G235H covariance from its normalised bands.
+
 - Checked all three printed routes to CO₂/H₂O in C03 and separated rounding bounds from observational uncertainty.
 
 ## 2.15.0 — 2026-12-17

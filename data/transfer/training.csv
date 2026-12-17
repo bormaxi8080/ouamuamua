@@ -1,0 +1,17 @@
+ref,position,model,channels,cells,skipped
+5,1,joint,88,350,0
+5,1,clean,77,350,0
+5,2,joint,88,348,0
+5,2,clean,77,348,0
+5,3,joint,88,350,0
+5,3,clean,77,350,0
+5,4,joint,88,355,0
+5,4,clean,77,355,0
+7,1,joint,90,355,0
+7,1,clean,87,355,0
+7,2,joint,90,352,0
+7,2,clean,87,352,0
+7,3,joint,90,353,0
+7,3,clean,87,353,0
+7,4,joint,90,350,0
+7,4,clean,87,350,0

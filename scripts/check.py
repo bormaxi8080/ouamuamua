@@ -413,6 +413,48 @@ class Publication(unittest.TestCase):
         self.assertLess(float(rows[2]['high']), min(float(r['low']) for r in rows[:2]))
         self.assertLess(abs(1.03-float(rows[2]['ratio'])), .08)
 
+    def test_c03_spectra_and_masks(self):
+        records = read('repeat/inputs.csv') + read('transfer/background.csv')
+        ranges = read('transfer/ranges.csv')
+        self.assertEqual(len(records), 28)
+        self.assertEqual(len(ranges), 168)
+        self.assertEqual(sum(int(r['length']) for r in ranges), 285231696)
+        self.assertEqual({r['file'] for r in records}, {r['file'] for r in read('transfer/centres.csv')})
+        for record in records:
+            parts = [r for r in ranges if r['file']==record['file']]
+            self.assertEqual([r['part'] for r in parts], ['main','SCI','ERRhead','ERR','DQhead','DQ'])
+            for part in parts:
+                self.assertRegex(part['sha256'], '^[a-f0-9]{64}$')
+                self.assertLessEqual(int(part['offset'])+int(part['length']), int(part['sparse_bytes']))
+        spectra = read('transfer/spectra.csv')
+        self.assertEqual(len(spectra), 10028)
+        self.assertTrue(all(float(r['sigma'])>0 and .95<float(r['coverage'])<=1 for r in spectra))
+        masks = read('transfer/masks.csv')
+        for ref, part, n, kept in [('5','train',88,77),('5','test',89,85),('5','lines',474,361),
+                                  ('7','train',90,87),('7','test',61,41),('7','lines',90,58)]:
+            group=[r for r in masks if (r['ref'],r['part'])==(ref,part)]
+            self.assertEqual(len(group),n)
+            peaks={i for i,r in enumerate(group) if max(int(r['positive']),int(r['negative']))>=3}
+            self.assertEqual([r['exclude']=='1' for r in group],
+                             [any(abs(i-p)<=1 for p in peaks) for i in range(n)])
+            self.assertEqual(sum(r['exclude']=='0' for r in group), kept)
+
+    def test_c03_transfer_factors(self):
+        bands = read('transfer/bands.csv')
+        self.assertEqual(len(bands),62496)
+        def key(r, *names):
+            return (r['position'],r['part'].replace('water','lines'),*(r[k] for k in names))
+        sigma = {key(r,'i'):float(r['sigma']) for r in read('validation/channels.csv')}
+        factors = {key(r,'lag','start'):float(r['factor']) for r in bands
+                   if r['ref']=='5' and r['model']=='joint'}
+        self.assertEqual(len(factors),23004)
+        for r in read('validation/covariance.csv'):
+            i = int(r['start'])
+            j = i+int(r['lag'])
+            joint = factors[key(r,'lag','start')]*sigma[key(r)+(str(i),)]*sigma[key(r)+(str(j),)]
+            self.assertTrue(math.isclose(joint, float(r['joint']), rel_tol=2e-10))
+        self.assertTrue(all(float(r['factor'])>=.1 for r in bands if r['lag']=='0'))
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations
