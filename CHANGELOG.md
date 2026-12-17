@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Added a public inventory of the browser bundle and lockfile with SHA-256 digests, five dependency tests, offline verification and a separate npm audit job in GitHub Actions. Documented all six previously flagged packages.
+
 - Replaced the single Astro wrapper with a static HTML template and a shared, type-checked support link. Updated esbuild to 0.28.2, separated browser and build dependencies and tested installation with lifecycle scripts disabled.
 
 ## 2.19.0 — 2026-12-17

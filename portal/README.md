@@ -19,6 +19,16 @@ git diff --exit-code
 
 **English.** Run the commands above from the repository root. Set CHROME to the installed browser executable. GitHub Pages publishes tracked static output directly from main. Keep source Markdown and the generated web bundle in the same commit. Readers need no runtime installation. The hash routes also work over file URLs.
 
+## Зависимости и сборка · Dependencies
+
+[Результаты аудита и методика](../research/portal-dependencies.md) · [Состав сборки](../web/dependencies.json) · [Тесты состава](dependencies.test.mjs)
+
+`npm --prefix portal run audit:all` проверяет весь lock-файл по базе npm. Для отдельной проверки зависимостей вне devDependencies выполните `npm --prefix portal audit --omit=dev --audit-level=low`. Эти команды требуют соединения с реестром. В CI полный аудит идёт отдельно от проверки воспроизводимости.
+
+Единственная прямая зависимость браузера — DOMPurify. Для сборки и тестов включите devDependencies и оставьте доступными платформенные пакеты esbuild. После сборки `npm --prefix portal run check` проверяет SHA-256 и список пакетов, вошедших в JavaScript. Отчёт доступен в разделе [«О проекте»](https://bormaxi8080.github.io/ouamuamua/#about) в том числе из автономной копии.
+
+**English.** Use `npm --prefix portal run audit:all` to check the full lockfile. The [inventory](../web/dependencies.json) is built from the bundle inputs. The offline test retrieves it from the installed cache.
+
 ## Проверка чисел · Evidence explorer
 
 [Все карточки](https://bormaxi8080.github.io/ouamuamua/#claims) можно отобрать по теме, найти через общий поиск или открыть из главы и статьи. Для одной записи используйте, например, `#claim/co-revised`. Ссылка «Откуда это известно?» раскрывает источник и условия оценки. Кнопка JSON выгружает эту запись с текстами на обоих языках. Для запуска `python3 scripts/claims.py co-revised` нужен распакованный архив проекта. Код читает [реестр](../research/claims.json), [источники](../research/sources.csv) и [таблицу остатков](../data/astrometry/residuals.csv).

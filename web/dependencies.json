@@ -1,0 +1,24 @@
+{
+  "version": "2.19.0",
+  "bundle": {
+    "file": "web/portal.js",
+    "bytes": 407225,
+    "sha256": "a233e5fcdc4c054abf6488564f917636343e3aa8082a3a3a528f1e777622f9b9",
+    "dependencies": {
+      "dompurify": "3.5.1"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "marked": "17.0.6",
+    "playwright-core": "1.66.0",
+    "typescript": "5.9.3"
+  },
+  "lock": {
+    "file": "portal/package-lock.json",
+    "entries": 35,
+    "sha256": "aeea6c4a26faa5482fb26f8aa055e6d858b1d965c726e96983593813b38b1aef"
+  }
+}

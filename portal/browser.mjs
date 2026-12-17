@@ -56,6 +56,10 @@ try {
     await visit(id)
     await checkSize()
     assert.equal(await p.locator('.support h2').innerText(),label)
+    if(id==='about'){
+     assert.equal(await p.locator('main a[href="web/dependencies.json"]').count(),1)
+     assert.equal(await p.locator('main a[href$="/research/portal-dependencies.md"]').count(),1)
+    }
     if(id==='downloads')assert.equal(await p.locator('main a[href$=".pdf"],main a[href$=".epub"]').count(),4)
     for(const selector of ['footer .coffee','main .coffee']){
      const link=p.locator(selector)

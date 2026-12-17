@@ -118,6 +118,10 @@ try{
  }
  await p.goto(base+'index.html#lab/spin')
  await p.frameLocator('iframe').locator('#advanced').check()
+ await p.goto(base+'index.html#about')
+ await p.waitForSelector('main a[href="web/dependencies.json"]')
+ const inventory=await p.evaluate(async()=> (await fetch('web/dependencies.json')).json())
+ assert.deepEqual(inventory,JSON.parse(fs.readFileSync('../web/dependencies.json','utf8')))
  await p.goto(base+'index.html#downloads')
  await p.waitForSelector('a[href$=".epub"]')
  await p.locator('.support .coffee img').evaluate(img=>img.decode())

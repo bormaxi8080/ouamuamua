@@ -314,6 +314,8 @@ function about(){
  row(repo+'/blob/main/analysis/README.md',tr('Воспроизведение расчётов','Reproduction guide'))+
  row(repo+'/blob/main/img/CREDITS.md',tr('Авторы изображений','Image credits'))+
  row(repo+'/blob/main/RIGHTS.md',tr('Лицензии','Licences'))+
+ row(repo+'/blob/main/research/portal-dependencies.md',tr('Зависимости сайта и проверка сборки','Site dependencies and build checks'))+
+ row('web/dependencies.json',tr('Состав сборки и контрольные суммы','Build inventory and checksums'),'JSON')+
  row(repo+'/blob/main/research/roadmap.md',tr('План развития','Research roadmap (Russian)'))+
  row(repo+'/blob/main/TODO.md','TODO')+row(repo,'GitHub')+supportPanel(lang,'about')
 }

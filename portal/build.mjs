@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { marked } from 'marked'
 import { build } from 'esbuild'
+import { inventory } from './dependencies.mjs'
 import { supportLink } from './src/support.js'
 
 const read = file => fs.readFileSync('../'+file,'utf8')
@@ -130,15 +131,19 @@ for(const row of comparison.ring){
 const physics=tables(['physics/heating','physics/inventory','physics/predictions','physics/skill','fit/forecast'])
 const collection={comparison,physics,observations,articles,stations,positions,meta:JSON.parse(read('research/metadata.json'))}
 write('web/collection.js','const collection = '+JSON.stringify(collection)+';\n')
-await build({entryPoints:['src/app.ts'],bundle:true,format:'iife',outfile:'../web/portal.js',
-  legalComments:'eof',charset:'utf8',target:'es2022'})
+const result=await build({entryPoints:['src/app.ts'],bundle:true,format:'iife',outfile:'../web/portal.js',
+  legalComments:'eof',charset:'utf8',target:'es2022',metafile:true,write:false})
 
 const version=read('VERSION').trim()
 if(!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(version))throw Error('Invalid VERSION')
+const bundle=result.outputFiles[0].contents
+const report=inventory(result.metafile,bundle,JSON.parse(read('portal/package.json')),read('portal/package-lock.json'),version)
+write('web/portal.js',bundle)
+write('web/dependencies.json',JSON.stringify(report,null,2)+'\n')
 const template=fs.readFileSync('src/pages/index.html.in','utf8').trimEnd()
 const html=template.replaceAll('{{version}}',version).replace('{{support}}',()=>supportLink('ru'))
 write('index.html',html)
-const assets=['scripts/claims.py','data/astrometry/residuals.csv','research/claims.json','research/relations.json',
+const assets=['web/dependencies.json','scripts/claims.py','data/astrometry/residuals.csv','research/claims.json','research/relations.json',
  'research/candidate-review.csv','research/fulltext.csv','index.html','explorer.html','manifest.webmanifest','output/pdf/SHA256SUMS','data/fit/sensitivity.csv',
  'data/photometry/bannister.csv','data/photometry/niri-apertures.csv','data/photometry/manifest.csv',
  'data/photometry/acam-timing.csv','data/fit/forecast.csv','data/fit/forecast-rows.csv','data/fit/catalogue.csv','data/fit/pair-counts.csv','data/fit/pair-checks.csv',

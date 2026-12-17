@@ -10,7 +10,8 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "check": "tsc --noEmit && node test.mjs",
+    "check": "tsc --noEmit && node test.mjs && node --test dependencies.test.mjs",
+    "audit:all": "npm audit --include=dev --include=peer --include=optional --audit-level=low",
     "test": "node browser.mjs",
     "books": "node book.mjs",
     "offline": "node offline.mjs",
