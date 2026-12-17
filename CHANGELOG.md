@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Refit the methane isotope ratio for 120 template shifts, interpolation choices and error assumptions on a common 91-channel support.
+
 ## 2.12.0 — 2026-12-17
 
 - Add a downloadable 110-frame flyby animation based on daily JPL Horizons vectors. The atlas and both guides link to the animation without autoplay. Include it in the offline cache.

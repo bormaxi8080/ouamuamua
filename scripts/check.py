@@ -283,6 +283,24 @@ class Publication(unittest.TestCase):
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
 
+    def test_template_alignment(self):
+        points=read('systematics/templates.csv')
+        fits=read('systematics/shifts.csv')
+        self.assertEqual((len(points),len(fits)),(98,120))
+        self.assertEqual(sum(int(r['active']) for r in points[1:-1]),91)
+        self.assertEqual(len({(r['method'],r['species'],r['pixel'],r['floor']) for r in fits}),120)
+        self.assertAlmostEqual(float(points[89]['um']),3.31495139)
+        for r in fits:
+            self.assertEqual(r['n'],'91')
+            self.assertAlmostEqual(float(r['nm']),float(r['pixel'])*.665)
+            self.assertAlmostEqual(float(r['reduced']),float(r['chi2'])/85,places=7)
+        for f in ('0','0.02','0.05'):
+            self.assertEqual(len({r['DH_pct'] for r in fits if r['floor']==f and r['pixel']=='0'}),1)
+        for method in ('linear','pchip'):
+            for floor,direction in [('0',1),('0.05',-1)]:
+                v=[float(r['DH_pct']) for r in fits if r['method']==method and r['species']=='all' and r['floor']==floor]
+                self.assertTrue(all(direction*(b-a)>0 for a,b in zip(v,v[1:])))
+
     def test_water_fluorescence(self):
         models=read('repeat/fluorescence.csv')
         spectra=read('repeat/spectrum.csv')

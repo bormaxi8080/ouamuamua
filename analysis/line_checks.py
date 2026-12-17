@@ -19,7 +19,7 @@ def verify(files,name):
     return check(files/name,next(r['sha256'] for r in rows('audit/products.csv') if r['file']==name))
 
 
-def methane(files):
+def contaminants(files):
     w,y,e,keep,lines=models()
     components=[]
     with zipfile.ZipFile(verify(files,'zen86.zip')) as z:
@@ -36,6 +36,12 @@ def methane(files):
     assert np.max(abs(recovered-y))<.001
     expected=np.sqrt(instrument**2+(components**2)@(SCALES**2*[2,1,1]))
     assert np.max(abs(expected[keep]-e[keep]))<.001
+    return obs,components,recovered
+
+
+def methane(files):
+    w,y,e,keep,lines=models()
+    obs,components,recovered=contaminants(files)
     basis=np.polynomial.legendre.legvander((w-3.29)/.04,2)
     def fit(active,scale,floor):
         # A single perturbation per species moves the entire contaminant template.
