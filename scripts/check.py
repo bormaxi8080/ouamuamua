@@ -357,6 +357,51 @@ class Publication(unittest.TestCase):
         self.assertEqual({r['response'] for r in data},{'G','wings'})
         self.assertEqual(len({(r['gas'],r['T_K'],r['width_nm'],r['response']) for r in data}),180)
 
+    def test_dust_quadrature(self):
+        from itertools import product
+        from statistics import mean,stdev
+        seeds=['2019','2027','3037','4079']
+        sizes=[.08,.12,.16,.20,.28]
+        raw=read('systematics/intensity.csv')
+        self.assertEqual(len(raw),160)
+        grid={(r['shape'],r['carbon'],r['band'],r['seed'],float(r['radius'])):r for r in raw}
+        self.assertEqual(set(grid),set(product(['chain','tetra'],['0','0.25'],'VR',seeds,sizes)))
+        old=[r for r in read('repeat/scattering.csv') if r['order']=='8' and r['rotations']=='1024']
+        self.assertTrue(old)
+        for r in old:
+            new=grid[r['shape'],'0',r['band'],'2019',float(r['radius'])]
+            for name in 'spSP':self.assertAlmostEqual(float(new[name]),float(r[name]),places=10)
+        cases=read('systematics/ensemble.csv')
+        self.assertEqual(len(cases),576)
+        groups={}
+        def key(r):return tuple(r[k] for k in ('shape','carbon','weight','slope','fraction'))
+        for r in cases:
+            shape,carbon,rule,slope,f=key(r)
+            widths={'interval':[.02,.04,.04,.06,.04],'nodes':[1]*5}[rule]
+            values=[]
+            for k in 'sp':
+                intensity=0
+                for radius,width in zip(sizes,widths):
+                    z=grid[shape,carbon,r['band'],r['seed'],radius]
+                    intensity+=width*radius**(2-float(slope))*(float(f)*float(z[k])+(1-float(f))*float(z[k.upper()]))
+                values.append(intensity)
+            s,p=values
+            self.assertAlmostEqual(float(r['pol_pct']),100*(s-p)/(s+p),places=7)
+            groups.setdefault(key(r),{})[r['band'],r['seed']]=float(r['pol_pct'])
+        summaries=read('systematics/bands.csv')
+        self.assertEqual(len(summaries),72)
+        self.assertEqual(set(groups),set(map(key,summaries)))
+        self.assertEqual(len(groups),72)
+        for r in summaries:
+            group=groups[key(r)]
+            for b in 'VR':
+                v=[group[b,s] for s in seeds]
+                for prop,func in [('',mean),('sd',stdev),('min',min),('max',max)]:
+                    self.assertAlmostEqual(float(r[prop+b]),func(v),places=7)
+            good=sum(abs(group['V',s]+1.05)<=.15 and abs(group['R',s]+.82)<=.13 for s in seeds)
+            self.assertEqual(int(r['matches']),good)
+            self.assertEqual(good,0)
+
     def test_water_fluorescence(self):
         models=read('repeat/fluorescence.csv')
         spectra=read('repeat/spectrum.csv')

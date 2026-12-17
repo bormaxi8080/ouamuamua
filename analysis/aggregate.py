@@ -28,22 +28,22 @@ def material(path):
 
 
 @lru_cache
-def directions(power):
+def directions(power,seed=2019):
     # Haar rotations from three uniform variates (Shoemake quaternions).
-    a,b,c=qmc.Sobol(3,scramble=True,seed=2019).random_base2(power).T
+    a,b,c=qmc.Sobol(3,scramble=True,seed=seed).random_base2(power).T
     quat=np.stack((np.sqrt(1-a)*np.sin(2*np.pi*b),np.sqrt(1-a)*np.cos(2*np.pi*b),
                    np.sqrt(a)*np.sin(2*np.pi*c),np.sqrt(a)*np.cos(2*np.pi*c)),axis=1)
     return Rotation.from_quat(quat).as_matrix().transpose(2,0,1)
 
 
-def optics(shape,radius,m,lam,phases,order,power,individual=False):
+def optics(shape,radius,m,lam,phases,order,power,individual=False,seed=2019):
     xyz=np.array(SHAPES[shape],float)
     xyz-=xyz.mean(axis=0)
     k=2*np.pi/lam
     sphere=tm.TMatrix.sphere(order,k,radius,[tm.Material(m*m),tm.Material()])
     bare=tm.TMatrix.cluster([sphere]*len(xyz),xyz*radius)
     full=bare.interaction.solve() if len(xyz)>1 else bare
-    ex,ey,ez=directions(power)
+    ex,ey,ez=directions(power,seed)
     basis=tm.PlaneWaveBasisByUnitVector([(*v,h) for v in ez for h in (0,1)])
     waves=np.asarray(tm.expand((bare.basis,basis),k0=k))
     scatter=[(np.asarray(t)@waves).reshape(len(t),len(ez),2) for t in (bare,full)]
