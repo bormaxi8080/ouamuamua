@@ -636,6 +636,66 @@ class Publication(unittest.TestCase):
             self.assertAlmostEqual(math.hypot(*(float(p['e'+band]) for p in good)),float(r['sigma']),delta=1e-19)
         self.assertEqual([r['hd'] for r in rings[:2]],['214168','214993'])
 
+    def test_swan_beam_profiles(self):
+        from collections import defaultdict
+        from statistics import median
+        units,pixels,beams,coverage,profiles,comparison,examples = [
+            read('swan/'+name+'.csv') for name in ('units','pixels','beams','coverage','profiles','comparison','examples')]
+        self.assertEqual([len(t) for t in (units,pixels,coverage,profiles,comparison)], [90,2250,178,5340,720])
+        unit = {(r['date'],r['side']):r for r in units}
+        gains = {(r['date'],r['side'],r['pixel']):r for r in pixels}
+        for key,p in gains.items():
+            state = unit[key[:2]]
+            nominal = float(state['abscal'])*(1 if p['side']=='1' else float(state['sucal']))
+            self.assertAlmostEqual(nominal,float(state['nominal']),places=7)
+            self.assertAlmostEqual(float(p['gain'])/float(state['median']),float(p['relative']),places=8)
+            self.assertGreater(int(p['n']),0)
+        def observation(row):
+            return row['date'],row['side'],row['star']
+        fields = defaultdict(list)
+        lookup = {}
+        for r in beams:
+            key = observation(r)
+            fields[key].append(r)
+            lookup[key+(r['packet'],r['pixel'])] = r
+            self.assertIn(key[:2]+(r['pixel'],),gains)
+            self.assertLess(int(r['packet']),int(unit[key[:2]]['packets']))
+        self.assertEqual(len(lookup),len(beams))
+        self.assertEqual(len({observation(r) for r in examples}),12)
+        for r in examples:
+            src = lookup[observation(r)+(r['packet'],r['pixel'])]
+            self.assertTrue(all(src[k]==v for k,v in r.items()))
+        old = {observation(r):r for r in read('validation/starlight.csv')}
+        for r in coverage:
+            key = observation(r)
+            rays = fields[key]
+            self.assertEqual(len(rays),sum(int(r['b'+str(j)]) for j in range(8)))
+            self.assertEqual(int(r['packets']),len({p['packet'] for p in rays}))
+            core = [float(p['cps']) for p in rays if float(p['r'])<=2]
+            sky = [float(p['cps']) for p in rays if float(p['r'])>=2.5]
+            self.assertEqual((len(core),len(sky)),(int(old[key]['core']),int(old[key]['sky'])))
+            flux = 2*math.pi*(1-math.cos(math.pi/90))*(sum(core)/len(core)-median(sky))
+            self.assertAlmostEqual(flux,float(old[key]['counts_sr']),places=8)
+        fits = {}
+        for r in profiles:
+            key = observation(r)+(r['width'],r['correction'],r['model'])
+            fits[key] = r
+            self.assertGreater(float(r['integral']),0)
+            self.assertGreater(float(r['test']),0)
+            if r['model']=='single':
+                self.assertEqual(r['response'],r['isolated'])
+        self.assertEqual(len(fits),len(profiles))
+        for c in comparison:
+            selected = [observation(r) for r in coverage if r['date'].startswith(c['year'])
+                        and r['star']==c['star'] and r['side']==c['side']]
+            ratios = []
+            for obs in selected:
+                key = obs+(c['width'],c['correction'])
+                ratios.append(float(fits[key+(c['model'],)]['test'])/float(fits[key+('single',)]['test']))
+            self.assertEqual(len(ratios),int(c['n']))
+            self.assertAlmostEqual(median(ratios),float(c['test_ratio']),places=8)
+            self.assertEqual(sum(x<1 for x in ratios),int(c['wins']))
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations

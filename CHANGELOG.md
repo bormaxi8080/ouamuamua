@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Replayed four SWAN apertures on 45 sky pairs. Compared isolated sources with two TD-1 field templates on disjoint detector packets at five trial widths.
+
 - Audited the public PHEBUS inventory and DataCite records. Mapped 408 TD-1 sources in four SWAN fields with signed two-band fluxes and uncertainties.
 
 ## 2.17.0 — 2026-12-17
