@@ -2,6 +2,58 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Отклик SWAN 2.18 · SWAN response
+
+[Таблицы и формулы](../data/swan/README.md) · [Поля звёзд](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield) · [Ошибка прогноза](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit) · [Отклик](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) · [Выход воды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha)
+
+Из корня проекта в среде Python 3.12 с [закреплёнными зависимостями](requirements.txt) можно повторить расчёт по включённым таблицам без сети.
+
+```sh
+python analysis/swan_archive.py
+python analysis/swan_profiles.py
+python analysis/swan_transfer.py
+python scripts/swan_plots.py
+git diff --exit-code -- data/swan docs/plots
+```
+
+Для обновления ответов ESA PSA, DataCite и VizieR выполните `python analysis/swan_archive.py --fetch WORK`, где WORK — новый каталог. Сначала сравните с [реестром](../data/swan/archive.csv). Время ответа в заголовке VizieR или новые продукты PSA могут изменить хеш. Команда `python analysis/swan_archive.py --work WORK` заменяет снимок каталогов и контрольные суммы в рабочей копии. Отдельно проверьте изменения числа записей и условий доступа.
+
+Для полного пересчёта от пакетов SWAN подготовьте в WORK 45 пар L1 и L2 и таблицы коррекции наведения. Если эти файлы сохранились после предыдущего анализа, скрипт использует их повторно. Для шага со звёздами достаточно включённой таблицы [цветовых поправок](../data/validation/colours.csv).
+
+```sh
+python - <<'PY'
+import sys
+from pathlib import Path
+from urllib.request import urlopen
+sys.path.insert(0,'analysis')
+from calibration_io import rows,check
+from swan_pointing import OFFSETS
+work = Path('WORK')
+work.mkdir(exist_ok=True)
+files = [(r['file'], r['url'], r['sha256'])
+         for key in ('systematics/sky_files','validation/star_files')
+         for r in rows(key+'.csv') if r['file'].startswith(('fsky','swan_'))]
+for k,(name,sign) in enumerate([('pos','+'),('neg','-')]):
+    url = 'https://swan.projet.latmos.ipsl.fr/resources/swand/idlsave/offset'+sign+'Zidl.dat'
+    files.append((name,url,OFFSETS[k]))
+for name,url,digest in files:
+    path = work/name
+    if not path.exists():
+        with urlopen(url,timeout=120) as reply:
+            path.write_bytes(reply.read())
+    check(path,digest)
+PY
+python analysis/swan_beams.py --work WORK
+python analysis/swan_profiles.py
+python analysis/swan_transfer.py
+python scripts/swan_plots.py
+git diff --exit-code -- data/swan docs/plots
+```
+
+[Отдельный расчёт по парным экспозициям](phebus_pairs.py) требует таблицу фактических совместных наблюдений. Состав входа и статистика приведены в [методике](../data/swan/README.md). Текущий набор содержит только служебные записи PHEBUS и сценарии на основе опубликованной калибровки.
+
+**English.** The first sequence reproduces the field, response and water comparisons offline. The second rebuilds ray directions from checksum-verified L1, L2 and sensor offsets. The catalogue fetch is optional and writes current replies into a new directory. Compare them with the snapshot before refreshing tables. Paired Lyα photometry requires a separate observational input.
+
 ## Метан 3I/ATLAS 2.17 · C86 methane
 
 [Входные данные, источники и допущения](../data/methane/README.md) · [Каналы CH₃D](https://bormaxi8080.github.io/ouamuamua/#compare/validation/ethane) · [Линии H I](https://bormaxi8080.github.io/ouamuamua/#compare/validation/dispersion) · [Проверка D/H](https://bormaxi8080.github.io/ouamuamua/#compare/validation/methane17)
@@ -172,7 +224,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.17.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.18.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

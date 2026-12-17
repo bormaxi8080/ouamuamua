@@ -576,7 +576,7 @@ try {
   assert.ok((await validate('noise',18)).every(r=>r.part==='test'))
   await p.selectOption('#cmp-sample','train')
   assert.ok((await validate('noise',18)).every(r=>r.calibrated==='1'))
-  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3],['ethane',10],['dispersion',13],['methane17',6]]){
+  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3],['ethane',10],['dispersion',13],['methane17',6],['uvfield',5],['swanfit',6],['swanhistory',6],['lyalpha',16]]){
    await p.selectOption('#cmp-study',study)
    const rows=await validate(study,count)
    if(study==='crossvisit'){
@@ -600,6 +600,27 @@ try {
     assert.equal(rows[2].line,'9-5')
     await p.selectOption('#cmp-profile','weighted')
     assert.match(await p.innerText('#cmp-result'),/0[.,]9885/)
+   }
+   if(study==='uvfield'){
+    assert.equal(rows[0].hd,'214168')
+    await p.selectOption('#cmp-field','EtaUMa')
+    const other=await validate(study,5)
+    assert.ok(+other[0].ratio<.00001)
+    assert.equal(await p.locator('#cmp-result svg circle').count(),+other[0].rays+3)
+   }
+   if(study==='swanfit'){
+    assert.ok(rows.every(r=>r.star==='10Lac'&&+r.single>+r.ratio))
+    await p.selectOption('#cmp-pixels','raw')
+    assert.ok((await validate(study,6)).every(r=>r.correction==='raw'))
+   }
+   if(study==='swanhistory'){
+    assert.equal(+rows[0].relative,1)
+    assert.ok(+rows[5].relative<+rows[4].relative)
+   }
+   if(study==='lyalpha'){
+    assert.ok(rows.every(r=>Math.abs(+r.factor-3.2/4.1)<1e-9))
+    await p.selectOption('#cmp-scale','map/0')
+    assert.ok((await validate(study,16)).every(r=>r.original===r.Q28))
    }
    if(study==='methane17'){
     assert.equal(+rows[0].dh_pct,3.1678911471)

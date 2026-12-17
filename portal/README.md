@@ -225,7 +225,7 @@ python scripts/check_pdf.py
 
 ## NIRSpec · 2.16
 
-В разделе 15 прямых ссылок. `npm --prefix portal run systematics -- --validation` проверяет 468 сочетаний на каждом языке. Для проверки сохранённых результатов скачайте JSON. Таблицы, включая матрицы и реестр контрольных сумм, доступны в автономном режиме.
+В разделе 19 прямых ссылок. `npm --prefix portal run systematics -- --validation` проверяет 582 сочетания на каждом языке. Для проверки сохранённых результатов скачайте JSON. Таблицы, включая матрицы и реестр контрольных сумм, доступны в автономном режиме.
 
 | Проверка | Как воспроизвести | Контрольный результат |
 |---|---|---|
@@ -248,3 +248,16 @@ python scripts/check_pdf.py
 Три новых режима дают 11, 4 и 36 сочетаний. JSON сохраняет выборку и параметры, CSV содержат полные таблицы. [Методика и источники](../data/methane/README.md).
 
 **English.** Inspect CH₃D channels 100–109, change the hydrogen line fit, then compare the two hard masks at degree two. Check the full-span row separately from the five rows with common support.
+
+## SWAN и шкала Lyα · 2.18
+
+| Проверка | Выбор | Контрольное значение |
+|---|---|---|
+| [Поля звёзд](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield) | 2020, SU+Z, 156,5 нм | Карта 5 мая. У 10 Lac 275 лучей, у η UMa 347 |
+| [Прогноз на отложенных лучах](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit) | 10 Lac, σ = 0,75°, с выравниванием, 156,5 нм | В 2020 году на SU+Z улучшено 0 из 9 карт, на SU−Z 6 из 6 |
+| [Отклик](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) | Апертура 2° | Для 2025 года 90,03% и 57,63% от уровня 2015 года |
+| [Вода](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha) | EXIS, по статье | Медиана расхождений 36,88%. При переходе к исходной карте 21,41% |
+
+В новых режимах 24, 40, 11 и 39 сочетаний соответственно. В [описании таблиц](../data/swan/README.md) приведены формулы и границы переноса. Для автономной работы служебный скрипт сохраняет все 16 CSV, включая полный файл лучей.
+
+**English.** Change the field and sensor to compare the two ray patterns. Compare the integrated flux and the error on held-out rays separately. Use the response and Lyα panels to inspect broadband changes and their conditional effects on 16 dates.

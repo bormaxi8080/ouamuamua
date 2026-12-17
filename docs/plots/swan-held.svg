@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380">
+<title>10 Lac   ·   σ = 0.75°   ·   156.5 nm · RMS   /   RMS₀     ·     F   /   F₀</title>
+<rect width="900" height="380" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="36" y="39" >10 Lac   ·   σ = 0.75°   ·   156.5 nm</text>
+<text x="614" y="39" fill="#6edcc8">●  RMS</text>
+<text x="754" y="39" fill="#fec47f">■  F</text>
+<path d="M117.0 64V282" stroke="#455b6a"/><text x="117.0" y="309" text-anchor="middle">0.75</text>
+<path d="M263.4 64V282" stroke="#455b6a"/><text x="263.4" y="309" text-anchor="middle">0.85</text>
+<path d="M409.79999999999995 64V282" stroke="#455b6a"/><text x="409.79999999999995" y="309" text-anchor="middle">0.95</text>
+<path d="M556.2 64V282" stroke="#455b6a"/><text x="556.2" y="309" text-anchor="middle">1.05</text>
+<path d="M702.5999999999999 64V282" stroke="#455b6a"/><text x="702.5999999999999" y="309" text-anchor="middle">1.15</text>
+<path d="M849.0 64V282" stroke="#455b6a"/><text x="849.0" y="309" text-anchor="middle">1.25</text>
+<path d="M483.0 64V282" stroke="#eee" stroke-dasharray="6 5"/><text x="96" y="96.0" text-anchor="end">15 +Z</text>
+<path d="M683.4201610343999 89.0H560.7095448528" stroke="#9ab1be" stroke-width="3"/><circle cx="683.4201610343999" cy="89.0" r="7" fill="#6edcc8"/><rect x="555.7095448528" y="84.0" width="10" height="10" fill="#fec47f"/><text x="96" y="129.4" text-anchor="end">15 −Z</text>
+<path d="M362.59869169416004 122.4H701.0009776224" stroke="#9ab1be" stroke-width="3"/><circle cx="362.59869169416004" cy="122.4" r="7" fill="#6edcc8"/><rect x="696.0009776224" y="117.4" width="10" height="10" fill="#fec47f"/><text x="96" y="162.8" text-anchor="end">20 +Z</text>
+<path d="M666.6174929472002 155.8H568.6316009448001" stroke="#9ab1be" stroke-width="3"/><circle cx="666.6174929472002" cy="155.8" r="7" fill="#6edcc8"/><rect x="563.6316009448001" y="150.8" width="10" height="10" fill="#fec47f"/><text x="96" y="196.2" text-anchor="end">20 −Z</text>
+<path d="M193.28957747831993 189.2H779.3193775296" stroke="#9ab1be" stroke-width="3"/><circle cx="193.28957747831993" cy="189.2" r="7" fill="#6edcc8"/><rect x="774.3193775296" y="184.2" width="10" height="10" fill="#fec47f"/><text x="96" y="229.6" text-anchor="end">25 +Z</text>
+<path d="M643.8363767783999 222.6H500.74004928000016" stroke="#9ab1be" stroke-width="3"/><circle cx="643.8363767783999" cy="222.6" r="7" fill="#6edcc8"/><rect x="495.74004928000016" y="217.6" width="10" height="10" fill="#fec47f"/><text x="96" y="263.0" text-anchor="end">25 −Z</text>
+<path d="M557.6304233064002 256.0H724.2748824863999" stroke="#9ab1be" stroke-width="3"/><circle cx="557.6304233064002" cy="256.0" r="7" fill="#6edcc8"/><rect x="719.2748824863999" y="251.0" width="10" height="10" fill="#fec47f"/><text x="450" y="352" text-anchor="middle">RMS   /   RMS₀     ·     F   /   F₀</text>
+
+</g></svg>

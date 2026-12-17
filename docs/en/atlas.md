@@ -279,6 +279,48 @@ Using [45 pairs of maps](../../data/validation/starlight.csv) in 2015, 2020 and 
 
 For 10 Lac the +Z signal stays about 80% above prediction. In 2020 the nominal broadband gain is 2.91 rayleighs per count per second, compared with 3.8 from the [PHEBUS comparison](https://iopscience.iop.org/article/10.3847/PSJ/ad7502/pdf#page=2). A stellar continuum and a narrow hydrogen line weight the response differently. The PHEBUS comparison gives 3.2 when referred to the start of operations. This yields [κ](https://arxiv.org/pdf/2601.15443v2#page=4) = 4.1 / 3.2 ≈ 1.28. Confirming the scale independently requires a calibration at Lyα itself.
 
+### What else enters the beam?
+
+Within 2° of 10 Lac, the [TD-1 catalogue](https://heasarc.gsfc.nasa.gov/W3Browse/all/td1.html) lists 20 neighbours. The 18 measured at 156.5 nm together supply 121% of the target flux in that band. HD 214168 and HD 214993 at 0.878° and 1.250° dominate. The three neighbours of η UMa have a combined flux consistent with zero at this wavelength.
+
+![The fields of 10 Lac and η UMa on 5 May 2020. Dots show 275 and 347 rays. Squares identify three bright neighbours per field.](../plots/swan-rays.svg)
+
+[Switch year and sensor](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield). The cross marks the target. The solid aperture has radius 2°. Dashed circles mark the 2.5–4° sky annulus. Squares mark the three brightest positive neighbours within 4°. Marker size is independent of brightness. Contamination depends on where the rays fall and how the two passbands differ.
+
+### Does matching total flux suffice?
+
+From 45 map pairs we recovered [58,300 rays](../../data/swan/README.md) in four fields including Sirius and Vega. Sum the stellar profiles with TD-1 weights, fit an amplitude and a tilted sky to alternating packets, predict the rest and swap the two groups. All pixels of a packet stay together.
+
+![For 10 Lac on SU+Z the flux ratio approaches one while prediction errors exceed those from a single star.](../plots/swan-held.svg)
+
+*Rows give year and sensor. Squares compare inferred flux with the standard-star prediction. Circles compare held-out RMS with and without neighbours. Look for a flux ratio near one and an error ratio below one.*
+
+[Select σ = 0.75°](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit), pixel correction and the 156.5 nm band. In 2020 the flux ratio for 10 Lac on +Z changes from 1.710 to 1.059. Yet errors rise on all nine +Z maps and fall on all six −Z maps. Overall, 17 of 23 −Z maps improve and none of the 22 +Z maps do. For η UMa the median error ratio stays within 0.001 of unity in all six groups.
+
+### How has SWAN sensitivity changed?
+
+The coefficient G converts counts per second to rayleighs. A less sensitive detector records fewer counts at fixed brightness, so G increases. [Compare epochs](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) by dividing the 2015 value of G by that for each epoch.
+
+| Year | G for SU+Z | Response +Z | G for SU−Z | Response −Z |
+|---|---:|---:|---:|---:|
+| 2015 | 2.866 | 100% | 10.198 | 100% |
+| 2020 | 2.912 | 98.4% | 13.435 | 75.9% |
+| 2025 | 3.183 | 90.0% | 17.695 | 57.6% |
+
+![Two-degree apertures on Sirius and Vega give 90% of the 2015 response on +Z and 58% on −Z in 2025.](../plots/swan-history.svg)
+
+The table uses 2° apertures. Varying method and profile width gives 83.0–90.0% and 55.3–57.6% in 2025. High-voltage readouts were stable. The stars trace the combined broadband response of the optics and detector at three epochs. The intervening history remains unknown.
+
+### Can we repeat the PHEBUS calibration?
+
+[Pryor et al.](https://doi.org/10.3847/PSJ/ad7502) cite a private communication for the 2020 coefficient of 3.8. Our [ESA inventory](../../data/swan/phebus.csv) for that year contains 366 temperature, 366 current and 16 scanner-position records. Replication requires spectra, backgrounds and matched sightlines.
+
+[Compare 13 scales](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha) for three solar flux series. Eleven scenarios assume that 3.8 refers to +Z and that stellar changes carry over to Lyα. They account for each sensor's share of the aperture and the relative correction already applied to the map.
+
+![Water production on 16 dates from Tan et al., with a uniform 3.2/4.1 factor and with the conditional 2° aperture transfer.](../plots/swan-lyalpha.svg)
+
+Using EXIS solar flux, the median absolute percentage difference from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) is 21.41% on the original scale, 36.88% for 3.2/4.1 and 26.22% for the aperture transfer. Both the hydrogen model and sky subtraction affect these estimates. Closer agreement alone cannot validate a calibration.
+
 ### Archived comparison from 2.10
 
 ![The older pointing reconstruction incorrectly assigned a single sensor to each month. The archived time offsets and rates reproduce version 2.10](../plots/scan-clock.svg)

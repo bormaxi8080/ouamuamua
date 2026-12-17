@@ -22,7 +22,7 @@ for(let i=1;i<=12;i++) filenames.set('models/'+String(i).padStart(2,'0'),'models
 
 function rewrite(href,src) {
   const site = 'https://bormaxi8080.github.io/ouamuamua/'
-  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|compare(?:\/(?:orbits|chemistry|dust|profiles|questions|audit|reduction|retrieval|calibration|repeat|validation(?:\/(?:noise|gls|lines|standards|exposures|filters|footprint|response|excitation|crossvisit|masking|precision23|ethane|dispersion|methane17))?|systematics(?:\/(?:kernels|shifts|seasons|transport|neighbors|sampling))?))?|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
+  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|compare(?:\/(?:orbits|chemistry|dust|profiles|questions|audit|reduction|retrieval|calibration|repeat|validation(?:\/(?:noise|gls|lines|standards|exposures|filters|footprint|response|excitation|crossvisit|masking|precision23|ethane|dispersion|methane17|uvfield|swanfit|swanhistory|lyalpha))?|systematics(?:\/(?:kernels|shifts|seasons|transport|neighbors|sampling))?))?|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
   if (href.startsWith("https://") || href.startsWith("#")) return href
   if (/^[a-z]+:/i.test(href)) throw new Error('Unexpected protocol in '+src)
   const [file,fragment] = href.split('#')
@@ -82,6 +82,8 @@ function tables(files){
 const comparison=tables(['orbits','atlas','miri','phase','dust','polarimetry'].map(name=>'comparison/'+name))
 Object.assign(comparison,tables(['flyby/events','audit/co','audit/carbon','audit/methane','audit/water','audit/emission','audit/reflection']))
 Object.assign(comparison,tables(['weights','signal','recovery','mixtures','transfer','clocks','fields','ring'].map(name=>'reduction/'+name)))
+const swan=tables(['rings','td1','examples','comparison','history','scenarios','errors'].map(name=>'swan/'+name))
+for(const [name,rows] of Object.entries(swan))comparison['s18_'+name]=rows
 const methane=tables(['replay','centroids','slopes','sensitivity'].map(name=>'methane/'+name))
 for(const [name,rows] of Object.entries(methane))comparison['ch_'+name]=rows
 const c03=tables(['pairs','water','ratios'].map(name=>'transfer/'+name))
@@ -137,6 +139,9 @@ const assets=['scripts/claims.py','data/astrometry/residuals.csv','research/clai
  'research/doi-status.csv','research/crossref-status.csv','data/flyby/events.csv','data/galaxy/encounters.csv',
  'research/sources.csv','research/citations.dot','research/library.csl.json','research/library.ris','research/library.bib',
  'data/mission/transfers.csv','data/mission/assists.csv','data/orbital/distances.csv']
+for(const f of fs.readdirSync('../data/swan').sort()){
+  if(f.endsWith('.csv'))assets.push('data/swan/'+f)
+}
 for(const f of fs.readdirSync('../data/methane').sort()){
   if(f.endsWith('.csv'))assets.push('data/methane/'+f)
 }

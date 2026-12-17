@@ -218,6 +218,8 @@ function profiles(){
   scan:tr('SWAN · архив 2.10','SWAN · 2.10 archive'),precision:tr('Поляризация 2I','2I polarisation')}
  const validation:Row={noise:tr('Прогноз шума','Noise prediction'),gls:tr('Вода и корреляции','Water and correlations'),
   crossvisit:tr('Перенос между визитами','Across visits'),masking:tr('Линии в полосе воды','Water band masks'),
+  uvfield:tr('Поля и лучи SWAN','SWAN fields and rays'),swanfit:tr('Соседи и прогноз SWAN','SWAN field prediction'),
+  swanhistory:tr('Отклик SWAN по годам','SWAN response over time'),lyalpha:tr('Вода и шкала Lyα','Water and the Lyα scale'),
   ethane:tr('Этан в спектре CH₃D','Ethane in the CH₃D spectrum'),
   dispersion:tr('Шкала NIRSpec','NIRSpec dispersion'),methane17:tr('Чувствительность D/H','D/H sensitivity'),
   precision23:tr('CO₂/H₂O и округление','CO₂/H₂O and rounding'),
@@ -239,11 +241,24 @@ function profiles(){
   const centering=select('centering',tr('Центр','Centre'),[['profile',tr('По профилю','Fitted profile')],['integer',tr('С округлением','Rounded')],['alternate',tr('Другая полоса','Alternate band')]])
   const anchor=select('anchor',tr('Центр отсчёта','Registration'),[['peak',tr('По континууму','Continuum')],['track',tr('По FITS','FITS position')]])
   const model=select('model',tr('Ошибки','Noise model'),[['joint',tr('Совместная','Joint')],['clean',tr('Без повторных пиков при обучении','Peaks removed in training')],['diagonal',tr('Диагональная','Diagonal')]])
+  const widths=['0.75','0.55','0.65','0.85','0.95']
+  const sensors=[['1','SU+Z'],['-1','SU−Z']]
+  const starChoice=select('field',tr('Звезда','Star'),[['10Lac','10 Lac'],['EtaUMa','η UMa']])
+  const trials=[['aperture/0',tr('Апертура 2°','2° aperture')],...['flat','raw'].flatMap(k=>widths.map(w=>[k+'/'+w,
+   (k==='raw'?tr('Исходные','Raw'):tr('С выравниванием','Pixel corrected'))+' · σ '+num(+w)+'°']))]
   const choices:Row={
    crossvisit:select('target',tr('Визиты','Visits'),[['71','007 → 071'],['72','007 → 072'],['73','007 → 073'],['74','007 → 074'],['6',tr('005 → 006 · фон','005 → 006 · sky')]])+
     select('part',tr('Диапазон','Band'),[['test',tr('Контрольный','Test')],['train',tr('Как при обучении','Training wavelengths')],['lines',tr('Полоса линий','Line band')]])+
     model+select('measure',tr('Масштаб','Scaling'),[['calibrated',tr('По опорному визиту','From reference visit')],['raw',tr('Без поправки','Unscaled')]]),
    masking:model+select('quantity',tr('Показатель','Quantity'),[['Q27','Q · 10²⁷ s⁻¹'],['opr','OPR'],['T_K','T · K'],['chi2_red','χ²ν']]),
+   uvfield:starChoice+list('epoch',tr('Год','Year'),['2020','2015','2025'])+select('sensor',tr('Датчик','Sensor'),sensors)+
+    select('band',tr('Полоса TD-1','TD-1 band'),[['1565',num(156.5)+' nm'],['1965',num(196.5)+' nm']]),
+   swanfit:starChoice+select('sigma',tr('Ширина σ','Width σ'),widths.map(w=>[w,num(+w)+'°']))+
+    select('pixels',tr('Элементы датчика','Detector pixels'),[['flat',tr('С выравниванием','Pixel corrected')],['raw',tr('Исходные','Raw')]])+
+    select('band',tr('Модель соседей','Neighbour model'),[['uv1565',num(156.5)+' nm'],['uv1965',num(196.5)+' nm']]),
+   swanhistory:select('trial',tr('Метод','Method'),trials),
+   lyalpha:select('scale',tr('Шкала Lyα','Lyα scale'),[['paper/0',tr('По статье','Paper')+' · 3.2 / 4.1'],['map/0',tr('Исходная карта','Original map')],...trials])+
+    select('sun',tr('Солнечный поток','Solar flux'),[['EXIS','EXIS'],['LYRA','LYRA'],['scaled',tr('LYRA с поправкой','Rescaled LYRA')]]),
    ethane:select('block',tr('Каналы CH₃D','CH₃D channels'),Array.from({length:11},(_,i)=>[String(100-i*10),(100-i*10)+'–'+(109-i*10)])),
    dispersion:select('profile',tr('Подгонка линий','Line fit'),[['linear',tr('Линейный фон','Linear baseline')+' · ±3.4 nm'],
     ['wide',tr('Широкое окно','Wide window')+' · ±4 nm'],['curve',tr('Квадратичный фон','Quadratic baseline')],['weighted',tr('Веса по ошибкам','Error weights')]]),
@@ -336,7 +351,7 @@ function profiles(){
  }
  function audit(){
   const study=val('study')
-  const folder=['ethane','dispersion','methane17'].includes(study)?'methane':['crossvisit','masking','precision23'].includes(study)?'transfer':['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
+  const folder=['uvfield','swanfit','swanhistory','lyalpha'].includes(study)?'swan':['ethane','dispersion','methane17'].includes(study)?'methane':['crossvisit','masking','precision23'].includes(study)?'transfer':['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
   const refs='https://github.com/bormaxi8080/ouamuamua/blob/main/data/'+folder+'/README.md'
   const options=Object.fromEntries([...elem('settings').querySelectorAll('select')].map(el=>[el.id.slice(4),el.value]))
   const metric=(name:string,value:string)=>`<div><span>${name}</span><strong>${value}</strong></div>`
@@ -391,6 +406,81 @@ function profiles(){
    const curves=series.map(([field,label]):Series=>({label,scatter:true,
     points:rows.map((r,i):Point=>[i+1,+r[field],'',(labels[i]??pointing+' '+(i+1))+' · '+label+' '+num(+r[field],4)]).filter((_,i)=>valid(rows[i],field))}))
    return '<div class="phys-key">'+key.join('')+'</div>'+plot(title,caption,rows.map((_,i)=>i+1),levels,curves)
+  }
+  const swanLinks='<a href="https://swan.projet.latmos.ipsl.fr/data/">SWAN ↗</a>'
+  const uvLink='<a href="#compare/validation/swanfit">'+tr('Проверить модель','Test the fit')+' →</a>'
+  if(study==='uvfield'){
+   const star=val('field'),band=val('band')
+   const rows=data.s18_rings.filter(r=>r.star===star&&r.band===band)
+   const points=data.s18_examples.filter(r=>r.star===star&&r.date.startsWith(val('epoch'))&&r.side===val('sensor'))
+   const sources=data.s18_td1.filter(r=>r.star===star&&r.target==='0'&&+r.r<=4&&+r['f'+band]>0)
+   const bright=sources.sort((a,b)=>+b['f'+band]-+a['f'+band]).slice(0,3)
+   const total=rows.slice(0,2).reduce((sum,r)=>sum+ +r.ratio,0)
+   const a=tr('Лучи SWAN','SWAN rays'),b=tr('Соседи TD-1','TD-1 neighbours')
+   const x=(p:Row)=>(158+ +p.east*35).toFixed(2),y=(p:Row)=>(158- +p.north*35).toFixed(2)
+   const name=star==='10Lac'?'10 Lac':'η UMa'
+   const group=points[0].date+' · '+name+' · '+(val('sensor')==='1'?'SU+Z':'SU−Z')
+   const fields=tr('Восток вправо, север вверх. Круг радиусом 2° и кольцо фона 2,5–4°.','East right, north up. Aperture of 2° with a 2.5–4° sky annulus.')
+   return report(tr('Какие звёзды попали в поле SWAN?','Which stars fall in the SWAN field?'),`
+    <p>${tr('Первая общая карта для обеих звёзд в выбранной группе. В центре находится цель. Точки показывают направления лучей. Квадраты отмечают трёх самых ярких соседей с положительным потоком до 4°.','First shared map for both stars in the selected group. The target is at the centre. Dots mark ray directions. Squares mark the three brightest positive neighbours within 4°.')}</p>
+    <div class="phys-metrics">${metric(a,String(points.length))}${metric(tr('Соседи / цель до 2°','Neighbours / target within 2°'),num(total,7))}</div>
+    <div class="phys-key"><strong style="color:var(--mint)">● ${a}</strong><strong style="color:var(--gold)">■ ${b}</strong></div>
+    <figure><figcaption>${group}</figcaption><svg style="max-width:420px;height:auto" role="img" aria-label="${group} · ${fields}" viewBox="0 0 316 316">
+    <path d="M18 158H298 M158 18V298" fill="none" stroke="var(--rule)"/>
+    ${[2,2.5,4].map(r=>`<circle cx="158" cy="158" r="${r*35}" fill="none" stroke="var(--ink)" stroke-opacity=".64" stroke-dasharray="${r===2?'none':'4 4'}"/>`).join('')}
+    ${points.map(p=>`<circle cx="${x(p)}" cy="${y(p)}" r="1.9" fill="var(--mint)" fill-opacity=".75"><title>${p.packet} · ${p.pixel} · ${num(+p.cps,1)} s⁻¹</title></circle>`).join('')}
+    ${bright.map((p,i)=>`<g transform="translate(${x(p)} ${y(p)})"><rect x="-4" y="-4" width="8" height="8" fill="var(--gold)" stroke="var(--bg)"/><title>${i+1} · HD ${p.hd} · ${num(+p.r)}°</title></g>`).join('')}
+    <path d="M151 158H165 M158 151V165" stroke="var(--ink)" stroke-width="2.5"/>
+    </svg><div class="cmp-axis">${fields}</div></figure>
+    ${table(b,['№','HD',tr('Расстояние','Distance'),tr('Восток','East'),tr('Север','North')],bright.map((r,i)=>[String(i+1),r.hd||'—',...['r','east','north'].map(k=>num(+r[k])+'°')]))}
+    ${table(tr('Кольца каталога','Catalogue rings'),['№','r · °',tr('Измерены','Measured'),tr('Сумма / цель','Sum / target')],rows.map((r,i)=>[String(i+1),num(+r.low)+'–'+num(+r.high),r.valid+' / '+r.n,num(+r.ratio,7)]))}
+    <p>${tr('При смене года изменяется покрытие лучами. Каталог остаётся тем же. В суммах сохранены отрицательные измерения. У η UMa на 156,5 нм сумма до 2° согласуется с нулём.','Changing the year changes ray coverage. The catalogue stays fixed. Sums retain negative fluxes. For η UMa at 156.5 nm the sum within 2° is consistent with zero.')}</p>`,
+    rows.map(r=>({...r,date:points[0].date,side:val('sensor'),rays:String(points.length)})),['rings','td1','examples','coverage','beams'],uvLink+swanLinks)
+  }
+  if(study==='swanfit'){
+   const sample=data.s18_comparison.filter(r=>r.star===val('field')&&r.width===val('sigma')&&r.correction===val('pixels'))
+   const rows:Row[]=sample.filter(r=>r.model===val('band')).sort((a,b)=>+a.year-+b.year||+b.side-+a.side).map(r=>({
+    ...r,single:sample.find(s=>s.side===r.side&&s.year===r.year&&s.model==='single')!.ratio}))
+   const names=rows.map(r=>r.year+(r.side==='1'?' +Z':' −Z'))
+   const one=tr('Одна звезда','Single star'),many=tr('С соседями','With neighbours')
+   return report(tr('Улучшают ли соседи прогноз?','Do neighbours improve the prediction?'),`
+    <p>${tr('Сравниваем оценку потока с прогнозом по Сириусу и Веге. На графике единица означает совпадение. В последнем столбце таблицы указано число карт, на которых модель с соседями точнее предсказала лучи вне подгонки.','Compare the flux estimate with a prediction from Sirius and Vega. A value of one means agreement. The last column counts maps where the neighbour model predicts held-out rays more accurately.')}</p>
+    ${dots(tr('Измерение / прогноз','Measured / predicted'),rows,names,[['single',one],['ratio',many]],.5)}
+    ${table('SWAN · TD-1',['№',tr('Год и датчик','Year and sensor'),one,many,tr('Отношение ошибок','Error ratio'),tr('Улучшено','Improved')],rows.map((r,i)=>[String(i+1),names[i],...numberCells(r,['single','ratio','test_ratio']),r.wins+' / '+r.n]))}
+    <p>${tr('Пакеты поочерёдно служат для подгонки и проверки. Отношение ошибок меньше единицы означает меньшую ошибку с соседями. Более точная общая яркость может сочетаться с худшим прогнозом отдельных лучей.','Alternating packets swap training and test roles. An error ratio below one favours the neighbour model. Closer agreement in total brightness can coincide with worse predictions of individual rays.')}</p>`,
+    rows,['comparison','profiles','pixels','td1'],swanLinks+'<a href="#compare/validation/uvfield">TD-1 →</a>')
+  }
+  if(study==='swanhistory'){
+   const rows=data.s18_history.filter(r=>r.method+'/'+r.width===val('trial')).sort((a,b)=>+a.year-+b.year||+b.side-+a.side)
+   const series:Series[]=['1','-1'].map((side,i)=>({label:i?'SU−Z':'SU+Z',scatter:true,dx:i?4:-4,
+    points:rows.filter(r=>r.side===side).map(r=>[+r.year,100*+r.relative,'',r.year+' · '+num(100*+r.relative,1)+'%'])}))
+   return report(tr('Как менялся отклик SWAN?','How did the SWAN response change?'),`
+    <p>${tr('Сириус и Вега задают масштаб для каждого датчика отдельно. На графике показана чувствительность относительно 2015 года. Коэффициент G переводит частоту отсчётов в яркость в рэлеях. Если G растёт, число отсчётов на единицу яркости падает.','Sirius and Vega set the scale separately for each sensor. The chart shows sensitivity relative to 2015. The coefficient G converts count rate to rayleighs. Larger G means fewer counts per unit brightness.')}</p>
+    <div class="phys-key"><strong style="color:var(--mint)">● SU+Z</strong><strong style="color:var(--gold)">■ SU−Z</strong></div>
+    ${plot(tr('Отклик к 2015 году, %','Response relative to 2015, %'),tr('Год','Year'),[2015,2020,2025],[0,50,100],series)}
+    ${table('G · R / (s⁻¹)',['№',tr('Год','Year'),'SU','G',tr('Отклик, %','Response, %'),'P16–P84 · %',tr('Отсчёт HV','HV readout')],rows.map((r,i)=>[String(i+1),r.year,r.side==='1'?'+Z':'−Z',num(+r.gain,4),num(+r.relative*100,2),num(+r.lo*100,1)+'–'+num(+r.hi*100,1),num(+r.hv,2)]))}
+    <p>${tr('Интервал показывает разброс при повторной выборке дат наблюдений. Напряжение не определяет полную чувствительность. Звёзды ограничивают широкополосный отклик, перенос на Lyα требует отдельного допущения.','The interval reflects resampling observing dates. Voltage does not determine total sensitivity. The stellar response is broadband. Transferring it to Lyα requires a separate assumption.')}</p>`,
+    rows,['history','units','pixels','comparison'],swanLinks+'<a href="#compare/validation/lyalpha">Lyα →</a>')
+  }
+  if(study==='lyalpha'){
+   const test=val('scale'),src=val('sun')
+   const rows=data.s18_scenarios.filter(r=>r.method+'/'+r.width===test&&r.source===src)
+   const errors=data.s18_errors.filter(r=>r.method+'/'+r.width===test&&r.source===src)
+   const names=[tr('Расчёт','Estimate'),tr('Tan и соавт.','Tan et al.')]
+   const curves:Series[]=['Q28','published'].map((k,i)=>({label:names[i],scatter:true,dx:i?2:-2,
+    points:rows.map(r=>[+r.date.slice(8)+(r.date.slice(5,7)==='12'?30:0),+r[k],'',r.date+' · '+num(+r[k])])}))
+   const top=Math.ceil(Math.max(...rows.flatMap(r=>[+r.Q28,+r.published])))
+   const note=test==='map/0'?tr('Исходная яркость карты без дополнительного множителя.','Map brightness without further scaling.'):
+    test==='paper/0'?tr('Для всех дат применяется один и тот же множитель 3,2 / 4,1.','Apply the same factor of 3.2 / 4.1 on all dates.'):
+    tr('Сценарий предполагает, что отклик в Lyα менялся так же, как у звёзд. Опора 2020 года равна 3,8 Рл на отсчёт/с. Доля SU+Z оценена по пересечению апертуры с лучами.','This scenario assumes the Lyα response tracked the stars. The 2020 anchor is 3.8 R per count/s. The SU+Z share uses ray overlap with the aperture.')
+   return report(tr('Как шкала Lyα влияет на расход воды?','How does the Lyα scale affect water production?'),`
+    <p>${note} ${tr('Показана медиана абсолютных отклонений от опубликованных значений в процентах.','The figures give median absolute percentage differences from the published values.')}</p>
+    <div class="phys-metrics">${errors.map(e=>metric(e.month==='all'?tr('Весь период','All dates'):e.month==='11'?tr('Ноябрь','November'):tr('Декабрь','December'),num(+e.medape,2)+'%')).join('')}</div>
+    <div class="phys-key"><strong style="color:var(--mint)">● ${names[0]}</strong><strong style="color:var(--gold)">■ ${names[1]}</strong></div>
+    ${plot('Q(H₂O) · 10²⁸ s⁻¹',tr('Номер дня с 1 ноября 2025, 31 = 1 декабря','Day from 1 November 2025, 31 = 1 December'),[13,20,27,34,41,47],[0,top/2,top],curves)}
+    ${table('3I/ATLAS · 10²⁸ s⁻¹',['№','2025','SU+Z · %',tr('Множитель','Factor'),...names],rows.map((r,i)=>[String(i+1),r.date.slice(5),num(+r.share*100,1),...numberCells(r,['factor','Q28','published'])]))}
+    <p>${tr('В выборке ESA за 2020 год 748 записей PHEBUS описывают температуру, ток и положение сканера. Исходных спектров для независимого измерения коэффициента в этой выборке нет.','The ESA sample for 2020 contains 748 PHEBUS records of temperature, current and scanner position. It supplies no spectra for an independent measurement of the coefficient.')}</p>`,
+    rows,['scenarios','errors','history','phebus','collections','deposits','archive'],'<a href="https://doi.org/10.3847/PSJ/ad7502">Pryor et al. ↗</a><a href="https://arxiv.org/abs/2601.15443v2">Tan et al. ↗</a><a href="#compare/validation/swanhistory">SWAN →</a>')
   }
   const methaneLinks='<a href="https://doi.org/10.5281/zenodo.23246274">Zenodo ↗</a><a href="https://doi.org/10.1038/s41550-026-03002-5">C86 ↗</a>'
   const dhLink='<a href="#compare/validation/methane17">D/H →</a>'
