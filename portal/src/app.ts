@@ -321,7 +321,7 @@ function motionPanel(){
  <section class="motion"><canvas id="track" width="840" height="440" aria-label="${tr('Проекция на эклиптику','Ecliptic projection')}"></canvas><div>
  <small>JPL Horizons · TDB</small><h3 id="stamp"></h3><p id="distance"></p>
  <input id="day" type="range" aria-label="${tr('Дата','Date')}" min="0" max="360" value="216">
- <div class="actions"><button id="move">${tr('Пуск','Play')}</button>${link('#lab/flyby',tr('3D-модель','3D model')+icon('up'))}</div>
+ <div class="actions"><button id="move">${tr('Пуск','Play')}</button>${link('#lab/flyby',tr('3D-модель','3D model')+icon('up'))}<a href="img/1i-flyby.gif" download>${tr('Скачать GIF','Download GIF')}</a></div>
  </div></section>`
 }
 function animateOrbit(){

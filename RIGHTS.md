@@ -12,14 +12,18 @@
 
 ## Иллюстрации из открытых источников
 
-Изображения ESO и ESA/Hubble взяты из общедоступных научных архивов. Мы указываем авторов и источники в соответствии с [условиями ESO](https://www.eso.org/public/copyright/) и [условиями ESA/Hubble](https://esahubble.org/copyright/). По оценке авторов проекта, использование этих изображений в атласе соответствует условиям публикации и не нарушает авторских прав. Эта оценка не распространяется на два старых файла с неподтверждённым происхождением.
+Изображения ESO и ESA/Hubble взяты из общедоступных научных архивов. Мы указываем авторов и источники в соответствии с [условиями ESO](https://www.eso.org/public/copyright/) и [условиями ESA/Hubble](https://esahubble.org/copyright/). По оценке авторов проекта, использование этих изображений в атласе соответствует условиям публикации и не нарушает авторских прав.
 
 ## Сторонние материалы
 
-Фотографии, иллюстрации, цитируемые публикации, чужие данные и программные библиотеки сохраняют условия их правообладателей. См. [сведения об изображениях](img/CREDITS.md), [данные](data/README.md) и [библиотеку](research/README.md). На два исторических файла с неподтверждённым происхождением разрешение от имени проекта не выдаётся. Они исключены из галереи и книжной версии.
+Фотографии, иллюстрации, цитируемые публикации, чужие данные и программные библиотеки сохраняют условия их правообладателей. См. [сведения об изображениях](img/CREDITS.md), [данные](data/README.md) и [библиотеку](research/README.md).
+
+[Анимация пролёта](img/1i-flyby.gif) © 2026 bormaxi8080 и авторы проекта, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru). При использовании укажите авторов, источник, лицензию и изменения. Исходные координаты JPL Horizons указаны в [описании иллюстраций](img/CREDITS.md).
 
 ## English
 
-Original editorial texts, chapter translations and annotations © 2026 bormaxi8080 and project contributors are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the authors, cite the versioned source, link the licence and indicate changes. Original software is available under the [MIT licence](LICENSE). Retain its notice. Third-party papers, images, data and dependencies retain their own terms. See [credits](img/CREDITS.md) before reuse. No permission is granted here for the two unverified legacy files.
+Original editorial texts, chapter translations and annotations © 2026 bormaxi8080 and project contributors are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the authors, cite the versioned source, link the licence and indicate changes. Original software is available under the [MIT licence](LICENSE). Retain its notice. Third-party papers, images, data and dependencies retain their own terms. See [credits](img/CREDITS.md) before reuse.
 
-The atlas draws on the public archives of [ESO](https://www.eso.org/public/copyright/) and [ESA/Hubble](https://esahubble.org/copyright/). The project authors believe that the use of the credited ESO and ESA/Hubble images respects copyright and complies with the archives’ published terms. This assessment excludes the two legacy files of uncertain provenance listed in the [image credits](img/CREDITS.md).
+The atlas draws on the public archives of [ESO](https://www.eso.org/public/copyright/) and [ESA/Hubble](https://esahubble.org/copyright/). The project authors believe that the use of the credited ESO and ESA/Hubble images respects copyright and complies with the archives’ published terms.
+
+[Flyby animation](img/1i-flyby.gif) © 2026 bormaxi8080 and project contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the authors, link the source and license and indicate changes. See [image credits](img/CREDITS.md) for the underlying JPL Horizons data.

@@ -8,8 +8,8 @@ Example for a versioned artifact · Пример ссылки на конкре�
 
 [Версии проекта](CHANGELOG.md) · [Публикации и наборы данных](research/bibliography.md) · [Атрибуция изображений](img/CREDITS.md)
 
-Условия повторного использования зависят от материала. Учитывайте лицензию и авторство каждого изображения, данные об изменениях и правила поставщика данных. Для двух исторических файлов происхождение подтверждено лишь частично. Ссылка на статью не даёт права воспроизводить её в полном объёме. [Оригинальные тексты — CC BY 4.0, код — MIT](RIGHTS.md).
+Условия повторного использования зависят от материала. Учитывайте лицензию и авторство каждого изображения, данные об изменениях и правила поставщика данных. Для [анимации](img/1i-flyby.gif) укажите также [источник координат](data/flyby/requests.csv). Ссылка на статью не даёт права воспроизводить её в полном объёме. [Оригинальные тексты — CC BY 4.0, код — MIT](RIGHTS.md).
 
-Cite the exact tagged artifact and its upstream paper or archive. Follow the attribution and reuse terms for the specific image or dataset. Two legacy media files have incomplete provenance. [Original texts are CC BY 4.0 and project code is MIT](RIGHTS.md). CITATION.cff describes the software.
+Cite the exact tagged artifact and its upstream paper or archive. Follow the attribution and reuse terms for the specific image or dataset. For the [animation](img/1i-flyby.gif), also cite the [vector source](data/flyby/requests.csv). [Original texts are CC BY 4.0 and project code is MIT](RIGHTS.md). CITATION.cff describes the software.
 
 Для архивирования используйте архив тега в [GitHub Releases](https://github.com/bormaxi8080/ouamuamua/releases) вместе с [контрольными суммами исходных таблиц](data/SHA256SUMS). Для регистрации DOI потребуется учётная запись уполномоченного издателя и проверка состава передаваемых файлов. До подтверждения регистрации цитируйте тег.

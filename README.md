@@ -24,7 +24,7 @@
 
 [Observation timeline](https://bormaxi8080.github.io/ouamuamua/#observations) · [Archive data](data/observations/README.md) · [Check 19 numerical claims](https://bormaxi8080.github.io/ouamuamua/#claims) · [Source review](research/review.md) · [Run the calculations](scripts/claims.py)
 
-**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.11.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.11.0.zip)
+**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.12.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.12.0.zip)
 
 [Interactive guide](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline. The original `explorer.html` covers 617 epochs.
 
@@ -85,7 +85,7 @@ python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-[Media archive](docs/en/media.md) · [Image credits](img/CREDITS.md)
+[2017 flyby animation](img/1i-flyby.gif) · [Media archive](docs/en/media.md) · [Image credits](img/CREDITS.md)
 
 [Observatory sensitivity](docs/en/robustness.md) · [Timeline](https://bormaxi8080.github.io/ouamuamua/#timeline) · [Gallery](https://bormaxi8080.github.io/ouamuamua/#gallery) · [FAQ](https://bormaxi8080.github.io/ouamuamua/#faq)
 
@@ -111,7 +111,7 @@ Download and unzip the repository. Open the HTML files in `lab` directly in a br
 
 [CC BY 4.0 · MIT](RIGHTS.md) · [CITATION.cff](CITATION.cff)
 
-The atlas uses images from the public ESO and ESA/Hubble archives under their published terms. The [image credits](img/CREDITS.md) identify the authors, sources and two older files whose provenance remains uncertain.
+The atlas uses images from the public ESO and ESA/Hubble archives under their published terms. The [image credits](img/CREDITS.md) identify the authors, sources and reuse terms. [ESO/M. Kornmesser](https://www.eso.org/public/images/eso1737a/) created the artist’s impression on the book covers.
 
 ## Support the atlas
 

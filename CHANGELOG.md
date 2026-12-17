@@ -2,6 +2,11 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.12.0 — 2026-12-17
+
+- Add a downloadable 110-frame flyby animation based on daily JPL Horizons vectors. The atlas and both guides link to the animation without autoplay. Include it in the offline cache.
+- Remove two unverified legacy images from this edition. Retain the credited original ESO/M. Kornmesser artwork and rebuild the English and Russian books. Previous releases remain unchanged.
+
 ## 2.11.0 — 2026-12-17
 
 - Published six bilingual uncertainty checks, five figures, 18 offline CSV tables and updated PDF and EPUB editions. The previous SWAN reconstruction remains accessible with a correction notice. Verified both EPUBs, offline downloads, touch emulation and 126 automated accessibility states.

@@ -140,7 +140,7 @@ for(const f of fs.readdirSync('../data/observations').sort()){
 }
 for(const folder of ['web','img','lab','figures','docs/plots','output/pdf']){
  for(const f of fs.readdirSync('../'+folder).sort()){
-  if(/\.(?:css|svg|html|js|jpg|pdf|epub|png)$/.test(f)&&f!=='ouamuamua.png')assets.push(folder+'/'+f)
+  if(/\.(?:css|svg|html|js|jpg|pdf|epub|png|gif)$/.test(f))assets.push(folder+'/'+f)
  }
 }
 write('sw.js','const version='+JSON.stringify(version)+';\nconst assets='+JSON.stringify(assets)+';\n'+fs.readFileSync('src/sw.js','utf8'))

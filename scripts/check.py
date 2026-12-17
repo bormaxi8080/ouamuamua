@@ -1294,6 +1294,21 @@ class Publication(unittest.TestCase):
             self.assertFalse(svg.findall('.//{*}script'))
             self.assertNotIn('https://', text(art))
 
+    def test_illustrations(self):
+        credits = text('img/CREDITS.md')
+        for path in (ROOT / 'img').iterdir():
+            if path.suffix.lower() in ('.jpg', '.jpeg', '.gif', '.png', '.webp', '.svg'):
+                self.assertIn('](' + path.name + ')', credits, path.name)
+        # Hash of the unmodified ESO screen rendition, verified against the archive.
+        cover = (ROOT / 'img/eso1737a.jpg').read_bytes()
+        self.assertEqual(hashlib.sha256(cover).hexdigest(),
+                         '5952788177afa6ded02a6aeddab6b98170b273deacdd291a593b9d00f0992c02')
+        self.assertIn('ESO/M. Kornmesser', credits)
+        gif = 'img/1i-flyby.gif'
+        self.assertTrue((ROOT / gif).read_bytes().startswith(b'GIF89a'))
+        for name in ('README.md', 'README.ru.md', 'sw.js', 'web/portal.js'):
+            self.assertIn(gif, text(name), name)
+
     def test_books(self):
         support = json.loads(text('portal/src/support.json'))
         sums = text('output/pdf/SHA256SUMS').splitlines()

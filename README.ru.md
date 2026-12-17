@@ -24,7 +24,7 @@
 
 [Шкала наблюдений](https://bormaxi8080.github.io/ouamuamua/#observations) · [Проверка архивных кадров](data/observations/README.md) · [Проверить 19 чисел](https://bormaxi8080.github.io/ouamuamua/#claims) · [Протокол сверки](research/review.md) · [Код расчётов](scripts/claims.py)
 
-**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.11.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.11.0.zip)
+**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.12.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.12.0.zip)
 
 [Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 
@@ -80,7 +80,7 @@ python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-[Медиаархив](docs/media.md) · [Авторы иллюстраций](img/CREDITS.md)
+[Анимация пролёта 2017 года](img/1i-flyby.gif) · [Медиаархив](docs/media.md) · [Авторы иллюстраций](img/CREDITS.md)
 
 ## Что посмотреть в атласе
 
@@ -108,7 +108,7 @@ python3 scripts/check.py
 
 [CC BY 4.0 · MIT](RIGHTS.md) · [CITATION.cff](CITATION.cff)
 
-В атласе использованы изображения из общедоступных архивов ESO и ESA/Hubble на условиях, опубликованных этими организациями. В [списке иллюстраций](img/CREDITS.md) указаны авторы, источники и два старых файла, происхождение которых пока не подтверждено.
+В атласе использованы изображения из общедоступных архивов ESO и ESA/Hubble на условиях, опубликованных этими организациями. В [списке иллюстраций](img/CREDITS.md) указаны авторы, источники и условия использования. Автор художественной реконструкции на обложках книг — [ESO/M. Kornmesser](https://www.eso.org/public/images/eso1737a/).
 
 ## Поддержать атлас
 

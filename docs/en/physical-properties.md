@@ -4,7 +4,7 @@
 
 ![Artist’s impression of the elongated model](../../img/eso1737a.jpg)
 
-*Artist’s impression by ESO/M. Kornmesser, CC BY 4.0. The grooves and colours are illustrative. Compare the unresolved [telescope image](../../img/eso1737b.jpg).*
+*Artist’s impression by [ESO/M. Kornmesser](https://www.eso.org/public/images/eso1737a/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The grooves and colours are illustrative. Compare the unresolved [telescope image](../../img/eso1737b.jpg).*
 
 ## From magnitudes to flux
 
