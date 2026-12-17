@@ -4,6 +4,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## Unreleased
 
+- Reconstructed three epochs of broadband response, resampled the two standards and propagated 13 scale choices into 624 water-production estimates. Added a tested paired-count estimator for future PHEBUS inputs.
+
 - Replayed four SWAN apertures on 45 sky pairs. Compared isolated sources with two TD-1 field templates on disjoint detector packets at five trial widths.
 
 - Audited the public PHEBUS inventory and DataCite records. Mapped 408 TD-1 sources in four SWAN fields with signed two-band fluxes and uncertainties.

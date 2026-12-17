@@ -696,6 +696,64 @@ class Publication(unittest.TestCase):
             self.assertAlmostEqual(median(ratios),float(c['test_ratio']),places=8)
             self.assertEqual(sum(x<1 for x in ratios),int(c['wins']))
 
+    def test_swan_response_history(self):
+        history = read('swan/history.csv')
+        self.assertEqual(len(history),66)
+        index = {(r['side'],r['year'],r['method'],r['width']):r for r in history}
+        self.assertEqual(len(index),len(history))
+        old = {(r['year'],r['side']):float(r['gain']) for r in read('validation/stars.csv') if r['tilt']=='0'}
+        for (side,year,method,width),r in index.items():
+            gain = float(r['gain'])
+            self.assertAlmostEqual((float(r['sirius'])+float(r['vega']))/2,gain,places=7)
+            self.assertLessEqual(float(r['p16']),float(r['p84']))
+            self.assertLessEqual(float(r['lo']),float(r['hi']))
+            self.assertAlmostEqual(float(r['relative'])*gain,float(index[side,'2015',method,width]['gain']),places=7)
+            if method=='aperture':
+                self.assertAlmostEqual(old[year,side],gain,places=7)
+        cases = read('swan/scenarios.csv')
+        self.assertEqual(len(cases),624)
+        nominal = {(r['date'],r['side']):float(r['nominal']) for r in read('repeat/alignment.csv') if r['ecliptic']=='1'}
+        shares = {r['date']:float(r['plus']) for r in read('repeat/schedule.csv')}
+        for r in cases:
+            d,m,w = r['date'],r['method'],r['width']
+            self.assertAlmostEqual(float(r['share']),shares[d])
+            factor = 0
+            for name,s,share in [('plus','1',shares[d]),('minus','-1',1-shares[d])]:
+                if m in ('paper','map'):
+                    k = 3.2/4.1 if m=='paper' else 1
+                else:
+                    k = 3.8*float(index[s,'2025',m,w]['gain'])/float(index['1','2020',m,w]['gain'])/nominal[d,s]
+                self.assertAlmostEqual(float(r[name]),k,places=8)
+                factor += share*k
+            self.assertAlmostEqual(factor,float(r['factor']),places=8)
+            self.assertAlmostEqual(float(r['original'])*factor,float(r['Q28']),places=8)
+        from statistics import median
+        errors = read('swan/errors.csv')
+        self.assertEqual(len(errors),117)
+        for r in errors:
+            group = [g for g in cases if all(g[k]==r[k] for k in ('method','source','width'))
+                     and r['month'] in ('all',g['date'][5:7])]
+            self.assertEqual(len(group),int(r['n']))
+            self.assertAlmostEqual(median(abs(float(g['ratio'])-1) for g in group)*100,float(r['medape']),places=6)
+
+    def test_phebus_pair_estimator(self):
+        import runpy
+        mod = runpy.run_path(str(ROOT/'analysis/phebus_pairs.py'))
+        reduce = mod['reduce_pairs']
+        example = dict(zip(mod['FIELDS'],'a p1 s1 1 cal geo 180 40 10 20 1 0.000001 0.5 1.1 40 2'.split(),strict=True))
+        result, = reduce([example])
+        self.assertAlmostEqual(result[6],128*math.pi)
+        self.assertAlmostEqual(result[7],8*math.pi*math.sqrt(1.9))
+        self.assertAlmostEqual(result[8],128*math.pi*1.1/40)
+        self.assertAlmostEqual(result[9],result[8]*math.hypot(math.sqrt(1.9)/16,.05))
+        for bad in [[],[example,example],[{}]]:
+            with self.assertRaises(ValueError):
+                reduce(bad)
+        for key,value in [('on_counts','4'),('on_live_s','0'),('area_cm2','nan'),('enclosed','1.1'),
+                          ('side','0'),('off_counts','-1'),('geometry',''),('transfer','inf')]:
+            with self.assertRaises(ValueError):
+                reduce([{**example,key:value}])
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations
