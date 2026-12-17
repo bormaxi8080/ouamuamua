@@ -6,6 +6,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 - Retrieved water columns and spin ratios from 1,004 NIRSpec spaxels. Published a 95-spectrum NASA PSG grid, tests of the Haser conversion, 60 comparisons of the 23 December bands and nine joint methane fits with residual covariance estimates.
 
+- Measured the MIRI response on HD 163466, examined both L1 SWAN detectors and calculated conditional water rates using GOES irradiance and hydrogen trajectories. Tested 150 dust mixtures, including coupled four-sphere clusters, and repeated 120 optical predictions at higher angular resolution.
+
 ## 2.8.0 — 2026-12-17
 
 - Published [six interactive studies](https://bormaxi8080.github.io/ouamuamua/#compare/reduction), [reproduction instructions](data/reduction/README.md), six figures and updated Russian and English PDF and EPUB editions.

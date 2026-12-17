@@ -338,6 +338,81 @@ class Publication(unittest.TestCase):
             corr=float(data[0]['DH_pct'])/math.sqrt(float(data[0]['T_K'])*float(data[3]['DH_pct']))
             self.assertAlmostEqual(corr,float(r['corr_T_DH']),places=7)
 
+    def test_miri_star(self):
+        pixels=read('retrieval/psf.csv')
+        lines={(r['visit'],r['centre_um'],r['r0']):float(r['line_MJy_sr_nm']) for r in read('audit/miri.csv')}
+        models=read('retrieval/blur.csv')
+        self.assertEqual(len(models),40)
+        for r in models:
+            v,u=r['visit'],r['um']
+            self.assertAlmostEqual(lines[v,u,'1']/lines[v,u,'0'],float(r['measured']),places=8)
+            values=[float(r[k]) for k in ('thin','tau03','tau1','tau3')]
+            self.assertEqual(values,sorted(values))
+            if r['length_km']!='0':continue
+            stamp=sorted((math.hypot(float(p['x_as']),float(p['y_as'])),float(p['weight']))
+                         for p in pixels if (p['visit'],p['um'])==(v,u))
+            total=0
+            for radius,w in stamp:
+                for q in (50,80):
+                    if total<q/100<=total+w:self.assertAlmostEqual(radius,float(r['r%d_as'%q]),places=8)
+                total+=w
+            self.assertAlmostEqual(total,1,places=8)
+            self.assertTrue(.23<values[0]<.24)
+            self.assertEqual(bool(r['tau_match']),u!='6.391')
+
+    def test_swan_absolute(self):
+        from statistics import median
+        scans=read('retrieval/sensors.csv')
+        self.assertEqual(len(scans),16)
+        self.assertEqual(sum(int(r['invalid']) for r in scans),1)
+        self.assertEqual(max(int(r['gap_s']) for r in scans),57273)
+        for r in scans:
+            self.assertLess(int(r['unique']),int(r['packets']))
+            self.assertTrue(float(r['early'])<float(r['middle'])<float(r['late']))
+            self.assertRegex(r['sha256'],r'^[0-9a-f]{64}$')
+        for r in read('retrieval/solar.csv'):
+            self.assertAlmostEqual(float(r['W_m2'])*121.567e-9/6.62607015e-34/299792458/1e4/float(r['photons']),1,places=8)
+        rates=read('retrieval/hydrogen.csv')
+        self.assertEqual(len(rates),32)
+        for r in rates:
+            self.assertAlmostEqual(float(r['pressure'])/1.28,float(r['kappa']),places=7)
+            self.assertLess(abs(float(r['middle'])/float(r['kappa'])-1),.006)
+            self.assertTrue(0<float(r['g0'])<float(r['g_comet']))
+        self.assertAlmostEqual(median(abs(float(r['kappa'])/float(r['published'])-1)
+                                      for r in rates if r['history']=='power'),.46034,places=5)
+
+    def test_aggregate_scattering(self):
+        opt=read('comparison/polarimetry.csv')
+        alma=read('audit/alma.csv')
+        grid=read('retrieval/aggregate.csv')
+        phase=read('retrieval/phase.csv')
+        mm=read('retrieval/continuum.csv')
+        self.assertEqual((len(grid),len(phase),len(mm)),(150,330,150))
+        checks=read('retrieval/orientations.csv')
+        self.assertEqual(len(checks),120)
+        self.assertEqual(sum(int(p['flipped']) for p in checks),2)
+        for p in checks:
+            self.assertEqual(float(p['sample256'])*float(p['sample1024'])<0,p['flipped']=='1')
+            base,=[r for r in grid if r['coupled']=='1' and
+                   all(r[k]==p[k] for k in ('shape','radius_um','fraction'))]
+            self.assertEqual(base['P'+p['band']+'18_06'],p['sample256'])
+        for r,m in zip(grid,mm):
+            match=lambda p:all(p[k]==r[k] for k in ('shape','radius_um','coupled'))
+            self.assertTrue(match(m))
+            self.assertEqual((m['fraction'],m['flux106']),(r['fraction'],r['flux106']))
+            chi=sum(((float(m['flux'+z['frequency_GHz']])-float(z['flux_uJy']))/float(z['rms_uJy']))**2
+                    for z in alma if z['fit']=='1')
+            self.assertAlmostEqual(chi,float(m['score']),places=7)
+            f=float(r['fraction'])
+            for z,p in zip(opt,filter(match,phase),strict=True):
+                s,t=[f*float(p[k+'_fine'])+(1-f)*float(p[k+'_large']) for k in ('s','p')]
+                model=100*(s-t)/(s+t)
+                key='P'+z['band']+z['phase_deg'].replace('.','_')
+                self.assertAlmostEqual(float(r[key]),model,delta=1e-6)
+                self.assertEqual(p['used']=='1',float(z['phase_deg'])>20 and z['flag']!='b')
+                if p['used']=='1':chi+=((model-float(z['Pr_pct']))/float(z['error_pct']))**2
+            self.assertTrue(math.isclose(float(r['score']),chi,rel_tol=1e-6))
+
     def test_recalibrated_annuli(self):
         from statistics import mean
         from itertools import product
