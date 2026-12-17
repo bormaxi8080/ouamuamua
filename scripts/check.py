@@ -519,6 +519,34 @@ class Publication(unittest.TestCase):
             if r['windows']=='all' and r['samples'] in ('8','16'):
                 self.assertAlmostEqual(float(r['difference']),seen[r['samples'],r['anchor'],'common',r['position'],'6.391'],places=6)
 
+    def test_miri_prediction_and_quenching(self):
+        from statistics import median
+        widths=[float(r['width_nm']) for r in read('miri/widths.csv') if r['line']=='H13-7'
+                and r['weighted']=='0' and r['radius_nm']=='7']
+        matched={(r['anchor'],r['position']):r for r in read('miri/overlap.csv') if r['line']=='6.391'
+                 and r['sky']=='both' and r['mask']=='common' and r['samples']=='16'}
+        forecasts=read('miri/forecast.csv')
+        self.assertEqual(len(forecasts),320)
+        for r in forecasts:
+            if r['mode']=='nebula':self.assertAlmostEqual(float(r['width_nm']),median(widths))
+            obs=matched[r['anchor'],r['position']][r['region']]
+            self.assertAlmostEqual(float(obs),float(r['measured']),places=5)
+            self.assertAlmostEqual(float(r['measured'])-float(r['predicted']),float(r['residual']),places=6)
+            self.assertEqual(r['boundary'],'0')
+        models=read('miri/excitation.csv')
+        self.assertEqual(len(models),54)
+        A=sum(float(r['A_s']) for r in read('miri/branches.csv'))
+        self.assertAlmostEqual(A,24.034,places=5)
+        for r in models:
+            self.assertAlmostEqual(A,float(r['A_s']))
+            self.assertLess(abs(float(r['thin'])-float(r['ratio'])),.00001)
+            self.assertTrue(.2<float(r['ratio'])<.6)
+            for s in models:
+                if s['km']!=r['km'] or s['frame']!=r['frame']:continue
+                delta=abs(float(r['ratio'])-float(s['ratio']))
+                if s['nodes']==r['nodes']:self.assertLess(delta,.0009)
+                if s['rate']==r['rate']:self.assertLess(delta,.00162)
+
     def test_validation_miri(self):
         files=read('validation/miri_files.csv')
         self.assertEqual([r['visit'] for r in files],['015']*4+['016']*2)

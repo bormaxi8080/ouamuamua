@@ -107,7 +107,7 @@ def extract():
     return spectra
 
 
-def effective(spectra):
+def effective(spectra,*,fixed_nm=None):
     # Local convolution at 0.01 nm sampling. Empty PSG bins are exactly zero.
     from scipy.signal import fftconvolve
     pump=np.array([[float(r[k]) for k in ('T','um','ortho','para')] for r in rows('validation/pumping.csv')])
@@ -139,10 +139,15 @@ def effective(spectra):
                 if not forecast:return data-amplitude*shape
                 x,y,step=bands[TEST]
                 return area(x,y,step),area(x,amplitude*evaluate(2,TEST),step)
-            opt=least_squares(fit,[2.,0.],bounds=([1.,-1.],[4.,1.]))
+            if fixed_nm is None:
+                opt=least_squares(fit,[2.,0.],bounds=([1.,-1.],[4.,1.]))
+                params=opt.x
+            else:
+                opt=least_squares(lambda shift:fit([fixed_nm,shift[0]]),[0.],bounds=(-1.,1.))
+                params=[fixed_nm,opt.x[0]]
             assert opt.success
-            obs,pred=fit(opt.x,True)
-            yield [pos,region,temp,*opt.x,np.sqrt(np.mean(opt.fun**2)),int(any(opt.active_mask)),obs,pred,obs-pred]
+            obs,pred=fit(params,True)
+            yield [pos,region,temp,*params,np.sqrt(np.mean(opt.fun**2)),int(any(opt.active_mask)),obs,pred,obs-pred]
 
 
 if __name__=='__main__':
