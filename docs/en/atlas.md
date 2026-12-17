@@ -46,6 +46,14 @@ Subtracting methanol, formaldehyde and OH from the [archived flux](https://doi.o
 
 One channel contributes 19.3% of χ². Omitting a different sample near the mask edge lowers the fitted D/H from 4.61 to 2.89%. Adding a 5% methane template term to the errors still gives a change of 0.80 percentage points. [Switch rankings](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) or inspect the [contaminant tests](../../data/calibration/blends.csv). Influence by itself does not justify removing a point. The [journal result](https://doi.org/10.1038/s41550-026-03002-5) remains 3.18 ± 0.30%.
 
+### Does one exposure create the slope?
+
+![The flux falls across the mask edge in the median of 20 spectra. The lower panel magnifies four neighbouring channels](../plots/mask-edge.svg)
+
+*Minimum, median and maximum before contaminant subtraction. The dashed line separates five masked samples on the left. Channel zero includes the archive shift of +0.399 nm.*
+
+In [all 20 exposures](../../data/repeat/methane.csv) the left neighbour is brighter than the 3.31495139 μm sample and the right neighbour fainter. The median is 484.30 μJy against 490.50 μJy in the combined archive. This repeated slope does not identify its carrier or justify discarding the channel. The [public archive](https://doi.org/10.5281/zenodo.23246274) still lacks a separate input set for the 3.33% result.
+
 ### How stable is the carbon isotope ratio?
 
 ![Fifteen carbon isotope fits for CO₂ and CO with statistical errors](../plots/carbon.svg)
@@ -137,6 +145,14 @@ Assuming thermal populations, the [published temperatures](https://doi.org/10.38
 
 At 6.391 μm, [223 of 236 annular cells](../../data/calibration/background.csv) have full coverage. Keeping those same cells and replacing a linear baseline with a quadratic one reduces the central integral from 40.34 to 7.30 MJy/sr × nm. The annulus to core ratio rises from 1.086 to 1.730. Its sensitivity limits what it can tell us about the water source.
 
+### Could neighbouring water lines explain the excess?
+
+![At 6.391 μm the measured ring-to-core ratio exceeds predictions even with a 2,000 km water release scale](../plots/fluor-rings.svg)
+
+*Each point represents a separate ±4 nm window at 2 nm spectral resolution. Brightness in the 1–1.5″ annulus is divided by that inside 0.5″.*
+
+We modelled fluorescence outside local thermal equilibrium with [NASA PSG](https://psg.gsfc.nasa.gov/helpatm.php). In the [6.391 μm window](../../data/repeat/windows.csv) only 0.0037% of the calculated water signal leaks in from outside. Using two production rates to assign an effective optical depth at 0.25″, the measured stellar blur gives ratios of 0.245, 0.369 and 0.552 for release scales of 0, 500 and 2,000 km. The observed ratio is 1.086. A beam average cannot fix the spatial opacity. Other molecules and the instrumental spectral profile still need testing.
+
 ### From hydrogen light to water production
 
 ![Published production rates and two SWAN calibrations using simulated hydrogen trajectories](../plots/swan-scale.svg)
@@ -147,15 +163,23 @@ The [trajectory calculation](../../data/retrieval/hydrogen.csv) uses no November
 
 For a power-law production history, the median absolute relative difference from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) is 30.9% before division by 1.28 in their equation 1 and 46.0% afterwards. Agreement alone cannot select a calibration. We used [separate sensor files](../../data/retrieval/sensors.csv) for timing, merged maps for brightness and a 1 nm GOES band as a solar proxy. Independent absolute calibration remains open.
 
-### When did SWAN cross the comet?
+### When did SWAN see the comet?
 
-On 15 December 2025 the map midpoint was nearly eleven hours after the [estimated crossing](../../data/calibration/rays.csv) around 00:33 UTC. The comet moves against a changing background. Motor readouts and two detector offset tables let us identify ray centres within five million km of the nucleus.
+**Correction to 2.10.0.** We previously measured roll from solar north. For these 2025 observations the alternative reference differs by about 7° around the spacecraft axis. Of 6,400 bright rays, 79 fall within one degree of a [set of 26 ultraviolet stars](../../data/repeat/standards.csv). Keeping the recorded ROLL angle and using ecliptic north gives 2,485 matches. A single star may be counted repeatedly.
 
-![November SU−Z crossings fall late in the observation and December SU+Z crossings early. Two choices of calibration are compared with the published production rates](../plots/scan-clock.svg)
+![Ecliptic north yields many more stellar matches. Solar inputs from GOES-18, LYRA and rescaled LYRA give three different water production curves](../plots/stellar-clock.svg)
 
-*Top, time relative to map midpoint in hours. Bottom, water production from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) and two calculations. Days since 1 November. Lines only connect observed dates.*
+*Each date contributes 200 rays per sensor. The lower panel assumes κ = 1. Lines connect individual maps, with days measured from 1 November 2025.*
 
-Across 16 dates with updated pointing and 16 integration steps the median absolute fractional discrepancy is 21.1% at κ = 1 and 36.9% at κ = 1.28. [L2 maps](https://swan.projet.latmos.ipsl.fr/SWAN_l2.html) already give rayleighs. We treat κ separately. [Switching from GOES-18 to GOES-19](../../data/calibration/scan.csv) changes inferred rates by a median 0.19%. A rigid solar rotation shift changes them by 5.83%. Active region evolution remains a limitation.
+In the [revised geometry](../../data/repeat/alignment.csv), 566 footprints overlap the five-million-kilometre aperture and 224 ray centres fall inside. SU+Z contributes in November and both sensors in December. On the map dated 15 December, the [area-weighted crossing](../../data/repeat/schedule.csv) occurred around 23:59 UTC on **14 December**. Alternative sensor weights can move some times by about five minutes.
+
+[Change solar input and κ](https://bormaxi8080.github.io/ouamuamua/#compare/repeat). With GOES-18 the median absolute fractional discrepancy from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) is 21.41% at κ = 1 and 36.81% after dividing by 1.28. Changing the geometry with GOES-18 held fixed shifts production by a median absolute 0.43%. [PROBA2/LYRA](https://proba2.sidc.be/data/LYRA/level3) has a different bandpass and substantial degradation. Its [production estimates](../../data/repeat/rates.csv) differ from GOES-18 by 50.87% in the same statistic. Tying the scales reduces this to 4.87%. Neither comparison establishes the absolute SWAN sensitivity.
+
+### Archived comparison from 2.10
+
+![The older pointing reconstruction incorrectly assigned a single sensor to each month. The archived time offsets and rates reproduce version 2.10](../plots/scan-clock.svg)
+
+*Superseded geometry. Upper panel, offsets from map midpoint in hours. Lower panel, rates at two values of κ. The [old calculation](../../data/calibration/scan.csv) remains available. The [original LATMOS maps](https://swan.projet.latmos.ipsl.fr/SWAN_l2.html) are unchanged.*
 
 ## Motion
 

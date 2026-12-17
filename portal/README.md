@@ -157,3 +157,13 @@ python3 portal/support_qr.py
 JSON сохраняет параметры и основные строки. Ссылки на CSV открывают полные таблицы, в том числе дополнительные данные для вспомогательных таблиц. Их загрузка проверяется в автономном режиме. Для дополнительного теста установите WebKit командой `npx playwright-core install webkit`, укажите CHROME и запустите `npm run touch` из каталога portal после сборки сайта и книг. Тест использует профили устройств и не запускает экранный диктор.
 
 **English.** The six experiments test paired reductions, repeated visits, methane influence, water line depths, SWAN scan timing and polarisation convergence. The JSON export keeps selected settings and primary rows. Complete CSV tables are cached for offline use. The optional touch test uses Chromium and WebKit profiles and opens the actual XHTML from both EPUB files.
+
+## Погрешности · 2.11.0
+
+[Открыть раздел](https://bormaxi8080.github.io/ouamuamua/#compare/repeat) · [Исходные таблицы, код и методика](../data/repeat/README.md)
+
+Начальный экран показывает исправленные времена 16 карт SWAN. В поле «Проверка» доступны сопоставление со звёздами TD-1, отдельные положения JWST, край маски метана, смеси линий MIRI и ориентации пыли 2I. Раздел «Калибровка» хранит прежнюю реконструкцию SWAN с предупреждением.
+
+В сборке восемь таблиц получают префикс repeat_ для разделения одноимённых наборов. Полные спектры доступны как CSV. Сервис-воркер сохраняет все 18 таблиц. JSON включает текущий выбор, строки, источники и ссылку на методику. После изменения таблиц пересоберите графики, сайт и обе книги по командам выше. Проверки test, offline, touch и accessibility проходят по всем шести режимам.
+
+**English.** The Uncertainties view opens at the revised SWAN clock. The study selector switches between six tests. Downloads include the active selection as JSON and full source CSVs. The old pointing model is labelled as archived.

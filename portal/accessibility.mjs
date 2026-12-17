@@ -39,7 +39,7 @@ try{
    await p.click('#theme')
   }
   await p.addScriptTag({content:axe.source})
-  for(const route of ['home','chapters','read/archives','read/evidence','read/physical-properties','library','paper/O06','graph/O05','claims','claim/co-revised','claim/orbit-sheet','observations/acam','observations/niri','observations/gmos','observations/hst','physics/gas','physics/ice','physics/spin','physics/orbit','compare/orbits','compare/chemistry','compare/dust','compare/profiles','compare/audit','compare/reduction','compare/retrieval','compare/calibration','compare/questions','stations','downloads','about','lab']){
+  for(const route of ['home','chapters','read/archives','read/evidence','read/physical-properties','library','paper/O06','graph/O05','claims','claim/co-revised','claim/orbit-sheet','observations/acam','observations/niri','observations/gmos','observations/hst','physics/gas','physics/ice','physics/spin','physics/orbit','compare/orbits','compare/chemistry','compare/dust','compare/profiles','compare/audit','compare/reduction','compare/retrieval','compare/calibration','compare/repeat','compare/questions','stations','downloads','about','lab']){
    await p.evaluate(s=>location.hash=s,route)
    await p.waitForFunction(s=>document.querySelector('main').dataset.route===s,route)
    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))violations.push([width,route,'page overflow'])
@@ -55,8 +55,8 @@ try{
    }
    await audit(p,width+' #'+route)
    if(process.env.CONTRAST==='1')await p.evaluate(()=>scrollTo(0,0))
-   if(route==='compare/audit'||route==='compare/reduction'||route==='compare/retrieval'||route==='compare/calibration'){
-    const studies=route==='compare/calibration'?['visits','influence','depth','scan','precision']:route==='compare/retrieval'?['ratio23','isotopes','star','hydrogen','cluster']:route==='compare/audit'?['methane','co','water','dust']:['beam','masks','grains','clock','ring']
+   if(route==='compare/audit'||route==='compare/reduction'||route==='compare/retrieval'||route==='compare/calibration'||route==='compare/repeat'){
+    const studies=route==='compare/repeat'?['stars','pointings','edge','fluor','orders']:route==='compare/calibration'?['visits','influence','depth','scan','precision']:route==='compare/retrieval'?['ratio23','isotopes','star','hydrogen','cluster']:route==='compare/audit'?['methane','co','water','dust']:['beam','masks','grains','clock','ring']
     for(const study of studies){
      await p.selectOption('#cmp-study',study)
      if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))violations.push([width,study,'page overflow'])

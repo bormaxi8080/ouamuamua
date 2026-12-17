@@ -90,6 +90,16 @@ Within 1″ the mean temperature of 305 cells increases from 19.630 to 19.764 K.
 
 On the following day we can group two molecular measurements into five pairs. At 13 K the central 68% of [3,125 paired resamples](../../data/calibration/visits.csv) give CO₂/H₂O between 0.747 and 0.935. The paired standard error of the ratio of means is 0.111. Resolving the discrepancy in the [paper](https://doi.org/10.3847/2041-8213/ae7443) still requires the authors’ joint fitting procedure.
 
+## Do four independent pointings agree?
+
+[Four individual JWST cubes](../../data/repeat/water.csv) from 22 December 2025 give a mean temperature of 20.48 K within 1″ when centred on a profile fitted at 2.48–2.52 μm. The standard deviation across pointings is 0.215 K. The typical scatter from 512 refits with independent errors is only 0.064 K. A common calibration error could affect all pointings.
+
+![Temperature and ortho-to-para ratio for four pointings. Changing the centring band usually matters less than changing the pointing](../plots/dither-water.svg)
+
+*The horizontal axis numbers the pointings. Lines connect estimates from the two centring bands and from rounding to a whole pixel.*
+
+[Change the registration method](https://bormaxi8080.github.io/ouamuamua/#compare/repeat). Among 305 common cells, fractional shifts reduce the pairwise temperature RMS from 2.55 to 1.77 K. Interpolation also smooths noise. For the ortho-to-para ratio and production rate, [scatter across map means](../../data/repeat/scatter.csv) exceeds the standard error of the difference between reductions of the same observations. These statistics answer different questions. The 1.03 versus 0.955 discrepancy on the following day remains unresolved.
+
 ## A Solar System comparison
 
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.

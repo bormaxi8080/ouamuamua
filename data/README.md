@@ -4,7 +4,8 @@
 
 | Вопрос | Источник и уровень обработки | Что можно проверить |
 |---|---|---|
-| Насколько устойчивы выводы? | [Калибровки и ошибки](calibration/README.md) | [Пары JWST](calibration/paired.csv), [каналы CH₄](calibration/influence.csv), [MIRI](calibration/depth.csv), [время SWAN](calibration/scan.csv), [сходимость](calibration/precision.csv) |
+| Что меняется при повторных измерениях? | [Погрешности и поправка SWAN](repeat/README.md) | [JWST](repeat/scatter.csv), [SWAN](repeat/schedule.csv), [MIRI](repeat/windows.csv), [пыль](repeat/polar.csv) |
+| Насколько устойчивы выводы? | [Калибровки и ошибки](calibration/README.md) | [Пары JWST](calibration/paired.csv), [каналы CH₄](calibration/influence.csv), [MIRI](calibration/depth.csv), [время SWAN до поправки 2.11](calibration/scan.csv), [сходимость](calibration/precision.csv) |
 | Как измерить температуру и выход воды? | [JWST, SWAN, GOES и модели рассеяния](retrieval/README.md) | [Карта](retrieval/spaxels.csv), [ковариации](retrieval/covariance.csv), [водород](retrieval/hydrogen.csv), [пыль](retrieval/aggregate.csv) |
 | Что меняет повторная обработка? | [20 кадров NRS2 и 48 карт SWAN](reduction/README.md) | [Кольцо](reduction/ring.csv), [небо](reduction/fields.csv), [расход воды](reduction/recovery.csv), [размытие](reduction/transfer.csv), [метан](reduction/weights.csv), [смеси пыли](reduction/mixtures.csv) |
 | Как влияют фон и апертура? | [Проверка спектров и моделей](audit/README.md) | [CO](audit/co.csv), [изотопы углерода](audit/carbon.csv), [метан](audit/methane.csv), [вода](audit/water.csv), [поляризация](audit/reflection.csv) |

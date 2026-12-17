@@ -2187,6 +2187,7 @@
       orbits: tr2("Пролёты", "Flybys"),
       chemistry: tr2("Наблюдения", "Observations"),
       dust: tr2("Пыль 2I", "2I dust"),
+      repeat: tr2("Погрешности", "Uncertainties"),
       calibration: tr2("Калибровка", "Calibration"),
       retrieval: tr2("Физика комы", "Coma physics"),
       reduction: tr2("Повторный анализ", "Reanalysis"),
@@ -2453,15 +2454,30 @@
       visits: tr2("Пять визитов", "Five visits"),
       influence: tr2("Метан по каналам", "Methane channels"),
       depth: tr2("Линии MIRI", "MIRI lines"),
-      scan: tr2("Время прохода SWAN", "SWAN passage times"),
+      scan: tr2("SWAN · архив 2.10", "SWAN · 2.10 archive"),
       precision: tr2("Поляризация 2I", "2I polarisation")
     };
-    const analysisMode = mode === "reduction" || mode === "retrieval" || mode === "calibration";
-    const menu = mode === "calibration" ? calibrations : mode === "retrieval" ? retrievals : mode === "reduction" ? reductions : studies;
+    const repeats = {
+      timing: tr2("Время SWAN и Солнце", "SWAN and the Sun"),
+      stars: tr2("Опорные звёзды", "Reference stars"),
+      pointings: tr2("Четыре положения JWST", "Four JWST pointings"),
+      edge: tr2("Край маски метана", "Methane mask edge"),
+      fluor: tr2("Смеси линий MIRI", "MIRI blends"),
+      orders: tr2("Пыль и ориентация", "Dust orientation")
+    };
+    const analysisMode = mode === "reduction" || mode === "retrieval" || mode === "calibration" || mode === "repeat";
+    const menu = mode === "repeat" ? repeats : mode === "calibration" ? calibrations : mode === "retrieval" ? retrievals : mode === "reduction" ? reductions : studies;
     const auditFields = () => select("study", tr2("Проверка", "Study"), Object.entries(menu)) + '<div id="cmp-settings"></div>';
     function configureStudy() {
       const list = (key, label, values) => select(key, label, values.map((s) => [s, s]));
+      const centering = select("centering", tr2("Центр", "Centre"), [["profile", tr2("По профилю", "Fitted profile")], ["integer", tr2("С округлением", "Rounded")], ["alternate", tr2("Другая полоса", "Alternate band")]]);
       const choices = {
+        timing: select("solar", tr2("Солнечный ряд", "Solar series"), [["EXIS", "GOES-18"], ["LYRA", "PROBA2 / LYRA"], ["scaled", tr2("LYRA с поправкой масштаба", "Rescaled LYRA")]]) + select("kappa", "κ", [["adjusted", num2(1.28)], ["Q28", "1"]]),
+        stars: select("sensor", tr2("Датчик", "Sensor"), [["both", tr2("Оба", "Both")], ["1", "SU+Z"], ["-1", "SU−Z"]]),
+        pointings: centering + select("quantity", tr2("Величина", "Quantity"), [["T_K", "T · K"], ["opr", "OPR"], ["Q27", "Q · 10²⁷ s⁻¹"]]),
+        edge: centering + list("point", tr2("Визит", "Visit"), ["7", "71", "72", "73", "74"]),
+        fluor: list("lsf", tr2("Ширина, нм", "FWHM, nm"), ["2", "1.8", "2.2"]) + select("halo", tr2("Источник воды", "Water release"), [["nucleus", tr2("У ядра", "Nucleus")], ["km500", "500 km"], ["km2000", "2 000 km"]]),
+        orders: select("geometry", tr2("Форма", "Shape"), [["tetra", tr2("Тетраэдр", "Tetrahedron")], ["chain", tr2("Цепочка", "Chain")]]) + select("mixture", tr2("Радиусы, мкм", "Radii, μm"), [["extended", "0.08–0.28"], ["previous", "0.08–0.20"], ["single_size", "0.28"]]) + select("portion", tr2("Доля площади", "Area share"), [["0.5", "50%"], ["0.2", "20%"], ["0.05", "5%"]]),
         blocks: select("quantity", tr2("Величина", "Quantity"), [["T_K", "T · K"], ["opr", "OPR"], ["Q27", "Q · 10²⁷ s⁻¹"]]) + list("block", tr2("Сторона блока · 0,1″", "Block side · 0.1″"), ["4", "1", "2", "6"]),
         visits: list("poly", tr2("Степень фона", "Baseline degree"), ["2", "3"]) + select("thin", "CO₂", [["0", tr2("С поглощением", "With opacity")], ["1", tr2("Тонкий слой", "Optically thin")]]),
         influence: select("floor", tr2("Добавка к ошибке", "Added uncertainty"), [["0", "0%"], ["0.02", "2%"], ["0.05", "5%"]]) + select("rank", tr2("Сортировка", "Rank by"), [["delta_pp", "|Δ D/H|"], ["share", "χ²"]]),
@@ -2528,6 +2544,105 @@
     <p>${tr2("Одна ячейка занимает 1° по долготе вправо и 1° по широте вверх. Круг показывает апертуру в середине наблюдения. Тёплые цвета означают избыток в единицах карты, синие — дефицит. Штрих отмечает пропуск.", "Each cell spans 1° in longitude to the right and 1° in latitude upwards. The circle marks the mid-exposure aperture. Warm colours indicate excess in map units, blue tones a deficit. A slash marks missing data.")}</p></figure>`;
       }
       const atlasLink = '<a href="#read/atlas">3I / ATLAS →</a>';
+      if (study === "timing") {
+        const key = val("kappa");
+        const rows = data.repeat_rates.filter((r) => r.source === val("solar")).map((r) => ({ ...r, ...data.repeat_schedule.find((s) => s.date === r.date) }));
+        const errors = rows.map((r) => 100 * Math.abs(+r[key] / +r.published - 1)).sort((a, b) => a - b);
+        const names2 = [tr2("Статья", "Published"), tr2("Модель", "Model")];
+        const series = ["published", key].map((k, i) => ({ label: names2[i], points: rows.map((r) => [(Date.parse(r.utc + "Z") - Date.UTC(2025, 10, 1)) / 864e5, +r[k]]) }));
+        return report2(
+          tr2("Когда SWAN наблюдал комету?", "When did SWAN observe the comet?"),
+          `
+    <p>${tr2("В версии 2.11 исправлена ориентация по звёздам TD-1. Время UTC взвешено по площади пересечения лучей с апертурой. Дата карты может отличаться. Показаны доли SU+Z и внешнего ряда обоих датчиков.", "Version 2.11 corrects the roll reference using TD-1 stars. UTC is weighted by footprint overlap. The map date can differ. The table gives the shares of SU+Z and of edge pixels across both sensors.")}</p>
+    <div class="phys-metrics">${metric(tr2("Медиана |Q/Qст − 1|", "Median |Q/Qpub − 1|"), num2((errors[7] + errors[8]) / 2, 2) + "%") + metric(tr2("Масштаб Lyα", "Lyα scale"), num2(+rows[0].scale, 5))}</div>
+    ${legend(names2)}${plot("Q · 10²⁸ s⁻¹", tr2("Дни с 1 ноября 2025", "Days since 1 Nov 2025"), [10, 20, 30, 40, 50], [0, 2, 4, 6], series)}
+    ${table("SWAN · Q · 10²⁸ s⁻¹", [tr2("Карта", "Map"), "UTC · 2025", "+Z, %", tr2("Край, %", "Edge, %"), ...names2], rows.map((r) => [r.date.slice(5), r.utc.slice(5, 16).replace("T", " "), num2(+r.plus * 100, 1), num2(+r.edge * 100, 1), num2(+r.published), num2(+r[key])]))}
+    <p>${tr2("Q делим на κ. У LYRA наблюдается деградация канала. После выравнивания по GOES-18 шкалы связаны. Подтвердить абсолютную калибровку или выбрать κ по этому сравнению нельзя.", "Q is divided by κ. The LYRA channel has degraded. Scaling to GOES-18 ties their amplitudes together. This comparison cannot establish the absolute calibration or select κ.")}</p>`,
+          rows,
+          ["schedule", "rates", "footprint", "lyra"],
+          atlasLink
+        );
+      }
+      if (study === "stars") {
+        const rows = data.repeat_alignment.filter((r) => val("sensor") === "both" || r.side === val("sensor"));
+        const hits = (key) => String(rows.filter((r) => r.ecliptic === key).reduce((s, r) => s + +r.matches, 0));
+        const solar = tr2("Солнечный север", "Solar north"), ecl = tr2("Север эклиптики", "Ecliptic north");
+        const pairs = rows.filter((r) => r.ecliptic === "1").map((r) => {
+          const old = rows.find((s) => s.date === r.date && s.side === r.side && s.ecliptic === "0");
+          return [r.date.slice(5), +r.side > 0 ? "+Z" : "−Z", old.matches, r.matches, num2(+old.error * 100, 2), num2(+r.error * 100, 2)];
+        });
+        return report2(tr2("Где должны быть видны 26 звёзд?", "Where should 26 stars appear?"), `
+    <div class="phys-metrics">${metric(solar, hits("0")) + metric(ecl, hits("1"))}</div>
+    <p>${tr2("Для каждой даты и датчика считаем, сколько из 200 ярчайших лучей попало в пределах 1° от звезды. Одну звезду можно увидеть многократно. Последние столбцы показывают ошибку относительно карты L2 для двух вариантов.", "For each sensor and date, count how many of the 200 brightest rays fell within 1° of a reference star. One star can contribute repeatedly. The final columns give the two errors relative to the L2 map.")}</p>
+    ${table("TD-1 · 2025", [tr2("Дата", "Date"), "SU", solar, ecl, "Δ₁, %", "Δ₂, %"], pairs)}`, rows, ["alignment", "standards", "offsets"], atlasLink);
+      }
+      if (study === "pointings") {
+        const key = val("quantity"), rows = data.repeat_water.filter((r) => r.center === val("centering"));
+        const ref = data.repeat_scatter.find((r) => r.quantity === key);
+        const mean2 = rows.reduce((a, r) => a + +r[key], 0) / rows.length;
+        const sd = Math.sqrt(rows.reduce((a, r) => a + (+r[key] - mean2) ** 2, 0) / (rows.length - 1));
+        return report2(
+          tr2("Повторяется ли оценка по четырём спектрам?", "Do four spectra agree?"),
+          `
+    <div class="phys-metrics">${metric(tr2("Среднее", "Mean"), num2(mean2, 5)) + metric(tr2("Разброс", "Sample SD"), num2(sd, 5)) + metric(tr2("ERR по профилю", "ERR at fitted centre"), num2(+ref.noise, 5))}</div>
+    ${table("G235H · 2025-12-22", ["№", "x", "y", "T · K", "OPR", "Q · 10²⁷ s⁻¹", "χ²ν"], rows.map((r) => [r.position, ...["cx", "cy", "T_K", "opr", "Q27", "chi2"].map((k) => num2(+r[k], 5))]))}
+    <p>${tr2("Для центра по профилю есть 512 подгонок со случайным шумом. Они не учитывают корреляции. Отдельно сравниваем карты по 305 общим ячейкам. Интерполяция сглаживает шум.", "The 512 refits at fitted centres assume independent errors. Separately, 305 matched cells test map registration. Interpolation smooths noise.")}</p>
+    ${table(tr2("Карты · выбранная величина", "Maps · selected quantity"), [tr2("Округление · RMS", "Rounded RMS"), tr2("Интерполяция · RMS", "Interpolated RMS"), tr2("Разброс средних", "SD of means"), tr2("Ошибка разности версий", "SE across versions")], [["rms_integer", "rms_profile", "maps_sd", "block4"].map((k) => num2(+ref[k], 5))])}`,
+          rows,
+          ["water", "scatter", "cells", "draws", "inputs"],
+          atlasLink
+        );
+      }
+      if (study === "edge") {
+        const rows = data.repeat_methane.filter((r) => r.center === val("centering") && r.visit === val("point"));
+        const values = rows.filter((r) => r.position === "1").map((r) => [
+          r.offset,
+          num2(+r.um, 8),
+          +r.offset < 0 ? tr2("Да", "Yes") : tr2("Нет", "No"),
+          ...rows.filter((s) => s.offset === r.offset).map((s) => num2(+s.raw_uJy, 2))
+        ]);
+        return report2(
+          tr2("Что видно у края маски?", "What lies at the mask edge?"),
+          `
+    <p>${tr2("Четыре экспозиции до вычитания примесей. Нулевой канал лежит на 3,31495139 мкм после сдвига +0,399 нм. Пять точек слева исключены из подгонки. Наклон сам по себе не указывает на дефект канала.", "Four exposures before removing contaminants. Channel zero falls at 3.31495139 μm after a +0.399 nm shift. Five samples to the left are masked in the fit. A slope alone cannot identify a defective channel.")}</p>
+    ${table("G395H · 2025-12-23 · μJy", ["Δ", "λ · μm", tr2("Маска", "Masked"), "1", "2", "3", "4"], values)}`,
+          rows,
+          ["methane", "inputs"],
+          atlasLink
+        );
+      }
+      if (study === "fluor") {
+        const rows = data.repeat_windows.filter((r) => r.width_nm === val("lsf"));
+        return report2(
+          tr2("Объясняет ли вода яркость кольца?", "Can water explain the bright ring?"),
+          `
+    <p>${tr2("Для каждого окна ±4 нм выбираем ширину спектрального отклика и масштаб выделения воды. Показываем число пиков, вклад за границами окна и отношение яркости кольца к центру после размытия по звезде.", "Choose a spectral width and water release scale for each ±4 nm window. Compare peak counts, contributions from outside the window and ring-to-core ratios after stellar blurring.")}</p>
+    ${table("MIRI · H₂O", ["λ · μm", tr2("Пики", "Peaks"), tr2("Извне, %", "Leak, %"), "τ", tr2("Модель", "Model"), tr2("Данные", "Observed")], rows.map((r) => [num2(+r.um), r.peaks, num2(+r.leak * 100, 4), num2(+r.tau), num2(+r[val("halo")]), num2(+r.measured)]))}
+    <p>${tr2("Оценка τ по двум расчётам PSG условно отнесена к радиусу 0,25″. Другие молекулы в расчёт не входят.", "The optical depth inferred from two PSG runs is assigned to 0.25″ by assumption. Other molecules are omitted.")}</p>`,
+          rows,
+          ["windows", "fluorescence", "spectrum"],
+          atlasLink
+        );
+      }
+      if (study === "orders") {
+        const rows = data.repeat_polar.filter((r) => r.shape === val("geometry") && r.grid === val("mixture") && r.fraction === val("portion"));
+        const values = rows.filter((r) => r.rotations === "512").map((r) => [
+          r.band,
+          +r.slope ? num2(+r.slope) : "—",
+          r.order,
+          ...rows.filter((s) => s.band === r.band && s.slope === r.slope && s.order === r.order).map((s) => num2(+s.pol_pct, 4))
+        ]);
+        return report2(
+          tr2("Устойчив ли знак поляризации?", "Is the polarisation sign stable?"),
+          `
+    <p>${tr2("Сравните предсказания для силиката при трёх числах поворотов. Порядок задаёт число мультиполей, наклон — распределение размеров. Для одного радиуса наклон не нужен.", "Compare silicate predictions at three orientation counts. The order sets the multipole truncation and the slope sets the size distribution. Single-size models have no slope.")}</p>
+    ${table("2I · P, % · 18.06°", [tr2("Фильтр", "Band"), tr2("Наклон", "Slope"), tr2("Порядок", "Order"), "512", "1 024", "2 048"], values)}
+    <p>VLT · V = −${num2(1.05)} ± ${num2(0.15)}% · R = −${num2(0.82)} ± ${num2(0.13)}%</p>`,
+          rows,
+          ["polar", "scattering"],
+          '<a href="#read/borisov">2I / Borisov →</a>'
+        );
+      }
       if (study === "blocks") {
         const rows = data.blocks.filter((r) => r.block === val("block") && r.quantity === val("quantity"));
         const inner = rows.find((r) => r.lo === "0" && r.hi === "10");
@@ -2596,8 +2711,9 @@
         const names2 = [tr2("Статья", "Published"), tr2("Модель", "Model")];
         const series = ["published", key].map((k, i) => ({ label: names2[i], points: rows.map((r) => [(Date.parse(r.utc + "Z") - Date.UTC(2025, 10, 1)) / 864e5, +r[k]]) }));
         return report2(
-          tr2("Когда SWAN наблюдал комету?", "When did SWAN see the comet?"),
+          tr2("Архив SWAN · версия 2.10", "SWAN archive · version 2.10"),
           `
+    <p><strong>${tr2("В этой версии неверно выбрана ориентация аппарата. Сравнение со звёздами изменило времена и состав наблюдений.", "The old pointing model used the wrong roll reference. Stellar registration changed the times and sensor assignments.")}</strong> <a href="#compare/repeat">${tr2("Исправленные результаты", "Corrected results")} →</a></p>
     <div class="phys-metrics">${metric(tr2("Медиана |Q/Qст − 1|", "Median |Q/Qpub − 1|"), num2((errors[7] + errors[8]) / 2, 1) + "%") + metric(tr2("Максимум |Δt|, ч", "Max |Δt|, h"), num2(Math.max(...rows.map((r) => Math.abs(+r.shift_h))), 2))}</div>
     <p>${tr2("Вместо середины карты используем медиану времён попадания лучей в апертуру. Указаны датчик, сдвиг времени и сдвиг солнечного ряда в сутках. Q делится на κ. Сравните два спутника и допущение о вращении Солнца.", "Use the median time of ray centres in the aperture. Compare sensors, offsets from map midpoint and solar series shifts in days. Divide Q by κ. Try both satellites and the solar rotation assumption.")}</p>
     ${legend(names2)}${plot("Q · 10²⁸ s⁻¹", tr2("Дни с 1 ноября 2025", "Days since 1 Nov 2025"), [10, 20, 30, 40, 50], [0, 2, 4, 6], series)}
@@ -2968,6 +3084,7 @@
         reduction: auditFields,
         retrieval: auditFields,
         calibration: auditFields,
+        repeat: auditFields,
         profiles: () => slider("sector", tr2("Центр сектора", "Sector centre"), 0, 23, 8),
         questions: () => ""
       };
@@ -4457,7 +4574,7 @@
  ${metric(tr("1,201", "1.201"), "", tr("Эксцентриситет", "Eccentricity"))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr("Межзвёздные гости", "Interstellar visitors")}</h2>${link("#compare", tr("Сравнительный атлас", "Comparison atlas") + icon("next"))}</div>
  ${objects2()}
- <div class="actions shortcuts">${link("#compare/calibration", tr("Калибровка", "Calibration") + icon("next"))}${link("#compare/retrieval", tr("Физика комы", "Coma physics") + icon("next"))}${link("#compare/reduction", tr("Повторный анализ данных", "Reanalyse observations") + icon("next"))}${link("#physics", tr("Физические модели", "Physical models") + icon("next"))}${link("#observations", tr("Шкала наблюдений", "Observation timeline") + icon("next"))}${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
+ <div class="actions shortcuts">${link("#compare/repeat", tr("Погрешности", "Uncertainties") + icon("next"))}${link("#compare/calibration", tr("Калибровка", "Calibration") + icon("next"))}${link("#compare/retrieval", tr("Физика комы", "Coma physics") + icon("next"))}${link("#compare/reduction", tr("Повторный анализ данных", "Reanalyse observations") + icon("next"))}${link("#physics", tr("Физические модели", "Physical models") + icon("next"))}${link("#observations", tr("Шкала наблюдений", "Observation timeline") + icon("next"))}${link("#claims", tr("Проверка чисел", "Evidence explorer") + icon("next"))}${link("#gallery", tr("Галерея", "Gallery") + icon("next"))}${link("#graph", tr("Граф цитирования", "Citation graph") + icon("next"))}${link("#faq", tr("Вопросы и заблуждения", "Questions and misconceptions") + icon("next"))}${link("#downloads", tr("PDF и EPUB", "PDF and EPUB") + icon("next"))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr("С чего начать", "Where to start")}</h2>${link("#chapters", tr("Все главы", "All chapters") + icon("next"))}</div>
  ${["evidence", "acceleration", "hypotheses", "origins", "mission"].map((id) => row("#read/" + id, escape(docs[id][lang].title))).join("")}</div>`;
@@ -4677,7 +4794,7 @@
   }
   function downloads() {
     const books = ["ru", "en"].map((code) => "<h2>" + (code === "ru" ? "Русский" : "English") + "</h2>" + row("output/pdf/oumuamua-" + code + ".pdf", tr("Для печати", "Print edition"), "PDF") + row("output/pdf/oumuamua-" + code + ".epub", tr("Для электронной книги", "Reflowable edition"), "EPUB")).join("");
-    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo3 + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("#compare/calibration", tr("Калибровка", "Calibration"), "JWST · SWAN · VLT") + row("#compare/retrieval", tr("Физика комы", "Coma physics"), "3I / ATLAS · 2I / Borisov") + row("#compare/reduction", tr("Повторный анализ наблюдений", "Reanalyse observations"), "JWST · SWAN · ALMA · VLT") + row("#compare/chemistry", tr("Сравнительный атлас", "Comparison atlas"), "CSV · JSON") + row("#physics", tr("Сравнение физических моделей", "Compare physical models"), "CSV · JSON") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("#observations", tr("Архивная фотометрия", "Archive photometry"), "WHT · Gemini · HST") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
+    return title("v" + archive.version, tr("Книги и данные", "Books and data"), tr("В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.", "35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.")) + '<p role="status" id="offline"></p>' + books + supportPanel(lang, "downloads") + "<h2>" + tr("Материалы", "Resources") + "</h2>" + row(repo3 + "/archive/refs/tags/v" + archive.version + ".zip", tr("Полный репозиторий", "Complete source archive"), "ZIP") + row("#compare/repeat", tr("Погрешности", "Uncertainties"), "JWST · TD-1 · LYRA · VLT") + row("#compare/calibration", tr("Калибровка", "Calibration"), "JWST · SWAN · VLT") + row("#compare/retrieval", tr("Физика комы", "Coma physics"), "3I / ATLAS · 2I / Borisov") + row("#compare/reduction", tr("Повторный анализ наблюдений", "Reanalyse observations"), "JWST · SWAN · ALMA · VLT") + row("#compare/chemistry", tr("Сравнительный атлас", "Comparison atlas"), "CSV · JSON") + row("#physics", tr("Сравнение физических моделей", "Compare physical models"), "CSV · JSON") + row("data/physics/recoil.csv", tr("Проверка отдачи газа", "Gas recoil scenarios"), "CSV") + row("#observations", tr("Архивная фотометрия", "Archive photometry"), "WHT · Gemini · HST") + row("research/claims.json", tr("Реестр чисел", "Numerical claims"), "JSON") + row("research/relations.json", tr("Версии и поправки", "Versions and corrections"), "JSON") + row("research/fulltext.csv", tr("Указатель текстов", "Full-text index"), "CSV") + row("research/candidate-review.csv", tr("Проверка кандидатов", "Candidate review"), "CSV") + row("research/doi-status.csv", "OpenAlex", "CSV") + row("research/crossref-status.csv", "Crossref", "CSV") + row("output/pdf/SHA256SUMS", tr("Контрольные суммы книг", "Book checksums"), "SHA-256") + row("research/sources.csv", tr("Каталог", "Catalogue"), "CSV") + row("research/library.csl.json", "CSL JSON") + row("research/library.bib", "BibTeX") + row("research/library.ris", "RIS");
   }
   var cached = false;
   function cacheStatus() {

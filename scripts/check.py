@@ -1326,9 +1326,10 @@ class Publication(unittest.TestCase):
                 self.assertTrue(all(t.get('alt','').strip() for t in document.findall('.//{*}img')))
                 self.assertIn(b'.align-right',book.read('OPS/book.css'))
                 for name in ['nrs2-coverage','spin-water','joint-dh','star-blur','swan-scale','dust-clusters',
-                             'paired-blocks','channel-shifts','dust-orders','water-depth','scan-clock']:
+                             'paired-blocks','channel-shifts','dust-orders','water-depth','scan-clock',
+                             'dither-water','mask-edge','stellar-clock','fluor-rings','polar-grid']:
                     self.assertIn('OPS/docs/plots/'+name+'.svg',book.namelist())
-                for view in ('retrieval','calibration'):
+                for view in ('retrieval','calibration','repeat'):
                     route='https://bormaxi8080.github.io/ouamuamua/#compare/'+view
                     self.assertIn(route.encode(),pdf)
                     self.assertTrue(any(el.get('href')==route for el in document.iter()))
@@ -1363,6 +1364,8 @@ class Publication(unittest.TestCase):
             self.assertFalse(asset.startswith(('/', 'http')))
         for file in (ROOT/'lab').glob('*.html'):
             self.assertIn('lab/'+file.name,assets)
+        for file in (ROOT/'data/repeat').glob('*.csv'):
+            self.assertIn('data/repeat/'+file.name,assets)
         for file in (ROOT/'data/calibration').glob('*.csv'):
             self.assertIn('data/calibration/'+file.name,assets)
         for asset in (ROOT/'docs/plots').glob('*.svg'):

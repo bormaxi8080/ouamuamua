@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Polarisation versus orientation count for two chains and a tetrahedron</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >2I   ·   18.06°   ·   f = 0.50   ·   s = 2.5</text>
+<text x="850" y="35" text-anchor="end">ℓ = 10</text>
+<text x="32" y="76" >V   ·   P (%)</text>
+<text x="472" y="76" fill="#6edcc8">C 0.20</text>
+<text x="616" y="76" fill="#fec47f">C 0.28</text>
+<text x="760" y="76" fill="#99bbfe">T 0.28</text>
+<text x="72" y="265.0" text-anchor="end">-6</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="226.0" text-anchor="end">-4</text>
+<path stroke="#415665" d="M86 220.0H848"/><text x="72" y="187.0" text-anchor="end">-2</text>
+<path stroke="#415665" d="M86 181.0H848"/><text x="72" y="148.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 142.0H848"/><text x="72" y="109.0" text-anchor="end">2</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">512</text>
+<text x="340.0" y="289" text-anchor="middle">1024</text>
+<text x="848.0" y="289" text-anchor="middle">2048</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,140.82 340.00,145.29 848.00,141.28"/><circle cx="86.00" cy="140.82" r="4" fill="#6edcc8"/><circle cx="340.00" cy="145.29" r="4" fill="#6edcc8"/><circle cx="848.00" cy="141.28" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,232.13 340.00,241.73 848.00,234.65"/><circle cx="86.00" cy="232.13" r="4" fill="#fec47f"/><circle cx="340.00" cy="241.73" r="4" fill="#fec47f"/><circle cx="848.00" cy="234.65" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,160.19 340.00,164.62 848.00,165.17"/><circle cx="86.00" cy="160.19" r="4" fill="#99bbfe"/><circle cx="340.00" cy="164.62" r="4" fill="#99bbfe"/><circle cx="848.00" cy="165.17" r="4" fill="#99bbfe"/><text x="32" y="340" >R   ·   P (%)</text>
+<text x="472" y="340" fill="#6edcc8">C 0.20</text>
+<text x="616" y="340" fill="#fec47f">C 0.28</text>
+<text x="760" y="340" fill="#99bbfe">T 0.28</text>
+<text x="72" y="529.0" text-anchor="end">-1</text>
+<path stroke="#415665" d="M86 523.0H848"/><text x="72" y="490.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 484.0H848"/><text x="72" y="451.0" text-anchor="end">1</text>
+<path stroke="#415665" d="M86 445.0H848"/><text x="72" y="412.0" text-anchor="end">2</text>
+<path stroke="#415665" d="M86 406.0H848"/><text x="72" y="373.0" text-anchor="end">3</text>
+<path stroke="#415665" d="M86 367.0H848"/><text x="86.0" y="553" text-anchor="middle">512</text>
+<text x="340.0" y="553" text-anchor="middle">1024</text>
+<text x="848.0" y="553" text-anchor="middle">2048</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,415.64 340.00,432.20 848.00,429.94"/><circle cx="86.00" cy="415.64" r="4" fill="#6edcc8"/><circle cx="340.00" cy="432.20" r="4" fill="#6edcc8"/><circle cx="848.00" cy="429.94" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,475.55 340.00,487.98 848.00,484.06"/><circle cx="86.00" cy="475.55" r="4" fill="#fec47f"/><circle cx="340.00" cy="487.98" r="4" fill="#fec47f"/><circle cx="848.00" cy="484.06" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,378.34 340.00,377.24 848.00,383.62"/><circle cx="86.00" cy="378.34" r="4" fill="#99bbfe"/><circle cx="340.00" cy="377.24" r="4" fill="#99bbfe"/><circle cx="848.00" cy="383.62" r="4" fill="#99bbfe"/><text x="465" y="588" text-anchor="middle">N</text>
+
+</g></svg>

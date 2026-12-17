@@ -15,7 +15,7 @@ const repo='https://github.com/bormaxi8080/ouamuamua/blob/main/data/comparison/R
 export function compare(id:string,lang:Lang,esc:(v:unknown)=>string){
  const tr=(a:string,b:string)=>lang==='ru'?a:b
  const tabs:Row={orbits:tr('Пролёты','Flybys'),chemistry:tr('Наблюдения','Observations'),dust:tr('Пыль 2I','2I dust'),
-  calibration:tr('Калибровка','Calibration'),retrieval:tr('Физика комы','Coma physics'),reduction:tr('Повторный анализ','Reanalysis'),profiles:tr('Кома 3I','3I coma'),audit:tr('Проверка данных','Data checks'),questions:tr('Открытые вопросы','Open questions')}
+  repeat:tr('Погрешности','Uncertainties'),calibration:tr('Калибровка','Calibration'),retrieval:tr('Физика комы','Coma physics'),reduction:tr('Повторный анализ','Reanalysis'),profiles:tr('Кома 3I','3I coma'),audit:tr('Проверка данных','Data checks'),questions:tr('Открытые вопросы','Open questions')}
  const mode=Object.hasOwn(tabs,id)?id:'orbits'
  const objNames=['1I / ʻOumuamua','2I / Borisov','3I / ATLAS']
  const au=tr('а.е.','au')
@@ -214,13 +214,27 @@ function profiles(){
   hydrogen:tr('Водород SWAN','SWAN hydrogen'),cluster:tr('Агрегаты пыли 2I','2I dust aggregates')}
  const calibrations:Row={blocks:tr('Две обработки JWST','Two JWST reductions'),visits:tr('Пять визитов','Five visits'),
   influence:tr('Метан по каналам','Methane channels'),depth:tr('Линии MIRI','MIRI lines'),
-  scan:tr('Время прохода SWAN','SWAN passage times'),precision:tr('Поляризация 2I','2I polarisation')}
- const analysisMode=mode==='reduction'||mode==='retrieval'||mode==='calibration'
- const menu=mode==='calibration'?calibrations:mode==='retrieval'?retrievals:mode==='reduction'?reductions:studies
+  scan:tr('SWAN · архив 2.10','SWAN · 2.10 archive'),precision:tr('Поляризация 2I','2I polarisation')}
+ const repeats:Row={timing:tr('Время SWAN и Солнце','SWAN and the Sun'),stars:tr('Опорные звёзды','Reference stars'),
+  pointings:tr('Четыре положения JWST','Four JWST pointings'),edge:tr('Край маски метана','Methane mask edge'),
+  fluor:tr('Смеси линий MIRI','MIRI blends'),orders:tr('Пыль и ориентация','Dust orientation')}
+ const analysisMode=mode==='reduction'||mode==='retrieval'||mode==='calibration'||mode==='repeat'
+ const menu=mode==='repeat'?repeats:mode==='calibration'?calibrations:mode==='retrieval'?retrievals:mode==='reduction'?reductions:studies
  const auditFields=()=>select('study',tr('Проверка','Study'),Object.entries(menu))+'<div id="cmp-settings"></div>'
  function configureStudy(){
   const list=(key:string,label:string,values:string[])=>select(key,label,values.map(s=>[s,s]))
+  const centering=select('centering',tr('Центр','Centre'),[['profile',tr('По профилю','Fitted profile')],['integer',tr('С округлением','Rounded')],['alternate',tr('Другая полоса','Alternate band')]])
   const choices:Row={
+   timing:select('solar',tr('Солнечный ряд','Solar series'),[['EXIS','GOES-18'],['LYRA','PROBA2 / LYRA'],['scaled',tr('LYRA с поправкой масштаба','Rescaled LYRA')]])+
+    select('kappa','κ',[['adjusted',num(1.28)],['Q28','1']]),
+   stars:select('sensor',tr('Датчик','Sensor'),[['both',tr('Оба','Both')],['1','SU+Z'],['-1','SU−Z']]),
+   pointings:centering+select('quantity',tr('Величина','Quantity'),[['T_K','T · K'],['opr','OPR'],['Q27','Q · 10²⁷ s⁻¹']]),
+   edge:centering+list('point',tr('Визит','Visit'),['7','71','72','73','74']),
+   fluor:list('lsf',tr('Ширина, нм','FWHM, nm'),['2','1.8','2.2'])+
+    select('halo',tr('Источник воды','Water release'),[['nucleus',tr('У ядра','Nucleus')],['km500','500 km'],['km2000','2 000 km']]),
+   orders:select('geometry',tr('Форма','Shape'),[['tetra',tr('Тетраэдр','Tetrahedron')],['chain',tr('Цепочка','Chain')]])+
+    select('mixture',tr('Радиусы, мкм','Radii, μm'),[['extended','0.08–0.28'],['previous','0.08–0.20'],['single_size','0.28']])+
+    select('portion',tr('Доля площади','Area share'),[['0.5','50%'],['0.2','20%'],['0.05','5%']]),
    blocks:select('quantity',tr('Величина','Quantity'),[['T_K','T · K'],['opr','OPR'],['Q27','Q · 10²⁷ s⁻¹']])+
     list('block',tr('Сторона блока · 0,1″','Block side · 0.1″'),['4','1','2','6']),
    visits:list('poly',tr('Степень фона','Baseline degree'),['2','3'])+
@@ -302,6 +316,72 @@ function profiles(){
     <p>${tr('Одна ячейка занимает 1° по долготе вправо и 1° по широте вверх. Круг показывает апертуру в середине наблюдения. Тёплые цвета означают избыток в единицах карты, синие — дефицит. Штрих отмечает пропуск.','Each cell spans 1° in longitude to the right and 1° in latitude upwards. The circle marks the mid-exposure aperture. Warm colours indicate excess in map units, blue tones a deficit. A slash marks missing data.')}</p></figure>`
   }
   const atlasLink='<a href="#read/atlas">3I / ATLAS →</a>'
+  if(study==='timing'){
+   const key=val('kappa')
+   const rows:Row[]=data.repeat_rates.filter(r=>r.source===val('solar')).map(r=>({...r,...data.repeat_schedule.find(s=>s.date===r.date)}))
+   const errors=rows.map(r=>100*Math.abs(+r[key]/+r.published-1)).sort((a,b)=>a-b)
+   const names=[tr('Статья','Published'),tr('Модель','Model')]
+   const series=['published',key].map((k,i):Series=>({label:names[i],points:rows.map(r=>[(Date.parse(r.utc+'Z')-Date.UTC(2025,10,1))/86400000,+r[k]])}))
+   return report(tr('Когда SWAN наблюдал комету?','When did SWAN observe the comet?'),`
+    <p>${tr('В версии 2.11 исправлена ориентация по звёздам TD-1. Время UTC взвешено по площади пересечения лучей с апертурой. Дата карты может отличаться. Показаны доли SU+Z и внешнего ряда обоих датчиков.','Version 2.11 corrects the roll reference using TD-1 stars. UTC is weighted by footprint overlap. The map date can differ. The table gives the shares of SU+Z and of edge pixels across both sensors.')}</p>
+    <div class="phys-metrics">${metric(tr('Медиана |Q/Qст − 1|','Median |Q/Qpub − 1|'),num((errors[7]+errors[8])/2,2)+'%')+metric(tr('Масштаб Lyα','Lyα scale'),num(+rows[0].scale,5))}</div>
+    ${legend(names)}${plot('Q · 10²⁸ s⁻¹',tr('Дни с 1 ноября 2025','Days since 1 Nov 2025'),[10,20,30,40,50],[0,2,4,6],series)}
+    ${table('SWAN · Q · 10²⁸ s⁻¹',[tr('Карта','Map'),'UTC · 2025','+Z, %',tr('Край, %','Edge, %'),...names],rows.map(r=>[r.date.slice(5),r.utc.slice(5,16).replace('T',' '),num(+r.plus*100,1),num(+r.edge*100,1),num(+r.published),num(+r[key])]))}
+    <p>${tr('Q делим на κ. У LYRA наблюдается деградация канала. После выравнивания по GOES-18 шкалы связаны. Подтвердить абсолютную калибровку или выбрать κ по этому сравнению нельзя.','Q is divided by κ. The LYRA channel has degraded. Scaling to GOES-18 ties their amplitudes together. This comparison cannot establish the absolute calibration or select κ.')}</p>`,
+    rows,['schedule','rates','footprint','lyra'],atlasLink)
+  }
+  if(study==='stars'){
+   const rows=data.repeat_alignment.filter(r=>val('sensor')==='both'||r.side===val('sensor'))
+   const hits=(key:string)=>String(rows.filter(r=>r.ecliptic===key).reduce((s,r)=>s+ +r.matches,0))
+   const solar=tr('Солнечный север','Solar north'),ecl=tr('Север эклиптики','Ecliptic north')
+   const pairs=rows.filter(r=>r.ecliptic==='1').map(r=>{
+    const old=rows.find(s=>s.date===r.date&&s.side===r.side&&s.ecliptic==='0')!
+    return [r.date.slice(5),+r.side>0?'+Z':'−Z',old.matches,r.matches,num(+old.error*100,2),num(+r.error*100,2)]
+   })
+   return report(tr('Где должны быть видны 26 звёзд?','Where should 26 stars appear?'),`
+    <div class="phys-metrics">${metric(solar,hits('0'))+metric(ecl,hits('1'))}</div>
+    <p>${tr('Для каждой даты и датчика считаем, сколько из 200 ярчайших лучей попало в пределах 1° от звезды. Одну звезду можно увидеть многократно. Последние столбцы показывают ошибку относительно карты L2 для двух вариантов.','For each sensor and date, count how many of the 200 brightest rays fell within 1° of a reference star. One star can contribute repeatedly. The final columns give the two errors relative to the L2 map.')}</p>
+    ${table('TD-1 · 2025',[tr('Дата','Date'),'SU',solar,ecl,'Δ₁, %','Δ₂, %'],pairs)}`,rows,['alignment','standards','offsets'],atlasLink)
+  }
+  if(study==='pointings'){
+   const key=val('quantity'),rows=data.repeat_water.filter(r=>r.center===val('centering'))
+   const ref=data.repeat_scatter.find(r=>r.quantity===key)!
+   const mean=rows.reduce((a,r)=>a+ +r[key],0)/rows.length
+   const sd=Math.sqrt(rows.reduce((a,r)=>a+(+r[key]-mean)**2,0)/(rows.length-1))
+   return report(tr('Повторяется ли оценка по четырём спектрам?','Do four spectra agree?'),`
+    <div class="phys-metrics">${metric(tr('Среднее','Mean'),num(mean,5))+metric(tr('Разброс','Sample SD'),num(sd,5))+metric(tr('ERR по профилю','ERR at fitted centre'),num(+ref.noise,5))}</div>
+    ${table('G235H · 2025-12-22',['№','x','y','T · K','OPR','Q · 10²⁷ s⁻¹','χ²ν'],rows.map(r=>[r.position,...['cx','cy','T_K','opr','Q27','chi2'].map(k=>num(+r[k],5))]))}
+    <p>${tr('Для центра по профилю есть 512 подгонок со случайным шумом. Они не учитывают корреляции. Отдельно сравниваем карты по 305 общим ячейкам. Интерполяция сглаживает шум.','The 512 refits at fitted centres assume independent errors. Separately, 305 matched cells test map registration. Interpolation smooths noise.')}</p>
+    ${table(tr('Карты · выбранная величина','Maps · selected quantity'),[tr('Округление · RMS','Rounded RMS'),tr('Интерполяция · RMS','Interpolated RMS'),tr('Разброс средних','SD of means'),tr('Ошибка разности версий','SE across versions')],[['rms_integer','rms_profile','maps_sd','block4'].map(k=>num(+ref[k],5))])}`,
+    rows,['water','scatter','cells','draws','inputs'],atlasLink)
+  }
+  if(study==='edge'){
+   const rows=data.repeat_methane.filter(r=>r.center===val('centering')&&r.visit===val('point'))
+   const values=rows.filter(r=>r.position==='1').map(r=>[r.offset,num(+r.um,8),+r.offset<0?tr('Да','Yes'):tr('Нет','No'),
+    ...rows.filter(s=>s.offset===r.offset).map(s=>num(+s.raw_uJy,2))])
+   return report(tr('Что видно у края маски?','What lies at the mask edge?'),`
+    <p>${tr('Четыре экспозиции до вычитания примесей. Нулевой канал лежит на 3,31495139 мкм после сдвига +0,399 нм. Пять точек слева исключены из подгонки. Наклон сам по себе не указывает на дефект канала.','Four exposures before removing contaminants. Channel zero falls at 3.31495139 μm after a +0.399 nm shift. Five samples to the left are masked in the fit. A slope alone cannot identify a defective channel.')}</p>
+    ${table('G395H · 2025-12-23 · μJy',['Δ','λ · μm',tr('Маска','Masked'),'1','2','3','4'],values)}`,
+    rows,['methane','inputs'],atlasLink)
+  }
+  if(study==='fluor'){
+   const rows=data.repeat_windows.filter(r=>r.width_nm===val('lsf'))
+   return report(tr('Объясняет ли вода яркость кольца?','Can water explain the bright ring?'),`
+    <p>${tr('Для каждого окна ±4 нм выбираем ширину спектрального отклика и масштаб выделения воды. Показываем число пиков, вклад за границами окна и отношение яркости кольца к центру после размытия по звезде.','Choose a spectral width and water release scale for each ±4 nm window. Compare peak counts, contributions from outside the window and ring-to-core ratios after stellar blurring.')}</p>
+    ${table('MIRI · H₂O',['λ · μm',tr('Пики','Peaks'),tr('Извне, %','Leak, %'),'τ',tr('Модель','Model'),tr('Данные','Observed')],rows.map(r=>[num(+r.um),r.peaks,num(+r.leak*100,4),num(+r.tau),num(+r[val('halo')]),num(+r.measured)]))}
+    <p>${tr('Оценка τ по двум расчётам PSG условно отнесена к радиусу 0,25″. Другие молекулы в расчёт не входят.','The optical depth inferred from two PSG runs is assigned to 0.25″ by assumption. Other molecules are omitted.')}</p>`,
+    rows,['windows','fluorescence','spectrum'],atlasLink)
+  }
+  if(study==='orders'){
+   const rows=data.repeat_polar.filter(r=>r.shape===val('geometry')&&r.grid===val('mixture')&&r.fraction===val('portion'))
+   const values=rows.filter(r=>r.rotations==='512').map(r=>[r.band,+r.slope?num(+r.slope):'—',r.order,
+    ...rows.filter(s=>s.band===r.band&&s.slope===r.slope&&s.order===r.order).map(s=>num(+s.pol_pct,4))])
+   return report(tr('Устойчив ли знак поляризации?','Is the polarisation sign stable?'),`
+    <p>${tr('Сравните предсказания для силиката при трёх числах поворотов. Порядок задаёт число мультиполей, наклон — распределение размеров. Для одного радиуса наклон не нужен.','Compare silicate predictions at three orientation counts. The order sets the multipole truncation and the slope sets the size distribution. Single-size models have no slope.')}</p>
+    ${table('2I · P, % · 18.06°',[tr('Фильтр','Band'),tr('Наклон','Slope'),tr('Порядок','Order'),'512','1 024','2 048'],values)}
+    <p>VLT · V = −${num(1.05)} ± ${num(.15)}% · R = −${num(.82)} ± ${num(.13)}%</p>`,
+    rows,['polar','scattering'],'<a href="#read/borisov">2I / Borisov →</a>')
+  }
   if(study==='blocks'){
    const rows=data.blocks.filter(r=>r.block===val('block')&&r.quantity===val('quantity'))
    const inner=rows.find(r=>r.lo==='0'&&r.hi==='10')!
@@ -349,7 +429,8 @@ function profiles(){
    const errors=rows.map(r=>100*Math.abs(+r[key]/+r.published-1)).sort((a,b)=>a-b)
    const names=[tr('Статья','Published'),tr('Модель','Model')]
    const series=['published',key].map((k,i):Series=>({label:names[i],points:rows.map(r=>[(Date.parse(r.utc+'Z')-Date.UTC(2025,10,1))/86400000,+r[k]])}))
-   return report(tr('Когда SWAN наблюдал комету?','When did SWAN see the comet?'),`
+   return report(tr('Архив SWAN · версия 2.10','SWAN archive · version 2.10'),`
+    <p><strong>${tr('В этой версии неверно выбрана ориентация аппарата. Сравнение со звёздами изменило времена и состав наблюдений.','The old pointing model used the wrong roll reference. Stellar registration changed the times and sensor assignments.')}</strong> <a href="#compare/repeat">${tr('Исправленные результаты','Corrected results')} →</a></p>
     <div class="phys-metrics">${metric(tr('Медиана |Q/Qст − 1|','Median |Q/Qpub − 1|'),num((errors[7]+errors[8])/2,1)+'%')+metric(tr('Максимум |Δt|, ч','Max |Δt|, h'),num(Math.max(...rows.map(r=>Math.abs(+r.shift_h))),2))}</div>
     <p>${tr('Вместо середины карты используем медиану времён попадания лучей в апертуру. Указаны датчик, сдвиг времени и сдвиг солнечного ряда в сутках. Q делится на κ. Сравните два спутника и допущение о вращении Солнца.','Use the median time of ray centres in the aperture. Compare sensors, offsets from map midpoint and solar series shifts in days. Divide Q by κ. Try both satellites and the solar rotation assumption.')}</p>
     ${legend(names)}${plot('Q · 10²⁸ s⁻¹',tr('Дни с 1 ноября 2025','Days since 1 Nov 2025'),[10,20,30,40,50],[0,2,4,6],series)}
@@ -594,7 +675,7 @@ function profiles(){
  function panel(){
   const controls:Record<string,()=>string>={orbits:flybyFields,chemistry:search,
    dust:()=>select('weight',tr('Взвешивание по','Weight by'),[['count',tr('Числу частиц','Particle count')],['area',tr('Площади','Area')]]),
-   audit:auditFields,reduction:auditFields,retrieval:auditFields,calibration:auditFields,profiles:()=>slider('sector',tr('Центр сектора','Sector centre'),0,23,8),questions:()=>''}
+   audit:auditFields,reduction:auditFields,retrieval:auditFields,calibration:auditFields,repeat:auditFields,profiles:()=>slider('sector',tr('Центр сектора','Sector centre'),0,23,8),questions:()=>''}
   return `<div class="phys cmp" data-view="${mode}"><div class="heading"><small>1I / 2I / 3I</small><h1>${tr('Сравнительный атлас','Comparison atlas')}</h1></div>
    <div class="phys-tabs">${Object.entries(tabs).map(([key,name])=>`<a href="#compare/${key}" ${mode===key?'aria-current="page"':''}>${name}</a>`).join('')}</div>
    ${mode==='chemistry'?`<p>${tr('12C/13C — диапазон по моделям фона или отдельная подгонка. Q — молекул в секунду, ratio — отношение темпов, D/H — атомное отношение, Pr — поляризация, flux — плотность потока. Чтобы увидеть прежние редакции и другие обработки, выберите «Все версии».','12C/13C shows a baseline envelope or an individual fit. Q is molecules per second, ratio compares rates, D/H is atomic, Pr is polarisation and flux is flux density. Select “All versions” for previous editions and alternative reductions.')}</p>`:''}

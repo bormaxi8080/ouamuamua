@@ -27,18 +27,23 @@ try{
    assert.match(await p.innerText('#cmp-pixel'),/x = 3, y = -2/)
    await cell(-4,5).tap()
    assert.match(await p.innerText('#cmp-pixel'),/x = -4, y = 5/)
-   await p.locator('main a[href="#compare/calibration"]').first().tap()
-   await p.waitForSelector('#cmp-block')
-   for(const mode of ['blocks','visits','influence','depth','scan','precision']){
-    await p.selectOption('#cmp-study',mode)
-    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),mode)
-    for(const table of await p.locator('#cmp-result .scroll').all()){
-     assert.ok(await table.evaluate(el=>{
-      el.scrollLeft=el.scrollWidth
-      const rect=el.getBoundingClientRect()
-      const last=el.querySelector('tr:last-child td:last-child').getBoundingClientRect()
-      return Math.abs(last.right-rect.right)<4 || el.scrollWidth<=el.clientWidth
-     }),mode)
+   for(const [view,first,studies] of [
+    ['calibration','block',['blocks','visits','influence','depth','scan','precision']],
+    ['repeat','solar',['timing','stars','pointings','edge','fluor','orders']]
+   ]){
+    await p.locator('main a[href="#compare/'+view+'"]').first().tap()
+    await p.waitForSelector('#cmp-'+first)
+    for(const mode of studies){
+     await p.selectOption('#cmp-study',mode)
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),mode)
+     for(const table of await p.locator('#cmp-result .scroll').all()){
+      assert.ok(await table.evaluate(el=>{
+       el.scrollLeft=el.scrollWidth
+       const rect=el.getBoundingClientRect()
+       const last=el.querySelector('tr:last-child td:last-child').getBoundingClientRect()
+       return Math.abs(last.right-rect.right)<4 || el.scrollWidth<=el.clientWidth
+      }),mode)
+     }
     }
    }
    assert.deepEqual(errors,[])
@@ -50,14 +55,14 @@ try{
      sections:document.querySelectorAll('section').length,
      missing:[...document.images].filter(img=>!img.naturalWidth||!img.alt).map(img=>img.alt),
      wide:[...document.images].filter(img=>img.getBoundingClientRect().right>innerWidth+1).length,
-     links:document.querySelectorAll('a[href$="#compare/calibration"]').length
+     links:['calibration','repeat'].map(view=>document.querySelectorAll('a[href$="#compare/'+view+'"]').length)
     }))
     assert.equal(state.sections,37)
     assert.deepEqual(state.missing,[])
     assert.equal(state.wide,0)
-    assert.ok(state.links>=3)
+    assert.ok(state.links.every(n=>n>=3))
    }
-   console.log(engine.name(),profile,'touch map, six experiments, RU and EN EPUB markup OK')
+   console.log(engine.name(),profile,'touch map, twelve experiments, RU and EN EPUB markup OK')
   }finally{await browser.close()}
  }
 }finally{rmSync(root,{recursive:true,force:true})}

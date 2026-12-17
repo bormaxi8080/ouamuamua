@@ -8,6 +8,8 @@
 
 [Source review](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [Research and website roadmap (Russian)](research/roadmap.md)
 
+[Independent uncertainty checks · corrected SWAN timing, JWST and 2I](https://bormaxi8080.github.io/ouamuamua/#compare/repeat) · [Data and methods](data/repeat/README.md)
+
 [Calibration · six experiments with JWST, SWAN and VLT](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) · [Data and methods](data/calibration/README.md)
 
 [Coma physics · interactive water map, gas and dust](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) · [Data, methods and limitations](data/retrieval/README.md)
@@ -22,7 +24,7 @@
 
 [Observation timeline](https://bormaxi8080.github.io/ouamuamua/#observations) · [Archive data](data/observations/README.md) · [Check 19 numerical claims](https://bormaxi8080.github.io/ouamuamua/#claims) · [Source review](research/review.md) · [Run the calculations](scripts/claims.py)
 
-**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.10.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.10.0.zip)
+**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.11.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.11.0.zip)
 
 [Interactive guide](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline. The original `explorer.html` covers 617 epochs.
 

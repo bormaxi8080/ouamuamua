@@ -68,6 +68,16 @@ Negative optical polarisation is a stringent test of Borisov dust models. [Compa
 
 Raising the order from 5 to 8 changes polarisation by a median absolute 0.008 percentage points. Increasing the number of orientations from 128 to 512 changes it by 0.105 points, reaching 0.814 in one case. All [72 denser-grid values](../../data/calibration/precision.csv) are positive. VLT measured −1.05 ± 0.15% in V and −0.82 ± 0.13% in R. These mixtures miss the sign. The new grid excludes the previous 0.28 μm radius. That case and near-zero predictions especially need further convergence checks.
 
+## Is the sign stable near zero?
+
+For chains of four silicate spheres up to 0.20 μm, the V prediction moves from +0.060% to −0.168% to +0.037% as the [orientation count](../../data/repeat/polar.csv) increases from 512 to 1,024 and 2,048. A small change flips the sign twice.
+
+![Larger monomers lower the predicted chain polarisation. The extended tetrahedron model has opposite signs in V and R](../plots/polar-grid.svg)
+
+*The horizontal axis counts orientations. C denotes a chain and T a tetrahedron. Numbers give the upper radius in μm. Area share 50%, slope 2.5, order 10.*
+
+[Extend the grid to 0.28 μm](https://bormaxi8080.github.io/ouamuamua/#compare/repeat). The tetrahedron predicts −1.188% in V, within the measured −1.05 ± 0.15%. In R it gives +2.574% against −0.82 ± 0.13%. None of the 42 cases at order 10 and 2,048 orientations agrees with both bands within one reported uncertainty. This statement applies to the [tested mixtures](../../data/repeat/README.md) at a single phase angle of 18.06°.
+
 ## Sources and further reading
 
 - [science.nasa.gov · 2i-borisov](https://science.nasa.gov/solar-system/comets/2i-borisov/)

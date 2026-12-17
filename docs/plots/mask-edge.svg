@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Observed methane region before template subtraction and detail of the mask boundary</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >3I   ·   G395H   ·   20 × 11</text>
+<text x="850" y="35" text-anchor="end">λ₀ = 3.31495139 μm</text>
+<text x="32" y="77" >Fν (μJy)</text>
+<text x="472" y="77" fill="#6edcc8">min</text>
+<text x="616" y="77" fill="#fec47f">p50</text>
+<text x="760" y="77" fill="#99bbfe">max</text>
+<text x="72" y="266.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 260.0H848"/><text x="72" y="227.0" text-anchor="end">700</text>
+<path stroke="#415665" d="M86 221.0H848"/><text x="72" y="188.0" text-anchor="end">1400</text>
+<path stroke="#415665" d="M86 182.0H848"/><text x="72" y="149.0" text-anchor="end">2100</text>
+<path stroke="#415665" d="M86 143.0H848"/><text x="72" y="110.0" text-anchor="end">2800</text>
+<path stroke="#415665" d="M86 104.0H848"/><text x="86.0" y="290" text-anchor="middle">-5</text>
+<text x="162.2" y="290" text-anchor="middle">-4</text>
+<text x="238.4" y="290" text-anchor="middle">-3</text>
+<text x="314.6" y="290" text-anchor="middle">-2</text>
+<text x="390.8" y="290" text-anchor="middle">-1</text>
+<text x="467.0" y="290" text-anchor="middle">0</text>
+<text x="543.2" y="290" text-anchor="middle">1</text>
+<text x="619.4" y="290" text-anchor="middle">2</text>
+<text x="695.6" y="290" text-anchor="middle">3</text>
+<text x="771.8" y="290" text-anchor="middle">4</text>
+<text x="848.0" y="290" text-anchor="middle">5</text>
+<path stroke="white" d="M428.9 99v166" stroke-dasharray="4 4"/><polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,239.99 162.20,180.71 238.40,130.10 314.60,174.71 390.80,218.15 467.00,236.17 543.20,242.40 619.40,246.65 695.60,247.94 771.80,249.50 848.00,249.70"/><circle cx="86.00" cy="239.99" r="4" fill="#6edcc8"/><circle cx="162.20" cy="180.71" r="4" fill="#6edcc8"/><circle cx="238.40" cy="130.10" r="4" fill="#6edcc8"/><circle cx="314.60" cy="174.71" r="4" fill="#6edcc8"/><circle cx="390.80" cy="218.15" r="4" fill="#6edcc8"/><circle cx="467.00" cy="236.17" r="4" fill="#6edcc8"/><circle cx="543.20" cy="242.40" r="4" fill="#6edcc8"/><circle cx="619.40" cy="246.65" r="4" fill="#6edcc8"/><circle cx="695.60" cy="247.94" r="4" fill="#6edcc8"/><circle cx="771.80" cy="249.50" r="4" fill="#6edcc8"/><circle cx="848.00" cy="249.70" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,236.81 162.20,174.89 238.40,123.41 314.60,170.87 390.80,214.71 467.00,233.02 543.20,240.72 619.40,242.77 695.60,243.89 771.80,246.40 848.00,247.15"/><circle cx="86.00" cy="236.81" r="4" fill="#fec47f"/><circle cx="162.20" cy="174.89" r="4" fill="#fec47f"/><circle cx="238.40" cy="123.41" r="4" fill="#fec47f"/><circle cx="314.60" cy="170.87" r="4" fill="#fec47f"/><circle cx="390.80" cy="214.71" r="4" fill="#fec47f"/><circle cx="467.00" cy="233.02" r="4" fill="#fec47f"/><circle cx="543.20" cy="240.72" r="4" fill="#fec47f"/><circle cx="619.40" cy="242.77" r="4" fill="#fec47f"/><circle cx="695.60" cy="243.89" r="4" fill="#fec47f"/><circle cx="771.80" cy="246.40" r="4" fill="#fec47f"/><circle cx="848.00" cy="247.15" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,233.09 162.20,168.93 238.40,118.44 314.60,166.33 390.80,210.36 467.00,228.34 543.20,235.09 619.40,238.77 695.60,240.93 771.80,242.49 848.00,243.01"/><circle cx="86.00" cy="233.09" r="4" fill="#99bbfe"/><circle cx="162.20" cy="168.93" r="4" fill="#99bbfe"/><circle cx="238.40" cy="118.44" r="4" fill="#99bbfe"/><circle cx="314.60" cy="166.33" r="4" fill="#99bbfe"/><circle cx="390.80" cy="210.36" r="4" fill="#99bbfe"/><circle cx="467.00" cy="228.34" r="4" fill="#99bbfe"/><circle cx="543.20" cy="235.09" r="4" fill="#99bbfe"/><circle cx="619.40" cy="238.77" r="4" fill="#99bbfe"/><circle cx="695.60" cy="240.93" r="4" fill="#99bbfe"/><circle cx="771.80" cy="242.49" r="4" fill="#99bbfe"/><circle cx="848.00" cy="243.01" r="4" fill="#99bbfe"/><text x="32" y="342" >Fν (μJy)</text>
+<text x="472" y="342" fill="#6edcc8">min</text>
+<text x="616" y="342" fill="#fec47f">p50</text>
+<text x="760" y="342" fill="#99bbfe">max</text>
+<text x="72" y="531.0" text-anchor="end">200</text>
+<path stroke="#415665" d="M86 525.0H848"/><text x="72" y="492.0" text-anchor="end">400</text>
+<path stroke="#415665" d="M86 486.0H848"/><text x="72" y="453.0" text-anchor="end">600</text>
+<path stroke="#415665" d="M86 447.0H848"/><text x="72" y="414.0" text-anchor="end">800</text>
+<path stroke="#415665" d="M86 408.0H848"/><text x="72" y="375.0" text-anchor="end">1000</text>
+<path stroke="#415665" d="M86 369.0H848"/><text x="86.0" y="555" text-anchor="middle">-1</text>
+<text x="340.0" y="555" text-anchor="middle">0</text>
+<text x="594.0" y="555" text-anchor="middle">1</text>
+<text x="848.0" y="555" text-anchor="middle">2</text>
+<path stroke="white" d="M213.0 364v166" stroke-dasharray="4 4"/><polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,417.52 340.00,480.60 594.00,502.41 848.00,517.29"/><circle cx="86.00" cy="417.52" r="4" fill="#6edcc8"/><circle cx="340.00" cy="480.60" r="4" fill="#6edcc8"/><circle cx="594.00" cy="502.41" r="4" fill="#6edcc8"/><circle cx="848.00" cy="517.29" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,405.49 340.00,469.56 594.00,496.53 848.00,503.69"/><circle cx="86.00" cy="405.49" r="4" fill="#fec47f"/><circle cx="340.00" cy="469.56" r="4" fill="#fec47f"/><circle cx="594.00" cy="496.53" r="4" fill="#fec47f"/><circle cx="848.00" cy="503.69" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,390.27 340.00,453.18 594.00,476.80 848.00,489.68"/><circle cx="86.00" cy="390.27" r="4" fill="#99bbfe"/><circle cx="340.00" cy="453.18" r="4" fill="#99bbfe"/><circle cx="594.00" cy="476.80" r="4" fill="#99bbfe"/><circle cx="848.00" cy="489.68" r="4" fill="#99bbfe"/><text x="465" y="588" text-anchor="middle">ΔN</text>
+
+</g></svg>

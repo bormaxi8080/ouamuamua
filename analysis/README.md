@@ -2,6 +2,14 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Проверка погрешностей 2.11 · Uncertainties
+
+[Команды и входные данные](../data/repeat/README.md) · [Шесть интерактивных сравнений](https://bormaxi8080.github.io/ouamuamua/#compare/repeat)
+
+Для обновлённой проекции используйте swan_repeat.py и solar_repeat.py. Ранее опубликованные скрипты SWAN сохраняют старую геометрию для воспроизведения 2.10. Для отдельных кубов JWST запустите dithers.py. Без параметров miri_repeat.py и dust_repeat.py пересчитывают результаты из сохранённых спектров и интенсивностей.
+
+**English.** Use swan_repeat.py and solar_repeat.py for the revised pointing. Earlier scripts retain the old projection for reproducibility. The [input guide](../data/repeat/README.md) includes all five scripts. The final MIRI and dust calculations work offline with the supplied tables.
+
 ## Калибровка 2.10 · Calibration
 
 [Методика и команды](../data/calibration/README.md) · [Шесть проверок](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) · [Контрольные суммы](../data/SHA256SUMS)
@@ -65,7 +73,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.10.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.11.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

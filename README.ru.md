@@ -8,6 +8,8 @@
 
 [Что изменилось после проверки источников](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [План исследований и развития сайта](research/roadmap.md)
 
+[Погрешности · исправленное время SWAN, JWST и пыль 2I](https://bormaxi8080.github.io/ouamuamua/#compare/repeat) · [Данные и методика](data/repeat/README.md)
+
 [Калибровка · шесть проверок по данным JWST, SWAN и VLT](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) · [Данные и методика](data/calibration/README.md)
 
 [Физика комы · интерактивная карта воды, газ и пыль](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) · [Данные, методы и ограничения](data/retrieval/README.md)
@@ -22,7 +24,7 @@
 
 [Шкала наблюдений](https://bormaxi8080.github.io/ouamuamua/#observations) · [Проверка архивных кадров](data/observations/README.md) · [Проверить 19 чисел](https://bormaxi8080.github.io/ouamuamua/#claims) · [Протокол сверки](research/review.md) · [Код расчётов](scripts/claims.py)
 
-**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.10.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.10.0.zip)
+**Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.11.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.11.0.zip)
 
 [Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 

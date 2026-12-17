@@ -98,7 +98,7 @@ function home(){
  ${metric(tr('1,201','1.201'),'',tr('Эксцентриситет','Eccentricity'))}</div>
  <div class="wrap lower"><div class="line"><h2>${tr('Межзвёздные гости','Interstellar visitors')}</h2>${link('#compare',tr('Сравнительный атлас','Comparison atlas')+icon('next'))}</div>
  ${objects()}
- <div class="actions shortcuts">${link('#compare/calibration',tr('Калибровка','Calibration')+icon('next'))}${link('#compare/retrieval',tr('Физика комы','Coma physics')+icon('next'))}${link('#compare/reduction',tr('Повторный анализ данных','Reanalyse observations')+icon('next'))}${link('#physics',tr('Физические модели','Physical models')+icon('next'))}${link('#observations',tr('Шкала наблюдений','Observation timeline')+icon('next'))}${link('#claims',tr('Проверка чисел','Evidence explorer')+icon('next'))}${link('#gallery',tr('Галерея','Gallery')+icon('next'))}${link('#graph',tr('Граф цитирования','Citation graph')+icon('next'))}${link('#faq',tr('Вопросы и заблуждения','Questions and misconceptions')+icon('next'))}${link('#downloads',tr('PDF и EPUB','PDF and EPUB')+icon('next'))}</div>
+ <div class="actions shortcuts">${link('#compare/repeat',tr('Погрешности','Uncertainties')+icon('next'))}${link('#compare/calibration',tr('Калибровка','Calibration')+icon('next'))}${link('#compare/retrieval',tr('Физика комы','Coma physics')+icon('next'))}${link('#compare/reduction',tr('Повторный анализ данных','Reanalyse observations')+icon('next'))}${link('#physics',tr('Физические модели','Physical models')+icon('next'))}${link('#observations',tr('Шкала наблюдений','Observation timeline')+icon('next'))}${link('#claims',tr('Проверка чисел','Evidence explorer')+icon('next'))}${link('#gallery',tr('Галерея','Gallery')+icon('next'))}${link('#graph',tr('Граф цитирования','Citation graph')+icon('next'))}${link('#faq',tr('Вопросы и заблуждения','Questions and misconceptions')+icon('next'))}${link('#downloads',tr('PDF и EPUB','PDF and EPUB')+icon('next'))}</div>
  ${motionPanel()}
  <div class="line"><h2>${tr('С чего начать','Where to start')}</h2>${link('#chapters',tr('Все главы','All chapters')+icon('next'))}</div>
  ${['evidence','acceleration','hypotheses','origins','mission'].map(id=>row('#read/'+id,escape(docs[id][lang].title))).join('')}</div>`
@@ -274,6 +274,7 @@ function downloads(){
  return title('v'+archive.version,tr('Книги и данные','Books and data'),tr('В каждом издании 35 глав и карточек. При первом посещении дождитесь сохранения файлов перед отключением сети.','35 chapters and cards per edition. Wait for the offline files to finish downloading before disconnecting.'))+
  '<p role="status" id="offline"></p>'+books+supportPanel(lang,'downloads')+'<h2>'+tr('Материалы','Resources')+'</h2>'+
  row(repo+'/archive/refs/tags/v'+archive.version+'.zip',tr('Полный репозиторий','Complete source archive'),'ZIP')+
+ row('#compare/repeat',tr('Погрешности','Uncertainties'),'JWST · TD-1 · LYRA · VLT')+
  row('#compare/calibration',tr('Калибровка','Calibration'),'JWST · SWAN · VLT')+
  row('#compare/retrieval',tr('Физика комы','Coma physics'),'3I / ATLAS · 2I / Borisov')+
  row('#compare/reduction',tr('Повторный анализ наблюдений','Reanalyse observations'),'JWST · SWAN · ALMA · VLT')+

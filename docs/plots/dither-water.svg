@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610">
+<title>Temperature and ortho/para ratio for four individual JWST pointings</title>
+<rect width="900" height="610" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >3I   ·   NIRSpec G235H   ·   2025-12-22</text>
+<text x="852" y="35" text-anchor="end">ρ ≤ 1″</text>
+<text x="32" y="74" >T (K)</text>
+<text x="472" y="74" fill="#6edcc8">2.50 μm</text>
+<text x="616" y="74" fill="#fec47f">±0.5 px</text>
+<text x="760" y="74" fill="#99bbfe">2.54 μm</text>
+<text x="72" y="263.0" text-anchor="end">20</text>
+<path stroke="#415665" d="M86 257.0H848"/><text x="72" y="224.0" text-anchor="end">20.25</text>
+<path stroke="#415665" d="M86 218.0H848"/><text x="72" y="185.0" text-anchor="end">20.5</text>
+<path stroke="#415665" d="M86 179.0H848"/><text x="72" y="146.0" text-anchor="end">20.75</text>
+<path stroke="#415665" d="M86 140.0H848"/><text x="72" y="107.0" text-anchor="end">21</text>
+<path stroke="#415665" d="M86 101.0H848"/><text x="86.0" y="287" text-anchor="middle">1</text>
+<text x="340.0" y="287" text-anchor="middle">2</text>
+<text x="594.0" y="287" text-anchor="middle">3</text>
+<text x="848.0" y="287" text-anchor="middle">4</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,183.87 340.00,137.22 594.00,217.82 848.00,190.53"/><circle cx="86.00" cy="183.87" r="4" fill="#6edcc8"/><circle cx="340.00" cy="137.22" r="4" fill="#6edcc8"/><circle cx="594.00" cy="217.82" r="4" fill="#6edcc8"/><circle cx="848.00" cy="190.53" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,172.84 340.00,132.49 594.00,207.26 848.00,186.82"/><circle cx="86.00" cy="172.84" r="4" fill="#fec47f"/><circle cx="340.00" cy="132.49" r="4" fill="#fec47f"/><circle cx="594.00" cy="207.26" r="4" fill="#fec47f"/><circle cx="848.00" cy="186.82" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,182.90 340.00,137.77 594.00,218.76 848.00,190.52"/><circle cx="86.00" cy="182.90" r="4" fill="#99bbfe"/><circle cx="340.00" cy="137.77" r="4" fill="#99bbfe"/><circle cx="594.00" cy="218.76" r="4" fill="#99bbfe"/><circle cx="848.00" cy="190.52" r="4" fill="#99bbfe"/><text x="32" y="338" >OPR</text>
+<text x="472" y="338" fill="#6edcc8">2.50 μm</text>
+<text x="616" y="338" fill="#fec47f">±0.5 px</text>
+<text x="760" y="338" fill="#99bbfe">2.54 μm</text>
+<text x="72" y="527.0" text-anchor="end">2.68</text>
+<path stroke="#415665" d="M86 521.0H848"/><text x="72" y="488.0000000000001" text-anchor="end">2.71</text>
+<path stroke="#415665" d="M86 482.0000000000001H848"/><text x="72" y="448.9999999999997" text-anchor="end">2.74</text>
+<path stroke="#415665" d="M86 442.9999999999997H848"/><text x="72" y="409.9999999999999" text-anchor="end">2.77</text>
+<path stroke="#415665" d="M86 403.9999999999999H848"/><text x="72" y="371.0" text-anchor="end">2.8</text>
+<path stroke="#415665" d="M86 365.0H848"/><text x="86.0" y="551" text-anchor="middle">1</text>
+<text x="340.0" y="551" text-anchor="middle">2</text>
+<text x="594.0" y="551" text-anchor="middle">3</text>
+<text x="848.0" y="551" text-anchor="middle">4</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,456.55 340.00,496.21 594.00,401.11 848.00,488.78"/><circle cx="86.00" cy="456.55" r="4" fill="#6edcc8"/><circle cx="340.00" cy="496.21" r="4" fill="#6edcc8"/><circle cx="594.00" cy="401.11" r="4" fill="#6edcc8"/><circle cx="848.00" cy="488.78" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,461.90 340.00,503.26 594.00,410.33 848.00,492.78"/><circle cx="86.00" cy="461.90" r="4" fill="#fec47f"/><circle cx="340.00" cy="503.26" r="4" fill="#fec47f"/><circle cx="594.00" cy="410.33" r="4" fill="#fec47f"/><circle cx="848.00" cy="492.78" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,451.99 340.00,495.30 594.00,400.16 848.00,488.93"/><circle cx="86.00" cy="451.99" r="4" fill="#99bbfe"/><circle cx="340.00" cy="495.30" r="4" fill="#99bbfe"/><circle cx="594.00" cy="400.16" r="4" fill="#99bbfe"/><circle cx="848.00" cy="488.93" r="4" fill="#99bbfe"/><text x="465" y="588" text-anchor="middle">N</text>
+
+</g></svg>

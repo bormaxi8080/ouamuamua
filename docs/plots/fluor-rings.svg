@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350">
+<title>Observed and predicted ring ratios for ten individual water windows</title>
+<rect width="900" height="350" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="32" y="35" >3I   ·   MIRI   ·   1–1.5″ / 0–0.5″</text>
+<text x="849" y="35" text-anchor="end">FWHM = 2 nm</text>
+<text x="32" y="76" >I₂ / I₁</text>
+<text x="472" y="76" fill="#6edcc8">MIRI</text>
+<text x="616" y="76" fill="#fec47f">0 km</text>
+<text x="760" y="76" fill="#99bbfe">2 000 km</text>
+<text x="72" y="265.0" text-anchor="end">0</text>
+<path stroke="#415665" d="M86 259.0H848"/><text x="72" y="226.0" text-anchor="end">0.3</text>
+<path stroke="#415665" d="M86 220.0H848"/><text x="72" y="187.0" text-anchor="end">0.6</text>
+<path stroke="#415665" d="M86 181.0H848"/><text x="72" y="148.0" text-anchor="end">0.9</text>
+<path stroke="#415665" d="M86 142.0H848"/><text x="72" y="109.0" text-anchor="end">1.2</text>
+<path stroke="#415665" d="M86 103.0H848"/><text x="86.0" y="289" text-anchor="middle">6.049</text>
+<text x="170.66666666666669" y="289" text-anchor="middle">6.117</text>
+<text x="255.33333333333334" y="289" text-anchor="middle">6.185</text>
+<text x="340.0" y="289" text-anchor="middle">6.345</text>
+<text x="424.6666666666667" y="289" text-anchor="middle">6.391</text>
+<text x="509.3333333333333" y="289" text-anchor="middle">6.492</text>
+<text x="594.0" y="289" text-anchor="middle">6.642</text>
+<text x="678.6666666666666" y="289" text-anchor="middle">6.672</text>
+<text x="763.3333333333334" y="289" text-anchor="middle">6.827</text>
+<text x="848.0" y="289" text-anchor="middle">6.865</text>
+<polyline stroke="#6edcc8" stroke-width="3" stroke-dasharray="none" fill="none" points="86.00,199.63 170.67,211.92 255.33,202.75 340.00,222.74 424.67,117.81 509.33,156.34 594.00,198.87 678.67,191.59 763.33,187.90 848.00,222.12"/><circle cx="86.00" cy="199.63" r="4" fill="#6edcc8"/><circle cx="170.67" cy="211.92" r="4" fill="#6edcc8"/><circle cx="255.33" cy="202.75" r="4" fill="#6edcc8"/><circle cx="340.00" cy="222.74" r="4" fill="#6edcc8"/><circle cx="424.67" cy="117.81" r="4" fill="#6edcc8"/><circle cx="509.33" cy="156.34" r="4" fill="#6edcc8"/><circle cx="594.00" cy="198.87" r="4" fill="#6edcc8"/><circle cx="678.67" cy="191.59" r="4" fill="#6edcc8"/><circle cx="763.33" cy="187.90" r="4" fill="#6edcc8"/><circle cx="848.00" cy="222.12" r="4" fill="#6edcc8"/><polyline stroke="#fec47f" stroke-width="3" stroke-dasharray="10 5" fill="none" points="86.00,226.68 170.67,227.24 255.33,226.62 340.00,228.49 424.67,227.10 509.33,226.73 594.00,224.02 678.67,225.06 763.33,223.72 848.00,227.63"/><circle cx="86.00" cy="226.68" r="4" fill="#fec47f"/><circle cx="170.67" cy="227.24" r="4" fill="#fec47f"/><circle cx="255.33" cy="226.62" r="4" fill="#fec47f"/><circle cx="340.00" cy="228.49" r="4" fill="#fec47f"/><circle cx="424.67" cy="227.10" r="4" fill="#fec47f"/><circle cx="509.33" cy="226.73" r="4" fill="#fec47f"/><circle cx="594.00" cy="224.02" r="4" fill="#fec47f"/><circle cx="678.67" cy="225.06" r="4" fill="#fec47f"/><circle cx="763.33" cy="223.72" r="4" fill="#fec47f"/><circle cx="848.00" cy="227.63" r="4" fill="#fec47f"/><polyline stroke="#99bbfe" stroke-width="3" stroke-dasharray="3 4" fill="none" points="86.00,186.94 170.67,187.31 255.33,186.92 340.00,187.90 424.67,187.20 509.33,187.00 594.00,184.87 678.67,185.64 763.33,184.64 848.00,187.28"/><circle cx="86.00" cy="186.94" r="4" fill="#99bbfe"/><circle cx="170.67" cy="187.31" r="4" fill="#99bbfe"/><circle cx="255.33" cy="186.92" r="4" fill="#99bbfe"/><circle cx="340.00" cy="187.90" r="4" fill="#99bbfe"/><circle cx="424.67" cy="187.20" r="4" fill="#99bbfe"/><circle cx="509.33" cy="187.00" r="4" fill="#99bbfe"/><circle cx="594.00" cy="184.87" r="4" fill="#99bbfe"/><circle cx="678.67" cy="185.64" r="4" fill="#99bbfe"/><circle cx="763.33" cy="184.64" r="4" fill="#99bbfe"/><circle cx="848.00" cy="187.28" r="4" fill="#99bbfe"/><text x="466" y="327" text-anchor="middle">λ (μm)</text>
+
+</g></svg>
