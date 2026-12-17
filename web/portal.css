@@ -375,3 +375,11 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 #cmp-result td small{display:inline-block;line-height:1.4;color:var(--dim)}
 #cmp-result td:has(input){position:sticky;left:0;background:var(--bg)}
 #cmp-result th{z-index:1}
+
+/* Keep dates and row identifiers in view during keyboard and touch scrolling. */
+.cmp[data-view="reduction"] .scroll{scroll-padding-inline-start:7em;isolation:isolate}
+.cmp[data-view="reduction"] table{border-collapse:separate;border-spacing:0}
+.cmp[data-view="reduction"] tr>:first-child{position:sticky;left:0;background:var(--panel);box-shadow:1px 0 var(--rule);max-width:8em;overflow-wrap:anywhere}
+.cmp[data-view="reduction"] th:first-child{z-index:2}
+.cmp[data-view="reduction"] .scroll:focus-visible{outline-offset:3px}
+.cmp-scroll-note{font-size:.9em}

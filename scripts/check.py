@@ -261,6 +261,27 @@ class Publication(unittest.TestCase):
             self.assertEqual(newer[param],expected)
             self.assertNotIn(param,opt)
 
+    def test_nrs2_manifest(self):
+        entries=read('reduction/detector.csv')
+        blocks=read('reduction/dark.csv')
+        self.assertEqual(len(entries),20)
+        self.assertEqual(len(blocks),80)
+        self.assertEqual(len({r['sha256'] for r in entries}),20)
+        self.assertEqual(len({r['first'] for r in blocks}),80)
+        for r in blocks:
+            self.assertRegex(r['sha256'],r'^[a-f0-9]{64}$')
+            self.assertLess(int(r['first']),int(r['last']))
+        for clock in read('reduction/clocks.csv'):
+            obs=[r for r in entries if r['visit']==clock['visit']]
+            self.assertEqual([r['dither'] for r in obs],list('1234'))
+            from datetime import datetime
+            a=datetime.fromisoformat(clock['nrs1_start'])
+            b=datetime.fromisoformat(obs[0]['start'])
+            self.assertEqual(min(a,b).time().isoformat('milliseconds'),clock['science_utc'])
+            self.assertEqual((b-a).total_seconds(),.064 if int(clock['visit'])>=72 else 0)
+            self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
+            self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
+
     def test_swan_moving_apertures(self):
         from datetime import datetime
         from statistics import median
@@ -279,7 +300,7 @@ class Publication(unittest.TestCase):
                 self.assertGreater(float(r['signal']),max(float(r[k]) for k in 'm9 m6 m3 p3 p6 p9'.split()))
         rates=read('reduction/recovery.csv')
         self.assertEqual(len(rates),96)
-        for history,expected in [('steady',1.129),('power',.583)]:
+        for history,expected in [('steady',1.129),('power',.58247)]:
             rows=[r for r in rates if r['history']==history and r['radius_km']=='5000000']
             training=[float(r['published'])/float(r['scaled_Q']) for r in rows if r['train']=='1']
             self.assertEqual(len(training),7)

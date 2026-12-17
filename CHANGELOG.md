@@ -8,6 +8,8 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 - Extracted a moving signal from 48 SWAN maps, tested a November normalisation on nine December epochs, compared MIRI line transfer with instrument blurring and tested 60 dust mixtures against held-out ALMA and VLT measurements.
 
+- Added a bilingual reanalysis view with offline data, keyboard-scrollable tables with pinned row identifiers, and checks across 88 interface states. Published the 20 NRS2 input hashes and the selected CRDS dark ranges.
+
 ## 2.7.0 — 2026-12-17
 
 - Published [five interactive checks](https://bormaxi8080.github.io/ouamuamua/#compare/audit) with [reproducible data](data/audit/README.md), three new figures and updated Russian and English PDF and EPUB editions.
