@@ -1,0 +1,5 @@
+file,sha256,url
+pha,07ba69d5088161dbb81f34825b4e5407a0b918a2015a6373755076537a334d2e,https://psa.esa.int/psa-tap/tap/sync?LANG=ADQL&REQUEST=doQuery&FORMAT=json&QUERY=select%20granule_uid%2C%20time_min%2Ctime_max%2C%20access_url%2C%20label_url%2C%20datalabs_path%2C%20processing_level%2C%20target_name%2C%20release_date%20from%20psa.epn_core%20where%20instrument_name%3D%27PHEBUS%27%20and%20time_min%20%3E%3D%202458849.5%20and%20time_min%20%3C%202459215.5%20order%20by%20time_min
+phb,d3650555a5df4d07b127ac8bd99e700f1c84e8a4cc759df4da9d98d632f15fa9,https://psa.esa.int/psa-tap/tap/sync?LANG=ADQL&REQUEST=doQuery&FORMAT=json&QUERY=select%20granule_gid%2Cprocessing_level%2Ccount%28%2A%29%2Cmin%28time_min%29%2Cmax%28time_max%29%2Ccount%28access_url%29%20from%20psa.epn_core%20where%20instrument_name%3D%27PHEBUS%27%20group%20by%20granule_gid%2Cprocessing_level
+td,b8dd9ed274e300c637667da46fd847e0d12bf3588863281341034f6e2f29aea1,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II/59B&-out.max=unlimited&-out.all=1
+datacite,8e0b5656f0794d752f4def0619e5d2664401f6cfdb2cdf46c3ec6117c0b04f42,https://api.datacite.org/dois?query=PHEBUS%20AND%20BepiColombo&page%5Bsize%5D=100

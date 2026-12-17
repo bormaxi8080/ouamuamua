@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Audited the public PHEBUS inventory and DataCite records. Mapped 408 TD-1 sources in four SWAN fields with signed two-band fluxes and uncertainties.
+
 ## 2.17.0 — 2026-12-17
 
 - Published three bilingual methane studies, three figures and nine data tables. Updated the offline site, both books and browser regression tests.

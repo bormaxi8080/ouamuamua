@@ -599,6 +599,43 @@ class Publication(unittest.TestCase):
         for mode,mask,value in [('archive','edge',3.37432),('both','soft',3.05212)]:
             self.assertAlmostEqual(float(cases[mode,mask,2,'full']['dh_pct']),value,places=5)
 
+    def test_swan_archive(self):
+        from collections import Counter
+        inventory = read('swan/phebus.csv')
+        self.assertEqual(len({r['uid'] for r in inventory}),748)
+        kinds = Counter()
+        for r in inventory:
+            kinds[r['uid'].split('phe_misc_')[1].split('_2020')[0]] += 1
+            self.assertTrue(2458849.5<=float(r['start_jd'])<2459215.5)
+            self.assertLessEqual(float(r['start_jd']),float(r['stop_jd']))
+            self.assertEqual(r['access']+r['label']+r['path'],'000')
+        self.assertEqual(kinds,{'temperature_reference':366,'primary_current':366,'scanner_position':16})
+        self.assertEqual(len(read('swan/deposits.csv')),6)
+        self.assertEqual(sum(int(r['urls']) for r in read('swan/collections.csv')),0)
+        for r in read('swan/archive.csv'):
+            self.assertRegex(r['sha256'],'^[a-f0-9]{64}$')
+            self.assertTrue(r['url'].startswith('https://'))
+
+    def test_swan_neighbours(self):
+        cat = read('swan/td1.csv')
+        rings = read('swan/rings.csv')
+        self.assertEqual((len(cat),len(rings)),(408,40))
+        for r in cat:
+            cos = math.cos(math.radians(float(r['east'])))*math.cos(math.radians(float(r['north'])))
+            self.assertAlmostEqual(cos,math.cos(math.radians(float(r['r']))),places=9)
+        for r in rings:
+            band = r['band']
+            fields = [p for p in cat if p['star']==r['star']]
+            src, = [p for p in fields if p['target']=='1']
+            self.assertLess(float(src['r']),.02)
+            near = [p for p in fields if p!=src and float(r['low'])<float(p['r'])<=float(r['high'])]
+            good = [p for p in near if p['f'+band]]
+            self.assertEqual((len(near),len(good)),(int(r['n']),int(r['valid'])))
+            flux = sum(float(p['f'+band]) for p in good)
+            self.assertAlmostEqual(flux/float(src['f'+band]),float(r['ratio']),places=8)
+            self.assertAlmostEqual(math.hypot(*(float(p['e'+band]) for p in good)),float(r['sigma']),delta=1e-19)
+        self.assertEqual([r['hd'] for r in rings[:2]],['214168','214993'])
+
     def test_validation_water(self):
         from statistics import median
         from itertools import combinations
