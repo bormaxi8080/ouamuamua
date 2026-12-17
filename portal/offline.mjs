@@ -67,6 +67,12 @@ try{
  for(const file of ['data/astrometry/residuals.csv','research/claims.json','scripts/claims.py','research/fulltext.csv']){
   assert.ok(await p.evaluate(async file=>(await fetch(file)).ok,file),file)
  }
+ for(const page of ['gas','ice','spin','orbit']){
+  await p.goto(base+'index.html#physics/'+page)
+  await p.waitForSelector('#phys-result a[download="'+page+'.json"]')
+  const ok=await p.evaluate(async()=>Promise.all([...document.querySelectorAll('.phys-links a[download]')].map(async a=>(await fetch(a.href)).ok)))
+  assert.ok(ok.length>=2 && ok.every(Boolean))
+ }
  await p.goto(base+'index.html#lab/spin')
  await p.frameLocator('iframe').locator('#advanced').check()
  await p.goto(base+'index.html#downloads')

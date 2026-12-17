@@ -4,6 +4,9 @@
 
 | Вопрос | Источник и уровень обработки | Что можно проверить |
 |---|---|---|
+| Как предсказать положение на снимках Hubble? | [Сопоставление MPC и 16 решений](fit/README.md) | [Прогноз для 30 позиций и разбор порогов](fit/forecast-rows.csv) |
+| Хватает ли импульса газа и запаса H₂? | [Условия и код](physics/README.md) | [Отдача](physics/aperture.csv), [нагрев](physics/heating.csv), [запас](physics/inventory.csv) |
+| Как предсказать блеск на следующую дату? | [HST и CFHT, таблица O13](physics/belton.csv) | [Прогнозы и моменты](physics/predictions.csv), [ошибки](physics/skill.csv) |
 | Как объект двигался относительно Земли и Солнца? | [Два ответа Horizons и параметры SBDB](orbital/README.md) · модель JPL № 16 | [617 пар расстояний](orbital/distances.csv), [проекция орбиты](../figures/orbit.svg), [временные ряды](../figures/distance.svg) |
 | Что измерили за одну ночь? | [14 измерений](photometry/bannister.csv), перенесённых из [Bannister et al., таблица 1](https://arxiv.org/pdf/1711.06214#page=5) | [Фотометрия по фильтрам](../figures/photometry.svg) и [пересчёт звёздных величин](../docs/physical-properties.md) |
 | Как две модели согласуются с положениями? | [Выгрузка и проверка исходной книги Micheli et al.](astrometry/README.md) · 216 строк, обе модели в одной записи | [Безразмерные остатки](astrometry/residuals.csv), [диаграмма](../figures/residuals.svg), [проверка по 28 кодам MPC](astrometry/stations.csv) и [разница между выборками](../docs/acceleration.md) |

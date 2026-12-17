@@ -2,6 +2,24 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Физические модели версии 2.5
+
+Из корня проекта в среде Python 3.12 выполните
+
+```sh
+python3 -m pip install -r analysis/requirements.txt
+python3 analysis/predict.py
+python3 analysis/heat.py
+python3 analysis/shine.py
+python3 scripts/recoil.py
+python3 scripts/physical_plots.py
+python3 scripts/check.py
+```
+
+[Орбита и каталог MPC](../data/fit/README.md) · [Теплопроводность, газ, сетка и фотометрия](../data/physics/README.md) · [Пересборка сайта и книг](../portal/README.md). После установки расчёт идёт без сети. При обновлении входных данных сверяйте результаты и заново соберите сайт. Варианты прогноза в 2.5 дополняют исходный расчёт 2.4 и не перезаписывают его.
+
+**English.** The four calculations run offline from archived inputs. The first three require the pinned scientific packages. The default build regenerates the gas grid and figures. The orbital, thermal and scattering tables require the explicit commands above.
+
 ## Повторить фотометрию версии 2.4
 
 Установите зависимости из [requirements.txt](requirements.txt) для Python 3.12 и используйте curl для загрузки публичных файлов. [Манифесты, диапазоны байтов FLC, допущения и формулы](../data/observations/README.md). Запуск из корня репозитория.
@@ -23,7 +41,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.4.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.5.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

@@ -8,9 +8,11 @@
 
 [Source review](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [Research and website roadmap (Russian)](research/roadmap.md)
 
+[Compare physical models](https://bormaxi8080.github.io/ouamuamua/#physics) · [Thermal and spin experiments](data/physics/README.md) · [Hubble forecast](data/fit/README.md)
+
 [Observation timeline](https://bormaxi8080.github.io/ouamuamua/#observations) · [Archive data](data/observations/README.md) · [Check 15 numerical claims](https://bormaxi8080.github.io/ouamuamua/#claims) · [Source review](research/review.md) · [Run the calculations](scripts/claims.py)
 
-**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.4.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.4.0.zip)
+**Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.5.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.5.0.zip)
 
 [Interactive guide](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline. The original `explorer.html` covers 617 epochs.
 

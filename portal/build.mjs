@@ -22,7 +22,7 @@ for(let i=1;i<=12;i++) filenames.set('models/'+String(i).padStart(2,'0'),'models
 
 function rewrite(href,src) {
   const site = 'https://bormaxi8080.github.io/ouamuamua/'
-  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
+  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
   if (href.startsWith("https://") || href.startsWith("#")) return href
   if (/^[a-z]+:/i.test(href)) throw new Error('Unexpected protocol in '+src)
   const [file,fragment] = href.split('#')
@@ -68,7 +68,15 @@ for(const table of ['acam','acam-stacks','acam-inputs','gmos','gmos-inputs','tai
     return Object.fromEntries(header.map((key,i)=>[key,cells[i]]))
   })
 }
-const collection={observations,articles,stations,positions,meta:JSON.parse(read('research/metadata.json'))}
+const physics={}
+for(const file of ['physics/heating','physics/inventory','physics/predictions','physics/skill','fit/forecast']){
+  const [header,...items]=records(file,0)
+  physics[file.split('/')[1]]=items.map(row=>{
+    if(row.length!==header.length||row.some(c=>c.includes('"')))throw Error('Unexpected CSV field in '+file)
+    return Object.fromEntries(header.map((name,i)=>[name,row[i]]))
+  })
+}
+const collection={physics,observations,articles,stations,positions,meta:JSON.parse(read('research/metadata.json'))}
 write('web/collection.js','const collection = '+JSON.stringify(collection)+';\n')
 await build({entryPoints:['src/app.ts'],bundle:true,format:'iife',outfile:'../web/portal.js',
   legalComments:'eof',charset:'utf8',target:'es2022'})
@@ -78,10 +86,13 @@ const version=read('VERSION').trim()
 const assets=['scripts/claims.py','data/astrometry/residuals.csv','research/claims.json','research/relations.json',
  'research/candidate-review.csv','research/fulltext.csv','index.html','explorer.html','manifest.webmanifest','output/pdf/SHA256SUMS','data/fit/sensitivity.csv',
  'data/photometry/bannister.csv','data/photometry/niri-apertures.csv','data/photometry/manifest.csv',
- 'data/photometry/acam-timing.csv','data/physics/recoil.csv','data/fit/pair-counts.csv','data/fit/pair-checks.csv',
+ 'data/photometry/acam-timing.csv','data/fit/forecast.csv','data/fit/forecast-rows.csv','data/fit/catalogue.csv','data/fit/pair-counts.csv','data/fit/pair-checks.csv',
  'research/doi-status.csv','research/crossref-status.csv','data/flyby/events.csv','data/galaxy/encounters.csv',
  'research/sources.csv','research/citations.dot','research/library.csl.json','research/library.ris','research/library.bib',
  'data/mission/transfers.csv','data/mission/assists.csv','data/orbital/distances.csv']
+for(const f of fs.readdirSync('../data/physics').sort()){
+  if(f.endsWith('.csv'))assets.push('data/physics/'+f)
+}
 for(const f of fs.readdirSync('../data/observations').sort()){
   if(f.endsWith('.csv'))assets.push('data/observations/'+f)
 }

@@ -2,12 +2,12 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.5.0 — 2026-12-17
 
+- Published [four bilingual experiments](https://bormaxi8080.github.io/ouamuamua/#physics) with plots, model controls, versioned JSON exports, offline CSV files and links to the methods. Rebuilt the PDF and EPUB editions with the [physical comparisons](data/physics/README.md) and [astrometric predictions](data/fit/README.md).
+- Expanded automated accessibility checks to 58 states and added regression tests for the model outputs, training split, keyboard controls, downloads and offline cache.
 - Predicted a second date independently for HST V and CFHT w. Published the concave mesh, shadow and occultation counts, absorption torque and errors against a spherical baseline.
-
 - Added speed-dependent aperture residence, a signed torque budget and a spherical heat solver. Separated laboratory release temperatures from conditional hydrogen inventories and checked three grid resolutions.
-
 - Cross-matched the public MPC catalogue records with the spreadsheet, added solar 1PN and light-time corrections, grouped ground observations by local observing night and predicted 30 withheld HST positions. Kept the original fit and row selection.
 
 ## 2.4.0 — 2026-12-17

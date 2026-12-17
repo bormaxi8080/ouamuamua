@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370">
+<title>Test RMSE in magnitudes · sphere, Lambert and Lommel–Seeliger</title>
+<rect width="900" height="370" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="28" y="43" >RMSE  /  mag</text>
+<text x="318" y="43" fill="#99bbfe" font-size="30">○</text>
+<text x="410" y="43" fill="#6edcc8">Lambert</text>
+<text x="584" y="43" fill="#fec47f">Lommel–Seeliger</text>
+<text x="63" y="316" text-anchor="end">0.0</text>
+<path d="M78 310H870" stroke="#425968"/><text x="63" y="260" text-anchor="end">0.1</text>
+<path d="M78 254H870" stroke="#425968"/><text x="63" y="204" text-anchor="end">0.2</text>
+<path d="M78 198H870" stroke="#425968"/><text x="63" y="148" text-anchor="end">0.3</text>
+<path d="M78 142H870" stroke="#425968"/><text x="63" y="92" text-anchor="end">0.4</text>
+<path d="M78 86H870" stroke="#425968"/><rect x="121" y="137.63" width="74" height="172.37" fill="#99bbfe"/><text x="158" y="128.63" text-anchor="middle">0.308</text>
+<rect x="227" y="140.56" width="74" height="169.44" fill="#6edcc8"/><text x="264" y="131.56" text-anchor="middle">0.303</text>
+<rect x="333" y="178.59" width="74" height="131.41" fill="#fec47f"/><text x="370" y="169.59" text-anchor="middle">0.235</text>
+<rect x="518" y="184.41" width="74" height="125.59" fill="#99bbfe"/><text x="555" y="175.41" text-anchor="middle">0.224</text>
+<rect x="624" y="94.77" width="74" height="215.23" fill="#6edcc8"/><text x="661" y="85.77" text-anchor="middle">0.384</text>
+<rect x="730" y="152.19" width="74" height="157.81" fill="#fec47f"/><text x="767" y="143.19" text-anchor="middle">0.282</text>
+<text x="264" y="347" text-anchor="middle">HST   ·   V   ·   2017-11-22</text>
+<text x="661" y="347" text-anchor="middle">CFHT   ·   w   ·   2017-11-23</text>
+
+</g></svg>

@@ -27,6 +27,16 @@ Without Hubble the arc is shorter and the formal error roughly triples. Omitting
 
 Gravity is Newtonian, coordinates are heliocentric and the baseline errors are diagonal. Catalogue biases, correlations and the authors’ full propagation model can affect the comparison. Run `python3 analysis/fit.py` after installing the analysis dependencies.
 
+## Predicting Hubble from the ground
+
+[Explore the forecast](https://bormaxi8080.github.io/ouamuamua/#physics/orbit) · [Scores](../../data/fit/forecast.csv) · [Catalogue and row audit](../../data/fit/README.md)
+
+Fitting 179 ground positions leaves 30 Hubble positions for testing. Over 60 HST coordinates, the gravity-only prediction has an RMS error of 2.344″ versus 0.375″ with radial acceleration. Adding the solar first post-Newtonian correction, solar motion during light travel and Shapiro delay leaves both values unchanged to three decimals.
+
+There are 49 station-night groups and 165 unambiguous matches to identified MPC catalogues. Assuming within-night correlation 0.30 and a shared 0.05″ catalogue offset uncertainty gives 2.496″ and 0.348″. The radial model wins all four checks without identifying a mechanism.
+
+Including HST in the final fit gives A₁ = 4.840 ± 0.197 μm/s². The gravity model then has ten 5σ outliers as in sheet ab, but rows 56–58 replace 186–188. Agreement in counts cannot recover the original selection.
+
 ## Sources and further reading
 
 - [doi.org · 10.1038/s41586-018-0254-4](https://doi.org/10.1038/s41586-018-0254-4)

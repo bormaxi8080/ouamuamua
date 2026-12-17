@@ -18,6 +18,16 @@ The baseline approximates a torque-free symmetric top. For nutation angle β and
 
 Each filter has its own time and brightness origin. For point i the relative flux is 10^((m₀ − mᵢ)/2.5). The bars treat the reference point as fixed. A joint fit should propagate its uncertainty to all the other points. No single trial curve establishes a shape.
 
+## Testing the second date
+
+[Compare predictions](https://bormaxi8080.github.io/ouamuamua/#physics/spin) · [Belton et al., Table 2](https://arxiv.org/pdf/1804.03471v1#page=5) · [Measurements](../../data/physics/belton.csv) · [Predictions](../../data/physics/predictions.csv)
+
+![Held-out magnitude errors for the two passbands](../plots/forecast.svg)
+
+Each group shows a sphere, a Lambertian mesh and the same mesh with Lommel–Seeliger scattering. Shorter bars indicate smaller errors. Rays towards the Sun and observer from 80 facet centres test for shadows and occlusion by the concavity. Absorption torque uses the same surface without feedback on rotation.
+
+We fitted period, phase and offset on eight HST V points on 21 November and independently on five CFHT w points on 22 November. Distances and phase angles near 27° follow the ephemeris. The entire next date was held out. On four HST points the Lommel–Seeliger RMSE is 0.235 mag versus 0.308 for the sphere. On seven CFHT points the sphere wins at 0.224 mag. These comparisons cannot determine a unique shape or period.
+
 ## Sources and further reading
 
 - [spin.html](../../lab/spin.html)
