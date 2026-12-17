@@ -283,6 +283,92 @@ class Publication(unittest.TestCase):
             self.assertTrue(all(r['groups']=='11' and r['url'].endswith('/'+r['file']) for r in obs))
             self.assertAlmostEqual(sum(float(r['duration']) for r in obs),float(clock['duration_sum_s'])/2,delta=.01)
 
+    def test_paired_water(self):
+        from statistics import mean,median,stdev
+        pairs=read('calibration/paired.csv')
+        cells={}
+        for r in pairs:
+            v=r['version']
+            self.assertEqual(r['context'],{'1.20.2':'jwst_1464.pmap','3.0.0':'jwst_1584.pmap'}[v])
+            xy=int(r['x']),int(r['y'])
+            self.assertLess(math.hypot(*xy),18)
+            self.assertNotIn(xy,cells.setdefault(v,{}))
+            self.assertAlmostEqual(3*float(r['No18'])/float(r['Np18']),float(r['opr']),places=6)
+            cells[v][xy]=r
+        old,new=cells['1.20.2'],cells['3.0.0']
+        self.assertEqual(old.keys(),new.keys())
+        self.assertEqual(len(old),1001)
+        self.assertTrue(all(old[p]['channels']==new[p]['channels'] for p in old))
+        summaries=read('calibration/blocks.csv')
+        self.assertEqual(len(summaries),84)
+        for r in summaries:
+            n=int(r['n'])
+            side=int(r['block'])
+            self.assertAlmostEqual(float(r['archive'])-float(r['replay']),float(r['delta']),places=7)
+            self.assertLessEqual(float(r['low']),float(r['se']))
+            self.assertLessEqual(float(r['se']),float(r['high']))
+            if r['quantity']=='Q27':continue
+            zone=[p for p in old if int(r['lo'])<=math.hypot(*p)<int(r['hi'])]
+            self.assertEqual(n,len(zone))
+            diffs={p:float(new[p][r['quantity']])-float(old[p][r['quantity']]) for p in zone}
+            delta=mean(diffs.values())
+            self.assertAlmostEqual(delta,float(r['delta']),places=7)
+            errors=[]
+            for a in range(side):
+                for b in range(side):
+                    totals={}
+                    for (x,y),value in diffs.items():
+                        key=((x-a)//side,(y-b)//side)
+                        totals[key]=totals.get(key,0)+value-delta
+                    if len(totals)>1:errors.append(stdev(totals.values())*math.sqrt(len(totals))/n)
+            self.assertEqual(len(errors),int(r['tilings']))
+            self.assertAlmostEqual(median(errors),float(r['se']),places=7)
+        lags=read('calibration/lags.csv')
+        self.assertEqual(len(lags),22)
+        for r in lags:
+            self.assertTrue(-1<=float(r['p16'])<=float(r['median'])<=float(r['p84'])<=1)
+            self.assertEqual(int(r['pairs']),sum((x+int(r['dx']),y+int(r['dy'])) in old for x,y in old))
+
+    def test_water_inputs(self):
+        ramps=read('calibration/ramps.csv')
+        self.assertEqual(len(ramps),8)
+        self.assertEqual({r['file'] for r in ramps},
+                         {f'jw05094005001_02101_{i:05}_nrs{d}_uncal.fits' for i in range(1,5) for d in (1,2)})
+        for r in ramps:
+            self.assertTrue(r['url'].endswith('/'+r['file']))
+            self.assertRegex(r['sha256'],r'^[0-9a-f]{64}$')
+        refs=read('calibration/references.csv')
+        self.assertEqual(len({r['file'] for r in refs}),42)
+        for r in refs:
+            self.assertRegex(r['sha1'],r'^[0-9a-f]{40}$')
+            self.assertGreater(int(r['bytes']),0)
+        first=read('calibration/dark1.csv')
+        second=read('reduction/dark.csv')
+        self.assertEqual([(r['first'],r['last']) for r in first],[(r['first'],r['last']) for r in second])
+        self.assertNotEqual(first,second)
+        for r in first:self.assertRegex(r['sha256'],r'^[0-9a-f]{64}$')
+
+    def test_visit_resampling(self):
+        from itertools import product
+        from statistics import mean,stdev
+        source=read('retrieval/quotient.csv')
+        samples=read('calibration/visits.csv')
+        self.assertEqual(len(samples),12)
+        for r in samples:
+            group=[s for s in source if (s['degree'],s['thin_CO2'],s['T_water'])==(r['degree'],r['thin'],r['T_K'])]
+            c,w=[[float(s[k]) for s in group] for k in ('QC27','QW27')]
+            self.assertEqual(len(set(s['visit'] for s in group)),5)
+            ratio=sum(c)/sum(w)
+            self.assertAlmostEqual(ratio,float(r['ratio']))
+            self.assertAlmostEqual(mean(x/y for x,y in zip(c,w)),float(r['mean_ratio']))
+            se=stdev(x-ratio*y for x,y in zip(c,w))/math.sqrt(len(w))/mean(w)
+            self.assertAlmostEqual(se,float(r['paired']))
+            draws=sorted(sum(c[i] for i in ix)/sum(w[i] for i in ix) for ix in product(range(5),repeat=5))
+            self.assertEqual(len(draws),int(r['samples']))
+            for k in (16,84):
+                lo,t=divmod((len(draws)-1)*k,100)
+                self.assertAlmostEqual((draws[lo]*(100-t)+draws[lo+1]*t)/100,float(r[f'p{k}']))
+
     def test_dust_precision(self):
         terms=read('calibration/terms.csv')
         models=read('calibration/precision.csv')

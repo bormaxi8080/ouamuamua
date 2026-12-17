@@ -22,6 +22,10 @@ BANDS=[(0,3),(3,6),(6,10),(10,13),(13,16),(16,18)]
 
 def read(path):
     if digest(path.read_bytes())!=SHA:raise ValueError('Unexpected G235H product')
+    return extract(path)
+
+
+def extract(path):
     with fits.open(path) as hd:
         h=hd['SCI'].header
         assert h['BUNIT']=='MJy/sr' and abs(h['CDELT2']*3600-PIX)<1e-6
@@ -69,7 +73,7 @@ class Grid:
         k=pos.astype(int)
         return self.f[:,:,k,:]+(self.f[:,:,k+1,:]-self.f[:,:,k,:])*(pos-k)[None,None,:,None]
 
-    def fit(self,spectrum,sigma,shift_nm=0,degree=2,thin=False,free=False):
+    def fit(self,spectrum,sigma,shift_nm=0,degree=2,thin=False,free=False,residuals=None):
         a,b=spectrum[self.channels],sigma[self.channels]
         ok=np.isfinite(a)&np.isfinite(b)&(b>0)
         if ok.mean()<.9:return None
@@ -98,6 +102,8 @@ class Grid:
         low=[self.temp[0],self.logn[0],self.logn[0]]+([-.4] if free else [])
         high=[self.temp[-1],self.logn[-1],self.logn[-1]]+([.4] if free else [])
         result=least_squares(residual,x0,bounds=(low,high),x_scale=[15,1,1]+([.2] if free else []),ftol=1e-7)
+        if residuals is not None:
+            residuals[ok]=result.fun
         t,ln_o,ln_p=result.x[:3]
         no,np_=np.exp([ln_o,ln_p])
         return [ok.sum(),t,no,np_,3*no/np_,.75*no+.25*np_,2*result.cost/(len(target)-len(x0)-degree-1),

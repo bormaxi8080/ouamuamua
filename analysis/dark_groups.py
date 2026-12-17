@@ -1,4 +1,4 @@
-"""Read only the first 11 of 200 NRS2 dark groups. Verify the original byte ranges."""
+"""Read only the first 11 of 200 NIRSpec dark groups. Verify the original byte ranges."""
 import argparse
 import csv
 import hashlib
@@ -14,9 +14,11 @@ SIZE=6778028160
 STEP=6*1024**2
 
 
-def build(cache, output):
+def build(cache, output, detector=2):
     cache.mkdir(exist_ok=True,parents=True)
-    with (OUT/'dark.csv').open() as stream:
+    manifest=OUT/'dark.csv' if detector==2 else OUT.parent/'calibration/dark1.csv'
+    source=URL if detector==2 else URL.replace('0502','0500')
+    with manifest.open() as stream:
         hashes={int(r['first']):(int(r['last']),r['sha256']) for r in csv.DictReader(stream)}
 
     def block(start,end):
@@ -24,7 +26,7 @@ def build(cache, output):
         if end-1!=last: raise ValueError('Unexpected extension boundary')
         f=cache/str(start)
         if not f.exists():
-            request=Request(URL,headers={'Range':f'bytes={start}-{last}'})
+            request=Request(source,headers={'Range':f'bytes={start}-{last}'})
             with urlopen(request,timeout=180) as response:
                 if response.status!=206: raise ValueError('Server did not return a byte range')
                 b=response.read()
@@ -60,5 +62,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('cache',type=Path)
     p.add_argument('output',type=Path)
+    p.add_argument('--detector',type=int,choices=[1,2],default=2)
     args=p.parse_args()
-    build(args.cache,args.output)
+    build(args.cache,args.output,args.detector)

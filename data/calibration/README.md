@@ -35,7 +35,7 @@ python3 analysis/line_checks.py work
 python3 scripts/check.py Publication.test_methane_influence Publication.test_line_centres_and_sky
 ```
 
-**English.** Removing a point and scoring its residual answer different questions. The largest methane D/H shift comes from the sample beside a mask boundary. The brightest fractional residual lies elsewhere. At 6.391 μm the local baseline strongly affects the annulus to core ratio. The HITRAN values are conditional line-centre absorption estimates for a cold equilibrium layer. They do not reproduce a fluorescence retrieval.
+**English.** Removing a point and scoring its residual answer different questions. The largest methane D/H shift comes from the sample beside a mask boundary. The largest fractional contribution to χ² lies elsewhere. At 6.391 μm the local baseline strongly affects the annulus to core ratio. The HITRAN values are conditional line-centre absorption estimates for a cold equilibrium layer. They do not reproduce a fluorescence retrieval.
 
 ## SWAN · Когда прибор смотрел на комету
 
@@ -51,13 +51,13 @@ python3 scripts/check.py Publication.test_methane_influence Publication.test_lin
 
 [Расчёт Q](../../analysis/scan_response.py) · [Все 96 вариантов](scan.csv) · [Данные GOES-19](goes19.csv) · [NOAA EXIS](https://www.ncei.noaa.gov/products/goes-r-extreme-ultraviolet-and-xray-irradiance-sensors) · [Файл NOAA](https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes19/l2/data/euvs-l2-avg1d_science/sci_euvs-l2-avg1d_g19_s20240920_e20261212_v1-0-7.nc)
 
-Пересчитываем фон и интеграл по сохранённым полям 11 × 11 для нового центра. Проверка в старом центре воспроизводит прежний результат. Сдвиги времени составляют от −10,98 до +11,89 ч. Для тех же 65 536 точек Соболя на дату интегрируем давление излучения методом средней точки за 1, 4 или 16 шагов после рождения атома. Обновляем расстояние, лучевую скорость и поток. Направление оси фиксировано. Отклик делит измеренный сигнал с поправкой на телесный угол, расстояние и единицы на скорость производства Q = 1 с⁻¹ в модели [предыдущего выпуска](../retrieval/README.md). В scan.csv Q28 выражена в 10²⁸ с⁻¹, adjusted = Q28/1,28. Вариант lag_d сдвигает суточную солнечную серию по разности долгот и периоду 27,2753 суток, без эволюции активных областей.
+Пересчитываем фон и интеграл по сохранённым полям 11 × 11 для нового центра. Проверка в старом центре воспроизводит прежний результат. Сдвиги времени составляют от −10,98 до +11,89 ч. Для тех же 65 536 точек Соболя на дату интегрируем давление излучения методом средней точки за 1, 4 или 16 шагов после рождения атома. Обновляем расстояние, лучевую скорость и поток. Направление оси фиксировано. Переводим сигнал в число фотонов за секунду с учётом телесного угла и расстояния. Делим его на отклик при Q = 1 с⁻¹ в модели [предыдущего выпуска](../retrieval/README.md). В scan.csv Q28 выражена в 10²⁸ с⁻¹, adjusted = Q28/1,28. Вариант lag_d сдвигает суточную солнечную серию по разности долгот и периоду 27,2753 суток, без эволюции активных областей.
 
 При 16 шагах на GOES-18 медиана |Q/Qпубл − 1| составляет 21,1% при κ = 1 и 36,9% при κ = 1,28. Сдвиг по долготе меняет Q на 5,83% по медиане и до 10,36%. Замена серии на GOES-19 без сдвига даёт примерно 0,19% по медиане. Различия 4 и 16 шагов не превышают 0,071%. Два аппарата используют одно семейство приборов EXIS и могут иметь общую систематику.
 
 ## 2I · Численная устойчивость поляризации
 
-[Оптические постоянные Draine](https://www.astro.princeton.edu/~draine/dust/dust.diel.html) · [Силикат](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_silD03) · [Графит ∥](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_CpaD03_0.10) · [Графит ⊥](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_CpeD03_0.10) · [Амплитуды интенсивностей](terms.csv) · [Поляризация](precision.csv)
+[Оптические постоянные Draine](https://www.astro.princeton.edu/~draine/dust/dust.diel.html) · [Силикат](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_silD03) · [Графит ∥](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_CpaD03_0.10) · [Графит ⊥](https://www.astro.princeton.edu/~draine/dust/diel/callindex.out_CpeD03_0.10) · [Компоненты интенсивности](terms.csv) · [Поляризация](precision.csv)
 
 В [модели](../../analysis/dust_precision.py) смешиваем силикат с 0 или 25 объёмными процентами графита по Максвеллу — Гарнетту, усредняя поляризуемость с весами ⅓ и ⅔. Используем оптические постоянные графита для 0,10 мкм. Цепочка и тетраэдр состоят из четырёх сфер. Берём радиусы 0,08, 0,12, 0,16 и 0,20 мкм и веса a^(2−s) при s = 2,5, 3,5 и 4,5. Это дискретная смесь по площади. Складываем интенсивности двух поляризаций малых (s,p) и крупных (S,P) частиц при доле малых 5, 20 или 50% прежде, чем вычислять P. Фаза 18,06° одинакова в V и R.
 
@@ -74,3 +74,61 @@ python3 analysis/dust_precision.py work
 ```
 
 **English.** The SUN-facing reference frame, two motor corrections and individual detector timestamps yield 199 candidate ray centres. Gains trained on November sky reproduce the smoothed December maps to about 7% in typical absolute fractional error. This does not establish an independent absolute scale. The time and solar longitude assumptions affect the inferred production more than switching from GOES-18 to GOES-19. For 2I, increasing the orientation count has a larger typical effect than raising the multipole order. All 72 denser-grid predictions still miss the negative VLT branch.
+
+## C03 · Две версии обработки JWST и парные измерения
+
+[Статья Roth et al.](https://doi.org/10.3847/2041-8213/ae7443) · [Наблюдения MAST](https://doi.org/10.17909/0ek5-h758) · [CRDS](https://jwst-crds.stsci.edu/) · [Архивный куб](https://stpubdata.s3.amazonaws.com/jwst/public/jw05094/L3/t/o005/jw05094-o005_t003_nirspec_g235h-f170lp_s3d.fits) · [Программа 5094](https://www.stsci.edu/jwst/science-execution/program-information?id=5094)
+
+22 декабря 2025 года, наблюдение 005, G235H/F170LP. [Восемь исходных файлов](ramps.csv) содержат по десять групп. Используем четыре положения телескопа на каждом из двух детекторов. [Повторная обработка](../../analysis/reduce_g235.py) использует последовательность Detector1 → Spec2 → Spec3 из [проверки G395H](../reduction/README.md). Прежнее имя поля CHEBY восстанавливаем в памяти. Собираем одну ассоциацию из восьми файлов, без одномерного извлечения. Метаданные всех [42 заранее подобранных эталонов](references.csv) включают размер и SHA-1 CRDS. Проверены 40 целых файлов. Из двух тёмных кадров берём только первые 11 из 200 групп SCI и ERR и прочие расширения. Для 0500 и 0502 сверяем SHA-256 каждого использованного диапазона по [NRS1](dark1.csv) и [NRS2](../reduction/dark.csv). Присутствие эталона в кэше само по себе не доказывает его использование конкретным шагом.
+
+### Как повторить
+
+Создайте чистый каталог work, без старых файлов rate и cal. В отдельном окружении Python 3.12 выполните следующие команды. Если кэш уже заполнен, добавьте к reduce_g235.py параметр --verify-cache "$CRDS_PATH/references/jwst/nirspec". SHA-256 исходных кадров проверяется при каждом запуске.
+
+```sh
+python -m pip install jwst==1.20.2 astropy==7.1.1 stdatamodels==4.1.0 crds==14.1.2 numpy==2.3.5
+export CRDS_CONTEXT=jwst_1464.pmap
+export CRDS_SERVER_URL=https://jwst-crds.stsci.edu
+export CRDS_PATH="$PWD/crds-cache"
+mkdir -p work
+python analysis/dark_groups.py work/range1 work/dark1.fits --detector 1
+python analysis/dark_groups.py work/range2 work/dark2.fits --detector 2
+python analysis/reduce_g235.py work --download
+```
+
+Поместите архивный куб в work под исходным именем. Для [парной подгонки](../../analysis/paired_water.py) используйте первое окружение, как для проверки линий. Первый запуск работает с кубами. Второй заново строит сводки по готовым таблицам без сетевых запросов.
+
+```sh
+python3 analysis/paired_water.py --work work
+python3 analysis/paired_water.py
+```
+
+### Что проверяется
+
+В каждом кубе находим максимум медианного изображения 2,18–2,22 мкм. Переносим оба начала в центр сетки 35 × 35 с шагом 0,1″. Проверяем ориентацию осей и совпадение длин волн до 10⁻⁸ мкм. Внутри 1,8″ берём ячейки с общими корректными значениями потока и положительной ошибки как минимум для 90% каналов в 2,571–2,759 мкм. Сдвиг по длине волны определяем для каждого куба в центральном круге 0,75″. Для [каждой пары](paired.csv) сохраняем температуру, параметры двух компонент, их отношение OPR, суммарный столбец и флаг границы сетки из [одной модели](../retrieval/README.md). Фиксация целочисленного центра оставляет неопределённость внутри пикселя.
+
+[Корреляции](lags.csv) вычислены по остаткам после вычитания континуума и деления на ERR. Сравниваем соседние спектры на одних длинах волн и каждый спектр с его сдвинутой копией. Минимум 400 общих каналов. Для коэффициентов Пирсона даём 16-й, 50-й и 84-й процентили по парам. Здесь присутствуют и общие ошибки шаблона. Для оценки только приборного шума нужны отдельные экспозиции и модель переноса их ошибок.
+
+В [кольцах](blocks.csv) считаем разность d = архив − повторная обработка. Для Q используем ту же стационарную модель истечения, что для карты воды. Суммируем d минус средняя разность внутри каждого из B непустых квадратных блоков. Стандартная ошибка среднего равна корню из суммы квадратов этих сумм, умноженному на √(B/(B−1)) и делённому на число ячеек. Для стороны L пробуем L² сдвигов сетки. Оставляем разбиения как минимум с двумя непустыми блоками и сохраняем их число в tilings. В круге до 0,3″ для L = 6 остаётся 32 из 36 разбиений. Поля low, se, high дают минимум, медиану и максимум оценок ошибки. Границы не являются интервалом для самой величины. Блок размером в одну ячейку даёт обычную ошибку среднего парных разностей. Разности включают все отличия калибровок, построения куба и совмещения.
+
+### 22 декабря · Численный результат
+
+Размер куба изменился с 53 × 49 в повторной обработке на 53 × 51 в архиве. Нумерация с нуля даёт максимумы (25, 25) и (25, 26). Из 480 каналов в диапазоне 2,57–2,76 мкм 474 попадают в окно подгонки. Сдвиги +0,29537 и +0,29390 нм. Для 1 001 пары сохраняем все подгонки, включая четыре с флагом boundary из 2 002. Медианная корреляция остатков соседних каналов равна 0,361 и 0,358. Между соседями по x получаем 0,447 и 0,446, по y — 0,381 и 0,389.
+
+Внутри 1″ общие 305 ячеек дают следующие средние. SE приведены для разности и отражают только разброс общих ячеек. Систематические ошибки модели сюда не входят.
+
+| Величина | 1.20.2 | 3.0.0 | Δ | SE 1 × 1 | SE 4 × 4 | SE 6 × 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| T, К | 19,6296 | 19,7641 | +0,1345 | 0,0177 | 0,0340 | 0,0423 |
+| OPR | 2,6952 | 2,6992 | +0,0040 | 0,00239 | 0,00222 | 0,00218 |
+| Q, 10²⁷ с⁻¹ | 0,9863 | 0,9663 | −0,0200 | 0,00097 | 0,00277 | 0,00349 |
+
+### 23 декабря · Совместное изменение двух газов
+
+[Результаты](visits.csv) · [Пять пар измерений](../retrieval/quotient.csv) · [Утверждение C03](https://bormaxi8080.github.io/ouamuamua/#claim/dec-ratio)
+
+Для каждого из 12 сочетаний температуры, фона и поглощения берём R = среднее C / среднее W, где C и W — выход CO₂ и H₂O в 10²⁷ с⁻¹. Выборочную дисперсию C − R W делим на пять и квадрат среднего W. Корень даёт парную ошибку по линейному приближению. При игнорировании связи убираем член −2R cov(C,W). Затем перебираем все 5⁵ упорядоченных выборок из пяти визитов с возвращением, сохраняя пары, и заново вычисляем R. Это проверка устойчивости к составу выборки из пяти визитов.
+
+При T ≈ 13 К, степени 2 и с поглощением получаем R = 0,8302, среднее отношений 0,9042, корреляцию −0,163, ошибки 0,1084 и 0,1108 соответственно без связи и с ней. Центральные 68% повторных оценок лежат между 0,7471 и 0,9347. Данные покрывают часть кольца. Разброс визитов и ошибки параметров авторской подгонки имеют разное происхождение. В [записи Crossref](https://api.crossref.org/works/10.3847/2041-8213/ae7443) при проверке 17 декабря 2026 года не найдена связанная поправка, объясняющая разницу между 1,03 в таблице 1 и частным 42,4/44,4 ≈ 0,955 в §4.1.
+
+**English.** Eight raw NIRSpec ramps are reduced under 1.20.2 with jwst_1464.pmap. Compare the replay and archive only on matched cells and channels. Group paired differences in squares, shift the grid and report the spread of estimated standard errors. Residual correlations include model mismatch. On 23 December, keeping the five visits paired gives a standard error of 0.111 for the ratio of means. The empirical covariance cannot stand in for the published fit covariance.

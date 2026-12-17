@@ -36,7 +36,7 @@ def verify(download):
             raise ValueError(name)
 
 
-def reduce(stage,dark,visits):
+def reduce(stage,dark,visits,exposures=inputs,product_prefix='replay'):
     import jwst
     from jwst import datamodels
     from jwst.pipeline import Detector1Pipeline, Spec2Pipeline, Spec3Pipeline
@@ -45,14 +45,15 @@ def reduce(stage,dark,visits):
         raise ValueError('Use jwst==1.20.2 and CRDS_CONTEXT=jwst_1464.pmap')
     for visit in visits:
         frames=[]
-        for number,_,name,url in inputs():
+        for number,_,name,url in exposures():
             if number!=visit:
                 continue
             rate=name.replace('_uncal','_rate')
             cal=name.replace('_uncal','_cal')
             frames.append(cal)
             if stage in ('all','rate') and not Path(rate).exists():
-                steps={'dark_current':{'override_dark':str(dark)}} if dark else {}
+                selected=dark(name) if callable(dark) else dark
+                steps={'dark_current':{'override_dark':str(selected)}} if selected else {}
                 with fits.open(name) as hd:
                     if 'baseline' in hd['CHEBY'].columns.names:
                         hd['CHEBY'].columns.change_name('baseline','constraint_scenario')
@@ -65,7 +66,7 @@ def reduce(stage,dark,visits):
                                    save_results=True)
                 if not Path(cal).exists(): raise FileNotFoundError(cal)
         if stage in ('all','cube'):
-            product=f'replay{visit:03d}'
+            product=f'{product_prefix}{visit:03d}'
             asn=asn_from_list(frames,product_name=product)
             cfg=Path(product+'_asn.json')
             cfg.write_text(asn.dump(format='json')[1])
