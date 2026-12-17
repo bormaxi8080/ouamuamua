@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## Unreleased
+
+- Matched 30 astrometric positions to 45 Hubble F350LP exposures. Preserved 15 unmatched frames, measured background scatter and recorded byte ranges and hashes of the science and quality arrays.
+
 ## 2.3.0 — 2026-12-17
 
 - Added [15 bilingual evidence cards](https://bormaxi8080.github.io/ouamuamua/#claims) with stable links, source locators, assumptions, offline calculations and individual JSON exports. Linked the cards to chapters, search, paper records and the comparison table in both books.

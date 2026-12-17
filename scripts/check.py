@@ -43,6 +43,34 @@ class Page(HTMLParser):
 
 
 class Publication(unittest.TestCase):
+    def test_hubble_exposures(self):
+        frames = read('observations/hst.csv')
+        data = [r for r in read('astrometry/residuals.csv') if r['mpc']=='250']
+        epochs = {r['source_row']:float(r['jd_ut'])-2400000.5 for r in data}
+        self.assertEqual(len(frames),45)
+        self.assertEqual({r['source_row'] for r in frames if r['source_row']},set(epochs))
+        self.assertEqual(len({r['id'] for r in frames}),45)
+        self.assertEqual(sum(bool(r['source_row']) for r in frames),30)
+        for r in frames:
+            mid = (float(r['start_mjd'])+float(r['end_mjd']))/2
+            self.assertAlmostEqual(mid,float(r['mid_mjd']),places=8)
+            self.assertEqual((r['filter'],r['moving'],float(r['exptime_s'])),('F350LP','T',380))
+            self.assertTrue(r['mast'].endswith(r['id']+'_flc.fits'))
+            if r['source_row']:
+                err = (epochs[r['source_row']]-mid)*86400
+                self.assertLess(abs(err),.02)
+                self.assertAlmostEqual(err,float(r['position_minus_mid_s']),places=4)
+            else:
+                self.assertIn(r['visit'],('05','07','09'))
+                self.assertFalse(r['position_minus_mid_s'])
+                self.assertGreater(min(abs(t-mid) for t in epochs.values())*86400,3000)
+        sky = read('observations/hst-sky.csv')
+        self.assertEqual({(r['id'],int(r['radius_px'])) for r in sky},
+                         {(r['id'],n) for r in frames for n in (2,3,5)})
+        self.assertTrue(all(12 <= int(r['used']) <= int(r['attempted']) and
+                            float(r['sky_sigma_e'])>0 for r in sky))
+        self.assertEqual(len(read('observations/hst-inputs.csv')),135)
+
     def test_claims(self):
         rows = json.loads(text('research/claims.json'))
         by_id = {r['id']:r for r in rows}

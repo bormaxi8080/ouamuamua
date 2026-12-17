@@ -1,0 +1,5 @@
+SELECT o.proposal_id,o.set_id,o.observation_id,o.target_name,o.target_moving,o.start_time_mjd,o.end_time_mjd,o.exposure_duration,o.instrument_configuration,a.artifact_id,a.artifact_uuid,a.size_uncompr,a.naxis1,a.naxis2
+FROM ehst.observation AS o
+JOIN ehst.artifact AS a ON o.observation_uuid=a.observation_uuid
+WHERE o.proposal_id IN ('15405','15447') AND a.file_extension='flc' AND a.artifact_id LIKE '%.fits'
+ORDER BY o.start_time_mjd
