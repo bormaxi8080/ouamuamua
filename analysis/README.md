@@ -2,6 +2,23 @@
 
 [Русский](../README.ru.md) · [English](../README.md) · [Данные](../data/README.md) · [TODO](../TODO.md)
 
+## Перенос между визитами 2.16 · NIRSpec transfer
+
+[Методика и таблицы](../data/transfer/README.md) · [Проверка на сайте](https://bormaxi8080.github.io/ouamuamua/#compare/validation/crossvisit)
+
+Для повторения из CSV от корня проекта используйте NumPy 2.2.6, SciPy 1.15.3 и Astropy 7.1.1 в Python 3.12. Скрипт сверки отношений требует только стандартной библиотеки.
+
+```sh
+python3 analysis/c03_ratios.py
+python3 analysis/visit_transfer.py
+python3 scripts/visit_plots.py
+git diff -- data/transfer docs/plots
+```
+
+Для повторного извлечения перед этими командами выполните `python3 analysis/visit_ranges.py WORK` и `python3 analysis/visit_sources.py WORK`. Храните WORK вне репозитория. При изменении версии обработки или SHA-256 остановитесь и проверьте архивные продукты. В сохранённых числах возможно округление на разных реализациях BLAS.
+
+**English.** Run the three commands offline from the repository root. To re-extract, run visit_ranges.py and visit_sources.py with a cache directory first. The first program downloads selected FITS headers and planes. Validate their hashes against [the manifest](../data/transfer/ranges.csv). The second constructs source matrices and spectra. Individual comparisons and their deletion checks are reproduced by visit_transfer.py.
+
 ## Общее поле MIRI 2.15 · Shared sky footprint
 
 [Данные и допущения](../data/miri/README.md) · [Карта](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint)
@@ -119,7 +136,7 @@ python3 scripts/check.py
 
 ## Просмотр без установки
 
-Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.15.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
+Скачайте [архив выпуска](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.16.0.zip), распакуйте целиком и откройте нужный HTML из папки lab. Соседние файлы JS содержат локальные данные. Сервер, ключи и подключение к сети для работы с моделями не нужны.
 
 | Файл | Эксперимент | Что проверить |
 |---|---|---|

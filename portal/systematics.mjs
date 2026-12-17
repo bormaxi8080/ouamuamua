@@ -5,7 +5,7 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 
 const validation=process.argv.includes('--validation')
-const counts=validation?{noise:2,gls:3,lines:18,standards:18,exposures:120,filters:18,footprint:48,response:80,excitation:6}:{kernels:12,shifts:8,seasons:300,transport:9,neighbors:18,sampling:12}
+const counts=validation?{noise:2,gls:3,lines:18,standards:18,exposures:120,filters:18,footprint:48,response:80,excitation:6,crossvisit:90,masking:12,precision23:2}:{kernels:12,shifts:8,seasons:300,transport:9,neighbors:18,sampling:12}
 const url=pathToFileURL(path.resolve('../index.html')).href+'#compare/'+(validation?'validation':'systematics')
 const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true})
 
@@ -25,7 +25,7 @@ async function sweep(study){
   const panel=document.querySelector('#cmp-result')
   const data=await (await fetch(panel.querySelector('#cmp-json').href)).json()
   const selected=Object.fromEntries(settings.map(s=>[s.id.slice(4),s.value]))
-  const expected={noise:18,gls:4,lines:3,standards:5,exposures:4,filters:12,footprint:8,response:4,excitation:9,kernels:4,shifts:15,seasons:selected.year==='2015'?33:41,transport:10,neighbors:10,sampling:6}
+  const expected={noise:18,gls:4,lines:3,standards:5,exposures:4,filters:12,footprint:8,response:4,excitation:9,crossvisit:12,masking:8,precision23:3,kernels:4,shifts:15,seasons:selected.year==='2015'?33:41,transport:10,neighbors:10,sampling:6}
   const valid=data.study===study&&data.rows.length===expected[study]&&
    Object.entries(selected).every(([key,value])=>data.options[key]===value)&&
    !/Infinity|undefined|NaN/.test(panel.innerText)&&document.documentElement.scrollWidth<=innerWidth+1&&
@@ -47,6 +47,12 @@ async function sweep(study){
        r[({feature:'line',blank:'sky',temp:'T',lsf:'mode'})[k]||k]===v)))throw Error('Wrong selection '+study)
     if([...panel.querySelectorAll('svg')].some(t=>/NaN|Infinity|undefined/.test(t.outerHTML)))throw Error('Invalid geometry')
     if(study==='footprint'&&panel.querySelectorAll('.mrs-maps svg').length!==4)throw Error('Missing sky coverage')
+   }
+   if(['crossvisit','masking','precision23'].includes(study)){
+    if(data.folder!=='transfer')throw Error('Source directory '+study)
+    if(study!=='precision23'&&data.rows.some(r=>r.model!==selected.model))throw Error('Covariance choice')
+    if(study==='crossvisit'&&data.rows.some(r=>r.visit!==selected.target||r.part!==selected.part))throw Error('Test visit')
+    if(study!=='precision23'&&new Set(data.rows.map(r=>r.mask)).size!==2)throw Error('Missing cut')
    }
    if(study==='lines'){
     const hidden=data.rows.filter(r=>r.flag==='1').length

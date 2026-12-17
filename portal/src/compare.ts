@@ -2,7 +2,7 @@ import type {Lang} from './types'
 
 type Row=Record<string,string>
 type Point=[number,number,string?,string?]
-type Series={label:string,points:Point[],scatter?:boolean}
+type Series={label:string,points:Point[],scatter?:boolean,dx?:number}
 const data=collection.comparison
 const objects=['1I','2I','3I']
 const colours=['var(--mint)','var(--gold)','var(--blue)']
@@ -52,9 +52,9 @@ export function compare(id:string,lang:Lang,esc:(v:unknown)=>string){
   const x=(v:number)=>46+(width-72)*(v-xs[0])/(xs.at(-1)!-xs[0])
   const y=(v:number)=>155-140*(v-ys[0])/(ys.at(-1)!-ys[0])
   const ticks=ys.map(v=>`<path d="M46 ${y(v)}H${width-26}" stroke="var(--rule)"/><text text-anchor="end" x="39" y="${y(v)+4}">${logY?'1e'+v:num(v)}</text>`)
-  const paths=series.map(({scatter,points},i)=>{
+  const paths=series.map(({scatter,points,dx=0},i)=>{
    const color=colours[i]
-   if(scatter)return points.map(([u,v,kind,tip])=>`<g transform="translate(${x(u)} ${y(v)})" fill="${color}" stroke="${color}"><title>${esc(tip)}</title>${kind==='upper'?'<path d="M-5 -4H5L0 5Z" fill="var(--bg)" stroke-width="2"/>':i===1?'<rect x="-3" y="-3" width="6" height="6"/>':'<circle r="3.5"/>'}</g>`).join('')
+   if(scatter)return points.map(([u,v,kind,tip])=>`<g transform="translate(${x(u)+dx} ${y(v)})" fill="${color}" stroke="${color}"><title>${esc(tip)}</title>${kind==='upper'?'<path d="M-5 -4H5L0 5Z" fill="var(--bg)" stroke-width="2"/>':i===1?'<rect x="-3" y="-3" width="6" height="6"/>':'<circle r="3.5"/>'}</g>`).join('')
    return `<polyline points="${points.map(([u,v])=>x(u).toFixed(2)+','+y(v).toFixed(2)).join(' ')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-dasharray="${['none','9 4','3 3'][i]}"/>`
   })
   return `<figure><figcaption>${title}</figcaption><svg role="img" aria-label="${title} · ${xTitle}" viewBox="0 0 ${width} 185">
@@ -217,6 +217,8 @@ function profiles(){
   influence:tr('Метан по каналам','Methane channels'),depth:tr('Линии MIRI','MIRI lines'),
   scan:tr('SWAN · архив 2.10','SWAN · 2.10 archive'),precision:tr('Поляризация 2I','2I polarisation')}
  const validation:Row={noise:tr('Прогноз шума','Noise prediction'),gls:tr('Вода и корреляции','Water and correlations'),
+  crossvisit:tr('Перенос между визитами','Across visits'),masking:tr('Линии в полосе воды','Water band masks'),
+  precision23:tr('CO₂/H₂O и округление','CO₂/H₂O and rounding'),
   lines:tr('Совмещение линий','Line registration'),standards:tr('Прогноз SWAN','SWAN predictions'),
   exposures:tr('Экспозиции MIRI','MIRI exposures'),
   footprint:tr('Общее поле MIRI','Shared MIRI field'),response:tr('Ширина линий MIRI','MIRI line width'),
@@ -234,7 +236,13 @@ function profiles(){
   const list=(key:string,label:string,values:string[])=>select(key,label,values.map(s=>[s,s]))
   const centering=select('centering',tr('Центр','Centre'),[['profile',tr('По профилю','Fitted profile')],['integer',tr('С округлением','Rounded')],['alternate',tr('Другая полоса','Alternate band')]])
   const anchor=select('anchor',tr('Центр отсчёта','Registration'),[['peak',tr('По континууму','Continuum')],['track',tr('По FITS','FITS position')]])
+  const model=select('model',tr('Ошибки','Noise model'),[['joint',tr('Совместная','Joint')],['clean',tr('Без повторных пиков при обучении','Peaks removed in training')],['diagonal',tr('Диагональная','Diagonal')]])
   const choices:Row={
+   crossvisit:select('target',tr('Визиты','Visits'),[['71','007 → 071'],['72','007 → 072'],['73','007 → 073'],['74','007 → 074'],['6',tr('005 → 006 · фон','005 → 006 · sky')]])+
+    select('part',tr('Диапазон','Band'),[['test',tr('Контрольный','Test')],['train',tr('Как при обучении','Training wavelengths')],['lines',tr('Полоса линий','Line band')]])+
+    model+select('measure',tr('Масштаб','Scaling'),[['calibrated',tr('По опорному визиту','From reference visit')],['raw',tr('Без поправки','Unscaled')]]),
+   masking:model+select('quantity',tr('Показатель','Quantity'),[['Q27','Q · 10²⁷ s⁻¹'],['opr','OPR'],['T_K','T · K'],['chi2_red','χ²ν']]),
+   precision23:select('units',tr('Шкала','Units'),[['percent',tr('Проценты','Percent')],['fraction',tr('Отношение','Ratio')]]),
    footprint:anchor+list('feature','λ · μm',['6.391','6.049','6.117','6.185','6.345','6.492'])+
     select('blank',tr('Фон','Sky'),[['both',tr('Средний','Mean')],['first','1'],['second','2'],['none',tr('Без вычитания','None')]]),
    response:anchor+list('temp','T · K',['10','15','20','30','40'])+
@@ -319,7 +327,7 @@ function profiles(){
  }
  function audit(){
   const study=val('study')
-  const folder=['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
+  const folder=['crossvisit','masking','precision23'].includes(study)?'transfer':['footprint','response','excitation'].includes(study)?'miri':analysisMode?mode:'audit'
   const refs='https://github.com/bormaxi8080/ouamuamua/blob/main/data/'+folder+'/README.md'
   const options=Object.fromEntries([...elem('settings').querySelectorAll('select')].map(el=>[el.id.slice(4),el.value]))
   const metric=(name:string,value:string)=>`<div><span>${name}</span><strong>${value}</strong></div>`
@@ -374,6 +382,59 @@ function profiles(){
    const curves=series.map(([field,label]):Series=>({label,scatter:true,
     points:rows.map((r,i):Point=>[i+1,+r[field],'',(labels[i]??pointing+' '+(i+1))+' · '+label+' '+num(+r[field],4)]).filter((_,i)=>valid(rows[i],field))}))
    return '<div class="phys-key">'+key.join('')+'</div>'+plot(title,caption,rows.map((_,i)=>i+1),levels,curves)
+  }
+  if(study==='crossvisit'||study==='masking'){
+   const test=study==='crossvisit'
+   const sky=test&&val('target')==='6'
+   const rows=test?data.c03_pairs.filter(r=>r.visit===val('target')&&r.part===val('part')&&r.model===val('model')):
+    data.c03_water.filter(r=>r.model===val('model'))
+   const full=rows.filter(r=>r.mask==='all'),cut=rows.filter(r=>r.mask==='trim')
+   const field=test?val('measure'):val('quantity')
+   const unit=test?tr('Разброс / прогноз','Scatter / prediction'):({Q27:'Q · 10²⁷ s⁻¹',T_K:'T · K',opr:'OPR',chi2_red:'χ²ν'} as Row)[field]
+   const left=tr('Все каналы','All channels'),right=tr('После отбора','Retained')
+   const axis=test?tr('Номер пары','Pair index'):pointing
+   const values=rows.map(r=>+r[field])
+   const step=test ? .1 : field==='Q27' ? .005 : field==='opr' ? .05 : field==='T_K' ? .2 : 1
+   const lo=Math.max(0,Math.floor((Math.min(...values,...(test?[1]:[]))-step/2)/step)*step)
+   const hi=Math.ceil((Math.max(...values,...(test?[1]:[]))+step/2)/step)*step
+   const curves:Series[]=[full,cut].map((group,i)=>({label:i?right:left,dx:i?4:-4,scatter:true,points:group.map((r,j)=>[j+1,+r[field],'',num(+r[field],5)])}))
+   if(test)curves.push({label:tr('Цель','Target'),points:[[1,1],[6,1]]})
+   const median=(set:Row[])=>{
+    const sorted=set.map(r=>+r[field]).sort((a,b)=>a-b),mid=sorted.length/2
+    return num((sorted[mid-1]+sorted[mid])/2,4)
+   }
+   const bands:Row=sky?{train:'2.480–2.515',test:'2.525–2.560',lines:'2.571–2.759'}:{train:'3.180–3.240',test:'3.250–3.290',lines:'3.300–3.360'}
+   const title=test?(sky?'G235H · 005 → 006':'G395H · 007 → 0'+val('target'))+' · '+bands[val('part')]+' μm':'G235H · 005 · H₂O'
+   const info=test?tr('Сравните разброс разности двух экспозиций с прогнозом. Выше единицы остатки больше ожидаемых. Шесть пар используют четыре общих положения.','Compare the scatter of each exposure difference with its prediction. Above one, residuals exceed expectations. Six pairs share four pointings.')+
+    ' '+(sky?tr('006 — смещённое поле фона. Центр задан заголовком FITS.','006 is an offset sky field centred on the FITS reference pixel.'):tr('Визиты на комету могут различаться по яркости и структуре комы.','Brightness and coma structure can change between visits.')):
+    tr('Повторяем подгонку воды на самом визите 005. Исключение сильных линий убирает и часть полезного сигнала. Это проверка чувствительности.','Refit the water band in visit 005 itself. Removing strong lines removes some real signal. This is a sensitivity check.')
+   return report(title,`
+    <p>${info}</p>
+    <div class="phys-metrics">${[full,cut].map((set,i)=>metric(tr('Медиана','Median')+' · '+(i?right:left)+' · '+unit,median(set))).join('')}</div>
+    <p>${tr('Каналов до и после отбора','Channels before and after selection')} · <strong>${full[0].channels} → ${cut[0].channels}</strong>.
+    ${tr('Один раз отмечаем пики и провалы, повторившиеся хотя бы в трёх из четырёх опорных экспозиций. Убираем эти каналы и по одному соседу с каждой стороны. Выбор модели отдельно меняет обучение.','Flag peaks and dips in at least three of four reference exposures once. Omit these channels and their immediate neighbours. Model choice controls training separately.')}</p>
+    <div class="phys-key"><strong style="color:var(--mint)">● ${left}</strong><strong style="color:var(--gold)">■ ${right}</strong>${test?'<strong style="color:var(--blue)">··· 1</strong>':''}</div>
+    ${plot(unit,axis,full.map((_,i)=>i+1),[lo,(lo+hi)/2,hi],curves)}
+    ${table(unit,['№',...(test?[tr('Пара','Pair')]:[]),left,right,'Δ'],full.map((r,j)=>[String(j+1),...(test?[r.a+' − '+r.b]:[]),num(+r[field],5),num(+cut[j][field],5),num(+cut[j][field]- +r[field],5)]))}
+    ${test?'<details open><summary>'+tr('Какой канал сильнее всего меняет χ²?','Which channel has the largest effect on χ²?')+'</summary><p>'+
+     tr('Для каждой пары отдельно удаляем один канал. Указаны его длина волны и процент уменьшения χ² после повторной подгонки. Этот поиск не меняет маску.','Omit one channel at a time within each pair. The table gives its wavelength and the percentage decrease in χ² after refitting. This search leaves the original mask intact.')+'</p>'+
+     table('λ · μm / Δχ² · %',[tr('Пара','Pair'),left,right],full.map((r,j)=>[r.a+' − '+r.b,...[r,cut[j]].map(s=>num(+s.peak_um,6)+' / '+num(+s.fraction*100,2)+'%')]))+'</details>':''}
+    <p>${tr('Δ = после отбора минус до отбора.','Δ = retained minus all.')} ${test?tr('Для поправки каждую пару делим на её разброс в обучающей полосе опорного визита с тем же правилом отбора.','Scaling divides each pair by its scatter in the reference training band under the same selection rule.'):tr('OPR — отношение орто- и пара-воды. Q — число молекул в секунду.','OPR is the ortho-to-para ratio. Q counts molecules per second.')}</p>`,
+    rows,test?['pairs','summary','masks','training','spectra','bands','centres','ranges','background']:['water','masks','spectra','bands'],test?'<a href="#read/comparison">NIRSpec →</a>':waterLink)
+  }
+  if(study==='precision23'){
+   const rows=data.c03_ratios
+   const factor=val('units')==='percent'?100:1
+   const names=[tr('Табл. 1 · Q','Table 1 · Q'),tr('Табл. 1 · % CO','Table 1 · % CO'),'§4.1 · % CO']
+   const unit='CO₂/H₂O'+(factor===100?' · %':'')
+   const curves:Series[]=['low','high'].map(field=>({label:field,dx:field==='low'?-4:4,scatter:true,points:rows.map((p,i)=>[i+1,+p[field]*factor,'',names[i]])}))
+   return report(tr('Объясняет ли округление разницу?','Can rounding explain the difference?'),`
+    <p>${tr('В таблице 1 авторы приводят 103 ± 8%. В §4.1 доли CO₂ и воды относительно CO дают 95,5%. Для каждой пары меняем исходные числа на половину последнего разряда в противоположных направлениях.','Table 1 reports 103 ± 8%. The CO₂ and water shares relative to CO in §4.1 yield 95.5%. Move each pair of inputs by half a last digit in opposite directions.')}</p>
+    <div class="phys-key"><strong style="color:var(--mint)">● min</strong><strong style="color:var(--gold)">■ max</strong></div>
+    ${plot(unit,tr('Номер строки','Row index'),[1,2,3],[.95,1,1.05].map(v=>v*factor),curves)}
+    ${table(unit,['№',tr('По данным','Input'),tr('Частное','Quotient'),'min','max'],rows.map((r,i)=>[String(i+1),names[i]+' · '+num(+r.carbon)+' / '+num(+r.water),...['ratio','low','high'].map(k=>num(+r[k]*factor,5))]))}
+    <p>${tr('Диапазоны округления таблицы и текста не пересекаются. При этом 95,5% попадает в интервал 103 ± 8%. Точность печати и погрешность измерения отвечают на разные вопросы. Авторского разъяснения пока нет.','The table and text rounding ranges do not overlap. Yet 95.5% lies within 103 ± 8%. Printed precision and measurement uncertainty answer different questions. We have not found an author clarification.')}</p>`,
+    rows,['ratios'],'<a href="https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=5">C03 ↗</a><a href="#claim/dec-ratio">CO₂/H₂O →</a>')
   }
   if(study==='footprint'){
    const rows=data.mrs_overlap.filter(r=>r.anchor===val('anchor')&&r.line===val('feature')&&r.sky===val('blank'))

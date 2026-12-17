@@ -22,7 +22,7 @@ for(let i=1;i<=12;i++) filenames.set('models/'+String(i).padStart(2,'0'),'models
 
 function rewrite(href,src) {
   const site = 'https://bormaxi8080.github.io/ouamuamua/'
-  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|compare(?:\/(?:orbits|chemistry|dust|profiles|questions|audit|reduction|retrieval|calibration|repeat|validation(?:\/(?:noise|gls|lines|standards|exposures|filters|footprint|response|excitation))?|systematics(?:\/(?:kernels|shifts|seasons|transport|neighbors|sampling))?))?|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
+  if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|compare(?:\/(?:orbits|chemistry|dust|profiles|questions|audit|reduction|retrieval|calibration|repeat|validation(?:\/(?:noise|gls|lines|standards|exposures|filters|footprint|response|excitation|crossvisit|masking|precision23))?|systematics(?:\/(?:kernels|shifts|seasons|transport|neighbors|sampling))?))?|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
   if (href.startsWith("https://") || href.startsWith("#")) return href
   if (/^[a-z]+:/i.test(href)) throw new Error('Unexpected protocol in '+src)
   const [file,fragment] = href.split('#')
@@ -82,6 +82,8 @@ function tables(files){
 const comparison=tables(['orbits','atlas','miri','phase','dust','polarimetry'].map(name=>'comparison/'+name))
 Object.assign(comparison,tables(['flyby/events','audit/co','audit/carbon','audit/methane','audit/water','audit/emission','audit/reflection']))
 Object.assign(comparison,tables(['weights','signal','recovery','mixtures','transfer','clocks','fields','ring'].map(name=>'reduction/'+name)))
+const c03=tables(['pairs','water','ratios'].map(name=>'transfer/'+name))
+for(const [name,rows] of Object.entries(c03))comparison['c03_'+name]=rows
 const miri=tables(['overlap','tiles','widths','forecast','excitation'].map(name=>'miri/'+name))
 miri.overlap=miri.overlap.filter(r=>r.samples==='16')
 for(const [name,rows] of Object.entries(miri))comparison['mrs_'+name]=rows
@@ -133,6 +135,9 @@ const assets=['scripts/claims.py','data/astrometry/residuals.csv','research/clai
  'research/doi-status.csv','research/crossref-status.csv','data/flyby/events.csv','data/galaxy/encounters.csv',
  'research/sources.csv','research/citations.dot','research/library.csl.json','research/library.ris','research/library.bib',
  'data/mission/transfers.csv','data/mission/assists.csv','data/orbital/distances.csv']
+for(const f of fs.readdirSync('../data/transfer').sort()){
+  if(f.endsWith('.csv'))assets.push('data/transfer/'+f)
+}
 for(const f of fs.readdirSync('../data/miri').sort()){
   if(f.endsWith('.csv'))assets.push('data/miri/'+f)
 }

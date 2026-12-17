@@ -576,9 +576,26 @@ try {
   assert.ok((await validate('noise',18)).every(r=>r.part==='test'))
   await p.selectOption('#cmp-sample','train')
   assert.ok((await validate('noise',18)).every(r=>r.calibrated==='1'))
-  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9]]){
+  for(const [study,count] of [['gls',4],['lines',3],['standards',5],['exposures',4],['filters',12],['footprint',8],['response',4],['excitation',9],['crossvisit',12],['masking',8],['precision23',3]]){
    await p.selectOption('#cmp-study',study)
    const rows=await validate(study,count)
+   if(study==='crossvisit'){
+    assert.ok(rows.every(r=>r.visit==='71'&&r.ref==='7'&&r.part==='test'&&r.model==='joint'))
+    await p.selectOption('#cmp-target','72')
+    await p.selectOption('#cmp-part','lines')
+    const medians=await p.locator('#cmp-result .phys-metrics strong').allTextContents()
+    assert.deepEqual(medians.map(t=>+t.replace(',','.')),[2.4659,2.943])
+    assert.match(await p.innerText('#cmp-result details'),/93[.,]52%/)
+    await p.selectOption('#cmp-target','6')
+    await p.selectOption('#cmp-model','clean')
+    assert.ok((await validate(study,12)).every(r=>r.visit==='6'&&r.ref==='5'&&r.model==='clean'))
+   }
+   if(study==='masking')assert.deepEqual([...new Set(rows.map(r=>+r.channels))],[474,361])
+   if(study==='precision23'){
+    assert.equal(+rows[2].ratio,0.954954955)
+    await p.selectOption('#cmp-units','fraction')
+    assert.equal((await atlas()).options.units,'fraction')
+   }
    if(study==='gls')assert.ok(rows.every(r=>r.method==='joint'))
    if(study==='lines')assert.equal(rows.filter(r=>r.gas==='CH3OH').length,1)
    if(study==='standards')assert.ok(rows.every(r=>r.training==='0'&&r.year==='2020'))

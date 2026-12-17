@@ -128,6 +128,39 @@ The [six differences](../../data/validation/differences.csv) give median scatter
 
 The median production rate shifts from 0.948 to 0.945 × 10²⁷ molecules per second, while median reduced χ² falls from 31.06 to 3.98. [Substantial residuals remain](../../data/validation/gls.csv). This test for 22 December cannot resolve the [two C03 values](../../data/audit/README.md) for 23 December. We retain 1.03 and 0.955 separately.
 
+### Does the noise prediction travel to a different visit?
+
+Observation 006 pointed away from the comet. [Transfer the error model from 005](https://bormaxi8080.github.io/ouamuamua/#compare/validation/crossvisit) to that sky field. The median scatter relative to prediction is 0.886 in the test band and 1.403 at the water wavelengths. One would mean agreement in scale. The six differences share four pointings.
+
+On the following day JWST observed the comet five times with G395H. Use the first observation, 007, as the reference. Flag peaks and dips that repeat at three or more of its four pointings. Exclude [those channels](../../data/transfer/masks.csv) and one neighbour on either side. The mask is fixed before scoring the four remaining observations.
+
+![Median scatter in six pairs for 90 and 58 channels. Removing repeated features moves 074 towards one and 072 away from one.](../plots/visit-scatter.svg)
+
+| Visit | 90 channels | 58 channels |
+|---|---:|---:|
+| 071 | 0.725 | 0.699 |
+| 072 | 2.466 | 2.943 |
+| 073 | 0.759 | 0.727 |
+| 074 | 2.320 | 0.730 |
+
+In 074 the mask removes two influential channels near 3.348 μm. In 072 the most influential channel of pair 2–4 at 3.330512 μm survives. Dropping it alone reduces that pair’s χ² by 93.5%. [Testing each channel](../../data/transfer/README.md) locates the discrepancy. Separating a detector artefact from coma emission still requires the original frames.
+
+### How much water information does the mask remove?
+
+[Return to observation 005](https://bormaxi8080.github.io/ouamuamua/#compare/validation/masking). Excluding recurrent features only when training the noise model barely changes median Q. Hold the original joint model fixed and omit features from the water fit itself. We lose 113 of 474 channels, including strong lines. Median Q increases from 0.945 to 1.096 × 10²⁷ molecules per second.
+
+![Water production using all 474 channels and the remaining 361. Three estimates rise and the second falls slightly.](../plots/visit-water.svg)
+
+Each pointing responds differently. A drop in median reduced χ² from 3.98 to 2.60 cannot establish improved accuracy. The mask and the fit here use the same observation.
+
+### Could rounding explain 1.03 and 0.955?
+
+[Table 1](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=5) gives CO₂ and water production rates with a ratio of 15.9 / 15.5 ≈ 1.026. Their percentages relative to CO give 41.6 / 40.6 ≈ 1.025. The [percentages in §4.1](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=4) give 42.4 / 44.4 ≈ 0.955.
+
+![Rounding intervals for two calculations from the table and one from the article text. The interval for §4.1 is separate.](../plots/visit-ratios.svg)
+
+[Compare the endpoints](https://bormaxi8080.github.io/ouamuamua/#compare/validation/precision23) obtained by allowing half a last digit per printed input. Even the high end for the text is below both low ends for the table. Rounding cannot explain the gap. However, 95.5% is within the reported 103 ± 8%. We retain both pending clarification.
+
 ## A Solar System comparison
 
 Dark comets provide a Solar System comparison. Deeper observations revealed a faint tail on 1998 SH₂ after earlier imaging failed to detect one. No equivalent tail was measured for 1I. Sensitivity and observing conditions belong alongside every non-detection.

@@ -2,12 +2,11 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
-## Unreleased
+## 2.16.0 — 2026-12-17
 
+- Published three new bilingual comparisons, three figures and eleven data tables. Updated offline access, PDF and EPUB editions, and browser tests.
 - Transferred covariance to offset sky and four comet visits. Scored 540 pair comparisons, checked channel influence and refitted the G235H water band 24 times.
-
 - Extracted seven NIRSpec observations, froze two reference masks and reproduced the earlier G235H covariance from its normalised bands.
-
 - Checked all three printed routes to CO₂/H₂O in C03 and separated rounding bounds from observational uncertainty.
 
 ## 2.15.0 — 2026-12-17

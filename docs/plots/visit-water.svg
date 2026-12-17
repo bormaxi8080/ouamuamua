@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380">
+<title>G235H   ·   005   ·   2.571–2.759 μm · H₂O   ·   Q   /   10²⁷ s⁻¹</title>
+<rect width="900" height="380" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="36" y="39" >G235H   ·   005   ·   2.571–2.759 μm</text>
+<text x="614" y="39" fill="#6edcc8">●  474 λ</text>
+<text x="754" y="39" fill="#fec47f">■  361 λ</text>
+<path d="M117.0 64V282" stroke="#455b6a"/><text x="117.0" y="309" text-anchor="middle">0.9</text>
+<path d="M238.9999999999999 64V282" stroke="#455b6a"/><text x="238.9999999999999" y="309" text-anchor="middle">0.95</text>
+<path d="M361.0 64V282" stroke="#455b6a"/><text x="361.0" y="309" text-anchor="middle">1</text>
+<path d="M483.0000000000001 64V282" stroke="#455b6a"/><text x="483.0000000000001" y="309" text-anchor="middle">1.05</text>
+<path d="M605.0000000000003 64V282" stroke="#455b6a"/><text x="605.0000000000003" y="309" text-anchor="middle">1.1</text>
+<path d="M726.9999999999999 64V282" stroke="#455b6a"/><text x="726.9999999999999" y="309" text-anchor="middle">1.15</text>
+<path d="M849.0 64V282" stroke="#455b6a"/><text x="849.0" y="309" text-anchor="middle">1.2</text>
+<text x="96" y="96.0" text-anchor="end">#1</text>
+<path d="M226.4751350815999 89.0H833.2737451840003" stroke="#9ab1be" stroke-width="3"/><circle cx="226.4751350815999" cy="89.0" r="7" fill="#6edcc8"/><rect x="828.2737451840003" y="84.0" width="10" height="10" fill="#fec47f"/><text x="96" y="151.66666666666666" text-anchor="end">#2</text>
+<path d="M232.27369179640004 144.66666666666666H176.16317734520004" stroke="#9ab1be" stroke-width="3"/><circle cx="232.27369179640004" cy="144.66666666666666" r="7" fill="#6edcc8"/><rect x="171.16317734520004" y="139.66666666666666" width="10" height="10" fill="#fec47f"/><text x="96" y="207.33333333333331" text-anchor="end">#3</text>
+<path d="M227.2148670512 200.33333333333331H520.7519196080002" stroke="#9ab1be" stroke-width="3"/><circle cx="227.2148670512" cy="200.33333333333331" r="7" fill="#6edcc8"/><rect x="515.7519196080002" y="195.33333333333331" width="10" height="10" fill="#fec47f"/><text x="96" y="263.0" text-anchor="end">#4</text>
+<path d="M217.6673922468001 256.0H671.4568957879999" stroke="#9ab1be" stroke-width="3"/><circle cx="217.6673922468001" cy="256.0" r="7" fill="#6edcc8"/><rect x="666.4568957879999" y="251.0" width="10" height="10" fill="#fec47f"/><text x="450" y="352" text-anchor="middle">H₂O   ·   Q   /   10²⁷ s⁻¹</text>
+
+</g></svg>

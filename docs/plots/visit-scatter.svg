@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380">
+<title>G395H   ·   007 → 071–074   ·   3.300–3.360 μm · median   √(χ² / ν)   /   007     ·     6 × ΔFν</title>
+<rect width="900" height="380" fill="#0d1a25" rx="14"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="36" y="39" >G395H   ·   007 → 071–074   ·   3.300–3.360 μm</text>
+<text x="614" y="39" fill="#6edcc8">●  90 λ</text>
+<text x="754" y="39" fill="#fec47f">■  58 λ</text>
+<path d="M117.0 64V282" stroke="#455b6a"/><text x="117.0" y="309" text-anchor="middle">0</text>
+<path d="M239.0 64V282" stroke="#455b6a"/><text x="239.0" y="309" text-anchor="middle">0.5</text>
+<path d="M361.0 64V282" stroke="#455b6a"/><text x="361.0" y="309" text-anchor="middle">1</text>
+<path d="M483.0 64V282" stroke="#455b6a"/><text x="483.0" y="309" text-anchor="middle">1.5</text>
+<path d="M605.0 64V282" stroke="#455b6a"/><text x="605.0" y="309" text-anchor="middle">2</text>
+<path d="M727.0 64V282" stroke="#455b6a"/><text x="727.0" y="309" text-anchor="middle">2.5</text>
+<path d="M849.0 64V282" stroke="#455b6a"/><text x="849.0" y="309" text-anchor="middle">3</text>
+<path d="M361.0 64V282" stroke="#eee" stroke-dasharray="6 5"/><text x="96" y="96.0" text-anchor="end">071</text>
+<path d="M293.85742039204 89.0H287.47627585479995" stroke="#9ab1be" stroke-width="3"/><circle cx="293.85742039204" cy="89.0" r="7" fill="#6edcc8"/><rect x="282.47627585479995" y="84.0" width="10" height="10" fill="#fec47f"/><text x="96" y="151.66666666666666" text-anchor="end">072</text>
+<path d="M718.6860336212 144.66666666666666H835.0925758888001" stroke="#9ab1be" stroke-width="3"/><circle cx="718.6860336212" cy="144.66666666666666" r="7" fill="#6edcc8"/><rect x="830.0925758888001" y="139.66666666666666" width="10" height="10" fill="#fec47f"/><text x="96" y="207.33333333333331" text-anchor="end">073</text>
+<path d="M302.13462628959996 200.33333333333331H294.30987166116006" stroke="#9ab1be" stroke-width="3"/><circle cx="302.13462628959996" cy="200.33333333333331" r="7" fill="#6edcc8"/><rect x="289.30987166116006" y="195.33333333333331" width="10" height="10" fill="#fec47f"/><text x="96" y="263.0" text-anchor="end">074</text>
+<path d="M683.1805851692001 256.0H295.15472831748" stroke="#9ab1be" stroke-width="3"/><circle cx="683.1805851692001" cy="256.0" r="7" fill="#6edcc8"/><rect x="290.15472831748" y="251.0" width="10" height="10" fill="#fec47f"/><text x="450" y="352" text-anchor="middle">median   √(χ² / ν)   /   007     ·     6 × ΔFν</text>
+
+</g></svg>
