@@ -62,9 +62,7 @@ function navigation(){
     library:tr('Библиотека','Library'),explore:tr('Ещё','Explore')
   }
   const active=route().split('/')[0]
-  const support=['home','top'].includes(active)
-    ? `<div class="give"><span>${tr('Поддержать проект','Support the project')}</span>${supportLink(lang)}</div>`
-    : ''
+  const support=`<div class="give"><span>${tr('Поддержать проект','Support the project')}</span>${supportLink(lang)}</div>`
   $('header').innerHTML=`<div class="wrap bar">
     <a class="brand" href="#home"><img alt="" src="web/orbit.svg">ʻOumuamua</a>
     <nav id="links">${Object.entries(items).map(([id,name])=>link('#'+id,name,active===id?'on':'')).join('')}</nav>

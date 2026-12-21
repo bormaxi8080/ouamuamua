@@ -5546,10 +5546,9 @@
   // src/support.js
   function supportLink(lang2, compact = false) {
     const { title: title2, tab } = support_default[lang2];
-    const label = compact ? title2 : "Buy Me a Coffee";
-    return `<a class="coffee" href="${support_default.url}" target="_blank" rel="noopener noreferrer"
+    return `<a class="coffee os-coffee" href="${support_default.url}" target="_blank" rel="noopener noreferrer"
     aria-label="${compact ? title2 + " · Buy Me a Coffee" : "Buy Me a Coffee · " + title2} (${tab})">
-    <img src="web/cup.svg" width="21" height="21" alt="">${label}<span aria-hidden="true">↗</span></a>`;
+    <img src="img/buy-me-a-coffee.svg" width="200" height="48" alt="Buy Me a Coffee"></a>`;
   }
   function supportPanel(lang2, page) {
     const copy = support_default[lang2];
@@ -5625,7 +5624,7 @@
       explore: tr("Ещё", "Explore")
     };
     const active = route().split("/")[0];
-    const support = ["home", "top"].includes(active) ? `<div class="give"><span>${tr("Поддержать проект", "Support the project")}</span>${supportLink(lang)}</div>` : "";
+    const support = `<div class="give"><span>${tr("Поддержать проект", "Support the project")}</span>${supportLink(lang)}</div>`;
     $("header").innerHTML = `<div class="wrap bar">
     <a class="brand" href="#home"><img alt="" src="web/orbit.svg">ʻOumuamua</a>
     <nav id="links">${Object.entries(items).map(([id, name]) => link("#" + id, name, active === id ? "on" : "")).join("")}</nav>

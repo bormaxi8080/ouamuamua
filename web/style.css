@@ -64,3 +64,6 @@ footer{padding:26px 0 56px}
 #atlas figcaption span{display:block;margin-top:18px}
 #atlas figcaption br{display:none}
 @media(max-width:480px){.plot-picker{display:grid;grid-template-columns:1fr 1fr}}
+a.os-coffee { display:inline-flex; align-items:center; justify-content:center; min-height:44px; max-width:100%; border-radius:8px }
+a.os-coffee img { display:block; width:170px; max-width:100%; height:auto; border-radius:8px }
+a.os-coffee:focus-visible { outline:3px solid currentColor; outline-offset:3px }

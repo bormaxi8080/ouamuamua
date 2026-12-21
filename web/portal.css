@@ -94,15 +94,12 @@ footer>span{margin-right:auto}
 .support div{flex:1 1 32rem}
 .support h2{font-size:clamp(26px,3vw,36px);margin:0 0 12px}
 .support p{max-width:68ch;color:var(--dim);text-wrap:pretty}
-.coffee{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;max-width:100%;padding:10px 16px;border-radius:9px;font-size:15px;font-weight:650;line-height:1.4;color:#16212b;background:#ffdd00}
-.coffee:hover{background:#ffe961}
-.coffee span{font-size:1.1em}
+a.os-coffee { display:inline-flex; align-items:center; justify-content:center; min-height:44px; max-width:100%; border-radius:8px }
+a.os-coffee img { display:block; width:170px; max-width:100%; height:auto; border-radius:8px }
+a.os-coffee:focus-visible { outline:3px solid currentColor; outline-offset:3px }
 .give{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .give>span{display:none;color:var(--dim);font-weight:550;font-size:13px;line-height:1.25}
-.give .coffee,footer .coffee{padding:8px 12px;font-size:13px;gap:7px}
-.give .coffee img,footer .coffee img{width:18px;height:18px}
-main:has(.support) + footer .coffee{background:transparent;color:var(--ink)}
-main:has(.support) + footer .coffee img{box-sizing:content-box;padding:5px;background:#ffdd00;border-radius:7px}
+.give .coffee img,footer .coffee img{width:150px}
 @media(max-width:540px){.support .coffee{width:100%}}
 iframe{width:100%;height:82vh;border-radius:12px;border:1px solid var(--rule);background:#091724}
 dialog{border-radius:16px;padding:28px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);width:min(740px,93vw);max-height:80dvh}

@@ -6,8 +6,8 @@ authors:
   - name: "bormaxi8080 and project contributors"
 repository-code: "https://github.com/bormaxi8080/ouamuamua"
 url: "https://bormaxi8080.github.io/ouamuamua/"
-version: "2.23.0"
-date-released: "2026-12-17"
+version: "2.23.1"
+date-released: "2026-12-21"
 keywords:
   - interstellar objects
   - astrometry

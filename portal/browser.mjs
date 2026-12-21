@@ -40,7 +40,8 @@ try {
    await visit('home')
    const top=p.locator('header .coffee')
    assert.equal(await top.getAttribute('href'),url)
-   assert.match(await top.innerText(),/Buy Me a Coffee/)
+   assert.equal(await top.locator('img').getAttribute('alt'),'Buy Me a Coffee')
+   await top.locator('img').evaluate(img=>img.decode())
    assert.ok((await top.getAttribute('aria-label')).includes(label))
    for(const w of width===390?[320,390,600,601]:[980,1150,1151,1360]){
     await p.setViewportSize({width:w,height:568})

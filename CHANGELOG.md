@@ -2,6 +2,10 @@
 
 Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta suffix. Major versions mark breaking changes to data formats, entry points or commands, minor versions add research or features, patches correct content or implementation. Dates use UTC.
 
+## 2.23.1 — 2026-12-21
+
+- Use the local OSINTech Yellow badge across the atlas, explorer, standalone labs and both READMEs. Validate the links and SVG in CI.
+
 ## 2.23.0 — 2026-12-17
 
 - Published four interactive 2I comparisons, figures and data exports in the bilingual atlas, including offline access. Updated both PDF and EPUB editions and extended the validation sweep to 1,204 combinations per language.

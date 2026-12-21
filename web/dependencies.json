@@ -1,9 +1,9 @@
 {
-  "version": "2.23.0",
+  "version": "2.23.1",
   "bundle": {
     "file": "web/portal.js",
-    "bytes": 439661,
-    "sha256": "59c1a5ac5a3f894302a5c5d92586dd9561effc811ee71c3016c33137c968a432",
+    "bytes": 439560,
+    "sha256": "c3adcf6059688cac986bccbe9ae098a1a59f8b25b03182e71f722c6e30420276",
     "dependencies": {
       "dompurify": "3.5.1"
     }

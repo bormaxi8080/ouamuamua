@@ -43,7 +43,7 @@ assert.doesNotMatch(page,/\{\{|\}\}/)
 assert.ok(page.includes('href="web/portal.css?v='+archive.version+'"'))
 assert.deepEqual([...page.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]),
  ['data','collection','portal'].map(name=>`<script defer src="web/${name}.js?v=${archive.version}"></script>`))
-assert.equal(page.match(/class="coffee"/g)?.length,1)
+assert.equal(page.match(/class="coffee os-coffee"/g)?.length,1)
 assert.match(page,/<noscript>.*oumuamua-ru\.pdf.*oumuamua-en\.pdf.*research\/sources\.csv.*<\/noscript>/s)
 assert.match(read('index.html'),/<header[^>]*>.*?href="https:\/\/buymeacoffee\.com\/osintech".*?Buy Me a Coffee.*?<\/header>/s)
 for (const entry of Object.values(data.meta)) for(const id of entry.cites) assert.ok(data.meta[id])
