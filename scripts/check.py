@@ -2654,7 +2654,7 @@ class Publication(unittest.TestCase):
                              'validation/radii','validation/scrambles','validation/axis','validation/fractions',
                              'validation/strips','validation/throughput','validation/aperture','validation/skyboxes',
                              'validation/lebedev','validation/tetra-runs','validation/tetra-sizes','validation/tetra-area'):
-                    route='https://bormaxi8080.github.io/ouamuamua/#compare/'+view
+                    route='https://oumuamua.osintech.dev/#compare/'+view
                     self.assertIn(route.encode(),pdf)
                     self.assertTrue(any(el.get('href')==route for el in document.iter()))
                 sections = document.findall('.//{*}section')

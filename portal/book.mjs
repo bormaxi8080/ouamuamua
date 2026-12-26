@@ -11,7 +11,7 @@ import {tmpdir} from 'node:os'
 const data=vm.runInNewContext(fs.readFileSync('../web/collection.js','utf8')+';collection')
 const version=fs.readFileSync('../VERSION','utf8').trim()
 const support=JSON.parse(fs.readFileSync('src/support.json','utf8'))
-const site='https://bormaxi8080.github.io/ouamuamua/'
+const site='https://oumuamua.osintech.dev/'
 const target='../output/pdf'
 const base=pathToFileURL(path.resolve('..')+'/').href
 const keys=Object.keys(data.articles)

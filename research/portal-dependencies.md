@@ -1,6 +1,6 @@
 # Зависимости портала · Portal dependencies
 
-[О проекте](https://bormaxi8080.github.io/ouamuamua/#about) · [Состав сборки в JSON](../web/dependencies.json) · [Команды сборки](../portal/README.md) · [Автоматические проверки](../.github/workflows/check.yml)
+[О проекте](https://oumuamua.osintech.dev/#about) · [Состав сборки в JSON](../web/dependencies.json) · [Команды сборки](../portal/README.md) · [Автоматические проверки](../.github/workflows/check.yml)
 
 ## Что изменилось
 

@@ -44,7 +44,7 @@ Subtracting methanol, formaldehyde and OH from the [archived flux](https://doi.o
 
 *Top, percentage of total χ². Bottom, change in D/H in percentage points. Gaps follow the mask. Both panels use the original weights.*
 
-One channel contributes 19.3% of χ². Omitting a different sample near the mask edge lowers the fitted D/H from 4.61 to 2.89%. Adding a 5% methane template term to the errors still gives a change of 0.80 percentage points. [Switch rankings](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) or inspect the [contaminant tests](../../data/calibration/blends.csv). Influence by itself does not justify removing a point. The [journal result](https://doi.org/10.1038/s41550-026-03002-5) remains 3.18 ± 0.30%.
+One channel contributes 19.3% of χ². Omitting a different sample near the mask edge lowers the fitted D/H from 4.61 to 2.89%. Adding a 5% methane template term to the errors still gives a change of 0.80 percentage points. [Switch rankings](https://oumuamua.osintech.dev/#compare/calibration) or inspect the [contaminant tests](../../data/calibration/blends.csv). Influence by itself does not justify removing a point. The [journal result](https://doi.org/10.1038/s41550-026-03002-5) remains 3.18 ± 0.30%.
 
 ### Does one exposure create the slope?
 
@@ -56,7 +56,7 @@ In [all 20 exposures](../../data/repeat/methane.csv) the left neighbour is brigh
 
 ### What if contaminant lines are slightly displaced?
 
-The spectrum used for methane contains contributions from methanol, formaldehyde and OH. [Shift their templates](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/shifts) together or separately. Half a sample corresponds to 0.3325 nm. All trial fits use the same 91 channels to avoid extrapolation. A positive displacement moves template peaks to longer wavelengths.
+The spectrum used for methane contains contributions from methanol, formaldehyde and OH. [Shift their templates](https://oumuamua.osintech.dev/#compare/systematics/shifts) together or separately. Half a sample corresponds to 0.3325 nm. All trial fits use the same 91 channels to avoid extrapolation. A positive displacement moves template peaks to longer wavelengths.
 
 ![Joint contaminant shifts raise D/H at the original weights and lower it with a five percent methane model term. Both interpolation methods show the reversal](../plots/blend-offsets.svg)
 
@@ -66,7 +66,7 @@ At the original weights the [joint linear shift](../../data/systematics/shifts.c
 
 ### Can other lines fix the wavelength offset?
 
-The [Roth archive](https://doi.org/10.5281/zenodo.23246274) supplies 226 additional channels at 3.47–3.62 μm. First fit a shared offset, then [let each contaminant move](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lines). At 34 K with a width of 1.32 nm and a cubic baseline we obtain +0.436, +0.363 and +0.294 nm for methanol, formaldehyde and OH. Their formal errors are 0.025, 0.165 and 0.476 nm respectively.
+The [Roth archive](https://doi.org/10.5281/zenodo.23246274) supplies 226 additional channels at 3.47–3.62 μm. First fit a shared offset, then [let each contaminant move](https://oumuamua.osintech.dev/#compare/validation/lines). At 34 K with a width of 1.32 nm and a cubic baseline we obtain +0.436, +0.363 and +0.294 nm for methanol, formaldehyde and OH. Their formal errors are 0.025, 0.165 and 0.476 nm respectively.
 
 ![Methanol and shared offsets at three temperatures. A broader assumed profile reduces the inferred offset.](../plots/line-registration.svg)
 
@@ -82,7 +82,7 @@ Taking the extreme ends of the bars from [Extended Data Tables 1 and 2](https://
 
 ## Water in the MIRI aperture
 
-[Explore the coma](https://bormaxi8080.github.io/ouamuamua/#compare/profiles) · [Choose a carrier and version](https://bormaxi8080.github.io/ouamuamua/#compare/chemistry)
+[Explore the coma](https://oumuamua.osintech.dev/#compare/profiles) · [Choose a carrier and version](https://oumuamua.osintech.dev/#compare/chemistry)
 
 In August [NIRSpec](https://arxiv.org/pdf/2508.18209v3#page=5) yielded water production of (1.07 ± 0.08) × 10²⁶ s⁻¹ in a central 1.25″ diameter disk and (2.23 ± 0.08) × 10²⁶ s⁻¹ from the radial profile. Their factor of 2.08 illustrates sensitivity to extraction. Optical depth and sublimating grains can affect the result.
 
@@ -119,7 +119,7 @@ Saturation suppresses the central brightness relative to the outer ring. On 16 D
 
 ### Tracking hydrogen with SOHO
 
-[Explore the dates](https://bormaxi8080.github.io/ouamuamua/#compare/reduction) · [Map residuals](../../data/reduction/fields.csv) · [Methods](../../data/reduction/README.md)
+[Explore the dates](https://oumuamua.osintech.dev/#compare/reduction) · [Map residuals](../../data/reduction/fields.csv) · [Methods](../../data/reduction/README.md)
 
 ![SWAN fields centred near 3I on 13 November, 3 December and 17 December 2025](../plots/swan-fields.svg)
 
@@ -135,7 +135,7 @@ Each history uses one overall multiplier set from seven November dates. The [med
 
 ## Reading one patch of the coma
 
-Use the [water map](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) to inspect the fitted temperature, number of molecules per projected area and ortho-to-para ratio (OPR) in any of 1,004 NIRSpec spaxels. The two forms differ in proton spin. Their rotational lines allow us to fit their relative abundance in 474 channels using [NASA PSG models](../../data/retrieval/models.csv).
+Use the [water map](https://oumuamua.osintech.dev/#compare/retrieval) to inspect the fitted temperature, number of molecules per projected area and ortho-to-para ratio (OPR) in any of 1,004 NIRSpec spaxels. The two forms differ in proton spin. Their rotational lines allow us to fit their relative abundance in 474 channels using [NASA PSG models](../../data/retrieval/models.csv).
 
 ![Temperature and water column peak near the centre while the spin ratio varies less strongly](../plots/spin-water.svg)
 
@@ -179,17 +179,17 @@ Gas along a single ray moves at different projected speeds. A photon emitted on 
 
 *Horizontal axis, scale of water release in kilometres. Zero means release at the nucleus. The vertical axes differ. Compare the measured ratio to the 2.11 proxy and the 2.13 velocity model.*
 
-[Compare water release scales](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/transport) with the line width b set to 0.30 km/s. At 6.117 μm a 500 km scale gives 0.372 against 0.362 measured. At 6.391 μm even 2,000 km gives only 0.544 against 1.086. The new calculation treats a single transition in local thermal equilibrium. A real blend may include fluorescent lines with different excitation.
+[Compare water release scales](https://oumuamua.osintech.dev/#compare/systematics/transport) with the line width b set to 0.30 km/s. At 6.117 μm a 500 km scale gives 0.372 against 0.362 measured. At 6.391 μm even 2,000 km gives only 0.544 against 1.086. The new calculation treats a single transition in local thermal equilibrium. A real blend may include fluorescent lines with different excitation.
 
 ![Integrated absorption strengths for five species on a logarithmic scale. Ammonia is especially sensitive to the assumed temperature](../plots/nearby-lines.svg)
 
 *Each group shows 10, 50 and 100 K. The bars represent absorption per molecule at 2 nm spectral width. The abundances in the coma are unknown here.*
 
-The [HITRAN screen](../../data/systematics/neighbors.csv) counts 610 transitions for ten isotopologues in the ±4 nm window. Methane has a candidate near 6.38781 μm. The calculated ammonia strength increases sharply between 10 and 50 K. [Change the temperature and instrumental profile](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/neighbors). None of these coincidences establishes a detection.
+The [HITRAN screen](../../data/systematics/neighbors.csv) counts 610 transitions for ten isotopologues in the ±4 nm window. Methane has a candidate near 6.38781 μm. The calculated ammonia strength increases sharply between 10 and 50 K. [Change the temperature and instrumental profile](https://oumuamua.osintech.dev/#compare/systematics/neighbors). None of these coincidences establishes a detection.
 
 ### Does every exposure show excess light at 6.391 μm?
 
-[Separate the four MIRI pointings](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures) from 27 December and subtract the mean spectrum of two blank fields. Compare mean surface brightness in a 1–1.5″ annulus and a 0.5″ central aperture. Keep the sign after continuum subtraction.
+[Separate the four MIRI pointings](https://oumuamua.osintech.dev/#compare/validation/exposures) from 27 December and subtract the mean spectrum of two blank fields. Compare mean surface brightness in a 1–1.5″ annulus and a 0.5″ central aperture. Keep the sign after continuum subtraction.
 
 | Position | Annulus sampled | Annulus / centre at 6.391 μm | At 6.185 μm |
 |---|---:|---:|---:|
@@ -206,7 +206,7 @@ To predict this window separately, fit the amplitude, effective width and offset
 
 ### Keeping the same part of the sky
 
-The comet moves relative to the stars. [Register the four fields](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint) on the continuum centroid at 6.21–6.31 μm. First require valid pixels in all six windows within each exposure. Then intersect the four fields. North is up and east is left. Teal marks the intersection and gold the additional area available to an individual pointing. The percentages above the maps give annulus coverage.
+The comet moves relative to the stars. [Register the four fields](https://oumuamua.osintech.dev/#compare/validation/footprint) on the continuum centroid at 6.21–6.31 μm. First require valid pixels in all six windows within each exposure. Then intersect the four fields. North is up and east is left. Teal marks the intersection and gold the additional area available to an individual pointing. The percentages above the maps give annulus coverage.
 
 ![The four footprints and annulus minus core brightness. On the intersection the first difference changes from positive to negative. The other three remain negative.](../plots/miri-shared.svg)
 
@@ -223,7 +223,7 @@ The only positive excess disappears. The shared annulus is fainter in all four p
 
 ### A width from an independent observation
 
-[Three spectra of SMP LMC 058](https://bormaxi8080.github.io/ouamuamua/#compare/validation/response) come from JWST programme 1049. We selected five lines in the same MIRI band using [Jones et al., table 1](https://arxiv.org/pdf/2301.13233#page=6). The closest hydrogen line, H I 13–7, gives a [median width](../../data/miri/widths.csv) of 1.854 nm. This includes some intrinsic broadening in the nebula.
+[Three spectra of SMP LMC 058](https://oumuamua.osintech.dev/#compare/validation/response) come from JWST programme 1049. We selected five lines in the same MIRI band using [Jones et al., table 1](https://arxiv.org/pdf/2301.13233#page=6). The closest hydrogen line, H I 13–7, gives a [median width](../../data/miri/widths.csv) of 1.854 nm. This includes some intrinsic broadening in the nebula.
 
 ![Three nebular line profiles above and a test at 10 K below. The annular predictions are positive while the first and fourth observed residuals are negative.](../plots/miri-predict.svg)
 
@@ -231,7 +231,7 @@ Fix that width and use two other water windows to [predict the signal](../../dat
 
 ### Could collisions change the water profile?
 
-A water molecule excited by sunlight may lose energy to another molecule in a collision. Higher densities near the nucleus can therefore suppress central emission. [Vary the quenching rate](https://bormaxi8080.github.io/ouamuamua/#compare/validation/excitation) for one upper state and include absorption along each ray.
+A water molecule excited by sunlight may lose energy to another molecule in a collision. Higher densities near the nucleus can therefore suppress central emission. [Vary the quenching rate](https://oumuamua.osintech.dev/#compare/validation/excitation) for one upper state and include absorption along each ray.
 
 ![The predicted annulus to core ratio increases with water release scale from zero to 2000 km. The curves show a full aperture and two shared masks.](../plots/miri-quench.svg)
 
@@ -257,7 +257,7 @@ For a power-law production history, the median absolute relative difference from
 
 In the [revised geometry](../../data/repeat/alignment.csv), 566 footprints overlap the five-million-kilometre aperture and 224 ray centres fall inside. SU+Z contributes in November and both sensors in December. On the map dated 15 December, the [area-weighted crossing](../../data/repeat/schedule.csv) occurred around 23:59 UTC on **14 December**. Alternative sensor weights can move some times by about five minutes.
 
-[Change solar input and κ](https://bormaxi8080.github.io/ouamuamua/#compare/repeat). With GOES-18 the median absolute fractional discrepancy from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) is 21.41% at κ = 1 and 36.81% after dividing by 1.28. Changing the geometry with GOES-18 held fixed shifts production by a median absolute 0.43%. [PROBA2/LYRA](https://proba2.sidc.be/data/LYRA/level3) has a different bandpass and substantial degradation. Its [production estimates](../../data/repeat/rates.csv) differ from GOES-18 by 50.87% in the same statistic. Tying the scales reduces this to 4.87%. Neither comparison establishes the absolute SWAN sensitivity.
+[Change solar input and κ](https://oumuamua.osintech.dev/#compare/repeat). With GOES-18 the median absolute fractional discrepancy from [Tan et al.](https://arxiv.org/pdf/2601.15443v2#page=4) is 21.41% at κ = 1 and 36.81% after dividing by 1.28. Changing the geometry with GOES-18 held fixed shifts production by a median absolute 0.43%. [PROBA2/LYRA](https://proba2.sidc.be/data/LYRA/level3) has a different bandpass and substantial degradation. Its [production estimates](../../data/repeat/rates.csv) differ from GOES-18 by 50.87% in the same statistic. Tying the scales reduces this to 4.87%. Neither comparison establishes the absolute SWAN sensitivity.
 
 ### Does the correction work in another season?
 
@@ -269,11 +269,11 @@ We repeated the test on [30 spring and summer maps](../../data/systematics/seaso
 
 For Vega and Sirius the [raw SU+Z signal](../../data/systematics/standards.csv) in 2025 is about 89% of its 2015 level. On SU−Z the figures are 62% and 53%. Folding their CALSPEC spectra through an approximate ground response gives different conversions as the assumed spectral slope changes. [Pryor et al.](https://doi.org/10.3847/PSJ/ad7502) distinguish a 2020 cross-calibration from an inferred initial sensitivity. Our data cannot separate ageing and gain or determine the initial sensitivity independently.
 
-[Compare detector elements](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/seasons)
+[Compare detector elements](https://oumuamua.osintech.dev/#compare/systematics/seasons)
 
 ### What do Sirius and Vega predict for other stars?
 
-Using [45 pairs of maps](../../data/validation/starlight.csv) in 2015, 2020 and 2025, set the scale with Sirius and Vega. Spectra for five more stars come from [CALSPEC](https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html). [Compare each sensor with the prediction](https://bormaxi8080.github.io/ouamuamua/#compare/validation/standards).
+Using [45 pairs of maps](../../data/validation/starlight.csv) in 2015, 2020 and 2025, set the scale with Sirius and Vega. Spectra for five more stars come from [CALSPEC](https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec.html). [Compare each sensor with the prediction](https://oumuamua.osintech.dev/#compare/validation/standards).
 
 ![Both sensors measure more light from 10 Lac than predicted in all three epochs. The size and direction of the discrepancy vary among stars.](../plots/swan-colour.svg)
 
@@ -285,7 +285,7 @@ Within 2° of 10 Lac, the [TD-1 catalogue](https://heasarc.gsfc.nasa.gov/W3Brows
 
 ![The fields of 10 Lac and η UMa on 5 May 2020. Dots show 275 and 347 rays. Squares identify three bright neighbours per field.](../plots/swan-rays.svg)
 
-[Switch year and sensor](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield). The cross marks the target. The solid aperture has radius 2°. Dashed circles mark the 2.5–4° sky annulus. Squares mark the three brightest positive neighbours within 4°. Marker size is independent of brightness. Contamination depends on where the rays fall and how the two passbands differ.
+[Switch year and sensor](https://oumuamua.osintech.dev/#compare/validation/uvfield). The cross marks the target. The solid aperture has radius 2°. Dashed circles mark the 2.5–4° sky annulus. Squares mark the three brightest positive neighbours within 4°. Marker size is independent of brightness. Contamination depends on where the rays fall and how the two passbands differ.
 
 ### Does matching total flux suffice?
 
@@ -295,11 +295,11 @@ From 45 map pairs we recovered [58,300 rays](../../data/swan/README.md) in four 
 
 *Rows give year and sensor. Squares compare inferred flux with the standard-star prediction. Circles compare held-out RMS with and without neighbours. Look for a flux ratio near one and an error ratio below one.*
 
-[Select σ = 0.75°](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit), pixel correction and the 156.5 nm band. In 2020 the flux ratio for 10 Lac on +Z changes from 1.710 to 1.059. Yet errors rise on all nine +Z maps and fall on all six −Z maps. Overall, 17 of 23 −Z maps improve and none of the 22 +Z maps do. For η UMa the median error ratio stays within 0.001 of unity in all six groups.
+[Select σ = 0.75°](https://oumuamua.osintech.dev/#compare/validation/swanfit), pixel correction and the 156.5 nm band. In 2020 the flux ratio for 10 Lac on +Z changes from 1.710 to 1.059. Yet errors rise on all nine +Z maps and fall on all six −Z maps. Overall, 17 of 23 −Z maps improve and none of the 22 +Z maps do. For η UMa the median error ratio stays within 0.001 of unity in all six groups.
 
 ### How has SWAN sensitivity changed?
 
-The coefficient G converts counts per second to rayleighs. A less sensitive detector records fewer counts at fixed brightness, so G increases. [Compare epochs](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) by dividing the 2015 value of G by that for each epoch.
+The coefficient G converts counts per second to rayleighs. A less sensitive detector records fewer counts at fixed brightness, so G increases. [Compare epochs](https://oumuamua.osintech.dev/#compare/validation/swanhistory) by dividing the 2015 value of G by that for each epoch.
 
 | Year | G for SU+Z | Response +Z | G for SU−Z | Response −Z |
 |---|---:|---:|---:|---:|
@@ -315,7 +315,7 @@ The table uses 2° apertures. Varying method and profile width gives 83.0–90.0
 
 [Pryor et al.](https://doi.org/10.3847/PSJ/ad7502) cite a private communication for the 2020 coefficient of 3.8. Our [ESA inventory](../../data/swan/phebus.csv) for that year contains 366 temperature, 366 current and 16 scanner-position records. Replication requires spectra, backgrounds and matched sightlines.
 
-[Compare 13 scales](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha) for three solar flux series. Eleven scenarios assume that 3.8 refers to +Z and that stellar changes carry over to Lyα. They account for each sensor's share of the aperture and the relative correction already applied to the map.
+[Compare 13 scales](https://oumuamua.osintech.dev/#compare/validation/lyalpha) for three solar flux series. Eleven scenarios assume that 3.8 refers to +Z and that stellar changes carry over to Lyα. They account for each sensor's share of the aperture and the relative correction already applied to the map.
 
 ![Water production on 16 dates from Tan et al., with a uniform 3.2/4.1 factor and with the conditional 2° aperture transfer.](../plots/swan-lyalpha.svg)
 

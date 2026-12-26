@@ -29,7 +29,7 @@ Gravity is Newtonian, coordinates are heliocentric and the baseline errors are d
 
 ## Predicting Hubble from the ground
 
-[Explore the forecast](https://bormaxi8080.github.io/ouamuamua/#physics/orbit) · [Scores](../../data/fit/forecast.csv) · [Catalogue and row audit](../../data/fit/README.md)
+[Explore the forecast](https://oumuamua.osintech.dev/#physics/orbit) · [Scores](../../data/fit/forecast.csv) · [Catalogue and row audit](../../data/fit/README.md)
 
 Fitting 179 ground positions leaves 30 Hubble positions for testing. Over 60 HST coordinates, the gravity-only prediction has an RMS error of 2.344″ versus 0.375″ with radial acceleration. Adding the solar first post-Newtonian correction, solar motion during light travel and Shapiro delay leaves both values unchanged to three decimals.
 

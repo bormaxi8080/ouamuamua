@@ -22,7 +22,7 @@ Dividing the simultaneous ALMA rates yields approximately 630 CO molecules per H
 
 ## Comparing at 28.2°
 
-[Choose number or area](https://bormaxi8080.github.io/ouamuamua/#compare/dust) · [VLT observations](https://www.nature.com/articles/s41467-021-22000-x#Tab1) · [3 December geometry, Table S1](https://arxiv.org/pdf/2104.13545v1#page=12)
+[Choose number or area](https://oumuamua.osintech.dev/#compare/dust) · [VLT observations](https://www.nature.com/articles/s41467-021-22000-x#Tab1) · [3 December geometry, Table S1](https://arxiv.org/pdf/2104.13545v1#page=12)
 
 ![Polarisation in three bands and the area contributed by different grain radii](../plots/borisov-dust.svg)
 
@@ -50,7 +50,7 @@ Thirteen mixtures give negative V polarisation at 18.06°. The lowest score occu
 
 ## Light exchanged between neighbouring grains
 
-The [aggregate experiment](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) compares isolated spheres with four touching spheres arranged in a chain or a tetrahedron. The [silicate index](../../data/retrieval/indices.csv) varies with wavelength. We allow each sphere to scatter light from its neighbours, then disable this exchange while retaining phase differences.
+The [aggregate experiment](https://oumuamua.osintech.dev/#compare/retrieval) compares isolated spheres with four touching spheres arranged in a chain or a tetrahedron. The [silicate index](../../data/retrieval/indices.csv) varies with wavelength. We allow each sphere to scatter light from its neighbours, then disable this exchange while retaining phase differences.
 
 ![At a fine area fraction of five per cent a chain of 0.28 μm spheres gives negative V but positive R polarisation](../plots/dust-clusters.svg)
 
@@ -60,7 +60,7 @@ Of [150 mixtures](../../data/retrieval/aggregate.csv), 60 include multiple scatt
 
 ## How many orientations are enough?
 
-Negative optical polarisation is a stringent test of Borisov dust models. [Compare chains and tetrahedra](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) made of silicate with either zero or 25% graphite by volume. Each mixture includes four monomer radii between 0.08 and 0.20 μm. A steeper size law favours smaller particles.
+Negative optical polarisation is a stringent test of Borisov dust models. [Compare chains and tetrahedra](https://oumuamua.osintech.dev/#compare/calibration) made of silicate with either zero or 25% graphite by volume. Each mixture includes four monomer radii between 0.08 and 0.20 μm. A steeper size law favours smaller particles.
 
 ![Each band ranks 36 mixtures by polarisation at 512 orientations. All of these predictions lie above the negative VLT measurement](../plots/dust-orders.svg)
 
@@ -76,7 +76,7 @@ For chains of four silicate spheres up to 0.20 μm, the V prediction moves from 
 
 *The horizontal axis counts orientations. C denotes a chain and T a tetrahedron. Numbers give the upper radius in μm. Area share 50%, slope 2.5, order 10.*
 
-[Extend the grid to 0.28 μm](https://bormaxi8080.github.io/ouamuamua/#compare/repeat). The tetrahedron predicts −1.188% in V, within the measured −1.05 ± 0.15%. In R it gives +2.574% against −0.82 ± 0.13%. None of the 42 cases at order 10 and 2,048 orientations agrees with both bands within one reported uncertainty. This statement applies to the [tested mixtures](../../data/repeat/README.md) at a single phase angle of 18.06°.
+[Extend the grid to 0.28 μm](https://oumuamua.osintech.dev/#compare/repeat). The tetrahedron predicts −1.188% in V, within the measured −1.05 ± 0.15%. In R it gives +2.574% against −0.82 ± 0.13%. None of the 42 cases at order 10 and 2,048 orientations agrees with both bands within one reported uncertainty. This statement applies to the [tested mixtures](../../data/repeat/README.md) at a single phase angle of 18.06°.
 
 ### Why does the size spacing matter?
 
@@ -86,13 +86,13 @@ The gap between 0.20 and 0.28 μm is twice that between 0.16 and 0.20 μm. Our d
 
 *Points show means and bars span four sets of 1,024 orientations. C means chain and T tetrahedron. Percentages give the graphite volume fraction. Multipliers 1 and Δa distinguish the two weighting rules. The dashed line shows VLT. Aggregate area share 50%, slope 2.5, order 8.*
 
-For a silicate chain the mean R polarisation shifts from −0.009% to −0.919%. The latter is close to the VLT measurement of −0.82 ± 0.13%. Yet in V the mean shifts from −4.718% to −5.612%, far from −1.05 ± 0.15%. [Change composition and weights](https://bormaxi8080.github.io/ouamuamua/#compare/systematics/sampling). None of the four repeats for any of the [72 variants](../../data/systematics/bands.csv) reaches both intervals together. Shared orientations allow paired comparisons. The test probes numerical averaging at one phase angle.
+For a silicate chain the mean R polarisation shifts from −0.009% to −0.919%. The latter is close to the VLT measurement of −0.82 ± 0.13%. Yet in V the mean shifts from −4.718% to −5.612%, far from −1.05 ± 0.15%. [Change composition and weights](https://oumuamua.osintech.dev/#compare/systematics/sampling). None of the four repeats for any of the [72 variants](../../data/systematics/bands.csv) reaches both intervals together. Shared orientations allow paired comparisons. The test probes numerical averaging at one phase angle.
 
 ### How much do the VLT passbands matter?
 
 On 20 March 2020 [Bagnulo and colleagues](https://www.nature.com/articles/s41467-021-22000-x#Tab1) measured polarisation at a phase angle of 18.06° in two broad bands. Sunlight and [FORS2 filter transmission](https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html) weight each wavelength differently. We add the two polarised intensities separately before forming their relative difference.
 
-[Compare two shapes](https://bormaxi8080.github.io/ouamuamua/#compare/validation/filters) made of four touching silicate spheres. They supply half the area. The size exponent is 2.5. We use nine radii from 0.08 to 0.28 μm, order 10 and 256 orientations.
+[Compare two shapes](https://oumuamua.osintech.dev/#compare/validation/filters) made of four touching silicate spheres. They supply half the area. The size exponent is 2.5. We use nine radii from 0.08 to 0.28 μm, order 10 and 256 orientations.
 
 | Model | V, 550 nm | V band | R, 650 nm | R band |
 |---|---:|---:|---:|---:|
@@ -109,7 +109,7 @@ The [calculation](../../data/validation/polarisation.csv) uses three nodes per b
 
 The [observations on 20 March 2020](https://www.nature.com/articles/s41467-021-22000-x#Tab1) give us a way to test the required spectral resolution. Each wavelength contributes light polarised perpendicular and parallel to the scattering plane. A detector counts photons. We sum the two channels separately with their spectral weights, then divide the difference by the sum.
 
-[Compare the FORS2 response terms](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fors2) for any of the 36 dust mixtures. The [ESO log](../../data/bands/exposures.csv) has eight exposures in each filter. Airmass fell from 1.568 to 1.474 as the comet rose. We use the [mean Paranal extinction curve](https://arxiv.org/pdf/1011.6156#page=15) at the recorded airmasses, two idealised aluminium reflections and [laboratory quantum efficiency for Thor](https://www.eso.org/sci/php/optdet/instruments/fors2/qeu.html), the primary chip.
+[Compare the FORS2 response terms](https://oumuamua.osintech.dev/#compare/validation/fors2) for any of the 36 dust mixtures. The [ESO log](../../data/bands/exposures.csv) has eight exposures in each filter. Airmass fell from 1.568 to 1.474 as the comet rose. We use the [mean Paranal extinction curve](https://arxiv.org/pdf/1011.6156#page=15) at the recorded airmasses, two idealised aluminium reflections and [laboratory quantum efficiency for Thor](https://www.eso.org/sci/php/optdet/instruments/fors2/qeu.html), the primary chip.
 
 | Photon weights | Mean V wavelength, nm | Mean R wavelength, nm |
 |---|---:|---:|
@@ -125,7 +125,7 @@ At each wavelength we compare the fraction of photons arriving shortward of it. 
 
 ### What limits the precision?
 
-The [129-wavelength calculation](https://bormaxi8080.github.io/ouamuamua/#compare/validation/wavelengths) has a spacing of 4.22 nm. We change one grid at a time and record the largest absolute change in polarisation across 36 mixtures. The numbers below are percentage points for the combined response.
+The [129-wavelength calculation](https://oumuamua.osintech.dev/#compare/validation/wavelengths) has a spacing of 4.22 nm. We change one grid at a time and record the largest absolute change in polarisation across 36 mixtures. The numbers below are percentage points for the combined response.
 
 | Grid change | V | R |
 |---|---:|---:|
@@ -138,7 +138,7 @@ The [129-wavelength calculation](https://bormaxi8080.github.io/ouamuamua/#compar
 
 The reported observational errors are 0.15 and 0.13 percentage points. The last spectral refinement changes each result by less than one hundredth of its observational error. Size sampling remains a large source of uncertainty. Switching from the filter alone to the combined response moves V by up to 0.118 points and R by 0.104. Varying only the airmass over the eight exposures in either band gives a [range](../../data/bands/exposure_effects.csv) of at most 0.0014 points.
 
-[Rotate the grains](https://bormaxi8080.github.io/ouamuamua/#compare/validation/orientations) in a chain of four silicate spheres. Set the size exponent q to 2.5 and let chains account for 20% of the geometric area. The first run gives −1.045% in V, almost exactly the measured value. The second run with the same physical parameters gives −0.009%. A single favourable run can be misleading.
+[Rotate the grains](https://oumuamua.osintech.dev/#compare/validation/orientations) in a chain of four silicate spheres. Set the size exponent q to 2.5 and let chains account for 20% of the geometric area. The first run gives −1.045% in V, almost exactly the measured value. The second run with the same physical parameters gives −0.009%. A single favourable run can be misleading.
 
 ![Polarisation of silicate chains for four independent sets of 256 orientations. The fifth row pools intensities across all 1024 orientations.](../plots/dust-rotations.svg)
 
@@ -146,7 +146,7 @@ Pooling 1024 orientations gives −0.6344% in V and +1.1894% in R. Even the sign
 
 ### Can the aggregate fraction reconcile both bands?
 
-[Allow any area fraction](https://bormaxi8080.github.io/ouamuamua/#compare/validation/admixture) from 0 to 100%. For this example V permits 21.91–24.16%, while R needs 51.76–57.49%. These intervals do not overlap. Each intensity is linear in area fraction, so the bounds can be solved exactly given the intensities.
+[Allow any area fraction](https://oumuamua.osintech.dev/#compare/validation/admixture) from 0 to 100%. For this example V permits 21.91–24.16%, while R needs 51.76–57.49%. These intervals do not overlap. Each intensity is linear in area fraction, so the bounds can be solved exactly given the intensities.
 
 ![Predicted polarisation against the area fraction of chains. The V curve reaches its observed value at a lower fraction than the R curve.](../plots/dust-fractions.svg)
 
@@ -156,7 +156,7 @@ We tested two shapes, two compositions and three size exponents. [None of the tw
 
 Return to four silicate spheres in a chain, q = 2.5 and 20% of the area. The previous grid stepped by 20 nm from 80 to 200 nm, then jumped to 240 and 280 nm. If polarisation changes rapidly with size, missing two radii can shift the prediction for the whole mixture.
 
-[Compare five grids](https://bormaxi8080.github.io/ouamuamua/#compare/validation/radii) using the same 2,048 rotations, 65 wavelengths and response including air, mirrors and detector. To isolate the switch from 129 wavelengths to 65, we first kept the original nine radii and four rotation runs. Across 36 mixtures the [largest changes](../../data/radii/stability.csv) were 0.00147 percentage points in V and 0.00035 in R.
+[Compare five grids](https://oumuamua.osintech.dev/#compare/validation/radii) using the same 2,048 rotations, 65 wavelengths and response including air, mirrors and detector. To isolate the switch from 129 wavelengths to 65, we first kept the original nine radii and four rotation runs. Across 36 mixtures the [largest changes](../../data/radii/stability.csv) were 0.00147 percentage points in V and 0.00035 in R.
 
 ![Differences in V and R polarisation for five size grids of silicate chains relative to the 21-radius grid. The final row is zero by definition.](../plots/radii-steps.svg)
 
@@ -164,7 +164,7 @@ The nine-radius grid gives +1.1883% in R. Adding just 220 and 260 nm moves it to
 
 ### When two estimates agree
 
-[Eight runs](https://bormaxi8080.github.io/ouamuamua/#compare/validation/scrambles) use 256 rotations each. Each has a separately scrambled Sobol sequence, reused across wavelengths and radii. We pool perpendicular and parallel intensities separately so that brighter particles carry more weight.
+[Eight runs](https://oumuamua.osintech.dev/#compare/validation/scrambles) use 256 rotations each. Each has a separately scrambled Sobol sequence, reused across wavelengths and radii. We pool perpendicular and parallel intensities separately so that brighter particles carry more weight.
 
 ![Eight runs at 21 radii followed by the first four, the new four and all eight pooled. R remains positive throughout.](../plots/radii-runs.svg)
 
@@ -172,7 +172,7 @@ The first four runs give −0.6878% in V. The new four give −0.6914%, only 0.0
 
 ### The direction of the chain is sufficient
 
-Rotating four spheres about the line through their centres changes nothing. We can [integrate over axis directions](https://bormaxi8080.github.io/ouamuamua/#compare/validation/axis) on a grid in the cosine of the angle to the incoming light and in azimuth. Each direction has a weight. We can then refine the angular and size grids separately.
+Rotating four spheres about the line through their centres changes nothing. We can [integrate over axis directions](https://oumuamua.osintech.dev/#compare/validation/axis) on a grid in the cosine of the angle to the incoming light and in azimuth. Each direction has a weight. We can then refine the angular and size grids separately.
 
 | Calculation at 20% area | V, % | R, % |
 |---|---:|---:|
@@ -190,7 +190,7 @@ At 40 × 40 directions, halving the radius step from 10 to 5 nm changes V by at 
 
 ### How do the allowed fractions change?
 
-[Test the entire range of area fractions](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fractions). Each label gives the number of radii and the number of rotations or axis directions. The first row reproduces the old 129-wavelength grid. The others use 65 wavelengths. Each band defines an interval of allowed projected areas.
+[Test the entire range of area fractions](https://oumuamua.osintech.dev/#compare/validation/fractions). Each label gives the number of radii and the number of rotations or axis directions. The first row reproduces the old 129-wavelength grid. The others use 65 wavelengths. Each band defines an interval of allowed projected areas.
 
 ![Allowed fractions for silicate chains. Five averaging methods give disjoint intervals. The lower bound for R moves from 51.76% to 70.62%.](../plots/radii-bounds.svg)
 
@@ -202,7 +202,7 @@ This constrains the selected family of models at one phase angle. Other morpholo
 
 Could unequal transmission in the polarimeter explain the discrepancy between dust models and observations? The [night of 19–20 March 2020](../../data/fors/README.md) includes eight comet exposures per band and two standard stars. Each exposure produces two files, one per detector.
 
-[Inspect both images](https://bormaxi8080.github.io/ouamuamua/#compare/validation/strips). The Wollaston prism separates light into two beams with orthogonal polarisation. Both images of the comet land on the first detector, Thor. Field stars move across the images as the telescope tracks the comet. The mean vertical separation is 91.79 pixels in V and 90.68 in R.
+[Inspect both images](https://oumuamua.osintech.dev/#compare/validation/strips). The Wollaston prism separates light into two beams with orthogonal polarisation. Both images of the comet land on the first detector, Thor. Field stars move across the images as the telescope tracks the comet. The mean vertical separation is 91.79 pixels in V and 90.68 in R.
 
 ![Two crops from the first V exposure on Thor. Eight-pixel circles enclose the central coma. Field stars are visible above and to the right.](../plots/fors-pair.svg)
 
@@ -210,7 +210,7 @@ ESO programme 104.20TY.004. Two sets of 20 zero-second exposures provide the ele
 
 ### How different are the responses?
 
-Turn the half-wave plate by 45°. Polarisation now increases the signal in the beam where it previously reduced it. A constant imbalance remains unchanged. The geometric mean of flux ratios at these two angles estimates the relative response g. We use two angle pairs and [two ESO standards](https://bormaxi8080.github.io/ouamuamua/#compare/validation/throughput).
+Turn the half-wave plate by 45°. Polarisation now increases the signal in the beam where it previously reduced it. A constant imbalance remains unchanged. The geometric mean of flux ratios at these two angles estimates the relative response g. We use two angle pairs and [two ESO standards](https://oumuamua.osintech.dev/#compare/validation/throughput).
 
 | Standard, eight-pixel radius | g in V | g in R |
 |---|---:|---:|
@@ -225,7 +225,7 @@ We adopt g from the low-polarisation WD standard and estimate an angle correctio
 
 ### Can we reproduce the published observation?
 
-[Vary the aperture radius](https://bormaxi8080.github.io/ouamuamua/#compare/validation/aperture) from 4 to 36 pixels, roughly 1 to 9 arcseconds. The reference sky region is on the left, where the scatter is smaller. Four retarder angles yield one pair of Stokes parameters. Eight yield two cycles. In the scattering frame, their mean gives Pᵣ and their half-difference gives the null NQ. The latter reveals disagreements between cycles.
+[Vary the aperture radius](https://oumuamua.osintech.dev/#compare/validation/aperture) from 4 to 36 pixels, roughly 1 to 9 arcseconds. The reference sky region is on the left, where the scatter is smaller. Four retarder angles yield one pair of Stokes parameters. Eight yield two cycles. In the scattering frame, their mean gives Pᵣ and their half-difference gives the null NQ. The latter reveals disagreements between cycles.
 
 ![Comet polarisation and null in V and R with the left sky window. The horizontal line marks the published value. The R null departs substantially from zero around eight pixels.](../plots/fors-growth.svg)
 
@@ -238,7 +238,7 @@ The replay errors cover read noise, photon statistics and the sky estimate withi
 
 ### How much does the sky region matter?
 
-[Compare 54 boxes](https://bormaxi8080.github.io/ouamuamua/#compare/validation/skyboxes) of 17 × 17 pixels near each beam. In each band we select the eleven boxes with the lowest worst-case scatter across the images. The selection uses no comet polarisation measurements.
+[Compare 54 boxes](https://oumuamua.osintech.dev/#compare/validation/skyboxes) of 17 × 17 pixels near each beam. In each band we select the eleven boxes with the lowest worst-case scatter across the images. The selection uses no comet polarisation measurements.
 
 ![Polarisation for eleven low-scatter sky positions ranked from lower to higher scatter in each band. In R the result spans −0.512% to −0.198%.](../plots/fors-sky.svg)
 
@@ -248,7 +248,7 @@ At eight pixels the estimates range from −0.796 to −0.529% in V and from −
 
 ## Can one mixture explain both bands?
 
-[Angular grid](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lebedev) · [Rotation runs](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-runs) · [Radius spacing](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-sizes) · [Area fractions](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-area)
+[Angular grid](https://oumuamua.osintech.dev/#compare/validation/lebedev) · [Rotation runs](https://oumuamua.osintech.dev/#compare/validation/tetra-runs) · [Radius spacing](https://oumuamua.osintech.dev/#compare/validation/tetra-sizes) · [Area fractions](https://oumuamua.osintech.dev/#compare/validation/tetra-area)
 
 At a phase angle of 18.06° on 20 March 2020, [Bagnulo and colleagues](https://www.nature.com/articles/s41467-021-22000-x/tables/1) measured −1.05 ± 0.15% in V and −0.82 ± 0.13% in R. Can a mixture of large grains and four touching spheres arranged as a regular tetrahedron reach both intervals? The [calculation and tables](../../data/tetra/README.md) use the published measurements while the independent image reduction remains sensitive to sky subtraction.
 

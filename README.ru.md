@@ -2,53 +2,53 @@
 
 [![Buy Me a Coffee](img/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
 
-**[Открыть атлас](https://bormaxi8080.github.io/ouamuamua/) · [Главы](https://bormaxi8080.github.io/ouamuamua/#chapters) · [Лаборатория](https://bormaxi8080.github.io/ouamuamua/#lab) · [Библиотека](https://bormaxi8080.github.io/ouamuamua/#library) · [Граф цитирования](https://bormaxi8080.github.io/ouamuamua/#graph) · [Книги PDF и EPUB](https://bormaxi8080.github.io/ouamuamua/#downloads)**
+**[Открыть атлас](https://oumuamua.osintech.dev/) · [Главы](https://oumuamua.osintech.dev/#chapters) · [Лаборатория](https://oumuamua.osintech.dev/#lab) · [Библиотека](https://oumuamua.osintech.dev/#library) · [Граф цитирования](https://oumuamua.osintech.dev/#graph) · [Книги PDF и EPUB](https://oumuamua.osintech.dev/#downloads)**
 
 [English](README.md) · [Словарь](docs/glossary.md) · [Экспорт и цитирование](research/README.md) · [Библиотека](research/bibliography.md) · [Таблица источников](research/sources.csv) · [История версий](CHANGELOG.md) · [TODO](TODO.md)
 
-[Что изменилось после проверки источников](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [План исследований и развития сайта](research/roadmap.md)
+[Что изменилось после проверки источников](https://oumuamua.osintech.dev/#read/evidence) · [План исследований и развития сайта](research/roadmap.md)
 
-2I · Тетраэдры · [Угловая сетка](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lebedev) · [Серии поворотов](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-runs) · [Шаг по радиусу](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-sizes) · [Доли площади](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-area) · [Методика](data/tetra/README.md)
+2I · Тетраэдры · [Угловая сетка](https://oumuamua.osintech.dev/#compare/validation/lebedev) · [Серии поворотов](https://oumuamua.osintech.dev/#compare/validation/tetra-runs) · [Шаг по радиусу](https://oumuamua.osintech.dev/#compare/validation/tetra-sizes) · [Доли площади](https://oumuamua.osintech.dev/#compare/validation/tetra-area) · [Методика](data/tetra/README.md)
 
-2I · FORS2 · [Два луча](https://bormaxi8080.github.io/ouamuamua/#compare/validation/strips) · [Стандарты](https://bormaxi8080.github.io/ouamuamua/#compare/validation/throughput) · [Кривые роста](https://bormaxi8080.github.io/ouamuamua/#compare/validation/aperture) · [Выбор фона](https://bormaxi8080.github.io/ouamuamua/#compare/validation/skyboxes) · [Архив и анализ](data/fors/README.md)
+2I · FORS2 · [Два луча](https://oumuamua.osintech.dev/#compare/validation/strips) · [Стандарты](https://oumuamua.osintech.dev/#compare/validation/throughput) · [Кривые роста](https://oumuamua.osintech.dev/#compare/validation/aperture) · [Выбор фона](https://oumuamua.osintech.dev/#compare/validation/skyboxes) · [Архив и анализ](data/fors/README.md)
 
-2I · [Радиусы пыли](https://bormaxi8080.github.io/ouamuamua/#compare/validation/radii) · [Восемь серий](https://bormaxi8080.github.io/ouamuamua/#compare/validation/scrambles) · [Ось цепочки](https://bormaxi8080.github.io/ouamuamua/#compare/validation/axis) · [Допустимые доли](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fractions) · [Данные и методика](data/radii/README.md)
+2I · [Радиусы пыли](https://oumuamua.osintech.dev/#compare/validation/radii) · [Восемь серий](https://oumuamua.osintech.dev/#compare/validation/scrambles) · [Ось цепочки](https://oumuamua.osintech.dev/#compare/validation/axis) · [Допустимые доли](https://oumuamua.osintech.dev/#compare/validation/fractions) · [Данные и методика](data/radii/README.md)
 
-2I/Борисов · [Отклик FORS2](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fors2) · [Сетка длин волн](https://bormaxi8080.github.io/ouamuamua/#compare/validation/wavelengths) · [Ориентации](https://bormaxi8080.github.io/ouamuamua/#compare/validation/orientations) · [Доля агрегатов](https://bormaxi8080.github.io/ouamuamua/#compare/validation/admixture) · [Методика](data/bands/README.md)
+2I/Борисов · [Отклик FORS2](https://oumuamua.osintech.dev/#compare/validation/fors2) · [Сетка длин волн](https://oumuamua.osintech.dev/#compare/validation/wavelengths) · [Ориентации](https://oumuamua.osintech.dev/#compare/validation/orientations) · [Доля агрегатов](https://oumuamua.osintech.dev/#compare/validation/admixture) · [Методика](data/bands/README.md)
 
-[Поля SWAN](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield) · [Соседние звёзды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit) · [Отклик датчиков](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) · [Вода и Lyα](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha) · [Данные и методика](data/swan/README.md)
+[Поля SWAN](https://oumuamua.osintech.dev/#compare/validation/uvfield) · [Соседние звёзды](https://oumuamua.osintech.dev/#compare/validation/swanfit) · [Отклик датчиков](https://oumuamua.osintech.dev/#compare/validation/swanhistory) · [Вода и Lyα](https://oumuamua.osintech.dev/#compare/validation/lyalpha) · [Данные и методика](data/swan/README.md)
 
-[Вычитание этана](https://bormaxi8080.github.io/ouamuamua/#compare/validation/ethane) · [Шкала по линиям водорода](https://bormaxi8080.github.io/ouamuamua/#compare/validation/dispersion) · [Чувствительность D/H метана](https://bormaxi8080.github.io/ouamuamua/#compare/validation/methane17) · [Данные и методика](data/methane/README.md)
+[Вычитание этана](https://oumuamua.osintech.dev/#compare/validation/ethane) · [Шкала по линиям водорода](https://oumuamua.osintech.dev/#compare/validation/dispersion) · [Чувствительность D/H метана](https://oumuamua.osintech.dev/#compare/validation/methane17) · [Данные и методика](data/methane/README.md)
 
-[Визиты NIRSpec](https://bormaxi8080.github.io/ouamuamua/#compare/validation/crossvisit) · [Отбор линий воды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/masking) · [CO₂/H₂O и округление](https://bormaxi8080.github.io/ouamuamua/#compare/validation/precision23) · [Данные и методика](data/transfer/README.md)
+[Визиты NIRSpec](https://oumuamua.osintech.dev/#compare/validation/crossvisit) · [Отбор линий воды](https://oumuamua.osintech.dev/#compare/validation/masking) · [CO₂/H₂O и округление](https://oumuamua.osintech.dev/#compare/validation/precision23) · [Данные и методика](data/transfer/README.md)
 
-[MIRI · общее поле](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint) · [Ширина линий](https://bormaxi8080.github.io/ouamuamua/#compare/validation/response) · [Возбуждение воды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/excitation) · [Данные и методика](data/miri/README.md)
+[MIRI · общее поле](https://oumuamua.osintech.dev/#compare/validation/footprint) · [Ширина линий](https://oumuamua.osintech.dev/#compare/validation/response) · [Возбуждение воды](https://oumuamua.osintech.dev/#compare/validation/excitation) · [Данные и методика](data/miri/README.md)
 
-[Проверка моделей · тридцать пять интерактивных сравнений](https://bormaxi8080.github.io/ouamuamua/#compare/validation) · [Данные и методика](data/validation/README.md) · [Отдельные экспозиции MIRI](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures)
+[Проверка моделей · тридцать пять интерактивных сравнений](https://oumuamua.osintech.dev/#compare/validation) · [Данные и методика](data/validation/README.md) · [Отдельные экспозиции MIRI](https://oumuamua.osintech.dev/#compare/validation/exposures)
 
-[Систематические ошибки · JWST, SWAN, пыль и спектральные линии](https://bormaxi8080.github.io/ouamuamua/#compare/systematics) · [Методика и источники](data/systematics/README.md)
+[Систематические ошибки · JWST, SWAN, пыль и спектральные линии](https://oumuamua.osintech.dev/#compare/systematics) · [Методика и источники](data/systematics/README.md)
 
-[Погрешности · исправленное время SWAN, JWST и пыль 2I](https://bormaxi8080.github.io/ouamuamua/#compare/repeat) · [Данные и методика](data/repeat/README.md)
+[Погрешности · исправленное время SWAN, JWST и пыль 2I](https://oumuamua.osintech.dev/#compare/repeat) · [Данные и методика](data/repeat/README.md)
 
-[Калибровка · шесть проверок по данным JWST, SWAN и VLT](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) · [Данные и методика](data/calibration/README.md)
+[Калибровка · шесть проверок по данным JWST, SWAN и VLT](https://oumuamua.osintech.dev/#compare/calibration) · [Данные и методика](data/calibration/README.md)
 
-[Физика комы · интерактивная карта воды, газ и пыль](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) · [Данные, методы и ограничения](data/retrieval/README.md)
+[Физика комы · интерактивная карта воды, газ и пыль](https://oumuamua.osintech.dev/#compare/retrieval) · [Данные, методы и ограничения](data/retrieval/README.md)
 
-[Повторный анализ 3I и 2I](https://bormaxi8080.github.io/ouamuamua/#compare/reduction) · [Исходные файлы, таблицы и воспроизведение](data/reduction/README.md)
+[Повторный анализ 3I и 2I](https://oumuamua.osintech.dev/#compare/reduction) · [Исходные файлы, таблицы и воспроизведение](data/reduction/README.md)
 
-[Проверить спектры JWST, изотопы и модели пыли](https://bormaxi8080.github.io/ouamuamua/#compare/audit) · [Данные и ограничения](data/audit/README.md)
+[Проверить спектры JWST, изотопы и модели пыли](https://oumuamua.osintech.dev/#compare/audit) · [Данные и ограничения](data/audit/README.md)
 
-[Сравнить 1I, 2I и 3I](https://bormaxi8080.github.io/ouamuamua/#compare) · [101 запись атласа](https://bormaxi8080.github.io/ouamuamua/#compare/chemistry) · [Графики и методика](data/comparison/README.md)
+[Сравнить 1I, 2I и 3I](https://oumuamua.osintech.dev/#compare) · [101 запись атласа](https://oumuamua.osintech.dev/#compare/chemistry) · [Графики и методика](data/comparison/README.md)
 
-[Сравнить физические модели](https://bormaxi8080.github.io/ouamuamua/#physics) · [Нагрев и вращение](data/physics/README.md) · [Прогноз для Hubble](data/fit/README.md)
+[Сравнить физические модели](https://oumuamua.osintech.dev/#physics) · [Нагрев и вращение](data/physics/README.md) · [Прогноз для Hubble](data/fit/README.md)
 
-[Шкала наблюдений](https://bormaxi8080.github.io/ouamuamua/#observations) · [Проверка архивных кадров](data/observations/README.md) · [Проверить 19 чисел](https://bormaxi8080.github.io/ouamuamua/#claims) · [Протокол сверки](research/review.md) · [Код расчётов](scripts/claims.py)
+[Шкала наблюдений](https://oumuamua.osintech.dev/#observations) · [Проверка архивных кадров](data/observations/README.md) · [Проверить 19 чисел](https://oumuamua.osintech.dev/#claims) · [Протокол сверки](research/review.md) · [Код расчётов](scripts/claims.py)
 
 [Проверка зависимостей портала](research/portal-dependencies.md) · [Состав сборки и контрольные суммы](web/dependencies.json)
 
 **Исследовательская лаборатория** · [Данные и запуск](analysis/README.md) · [Поиск публикаций](research/monitoring.md) · [Скачать v2.23.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.23.0.zip)
 
-[Интерактивный путеводитель](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
+[Интерактивный путеводитель](https://oumuamua.osintech.dev/explorer.html) · [Блокнот с расчётами](notebooks/checks.ipynb) · Для работы без сети скачайте репозиторий и откройте `index.html`.
 
 **Что можно узнать по одной движущейся точке?** В 2017 году астрономы обнаружили первый подтверждённый межзвёздный объект в Солнечной системе. Здесь можно проследить, как по снимкам восстановили его путь, какие свойства удалось измерить и почему для остальных возможны разные объяснения.
 
@@ -106,7 +106,7 @@ python3 scripts/check.py
 
 ## Что посмотреть в атласе
 
-Нажмите `/` для поиска по обеим редакциям и 191 источнику. В [хронологии](https://bormaxi8080.github.io/ouamuamua/#timeline) сравните даты открытия и перигелия, в [галерее](https://bormaxi8080.github.io/ouamuamua/#gallery) — снимки и реконструкции. Из карточки статьи переходите к авторам и цитированиям. [Таблица обсерваторий](https://bormaxi8080.github.io/ouamuamua/#stations) показывает, как при исключении данных каждой станции меняется результат подгонки. [Объяснение метода](docs/robustness.md).
+Нажмите `/` для поиска по обеим редакциям и 191 источнику. В [хронологии](https://oumuamua.osintech.dev/#timeline) сравните даты открытия и перигелия, в [галерее](https://oumuamua.osintech.dev/#gallery) — снимки и реконструкции. Из карточки статьи переходите к авторам и цитированиям. [Таблица обсерваторий](https://oumuamua.osintech.dev/#stations) показывает, как при исключении данных каждой станции меняется результат подгонки. [Объяснение метода](docs/robustness.md).
 
 ## Лаборатория
 

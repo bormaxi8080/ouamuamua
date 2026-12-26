@@ -20,7 +20,7 @@ Each filter has its own time and brightness origin. For point i the relative flu
 
 ## Testing the second date
 
-[Compare predictions](https://bormaxi8080.github.io/ouamuamua/#physics/spin) · [Belton et al., Table 2](https://arxiv.org/pdf/1804.03471v1#page=5) · [Measurements](../../data/physics/belton.csv) · [Predictions](../../data/physics/predictions.csv)
+[Compare predictions](https://oumuamua.osintech.dev/#physics/spin) · [Belton et al., Table 2](https://arxiv.org/pdf/1804.03471v1#page=5) · [Measurements](../../data/physics/belton.csv) · [Predictions](../../data/physics/predictions.csv)
 
 ![Held-out magnitude errors for the two passbands](../plots/forecast.svg)
 

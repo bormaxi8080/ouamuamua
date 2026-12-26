@@ -12,7 +12,7 @@ The images were made at different scales, exposures and phase angles. The extent
 
 ## A common clock
 
-[Align the flybys](https://bormaxi8080.github.io/ouamuamua/#compare/orbits) · [Filter the observations](https://bormaxi8080.github.io/ouamuamua/#compare/chemistry) · [Open questions](https://bormaxi8080.github.io/ouamuamua/#compare/questions)
+[Align the flybys](https://oumuamua.osintech.dev/#compare/orbits) · [Filter the observations](https://oumuamua.osintech.dev/#compare/chemistry) · [Open questions](https://oumuamua.osintech.dev/#compare/questions)
 
 ![Heliocentric distance and speed around the three perihelia](../plots/flybys.svg)
 
@@ -36,7 +36,7 @@ For ATLAS on 6 August at 3.32 au the journal result for CO₂/H₂O is 7.6 ± 0.
 
 ## What can we check with the JWST spectra?
 
-[Compare the spectra](https://bormaxi8080.github.io/ouamuamua/#compare/audit) · [Data and methods](../../data/audit/README.md)
+[Compare the spectra](https://oumuamua.osintech.dev/#compare/audit) · [Data and methods](../../data/audit/README.md)
 
 ![Two extractions of the CO spectrum and flux differences in millijanskys](../plots/co-audit.svg)
 
@@ -44,11 +44,11 @@ For ATLAS on 6 August at 3.32 au the journal result for CO₂/H₂O is 7.6 ± 0.
 
 The correlation across 376 channels is 0.99992, yet the median flux ratio is 0.945. The peaks agree more closely than the absolute scales. The paper used a different, partially sampled annulus for CO₂/H₂O. Reproducing the rates would require fitting molecular columns in each spatial element with the original calibration and radiative transfer model. The archive now uses a newer pipeline. We found no joint covariance for the two fractions in the available material.
 
-Check the evidence for [August](https://bormaxi8080.github.io/ouamuamua/#claim/aug-ratio), [December](https://bormaxi8080.github.io/ouamuamua/#claim/dec-ratio), [water from MIRI](https://bormaxi8080.github.io/ouamuamua/#claim/miri-water1) and [hydrogen from SWAN](https://bormaxi8080.github.io/ouamuamua/#claim/swan-15).
+Check the evidence for [August](https://oumuamua.osintech.dev/#claim/aug-ratio), [December](https://oumuamua.osintech.dev/#claim/dec-ratio), [water from MIRI](https://oumuamua.osintech.dev/#claim/miri-water1) and [hydrogen from SWAN](https://oumuamua.osintech.dev/#claim/swan-15).
 
 ## Returning to the calibration used in the paper
 
-[Shift the aperture](https://bormaxi8080.github.io/ouamuamua/#compare/reduction) · [Data and fitting procedure](../../data/reduction/README.md) · [Roth et al., methods](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=2)
+[Shift the aperture](https://oumuamua.osintech.dev/#compare/reduction) · [Data and fitting procedure](../../data/reduction/README.md) · [Roth et al., methods](https://iopscience.iop.org/article/10.3847/2041-8213/ae7443/pdf#page=2)
 
 We processed 20 raw NRS2 exposures with JWST pipeline 1.20.2 and jwst_1464.pmap. Each of the five resulting spectral cubes shares its wavelength grid with its counterpart from archive pipeline 3.0.0. Estimated sky centres agree within 0.003″ at 0.1″ per pixel.
 
@@ -66,7 +66,7 @@ All five times in [Table 2](https://iopscience.iop.org/article/10.3847/2041-8213
 
 ## Two ways of averaging a ratio
 
-In the ratio of total outputs, a visit with twice as much water has twice the weight. Averaging individual ratios gives each visit equal weight. For the [five spectra on 23 December](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval), those procedures yield CO₂/H₂O of 0.830 and 0.904 at a water temperature of 13 K taken from the previous day. Try [different temperatures, baselines and CO₂ opacity](../../data/retrieval/quotient.csv). Partial annular coverage and missing joint errors prevent us from explaining the [published 1.03 versus 0.955](https://bormaxi8080.github.io/ouamuamua/#claim/dec-ratio) by this mechanism.
+In the ratio of total outputs, a visit with twice as much water has twice the weight. Averaging individual ratios gives each visit equal weight. For the [five spectra on 23 December](https://oumuamua.osintech.dev/#compare/retrieval), those procedures yield CO₂/H₂O of 0.830 and 0.904 at a water temperature of 13 K taken from the previous day. Try [different temperatures, baselines and CO₂ opacity](../../data/retrieval/quotient.csv). Partial annular coverage and missing joint errors prevent us from explaining the [published 1.03 versus 0.955](https://oumuamua.osintech.dev/#claim/dec-ratio) by this mechanism.
 
 ## Fitting methane temperature
 
@@ -86,7 +86,7 @@ The [eight raw exposures](../../data/calibration/ramps.csv) from 22 December com
 
 Within 1″ the mean temperature of 305 cells increases from 19.630 to 19.764 K. In the same model water production falls from 0.986 to 0.966 × 10²⁷ s⁻¹. Median residual correlation is about 0.45 between horizontal neighbours and 0.36 between adjacent spectral channels. Processing and shared model errors can both contribute.
 
-[Change the block size](https://bormaxi8080.github.io/ouamuamua/#compare/calibration). Within 1″ the standard error of the temperature difference rises from 0.018 K for single cells to 0.042 K for 6 × 6 blocks. The corresponding error on the ortho to para ratio barely changes. This measures scatter across the field. An error common to all cells would escape this test.
+[Change the block size](https://oumuamua.osintech.dev/#compare/calibration). Within 1″ the standard error of the temperature difference rises from 0.018 K for single cells to 0.042 K for 6 × 6 blocks. The corresponding error on the ortho to para ratio barely changes. This measures scatter across the field. An error common to all cells would escape this test.
 
 On the following day we can group two molecular measurements into five pairs. At 13 K the central 68% of [3,125 paired resamples](../../data/calibration/visits.csv) give CO₂/H₂O between 0.747 and 0.935. The paired standard error of the ratio of means is 0.111. Resolving the discrepancy in the [paper](https://doi.org/10.3847/2041-8213/ae7443) still requires the authors’ joint fitting procedure.
 
@@ -98,7 +98,7 @@ On the following day we can group two molecular measurements into five pairs. At
 
 *The horizontal axis numbers the pointings. Lines connect estimates from the two centring bands and from rounding to a whole pixel.*
 
-[Change the registration method](https://bormaxi8080.github.io/ouamuamua/#compare/repeat). Among 305 common cells, fractional shifts reduce the pairwise temperature RMS from 2.55 to 1.77 K. Interpolation also smooths noise. For the ortho-to-para ratio and production rate, [scatter across map means](../../data/repeat/scatter.csv) exceeds the standard error of the difference between reductions of the same observations. These statistics answer different questions. The 1.03 versus 0.955 discrepancy on the following day remains unresolved.
+[Change the registration method](https://oumuamua.osintech.dev/#compare/repeat). Among 305 common cells, fractional shifts reduce the pairwise temperature RMS from 2.55 to 1.77 K. Interpolation also smooths noise. For the ortho-to-para ratio and production rate, [scatter across map means](../../data/repeat/scatter.csv) exceeds the standard error of the difference between reductions of the same observations. These statistics answer different questions. The 1.03 versus 0.955 discrepancy on the following day remains unresolved.
 
 ## How much does correlated noise matter?
 
@@ -110,11 +110,11 @@ A detector pixel can contribute to several cells of a spectral cube. This also s
 
 Allowing both correlations increases the estimated scatter in water production Q by factors of 2.36 for Drizzle, 3.28 for EMSM and 5.24 for MSM. For the ortho-to-para ratio the factors are 2.46, 3.50 and 5.58 respectively. The fit weights remain fixed throughout.
 
-[Change the gridding method](https://bormaxi8080.github.io/ouamuamua/#compare/systematics). Within a radius of 1″ the median water production across the four pointings changes from 0.965 for Drizzle to 0.787 for MSM in units of 10²⁷ molecules per second. All three methods use the same exposures. Continuum correlations can contain residual signal. Even the lowest reduced χ² with diagonal weights exceeds 80. The [noise experiment](../../data/systematics/uncertainty.csv) covers only part of the uncertainty.
+[Change the gridding method](https://oumuamua.osintech.dev/#compare/systematics). Within a radius of 1″ the median water production across the four pointings changes from 0.965 for Drizzle to 0.787 for MSM in units of 10²⁷ molecules per second. All three methods use the same exposures. Continuum correlations can contain residual signal. Even the lowest reduced χ² with diagonal weights exceeds 80. The [noise experiment](../../data/systematics/uncertainty.csv) covers only part of the uncertainty.
 
 ## Does the noise estimate transfer to a different band?
 
-A feature at 2.51397 μm appears at all four JWST pointings on 22 December 2025. Treating a repeatable signal as noise inflates the estimate. Subtracting spectra on a common grid reduces that contribution. We estimate correlations at 2.480–2.515 μm and [test the predictions](https://bormaxi8080.github.io/ouamuamua/#compare/validation) at 2.525–2.560 μm.
+A feature at 2.51397 μm appears at all four JWST pointings on 22 December 2025. Treating a repeatable signal as noise inflates the estimate. Subtracting spectra on a common grid reduces that contribution. We estimate correlations at 2.480–2.515 μm and [test the predictions](https://oumuamua.osintech.dev/#compare/validation) at 2.525–2.560 μm.
 
 ![Scatter divided by prediction for six pairs. The independent model exceeds two before scaling. All three curves approach one after scaling.](../plots/noise-transfer.svg)
 
@@ -122,7 +122,7 @@ The [six differences](../../data/validation/differences.csv) give median scatter
 
 ### Does the water production rate change?
 
-[Generalised least squares](https://bormaxi8080.github.io/ouamuamua/#compare/validation/gls) accounts for the correlations when fitting 474 water channels. We use the original covariance estimates without the rescaling above. Temperature, the ortho-to-para ratio and production rate are fitted again at each pointing.
+[Generalised least squares](https://oumuamua.osintech.dev/#compare/validation/gls) accounts for the correlations when fitting 474 water channels. We use the original covariance estimates without the rescaling above. Temperature, the ortho-to-para ratio and production rate are fitted again at each pointing.
 
 ![The production rate changes little at each of four pointings. Joint correlations reduce the fit statistic substantially, yet it stays above one.](../plots/water-gls.svg)
 
@@ -130,7 +130,7 @@ The median production rate shifts from 0.948 to 0.945 × 10²⁷ molecules per s
 
 ### Does the noise prediction travel to a different visit?
 
-Observation 006 pointed away from the comet. [Transfer the error model from 005](https://bormaxi8080.github.io/ouamuamua/#compare/validation/crossvisit) to that sky field. The median scatter relative to prediction is 0.886 in the test band and 1.403 at the water wavelengths. One would mean agreement in scale. The six differences share four pointings.
+Observation 006 pointed away from the comet. [Transfer the error model from 005](https://oumuamua.osintech.dev/#compare/validation/crossvisit) to that sky field. The median scatter relative to prediction is 0.886 in the test band and 1.403 at the water wavelengths. One would mean agreement in scale. The six differences share four pointings.
 
 On the following day JWST observed the comet five times with G395H. Use the first observation, 007, as the reference. Flag peaks and dips that repeat at three or more of its four pointings. Exclude [those channels](../../data/transfer/masks.csv) and one neighbour on either side. The mask is fixed before scoring the four remaining observations.
 
@@ -147,7 +147,7 @@ In 074 the mask removes two influential channels near 3.348 μm. In 072 the most
 
 ### How much water information does the mask remove?
 
-[Return to observation 005](https://bormaxi8080.github.io/ouamuamua/#compare/validation/masking). Excluding recurrent features only when training the noise model barely changes median Q. Hold the original joint model fixed and omit features from the water fit itself. We lose 113 of 474 channels, including strong lines. Median Q increases from 0.945 to 1.096 × 10²⁷ molecules per second.
+[Return to observation 005](https://oumuamua.osintech.dev/#compare/validation/masking). Excluding recurrent features only when training the noise model barely changes median Q. Hold the original joint model fixed and omit features from the water fit itself. We lose 113 of 474 channels, including strong lines. Median Q increases from 0.945 to 1.096 × 10²⁷ molecules per second.
 
 ![Water production using all 474 channels and the remaining 361. Three estimates rise and the second falls slightly.](../plots/visit-water.svg)
 
@@ -159,13 +159,13 @@ Each pointing responds differently. A drop in median reduced χ² from 3.98 to 2
 
 ![Rounding intervals for two calculations from the table and one from the article text. The interval for §4.1 is separate.](../plots/visit-ratios.svg)
 
-[Compare the endpoints](https://bormaxi8080.github.io/ouamuamua/#compare/validation/precision23) obtained by allowing half a last digit per printed input. Even the high end for the text is below both low ends for the table. Rounding cannot explain the gap. However, 95.5% is within the reported 103 ± 8%. We retain both pending clarification.
+[Compare the endpoints](https://oumuamua.osintech.dev/#compare/validation/precision23) obtained by allowing half a last digit per printed input. Even the high end for the text is below both low ends for the table. Rounding cannot explain the gap. However, 95.5% is within the reported 103 ± 8%. We retain both pending clarification.
 
 ## Ethane in the methane band
 
 For a quadratic baseline, methane D/H in 3I/ATLAS is 3.33 ± 0.31% in [preprint v3, Table 2](https://arxiv.org/pdf/2603.20445v3#page=22) and 3.18 ± 0.30% in [the journal supplement, Table 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM1_ESM.pdf#page=5). Which steps can we verify in [Roth's archive](https://doi.org/10.5281/zenodo.23246274)?
 
-[Compare the notebook formula](https://bormaxi8080.github.io/ouamuamua/#compare/validation/ethane) (A) with the PSG input (B). Channel 105 at 3.325591 μm gives 239.021 and 213.445 μJy. The 25.576 μJy difference matches the ethane contribution. Subtracting the supplied C₂H₆ template reproduces all 110 CH₃D input fluxes.
+[Compare the notebook formula](https://oumuamua.osintech.dev/#compare/validation/ethane) (A) with the PSG input (B). Channel 105 at 3.325591 μm gives 239.021 and 213.445 μJy. The 25.576 μJy difference matches the ethane contribution. Subtracting the supplied C₂H₆ template reproduces all 110 CH₃D input fluxes.
 
 ![Channels 103–107. Subtracting ethane reduces the flux most at channel 105.](../plots/methane-ethane.svg)
 
@@ -173,7 +173,7 @@ Adding the square of 0.128079 times the ethane template to the variance predicts
 
 ## An independent check near 3.30 μm
 
-Measure 13 hydrogen lines in two spectra of SMP LMC 58. Use transitions 10 → 5 and 8 → 5 to [predict the offset](https://bormaxi8080.github.io/ouamuamua/#compare/validation/dispersion) at 9 → 5. All three transitions share a lower level. Subtracting the prediction removes a common gas velocity to first order.
+Measure 13 hydrogen lines in two spectra of SMP LMC 58. Use transitions 10 → 5 and 8 → 5 to [predict the offset](https://oumuamua.osintech.dev/#compare/validation/dispersion) at 9 → 5. All three transitions share a lower level. Subtracting the prediction removes a common gas velocity to first order.
 
 ![The slope in programme 1125 exceeds that in 1492 for each of four profile fits.](../plots/methane-slope.svg)
 
@@ -181,7 +181,7 @@ From top to bottom the fits use a linear baseline, a wider window, a quadratic b
 
 ## Twelve channels at the edge
 
-The [reply to reviewers](https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM2_ESM.pdf#page=11) discusses masking 3.320–3.328 μm. The archived CH₃D input retains regular weights there. [Test D/H sensitivity](https://bormaxi8080.github.io/ouamuamua/#compare/validation/methane17) by varying channel selection at fixed line shapes.
+The [reply to reviewers](https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-026-03002-5/MediaObjects/41550_2026_3002_MOESM2_ESM.pdf#page=11) discusses masking 3.320–3.328 μm. The archived CH₃D input retains regular weights there. [Test D/H sensitivity](https://oumuamua.osintech.dev/#compare/validation/methane17) by varying channel selection at fixed line shapes.
 
 | Degree | Archive weights | Drop suppressed channels | Also drop edge |
 |---|---:|---:|---:|

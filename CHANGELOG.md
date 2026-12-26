@@ -118,7 +118,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## 2.10.0 — 2026-12-17
 
-- Published [six interactive calibration checks](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) with offline downloads, [reproduction notes](data/calibration/README.md), five new figures and updated Russian and English PDF and EPUB editions.
+- Published [six interactive calibration checks](https://oumuamua.osintech.dev/#compare/calibration) with offline downloads, [reproduction notes](data/calibration/README.md), five new figures and updated Russian and English PDF and EPUB editions.
 - Extended offline, browser and accessibility tests. Added an optional touch and EPUB rendering check in WebKit and Chromium. Physical device and screen reader testing remains open.
 - Recalibrated all eight G235H ramps with JWST 1.20.2 and compared 1,001 matched cells against 3.0.0. Added spectral and spatial residual correlations, block uncertainty estimates and all 3,125 paired resamples for each of 12 CO₂/H₂O fits.
 - Reconstructed SWAN passage times and detector gains, compared two solar records and checked time integration. Tested 72 dust mixtures at three numerical resolutions.
@@ -126,14 +126,14 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## 2.9.0 — 2026-12-17
 
-- Added six [interactive coma studies](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval), a keyboard-operated water map, downloads and [reproduction notes](data/retrieval/README.md). Updated three chapters in each language and added five shared figures to both PDF and EPUB editions.
+- Added six [interactive coma studies](https://oumuamua.osintech.dev/#compare/retrieval), a keyboard-operated water map, downloads and [reproduction notes](data/retrieval/README.md). Updated three chapters in each language and added five shared figures to both PDF and EPUB editions.
 - Retrieved water columns and spin ratios from 1,004 NIRSpec spaxels. Published a 95-spectrum NASA PSG grid, tests of the Haser conversion, 60 comparisons of the 23 December bands and nine joint methane fits with residual covariance estimates.
 - Measured the MIRI response on HD 163466, examined both L1 SWAN detectors and calculated conditional water rates using GOES irradiance and hydrogen trajectories. Tested 150 dust mixtures, including coupled four-sphere clusters, and repeated 120 optical predictions at higher angular resolution.
 - Extended automated accessibility coverage to 102 states, including the new filters. Added keyboard, accessibility tree and offline download checks for the map and model tables.
 
 ## 2.8.0 — 2026-12-17
 
-- Published [six interactive studies](https://bormaxi8080.github.io/ouamuamua/#compare/reduction), [reproduction instructions](data/reduction/README.md), six figures and updated Russian and English PDF and EPUB editions.
+- Published [six interactive studies](https://oumuamua.osintech.dev/#compare/reduction), [reproduction instructions](data/reduction/README.md), six figures and updated Russian and English PDF and EPUB editions.
 - Calibrated 20 NRS2 exposures with JWST 1.20.2 and jwst_1464.pmap. Compared all five cubes to archive 3.0.0 on matched spaxels and channels. Released coverage maps and 50 tests of baseline and aperture sensitivity. The fits measure spectral amplitudes, leaving the C03 production-rate discrepancy open.
 - Matched five printed times to visit starts and measured the delays to science frames. Tested 18 methane fits using explicit masks and weights on native and shared grids.
 - Extracted a moving signal from 48 SOHO/SWAN maps. Updated the C89 catalogue review, published 16 fields with adjustable apertures and verified 48 static sums from the displayed cells. Transferred a November normalisation to nine December dates.
@@ -142,22 +142,22 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## 2.7.0 — 2026-12-17
 
-- Published [five interactive checks](https://bormaxi8080.github.io/ouamuamua/#compare/audit) with [reproducible data](data/audit/README.md), three new figures and updated Russian and English PDF and EPUB editions.
+- Published [five interactive checks](https://oumuamua.osintech.dev/#compare/audit) with [reproducible data](data/audit/README.md), three new figures and updated Russian and English PDF and EPUB editions.
 - Extracted five NIRSpec and two MIRI target cubes with two MIRI backgrounds. Compared the CO spectrum and observing times with the Zenodo deposit. Documented the unresolved CO₂/H₂O discrepancy in Roth et al.
 - Compared three methane preprints with the journal supplement and peer review file. Corrected the 16 December methane geometry to observation 6.
 - Tested ten water-release scenarios in projected annuli and time, compared a smooth-grain model with ALMA and VLT data, and reproduced carbon isotope ranges from 15 baseline fits.
-- Added [four evidence cards](https://bormaxi8080.github.io/ouamuamua/#claims/comparison). The atlas now holds 101 records with carbon intervals and separate statistical and systematic uncertainty fields. Added offline downloads, tested 78 interface states and sampled rendered contrast in 28 cases.
+- Added [four evidence cards](https://oumuamua.osintech.dev/#claims/comparison). The atlas now holds 101 records with carbon intervals and separate statistical and systematic uncertainty fields. Added offline downloads, tested 78 interface states and sampled rendered contrast in 28 cases.
 
 ## 2.6.0 — 2026-12-17
 
-- Released the [three-visitor atlas](https://bormaxi8080.github.io/ouamuamua/#compare) and updated the Russian and English PDF and EPUB editions with three reproducible illustrations. Documented why Table 1 gives CO₂/H₂O = 1.03 ± 0.08 on 23 December and why the prose quotient is kept separately. Matched MIRI methane to the short settings in Fig. 2.
+- Released the [three-visitor atlas](https://oumuamua.osintech.dev/#compare) and updated the Russian and English PDF and EPUB editions with three reproducible illustrations. Documented why Table 1 gives CO₂/H₂O = 1.03 ± 0.08 on 23 December and why the prose quotient is kept separately. Matched MIRI methane to the short settings in Fig. 2.
 - Aligned heliocentric distance and speed for all three visitors on a common perihelion clock. Matched the 2I polarimetry by phase and reproduced two dust distributions.
 - Added the [observation atlas](data/comparison/README.md) with 82 rows and 72 digitised MIRI profile points. Kept the divergent numbers in Roth et al. Table 1 and §4.1 separate and checked ten values against the evidence cards.
 - Published five comparison views in Russian and English with synchronised plots, date and distance overlap filters, method and dependency warnings, JSON and CSV downloads. Extended offline checks and axe coverage to 68 states.
 
 ## 2.5.0 — 2026-12-17
 
-- Published [four bilingual experiments](https://bormaxi8080.github.io/ouamuamua/#physics) with plots, model controls, versioned JSON exports, offline CSV files and links to the methods. Rebuilt the PDF and EPUB editions with the [physical comparisons](data/physics/README.md) and [astrometric predictions](data/fit/README.md).
+- Published [four bilingual experiments](https://oumuamua.osintech.dev/#physics) with plots, model controls, versioned JSON exports, offline CSV files and links to the methods. Rebuilt the PDF and EPUB editions with the [physical comparisons](data/physics/README.md) and [astrometric predictions](data/fit/README.md).
 - Expanded automated accessibility checks to 58 states and added regression tests for the model outputs, training split, keyboard controls, downloads and offline cache.
 - Predicted a second date independently for HST V and CFHT w. Published the concave mesh, shadow and occultation counts, absorption torque and errors against a spherical baseline.
 - Added speed-dependent aperture residence, a signed torque budget and a spherical heat solver. Separated laboratory release temperatures from conditional hydrogen inventories and checked three grid resolutions.
@@ -165,7 +165,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## 2.4.0 — 2026-12-17
 
-- Published the bilingual [observation timeline](https://bormaxi8080.github.io/ouamuamua/#observations) with four instruments, aperture and result filters, UTC comparisons, [downloadable tables](data/observations/README.md) and a directional tail recovery map.
+- Published the bilingual [observation timeline](https://oumuamua.osintech.dev/#observations) with four instruments, aperture and result filters, UTC comparisons, [downloadable tables](data/observations/README.md) and a directional tail recovery map.
 - Added per-frame NIRI background subtraction, WHT and GMOS figures, and updated both languages of the PDF and EPUB books. Expanded the automated accessibility sample to 50 states.
 - Read the release date for the exact VERSION in citation and EPUB metadata, even when the changelog starts with work in progress.
 - Recovered NIRI stack membership and compared the two GD 246 zero points. Reprocessed the GMOS target chip from raw frames with the recorded bias and flats. Tested narrow tails at eight orientations.
@@ -174,7 +174,7 @@ Stable releases have a `vMAJOR.MINOR.PATCH` tag. Previews add an alpha or beta s
 
 ## 2.3.0 — 2026-12-17
 
-- Added [15 bilingual evidence cards](https://bormaxi8080.github.io/ouamuamua/#claims) with stable links, source locators, assumptions, offline calculations and individual JSON exports. Linked the cards to chapters, search, paper records and the comparison table in both books.
+- Added [15 bilingual evidence cards](https://oumuamua.osintech.dev/#claims) with stable links, source locators, assumptions, offline calculations and individual JSON exports. Linked the cards to chapters, search, paper records and the comparison table in both books.
 - Separated corrections, version changes and reanalyses from citation counts. Documented the Allen Telescope Array power correction and compared the methane and water D/H estimates by version.
 - [Checked 164 DOIs and reviewed 33 candidates](research/review.md). Indexed 2,201 pages in 157 public PDFs. The index records text coverage and checksums. Scientific review of the complete corpus remains open.
 - Preserved signals about known articles before deduplication. Tested live arXiv and the public ADS search. The authenticated ADS API remains untested.

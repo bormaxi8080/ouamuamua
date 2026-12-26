@@ -23,7 +23,7 @@ for (const [section,list] of Object.entries(groups)) {
 for(let i=1;i<=12;i++) filenames.set('models/'+String(i).padStart(2,'0'),'models')
 
 function rewrite(href,src) {
-  const site = 'https://bormaxi8080.github.io/ouamuamua/'
+  const site = 'https://oumuamua.osintech.dev/'
   if (href.startsWith(site) && /^#(claims|claim\/[a-z0-9-]+|compare(?:\/(?:orbits|chemistry|dust|profiles|questions|audit|reduction|retrieval|calibration|repeat|validation(?:\/(?:noise|gls|lines|standards|exposures|filters|footprint|response|excitation|crossvisit|masking|precision23|ethane|dispersion|methane17|uvfield|swanfit|swanhistory|lyalpha|fors2|wavelengths|orientations|admixture|radii|scrambles|axis|fractions|strips|throughput|aperture|skyboxes|lebedev|tetra-runs|tetra-sizes|tetra-area))?|systematics(?:\/(?:kernels|shifts|seasons|transport|neighbors|sampling))?))?|physics(?:\/(?:gas|ice|spin|orbit))?|observations(?:\/(?:hst|niri|acam|gmos))?)$/.test(href.slice(site.length))) return href.slice(site.length)
   if (href.startsWith("https://") || href.startsWith("#")) return href
   if (/^[a-z]+:/i.test(href)) throw new Error('Unexpected protocol in '+src)

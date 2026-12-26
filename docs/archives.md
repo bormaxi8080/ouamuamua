@@ -2,7 +2,7 @@
 
 [Главная](../README.ru.md) · [English](../README.md) · [Каталог](../research/bibliography.md)
 
-**Archive guide.** The project includes published measurements and calculated ephemerides. To work from telescope exposures, search the programme IDs below, record product identifiers and verify observation dates in the headers. The [observation timeline](https://bormaxi8080.github.io/ouamuamua/#observations) links to the archive products and the new reductions.
+**Archive guide.** The project includes published measurements and calculated ephemerides. To work from telescope exposures, search the programme IDs below, record product identifiers and verify observation dates in the headers. The [observation timeline](https://oumuamua.osintech.dev/#observations) links to the archive products and the new reductions.
 
 ## 1. Получить кадры Hubble
 
@@ -12,7 +12,7 @@
 
 ### Какие экспозиции попали в таблицу позиций
 
-[Сопоставление всех 45 кадров](https://bormaxi8080.github.io/ouamuamua/#observations/hst) · [Журнал MAST](../data/observations/hst.csv) · [Проверка фона](../data/observations/hst-sky.csv)
+[Сопоставление всех 45 кадров](https://oumuamua.osintech.dev/#observations/hst) · [Журнал MAST](../data/observations/hst.csv) · [Проверка фона](../data/observations/hst-sky.csv)
 
 У всех 30 позиций кода 250 нашлась единственная экспозиция с разностью эпох меньше 0,01 с. В таблице есть все 20 ноябрьских и декабрьских экспозиций и по пять из январских серий 06 и 08. В сериях 05, 07 и 09 записей нет. Для всех 45 файлов заголовок FLC даёт 380 с, хотя в [методике статьи](https://www.eso.org/public/archives/releases/sciencepapers/eso1820/eso1820a.pdf#page=11) написано 370 с.
 
@@ -57,13 +57,13 @@
 
 В серии CADC есть 22 кадра цели. В CANFAR последовательность начинается на один кадр позже, с S0049. Из [231 способа](../data/observations/niri-combinations.csv) выбрать 20 кадров в исходном порядке единственный воспроизводит времена и воздушные массы трёх сумм. За пределами сумм остаются S0048 и S0052. У S0052 дополнительно выявлена слабая корреляция пикселей с первой суммой. При использовании поля UT вместо MJD_OBS получаются эпохи примерно на 191 с раньше. Обе шкалы сохранены.
 
-Два наблюдения стандарта GD 246 дают нулевые точки 23,851 и 23,852 при радиусе 9 пикселей. В той же апертуре получаем J ≈ 21,15 ± 0,16, 21,26 ± 0,20 и 20,96 ± 0,12. Звезда сравнения общая. В ошибку не включены все атмосферные эффекты и различия профилей источников. [Разобрать сигнал каждого кадра](https://bormaxi8080.github.io/ouamuamua/#observations/niri) · [Расчёт](../data/observations/README.md).
+Два наблюдения стандарта GD 246 дают нулевые точки 23,851 и 23,852 при радиусе 9 пикселей. В той же апертуре получаем J ≈ 21,15 ± 0,16, 21,26 ± 0,20 и 20,96 ± 0,12. Звезда сравнения общая. В ошибку не включены все атмосферные эффекты и различия профилей источников. [Разобрать сигнал каждого кадра](https://oumuamua.osintech.dev/#observations/niri) · [Расчёт](../data/observations/README.md).
 
 ### Сколько точек можно восстановить на WHT
 
 ![Сигнал относительно шума фона для семи серий WHT. Зелёный, синий и оранжевый столбцы соответствуют радиусам 4, 6 и 8 пикселей. Пунктир обозначает 3σ.](plots/acam.svg)
 
-Вновь совместили 53 кадра по эфемериде JPL. Калибровка по Pan-STARRS даёт в первых двух сериях r при радиусе 6 пикселей 22,48 и 22,82 звёздной величины. Статья приводит 22,47 и 22,83 в системе SDSS. Системы различаются. В g и третьей r порог 3σ преодолён только при 4 пикселях. В z и четвёртой r ни один из радиусов не дал превышения. В z при 6 пикселях восстановилось 38 из 108 искусственных источников величины 23. Результат зависит от фона и ширины профиля. [Сравнить серии](https://bormaxi8080.github.io/ouamuamua/#observations/acam) · [Таблица](../data/observations/acam-stacks.csv).
+Вновь совместили 53 кадра по эфемериде JPL. Калибровка по Pan-STARRS даёт в первых двух сериях r при радиусе 6 пикселей 22,48 и 22,82 звёздной величины. Статья приводит 22,47 и 22,83 в системе SDSS. Системы различаются. В g и третьей r порог 3σ преодолён только при 4 пикселях. В z и четвёртой r ни один из радиусов не дал превышения. В z при 6 пикселях восстановилось 38 из 108 искусственных источников величины 23. Результат зависит от фона и ширины профиля. [Сравнить серии](https://oumuamua.osintech.dev/#observations/acam) · [Таблица](../data/observations/acam-stacks.csv).
 
 ## 3. Проследить изменения 3I по JWST
 

@@ -16,6 +16,15 @@
 <script defer src="web/portal.js?v={{version}}"></script>
 </head>
 <body>
+<div class="os-network" role="navigation" aria-label="OSINTech">
+  <a href="https://osintech.dev/">OSINTech</a>
+  <a href="https://timeline.osintech.dev/">Timeline</a>
+  <a href="https://oumuamua.osintech.dev/" aria-current="true">ʻOumuamua</a>
+  <a href="https://ufo.osintech.dev/">UFO Archive</a>
+  <a href="https://browsers.osintech.dev/">Browsers</a>
+  <a href="https://ats.osintech.dev/">ATS</a>
+  <a href="https://fbclid.osintech.dev/">FBCLID</a>
+</div>
 <a class="skip" href="#main">К содержанию / Skip</a>
 <header id="header"><div class="wrap">{{support}}</div></header>
 <main id="main" tabindex="-1">

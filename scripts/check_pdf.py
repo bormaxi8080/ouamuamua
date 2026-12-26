@@ -9,7 +9,7 @@ from pypdf.generic import ArrayObject, DictionaryObject
 
 
 BOOKS = Path(__file__).resolve().parents[1] / 'output/pdf'
-SITE = 'https://bormaxi8080.github.io/ouamuamua/#compare/'
+SITE = 'https://oumuamua.osintech.dev/#compare/'
 
 
 def structure(node):

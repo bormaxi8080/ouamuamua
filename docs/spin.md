@@ -26,7 +26,7 @@
 
 ## Проверка на второй дате
 
-[Сравнить прогнозы](https://bormaxi8080.github.io/ouamuamua/#physics/spin) · [Belton et al., таблица 2](https://arxiv.org/pdf/1804.03471v1#page=5) · [Измерения](../data/physics/belton.csv) · [Расчёты](../data/physics/predictions.csv)
+[Сравнить прогнозы](https://oumuamua.osintech.dev/#physics/spin) · [Belton et al., таблица 2](https://arxiv.org/pdf/1804.03471v1#page=5) · [Измерения](../data/physics/belton.csv) · [Расчёты](../data/physics/predictions.csv)
 
 ![Ошибка прогноза блеска на отложенной дате в двух полосах](plots/forecast.svg)
 

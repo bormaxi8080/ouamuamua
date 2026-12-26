@@ -80,7 +80,7 @@ python analysis/radii_integral.py
 
 ## Пыль 2I и отклик FORS2 · 2.19
 
-[Отклик FORS2](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fors2) · [Сетка длин волн](https://bormaxi8080.github.io/ouamuamua/#compare/validation/wavelengths) · [Ориентации](https://bormaxi8080.github.io/ouamuamua/#compare/validation/orientations) · [Доля агрегатов](https://bormaxi8080.github.io/ouamuamua/#compare/validation/admixture)
+[Отклик FORS2](https://oumuamua.osintech.dev/#compare/validation/fors2) · [Сетка длин волн](https://oumuamua.osintech.dev/#compare/validation/wavelengths) · [Ориентации](https://oumuamua.osintech.dev/#compare/validation/orientations) · [Доля агрегатов](https://oumuamua.osintech.dev/#compare/validation/admixture)
 
 [Методика, формулы и манифесты](../data/bands/README.md). Из корня проекта в Python 3.12 с NumPy 2.2.6 пересчитайте результаты из сохранённых интенсивностей. Проверка границ включает пример, в котором сетка 5%, 20%, 50% пропускает допустимое решение.
 
@@ -124,7 +124,7 @@ python analysis/dust_integral.py
 
 ## Отклик SWAN 2.18 · SWAN response
 
-[Таблицы и формулы](../data/swan/README.md) · [Поля звёзд](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield) · [Ошибка прогноза](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit) · [Отклик](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) · [Выход воды](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha)
+[Таблицы и формулы](../data/swan/README.md) · [Поля звёзд](https://oumuamua.osintech.dev/#compare/validation/uvfield) · [Ошибка прогноза](https://oumuamua.osintech.dev/#compare/validation/swanfit) · [Отклик](https://oumuamua.osintech.dev/#compare/validation/swanhistory) · [Выход воды](https://oumuamua.osintech.dev/#compare/validation/lyalpha)
 
 Из корня проекта в среде Python 3.12 с [закреплёнными зависимостями](requirements.txt) можно повторить расчёт по включённым таблицам без сети.
 
@@ -176,7 +176,7 @@ git diff --exit-code -- data/swan docs/plots
 
 ## Метан 3I/ATLAS 2.17 · C86 methane
 
-[Входные данные, источники и допущения](../data/methane/README.md) · [Каналы CH₃D](https://bormaxi8080.github.io/ouamuamua/#compare/validation/ethane) · [Линии H I](https://bormaxi8080.github.io/ouamuamua/#compare/validation/dispersion) · [Проверка D/H](https://bormaxi8080.github.io/ouamuamua/#compare/validation/methane17)
+[Входные данные, источники и допущения](../data/methane/README.md) · [Каналы CH₃D](https://oumuamua.osintech.dev/#compare/validation/ethane) · [Линии H I](https://oumuamua.osintech.dev/#compare/validation/dispersion) · [Проверка D/H](https://oumuamua.osintech.dev/#compare/validation/methane17)
 
 Из корня проекта в Python 3.12 с [зависимостями](requirements.txt) пересчитайте результаты по включённым таблицам без подключения к сети. Третий шаг использует результаты первых двух.
 
@@ -212,7 +212,7 @@ git diff --exit-code -- data/methane docs/plots
 
 ## Перенос между визитами 2.16 · NIRSpec transfer
 
-[Методика и таблицы](../data/transfer/README.md) · [Проверка на сайте](https://bormaxi8080.github.io/ouamuamua/#compare/validation/crossvisit)
+[Методика и таблицы](../data/transfer/README.md) · [Проверка на сайте](https://oumuamua.osintech.dev/#compare/validation/crossvisit)
 
 Для повторения из CSV от корня проекта используйте NumPy 2.2.6, SciPy 1.15.3 и Astropy 7.1.1 в Python 3.12. Скрипт сверки отношений требует только стандартной библиотеки.
 
@@ -229,7 +229,7 @@ git diff -- data/transfer docs/plots
 
 ## Общее поле MIRI 2.15 · Shared sky footprint
 
-[Данные и допущения](../data/miri/README.md) · [Карта](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint)
+[Данные и допущения](../data/miri/README.md) · [Карта](https://oumuamua.osintech.dev/#compare/validation/footprint)
 
 В научном окружении с Astropy, SciPy и NumPy воспроизведите расчёты из локальных таблиц.
 
@@ -247,7 +247,7 @@ git diff -- data/miri docs/plots
 
 ## Проверка моделей 2.14 · Model validation
 
-[Границы проверок, входные файлы и версии](../data/validation/README.md) · [Сравнить результаты](https://bormaxi8080.github.io/ouamuamua/#compare/validation)
+[Границы проверок, входные файлы и версии](../data/validation/README.md) · [Сравнить результаты](https://oumuamua.osintech.dev/#compare/validation)
 
 Из корня репозитория в научном окружении выполните команды ниже. Загрузка файлов из архивов нужна только для повторного извлечения. Сначала воспроизведите расчёт на сохранённых таблицах.
 
@@ -267,7 +267,7 @@ git diff -- data/validation docs/plots
 
 ## Систематические ошибки 2.13 · Systematic uncertainties
 
-[Методы и ограничения](../data/systematics/README.md) · [Сравнить шесть проверок](https://bormaxi8080.github.io/ouamuamua/#compare/systematics)
+[Методы и ограничения](../data/systematics/README.md) · [Сравнить шесть проверок](https://oumuamua.osintech.dev/#compare/systematics)
 
 В отдельном окружении JWST запускают reduce_g235.py и cube_kernels.py. Для остальных расчётов используется научное окружение с NumPy, SciPy и Astropy. Для рассеяния нужны также miepython и treams. Скрипты kernel_errors.py, template_shifts.py, transport.py и dust_intervals.py без аргументов воспроизводят итоговые таблицы из сохранённых промежуточных данных. Код seasonal_swan.py сверяет исходные файлы с манифестом.
 
@@ -275,7 +275,7 @@ git diff -- data/validation docs/plots
 
 ## Проверка погрешностей 2.11 · Uncertainties
 
-[Команды и входные данные](../data/repeat/README.md) · [Шесть интерактивных сравнений](https://bormaxi8080.github.io/ouamuamua/#compare/repeat)
+[Команды и входные данные](../data/repeat/README.md) · [Шесть интерактивных сравнений](https://oumuamua.osintech.dev/#compare/repeat)
 
 Для обновлённой проекции используйте swan_repeat.py и solar_repeat.py. Ранее опубликованные скрипты SWAN сохраняют старую геометрию для воспроизведения 2.10. Для отдельных кубов JWST запустите dithers.py. Без параметров miri_repeat.py и dust_repeat.py пересчитывают результаты из сохранённых спектров и интенсивностей.
 
@@ -283,7 +283,7 @@ git diff -- data/validation docs/plots
 
 ## Калибровка 2.10 · Calibration
 
-[Методика и команды](../data/calibration/README.md) · [Шесть проверок](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) · [Контрольные суммы](../data/SHA256SUMS)
+[Методика и команды](../data/calibration/README.md) · [Шесть проверок](https://oumuamua.osintech.dev/#compare/calibration) · [Контрольные суммы](../data/SHA256SUMS)
 
 [Калибровка G235H](reduce_g235.py) требует отдельного окружения и двух тёмных кадров. [Парный расчёт](paired_water.py) без аргументов восстанавливает зональные ошибки и распределение отношения CO₂/H₂O из сохранённых данных. [Влияние каналов и глубина линий](line_checks.py), [геометрия сканирования](swan_pointing.py) и [сходимость для пыли](dust_precision.py) требуют исходных файлов. [Расчёт водорода](scan_response.py) можно повторить с сохранёнными рядами.
 
@@ -291,7 +291,7 @@ git diff -- data/validation docs/plots
 
 ## Физика комы 2.9 · Coma physics
 
-[Методика и команды](../data/retrieval/README.md) · [Шесть опытов](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval)
+[Методика и команды](../data/retrieval/README.md) · [Шесть опытов](https://oumuamua.osintech.dev/#compare/retrieval)
 
 Для сравнения зон и проверки ошибок используйте сохранённые сетки [PSG](psg_grid.py). Для [траекторий водорода](hydrogen.py) достаточно таблиц двух сенсоров, солнечного потока и эфемерид. [Размытие MIRI](observed_psf.py) и [рассеяние на агрегатах](aggregate.py) используют файлы из ссылок в методике. Численные эксперименты запускаются отдельно от сборки сайта.
 
@@ -299,7 +299,7 @@ git diff -- data/validation docs/plots
 
 ## Повторный анализ 2.8 · Reanalysis
 
-[Инструкции и версии библиотек](../data/reduction/README.md) · [Интерактивная проверка](https://bormaxi8080.github.io/ouamuamua/#compare/reduction)
+[Инструкции и версии библиотек](../data/reduction/README.md) · [Интерактивная проверка](https://oumuamua.osintech.dev/#compare/reduction)
 
 Для восстановления спектров используйте отдельную среду JWST и пустой каталог данных. [Калибровка 20 кадров](reduce_nrs2.py) и [попарная подгонка](ring_fit.py) требуют исходников, места для промежуточных файлов и эталонов CRDS. Для проверки опубликованных чисел достаточно стандартной библиотеки Python. Команда `python3 scripts/check.py` пересчитывает суммы по картам и средние в кольце из сохранённых ячеек.
 

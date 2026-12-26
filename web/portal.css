@@ -420,3 +420,24 @@ article a:not(.secondary),.crumb a{text-decoration:underline;text-underline-offs
 .cmp .mrs-maps svg{display:block;width:100%;height:auto;min-width:0;margin:auto}
 .cmp .mrs-maps figcaption{color:#ebf5fa;margin:4px 0 0;font-size:14px;line-height:1.4}
 @media(max-width:680px){.mrs-maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* OSINTech project navigation. Kept local for offline readers. */
+.os-network[role] {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  background:#0a1113; color:#d4e1df; border-bottom:1px solid #2a3b3e;
+  gap:0 clamp(4px,2vw,30px); padding:0 8px;
+  font:550 13px/1.25 system-ui,sans-serif; letter-spacing:normal;
+}
+.os-network[role] a {
+  display:inline-flex; align-items:center; justify-content:center; min-height:40px;
+  color:inherit; font:inherit; text-decoration:none; padding:0 5px; white-space:nowrap;
+}
+.os-network[role] a:first-child {font-weight:800;letter-spacing:-.04em}
+.os-network[role] a[aria-current] {color:#c1ff76;box-shadow:inset 0 -2px currentColor}
+.os-network[role] a:hover {color:#c1ff76}
+.os-network[role] a:focus-visible {outline:2px solid #c1ff76; outline-offset:-2px}
+@media(max-width:700px) {
+  .os-network[role] {font-size:12px;gap:0 4px;padding:0 3px}
+  .os-network[role] a {min-height:36px;padding:0 4px}
+}
+@media print { .os-network[role] {display:none} }

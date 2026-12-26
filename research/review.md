@@ -1,6 +1,6 @@
 # Как проверяли числа и версии · 17 декабря 2026 года
 
-[Карточки на сайте](https://bormaxi8080.github.io/ouamuamua/#claims) · [15 записей JSON](claims.json) · [Типы связей](relations.json) · [Численные проверки](../scripts/claims.py) · [Правила отбора](monitoring.md)
+[Карточки на сайте](https://oumuamua.osintech.dev/#claims) · [15 записей JSON](claims.json) · [Типы связей](relations.json) · [Численные проверки](../scripts/claims.py) · [Правила отбора](monitoring.md)
 
 ## Что можно воспроизвести
 

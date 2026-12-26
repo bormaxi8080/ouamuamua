@@ -2,53 +2,53 @@
 
 [![Buy Me a Coffee](img/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
 
-**[Open atlas](https://bormaxi8080.github.io/ouamuamua/) · [Chapters](https://bormaxi8080.github.io/ouamuamua/#chapters) · [Lab](https://bormaxi8080.github.io/ouamuamua/#lab) · [Library](https://bormaxi8080.github.io/ouamuamua/#library) · [Citation graph](https://bormaxi8080.github.io/ouamuamua/#graph) · [PDF and EPUB books](https://bormaxi8080.github.io/ouamuamua/#downloads)**
+**[Open atlas](https://oumuamua.osintech.dev/) · [Chapters](https://oumuamua.osintech.dev/#chapters) · [Lab](https://oumuamua.osintech.dev/#lab) · [Library](https://oumuamua.osintech.dev/#library) · [Citation graph](https://oumuamua.osintech.dev/#graph) · [PDF and EPUB books](https://oumuamua.osintech.dev/#downloads)**
 
 [English field guide](docs/en/guide.md) · [Exports](research/README.md) · [Glossary](docs/en/glossary.md) · [Русская версия](README.ru.md) · [Research library](research/bibliography.md) · [Source catalogue](research/sources.csv) · [Releases](CHANGELOG.md) · [TODO](TODO.md)
 
-[Source review](https://bormaxi8080.github.io/ouamuamua/#read/evidence) · [Research and website roadmap (Russian)](research/roadmap.md)
+[Source review](https://oumuamua.osintech.dev/#read/evidence) · [Research and website roadmap (Russian)](research/roadmap.md)
 
-2I · Tetrahedra · [Angular grid](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lebedev) · [Rotation runs](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-runs) · [Radius spacing](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-sizes) · [Area fractions](https://bormaxi8080.github.io/ouamuamua/#compare/validation/tetra-area) · [Methods](data/tetra/README.md)
+2I · Tetrahedra · [Angular grid](https://oumuamua.osintech.dev/#compare/validation/lebedev) · [Rotation runs](https://oumuamua.osintech.dev/#compare/validation/tetra-runs) · [Radius spacing](https://oumuamua.osintech.dev/#compare/validation/tetra-sizes) · [Area fractions](https://oumuamua.osintech.dev/#compare/validation/tetra-area) · [Methods](data/tetra/README.md)
 
-2I · FORS2 · [Two images](https://bormaxi8080.github.io/ouamuamua/#compare/validation/strips) · [Standard stars](https://bormaxi8080.github.io/ouamuamua/#compare/validation/throughput) · [Aperture curves](https://bormaxi8080.github.io/ouamuamua/#compare/validation/aperture) · [Sky selection](https://bormaxi8080.github.io/ouamuamua/#compare/validation/skyboxes) · [Archive and analysis](data/fors/README.md)
+2I · FORS2 · [Two images](https://oumuamua.osintech.dev/#compare/validation/strips) · [Standard stars](https://oumuamua.osintech.dev/#compare/validation/throughput) · [Aperture curves](https://oumuamua.osintech.dev/#compare/validation/aperture) · [Sky selection](https://oumuamua.osintech.dev/#compare/validation/skyboxes) · [Archive and analysis](data/fors/README.md)
 
-2I · [Dust radii](https://bormaxi8080.github.io/ouamuamua/#compare/validation/radii) · [Eight rotation runs](https://bormaxi8080.github.io/ouamuamua/#compare/validation/scrambles) · [Chain axis](https://bormaxi8080.github.io/ouamuamua/#compare/validation/axis) · [Allowed fractions](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fractions) · [Data and methods](data/radii/README.md)
+2I · [Dust radii](https://oumuamua.osintech.dev/#compare/validation/radii) · [Eight rotation runs](https://oumuamua.osintech.dev/#compare/validation/scrambles) · [Chain axis](https://oumuamua.osintech.dev/#compare/validation/axis) · [Allowed fractions](https://oumuamua.osintech.dev/#compare/validation/fractions) · [Data and methods](data/radii/README.md)
 
-2I/Borisov · [FORS2 response](https://bormaxi8080.github.io/ouamuamua/#compare/validation/fors2) · [Wavelength grid](https://bormaxi8080.github.io/ouamuamua/#compare/validation/wavelengths) · [Orientations](https://bormaxi8080.github.io/ouamuamua/#compare/validation/orientations) · [Aggregate fraction](https://bormaxi8080.github.io/ouamuamua/#compare/validation/admixture) · [Data](data/bands/README.md)
+2I/Borisov · [FORS2 response](https://oumuamua.osintech.dev/#compare/validation/fors2) · [Wavelength grid](https://oumuamua.osintech.dev/#compare/validation/wavelengths) · [Orientations](https://oumuamua.osintech.dev/#compare/validation/orientations) · [Aggregate fraction](https://oumuamua.osintech.dev/#compare/validation/admixture) · [Data](data/bands/README.md)
 
-[SWAN fields](https://bormaxi8080.github.io/ouamuamua/#compare/validation/uvfield) · [Stellar neighbours](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanfit) · [Sensor response](https://bormaxi8080.github.io/ouamuamua/#compare/validation/swanhistory) · [Water and Lyα](https://bormaxi8080.github.io/ouamuamua/#compare/validation/lyalpha) · [Data and methods](data/swan/README.md)
+[SWAN fields](https://oumuamua.osintech.dev/#compare/validation/uvfield) · [Stellar neighbours](https://oumuamua.osintech.dev/#compare/validation/swanfit) · [Sensor response](https://oumuamua.osintech.dev/#compare/validation/swanhistory) · [Water and Lyα](https://oumuamua.osintech.dev/#compare/validation/lyalpha) · [Data and methods](data/swan/README.md)
 
-[Ethane subtraction](https://bormaxi8080.github.io/ouamuamua/#compare/validation/ethane) · [Hydrogen calibration lines](https://bormaxi8080.github.io/ouamuamua/#compare/validation/dispersion) · [Methane D/H sensitivity](https://bormaxi8080.github.io/ouamuamua/#compare/validation/methane17) · [Data and methods](data/methane/README.md)
+[Ethane subtraction](https://oumuamua.osintech.dev/#compare/validation/ethane) · [Hydrogen calibration lines](https://oumuamua.osintech.dev/#compare/validation/dispersion) · [Methane D/H sensitivity](https://oumuamua.osintech.dev/#compare/validation/methane17) · [Data and methods](data/methane/README.md)
 
-[NIRSpec visits](https://bormaxi8080.github.io/ouamuamua/#compare/validation/crossvisit) · [Water line masks](https://bormaxi8080.github.io/ouamuamua/#compare/validation/masking) · [CO₂/H₂O and rounding](https://bormaxi8080.github.io/ouamuamua/#compare/validation/precision23) · [Data and methods](data/transfer/README.md)
+[NIRSpec visits](https://oumuamua.osintech.dev/#compare/validation/crossvisit) · [Water line masks](https://oumuamua.osintech.dev/#compare/validation/masking) · [CO₂/H₂O and rounding](https://oumuamua.osintech.dev/#compare/validation/precision23) · [Data and methods](data/transfer/README.md)
 
-[MIRI · common sky coverage](https://bormaxi8080.github.io/ouamuamua/#compare/validation/footprint) · [External width check](https://bormaxi8080.github.io/ouamuamua/#compare/validation/response) · [Water excitation](https://bormaxi8080.github.io/ouamuamua/#compare/validation/excitation) · [Methods and data](data/miri/README.md)
+[MIRI · common sky coverage](https://oumuamua.osintech.dev/#compare/validation/footprint) · [External width check](https://oumuamua.osintech.dev/#compare/validation/response) · [Water excitation](https://oumuamua.osintech.dev/#compare/validation/excitation) · [Methods and data](data/miri/README.md)
 
-[Model validation · thirty-five interactive comparisons](https://bormaxi8080.github.io/ouamuamua/#compare/validation) · [Data and methods](data/validation/README.md) · [Individual MIRI exposures](https://bormaxi8080.github.io/ouamuamua/#compare/validation/exposures)
+[Model validation · thirty-five interactive comparisons](https://oumuamua.osintech.dev/#compare/validation) · [Data and methods](data/validation/README.md) · [Individual MIRI exposures](https://oumuamua.osintech.dev/#compare/validation/exposures)
 
-[Systematic errors · JWST, SWAN, dust and molecular lines](https://bormaxi8080.github.io/ouamuamua/#compare/systematics) · [Methods and source files](data/systematics/README.md)
+[Systematic errors · JWST, SWAN, dust and molecular lines](https://oumuamua.osintech.dev/#compare/systematics) · [Methods and source files](data/systematics/README.md)
 
-[Independent uncertainty checks · corrected SWAN timing, JWST and 2I](https://bormaxi8080.github.io/ouamuamua/#compare/repeat) · [Data and methods](data/repeat/README.md)
+[Independent uncertainty checks · corrected SWAN timing, JWST and 2I](https://oumuamua.osintech.dev/#compare/repeat) · [Data and methods](data/repeat/README.md)
 
-[Calibration · six experiments with JWST, SWAN and VLT](https://bormaxi8080.github.io/ouamuamua/#compare/calibration) · [Data and methods](data/calibration/README.md)
+[Calibration · six experiments with JWST, SWAN and VLT](https://oumuamua.osintech.dev/#compare/calibration) · [Data and methods](data/calibration/README.md)
 
-[Coma physics · interactive water map, gas and dust](https://bormaxi8080.github.io/ouamuamua/#compare/retrieval) · [Data, methods and limitations](data/retrieval/README.md)
+[Coma physics · interactive water map, gas and dust](https://oumuamua.osintech.dev/#compare/retrieval) · [Data, methods and limitations](data/retrieval/README.md)
 
-[Reanalyse 3I and 2I](https://bormaxi8080.github.io/ouamuamua/#compare/reduction) · [Inputs, tables and reproduction](data/reduction/README.md)
+[Reanalyse 3I and 2I](https://oumuamua.osintech.dev/#compare/reduction) · [Inputs, tables and reproduction](data/reduction/README.md)
 
-[Check JWST spectra, isotopes and dust models](https://bormaxi8080.github.io/ouamuamua/#compare/audit) · [Data and limitations](data/audit/README.md)
+[Check JWST spectra, isotopes and dust models](https://oumuamua.osintech.dev/#compare/audit) · [Data and limitations](data/audit/README.md)
 
-[Compare 1I, 2I and 3I](https://bormaxi8080.github.io/ouamuamua/#compare) · [101 atlas records](https://bormaxi8080.github.io/ouamuamua/#compare/chemistry) · [Plots and methods](data/comparison/README.md)
+[Compare 1I, 2I and 3I](https://oumuamua.osintech.dev/#compare) · [101 atlas records](https://oumuamua.osintech.dev/#compare/chemistry) · [Plots and methods](data/comparison/README.md)
 
-[Compare physical models](https://bormaxi8080.github.io/ouamuamua/#physics) · [Thermal and spin experiments](data/physics/README.md) · [Hubble forecast](data/fit/README.md)
+[Compare physical models](https://oumuamua.osintech.dev/#physics) · [Thermal and spin experiments](data/physics/README.md) · [Hubble forecast](data/fit/README.md)
 
-[Observation timeline](https://bormaxi8080.github.io/ouamuamua/#observations) · [Archive data](data/observations/README.md) · [Check 19 numerical claims](https://bormaxi8080.github.io/ouamuamua/#claims) · [Source review](research/review.md) · [Run the calculations](scripts/claims.py)
+[Observation timeline](https://oumuamua.osintech.dev/#observations) · [Archive data](data/observations/README.md) · [Check 19 numerical claims](https://oumuamua.osintech.dev/#claims) · [Source review](research/review.md) · [Run the calculations](scripts/claims.py)
 
 [Portal dependency audit](research/portal-dependencies.md) · [Browser bundle and checksums](web/dependencies.json)
 
 **Research lab** · [Reproduce the numerical studies](analysis/README.md) · [Literature monitoring](research/monitoring.md) · [Download v2.23.0](https://github.com/bormaxi8080/ouamuamua/archive/refs/tags/v2.23.0.zip)
 
-[Interactive guide](https://bormaxi8080.github.io/ouamuamua/explorer.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline. The original `explorer.html` covers 617 epochs.
+[Interactive guide](https://oumuamua.osintech.dev/explorer.html) · [Executed notebook](notebooks/checks.ipynb) · Download the repository and open `index.html` offline. The original `explorer.html` covers 617 epochs.
 
 **How much can we learn from a point of light?** In 2017, astronomers identified the first confirmed interstellar visitor to the Solar System. Here we follow the observations, what they constrain and where explanations diverge.
 
@@ -109,7 +109,7 @@ python3 scripts/check.py
 
 [2017 flyby animation](img/1i-flyby.gif) · [Media archive](docs/en/media.md) · [Image credits](img/CREDITS.md)
 
-[Observatory sensitivity](docs/en/robustness.md) · [Timeline](https://bormaxi8080.github.io/ouamuamua/#timeline) · [Gallery](https://bormaxi8080.github.io/ouamuamua/#gallery) · [FAQ](https://bormaxi8080.github.io/ouamuamua/#faq)
+[Observatory sensitivity](docs/en/robustness.md) · [Timeline](https://oumuamua.osintech.dev/#timeline) · [Gallery](https://oumuamua.osintech.dev/#gallery) · [FAQ](https://oumuamua.osintech.dev/#faq)
 
 ## Offline experiments
 

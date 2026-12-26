@@ -6,7 +6,7 @@
 
 In the MAST portal select HST programmes 15405 and 15447. Search for A-2017-U1 and OUMUAMUA with WFC3/UVIS and F350LP. Start on 21–22 November 2017. Compare exposure midpoints, dataset identifiers, tracking mode and spacecraft position with Extended Data Table 2 in the astrometry paper. A visit can include several exposures. Each exposure can yield several calibrated products. Record which product enters any stack.
 
-[All 45 FLC exposures](https://bormaxi8080.github.io/ouamuamua/#observations/hst) give 30 unique matches to the astrometric table within 0.01 s. The January positions come from sets 06 and 08. Sets 05, 07 and 09 have no matching position. All headers give 380 s, although the paper quotes 370 s. At radius 3 pixels the median background scatter across 45 masked UVIS2 regions is 55.3 electrons. Estimating target brightness requires an independent moving-target registration. [Frame log](../../data/observations/hst.csv).
+[All 45 FLC exposures](https://oumuamua.osintech.dev/#observations/hst) give 30 unique matches to the astrometric table within 0.01 s. The January positions come from sets 06 and 08. Sets 05, 07 and 09 have no matching position. All headers give 380 s, although the paper quotes 370 s. At radius 3 pixels the median background scatter across 45 masked UVIS2 regions is 55.3 electrons. Estimating target brightness requires an independent moving-target registration. [Frame log](../../data/observations/hst.csv).
 
 ## The night of 29 October
 
@@ -37,13 +37,13 @@ We located a common compact feature in the three reduced images and summed the o
 
 ### The missing J exposure
 
-Only one of [231 ordered selections](../../data/observations/niri-combinations.csv) from 22 raw frames reproduces all three timestamps and airmasses. S0048 is absent from the 21 reduced science images and S0052 has very low pixel correlation with stack one. UT gives epochs about 191 seconds earlier than MJD_OBS. At radius 9 pixels the two GD 246 zero points are 23.851 and 23.852. The three J estimates are 21.15 ± 0.16, 21.26 ± 0.20 and 20.96 ± 0.12. Errors share a standard and omit atmospheric and PSF systematics. [Check every contributing frame](https://bormaxi8080.github.io/ouamuamua/#observations/niri).
+Only one of [231 ordered selections](../../data/observations/niri-combinations.csv) from 22 raw frames reproduces all three timestamps and airmasses. S0048 is absent from the 21 reduced science images and S0052 has very low pixel correlation with stack one. UT gives epochs about 191 seconds earlier than MJD_OBS. At radius 9 pixels the two GD 246 zero points are 23.851 and 23.852. The three J estimates are 21.15 ± 0.16, 21.26 ± 0.20 and 20.96 ± 0.12. Errors share a standard and omit atmospheric and PSF systematics. [Check every contributing frame](https://oumuamua.osintech.dev/#observations/niri).
 
 ### Seven WHT runs
 
 ![WHT signal over sky scatter for radii 4, 6 and 8 pixels in green, blue and orange. The dashed line marks 3σ.](../plots/acam.svg)
 
-We registered 53 frames to PS1 stars and combined them at JPL positions. At 6 pixels the first two r estimates are 22.48 and 22.82. The paper gives 22.47 and 22.83 in SDSS, a different system. The g and third r signals exceed 3σ only at 4 pixels. The fourth r run and z stay below threshold. In z, only 38 of 108 simulated magnitude 23 sources pass at 6 pixels. [Compare runs](https://bormaxi8080.github.io/ouamuamua/#observations/acam) · [Table](../../data/observations/acam-stacks.csv).
+We registered 53 frames to PS1 stars and combined them at JPL positions. At 6 pixels the first two r estimates are 22.48 and 22.82. The paper gives 22.47 and 22.83 in SDSS, a different system. The g and third r signals exceed 3σ only at 4 pixels. The fourth r run and z stay below threshold. In z, only 38 of 108 simulated magnitude 23 sources pass at 6 pixels. [Compare runs](https://oumuamua.osintech.dev/#observations/acam) · [Table](../../data/observations/acam-stacks.csv).
 
 ## JWST and future visitors
 
