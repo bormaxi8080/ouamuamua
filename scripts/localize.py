@@ -142,7 +142,13 @@ PARAGRAPHS={
 
 
 def localize(name):
-    html=(LAB/f'{name}.html').read_text().replace('lang="ru"','lang="en"')
+    html=(LAB/f'{name}.html').read_text().replace('<html lang="ru"','<html lang="en"')
+    # Translate metadata without changing the Russian alternate link.
+    html=html.replace('интерактивная лаборатория атласа ʻOumuamua. Изучайте межзвёздные объекты, данные наблюдений и модели.',
+                      'interactive astronomy experiment on interstellar objects, data and models from the OSINTech ʻOumuamua atlas.')
+    html=html.replace('"inLanguage": "ru"', '"inLanguage": "en"')
+    html=re.sub(f'(?<!hreflang="ru" href=")https://oumuamua[.]osintech[.]dev/lab/{name}[.]html',
+                f'https://oumuamua.osintech.dev/lab/{name}-en.html', html)
     js=(LAB/f'{name}.js').read_text()
     labels=dict(row.split('|') for row in LABELS.splitlines())
     if name=='matrix':
