@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oumuamua.osintech.dev/sitemap.xml

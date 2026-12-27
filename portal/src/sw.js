@@ -1,7 +1,7 @@
 // Limit this service worker to this repository, including when the origin hosts other projects.
 const base = new URL('./',self.location)
 const family = 'ouamuamua-atlas:'+base.pathname+':'
-const bucket = family+version+'-nav1'
+const bucket = family+version+'-seo1'
 const urls = new Set(assets.map(path=>new URL(path,base).href))
 
 self.addEventListener('install',event=>{

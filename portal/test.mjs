@@ -41,7 +41,11 @@ for(const chapter of Object.values(data.articles)) for(const lang of ['ru','en']
 const page=read('index.html')
 assert.doesNotMatch(page,/\{\{|\}\}/)
 assert.ok(page.includes('href="web/portal.css?v='+archive.version+'"'))
-assert.deepEqual([...page.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]),
+const schema = page.match(/<script type="application\/ld\+json">(.*?)<\/script>/)
+assert.equal(JSON.parse(schema[1]).url,'https://oumuamua.osintech.dev/')
+const analytics = "<script>\nif (location.origin === 'https://oumuamua.osintech.dev') {\n  const beacon = document.createElement('script');\n  beacon.type = 'module';\n  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';\n  beacon.dataset.cfBeacon = '{\"token\":\"c270036584c448e7b79a396740996683\"}';\n  beacon.referrerPolicy = 'no-referrer';\n  document.head.append(beacon);\n}\n</script>"
+assert.ok(page.includes(analytics))
+assert.deepEqual([...page.replace(schema[0],'').replace(analytics,'').matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]),
  ['data','collection','portal'].map(name=>`<script defer src="web/${name}.js?v=${archive.version}"></script>`))
 assert.equal(page.match(/class="coffee os-coffee"/g)?.length,1)
 assert.match(page,/<noscript>.*oumuamua-ru\.pdf.*oumuamua-en\.pdf.*research\/sources\.csv.*<\/noscript>/s)
